@@ -382,6 +382,7 @@ body:not(.tdah) #tdah{display:none}
   <div class="card" id="acum" style="margin-top:12px">
     <div class="lbl" style="font-weight:700;margin-bottom:8px">📅 Acumulado do mês</div>
     <div class="tiles" id="ac-tiles" style="margin-bottom:8px"></div>
+    <div class="esp3" id="ac-formas" style="margin-bottom:10px;grid-template-columns:repeat(2,minmax(0,1fr))"></div>
     <div style="overflow-x:auto"><table class="htab jt" id="ac-tab" style="font-size:12.5px"></table></div>
     <p class="small muted" style="margin:8px 0 0" id="ac-note"></p>
   </div>
@@ -498,7 +499,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h05.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h12.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -1307,6 +1308,8 @@ el('h-tab').innerHTML = '<tr><th>Dia</th><th>Vendas</th><th>Ticket</th><th>CMV</
   el('ac-tiles').innerHTML = `
     <div class="tile"><span class="l">Imposto acumulado</span><b class="num">${money(tImp)}</b><span class="s">Simples ${D.aliquotaSimples}% sobre ${money(tRec)} · ${mes.length} ${mes.length === 1 ? 'dia' : 'dias'}</span></div>
     <div class="tile"><span class="l">${bk} · CNPJ Garden</span><b class="num">${money(tSl)}</b><span class="s">líquido · bruto ${money(tSb)} · ${pct(tSb / tRec * 100)} das vendas</span></div>`;
+  { const mesD = DAYS.slice(0, SEL + 1).filter(d => d.data.slice(0, 7) === D.data.slice(0, 7)), pf = f => r2(sum(mesD.flatMap(d => d.recebimentos.filter(r => r.forma === f).map(r => r.valor)))), fs = ['PIX', 'Débito', 'Crédito', 'Dinheiro'].map(f => [f, pf(f)]), tt = sum(fs.map(x => x[1]));
+    el('ac-formas').innerHTML = fs.map(([f, v]) => `<div><span class="l">${f}</span><b class="num" style="display:block;font-size:16px">${money(v)}</b><span class="small muted">${pct(tt ? v / tt * 100 : 0)}</span></div>`).join(''); }
   el('ac-tab').innerHTML = `<tr><th>Dia</th><th>Vendas</th><th>Imposto</th><th>${bk}</th></tr>` +
     mes.map(x => `<tr><td>${ddmm(dt(x.data))}</td><td>${money(x.receita)}</td><td>${money(x.imposto)}</td><td>${money(x.sicLiq || 0)}</td></tr>`).join('') +
     `<tr class="tt"><td>Total</td><td>${money(tRec)}</td><td>${money(tImp)}</td><td>${money(tSl)}</td></tr>`;
@@ -1389,12 +1392,16 @@ el('tdah').innerHTML = `
     <p>${semSis ? '⚠️ <b>Total do sistema a confirmar.</b>' : Math.abs(dif) < 0.01 ? '✅ <b>Bateu com o sistema.</b>' : '⚠️ <b>Diferença de ' + money(dif) + ' com o sistema.</b>'}</p>
     <div class="esp3" style="margin-top:10px">${Object.entries(grp).map(([k, v]) => `<div><span class="l">${k}</span><b class="num">${money(v)}</b></div>`).join('')}</div>
     <button type="button" class="photobtn" data-photo>📷 Ver a foto do fechamento</button></div>
-  <div class="tq"><div class="ey"><span class="e">🏦</span>Confira no extrato</div>
-    ${['Stone','Azulzinha','Caixa'].map(m => `<div class="tm"><span class="nm">${m === 'Caixa' ? '💵 Dinheiro' : logoOf(m, m)}</span><b class="num">${money(sum(byMaq(m).map(r => r.liq)))}</b><div class="x">${byMaq(m).sort((a,b)=>(a.prazo??9)-(b.prazo??9)).map(linha).join('')}</div></div>`).join('')}
+  <div class="tq"><div class="ey"><span class="e">🏦</span>Confira no extrato hoje</div>
+    ${(() => { const ms = [...new Set(['Stone','Azulzinha'].filter(m => D.recebimentos.some(r => r.maq === m) || (ANT && ANT.caiHoje && ANT.caiHoje.some(c => c.maq === m))))];
+      return ms.map(m => { const cart = ANT && ANT.caiHoje ? r2(sum(ANT.caiHoje.filter(c => c.maq === m).map(c => c.liq))) : 0, pix = r2(sum(byMaq(m).filter(r => r.prazo === 0).map(r => r.liq))), amh = r2(sum(byMaq(m).filter(r => r.prazo === 1).map(r => r.liq)));
+        return `<div class="tm"><span class="nm">${logoOf(m, m)}</span><b class="num">${money(r2(cart + pix))}</b><div class="x">${[cart ? `cartões de ${dm(ANT.data)} ${money(cart)}` : '', pix ? `PIX de hoje ${money(pix)}` : ''].filter(Boolean).join(' + ') || 'nada cai hoje'}${amh ? ` · amanhã cai ${money(amh)}` : ''}</div></div>`; }).join(''); })()}
+    ${sum(byMaq('Caixa').map(r => r.valor)) ? `<div class="tm"><span class="nm">💵 Dinheiro</span><b class="num">${money(sum(byMaq('Caixa').map(r => r.valor)))}</b><div class="x">fica no caixa · contar</div></div>` : ''}
+    <p class="small muted" style="margin:6px 0 0">Valor líquido, já sem a taxa da maquininha.</p>
   </div>
   <div class="tq ${resultado < 0 ? 'bad' : ''}"><div class="ey"><span class="e">${resultado < 0 ? '🔻' : '✅'}</span>Resultado de hoje</div>
     <div class="huge">${money(resultado)}</div>
-    <p>${resultado < 0 ? `Vendeu <b>${money(vendas)}</b>, mas a equipe custou <b>${money(equipe)}</b>. A venda do dia não pagou a operação.` : `Sobrou depois de taxas, imposto e equipe.${D.despesasEnviadas ? '' : ' Despesas de hoje ainda não enviadas.'}`}</p></div>
+    <p>${resultado < 0 ? `Vendeu <b>${money(vendas)}</b>, mas equipe (${money(equipe)})${cmv ? ', compras (' + money(cmv) + ')' : ''} e taxas passaram da venda. ${cmv ? 'As compras abastecem vários dias.' : 'A venda do dia não pagou a operação.'}` : `Sobrou depois de taxas, imposto e equipe.${D.despesasEnviadas ? '' : ' Despesas de hoje ainda não enviadas.'}`}</p></div>
   <div class="tq"><div class="ey"><span class="e">✔️</span>Fazer agora</div>
     <ul class="tchk">${todos.map((t,i) => `<li><label><input type="checkbox" data-k="tdah-${D.data}-${i}"${store.get('tdah-'+D.data+'-'+i)==='1'?' checked':''}><span>${t}</span></label></li>`).join('')}</ul></div>
   <div class="tq"><div class="ey"><span class="e">${D.clima[1].ic}</span>Amanhã</div>
