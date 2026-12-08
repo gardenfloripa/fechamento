@@ -309,6 +309,10 @@ body:not(.tdah) #tdah{display:none}
 .sec.col.open>h2 .chev{transform:rotate(90deg)}
 .sec.col:not(.open)>.colbody{display:none}
 .det-lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:26px 2px 8px}
+.wabtn{text-decoration:none;margin-left:8px;background:#25d366;color:#fff}
+#tdah .wabtn{margin-left:0}
+@media (max-width:400px){header .wabtn{margin-left:0}}
+@media print{.wabtn{display:none!important}}
 @media print{.sec.col>.colbody{display:block!important}}
 @media print{.nav{display:none}.card,.kpi{box-shadow:none;break-inside:avoid}}
 </style>
@@ -324,6 +328,7 @@ body:not(.tdah) #tdah{display:none}
   <nav class="days" id="days" aria-label="Dias lançados"></nav>
   <div id="pastbar"></div>
   <button type="button" class="modebtn" id="modeBtn" aria-pressed="false">🧠 Modo TDAH</button>
+  <a class="modebtn wabtn" data-wa href="#" target="_blank" rel="noopener">📲 Resumo no WhatsApp</a>
 </header>
 
 <section id="tdah" aria-live="polite"></section>
@@ -493,7 +498,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 11h43.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 11h52.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -756,7 +761,8 @@ const PEDIDOS = [
   {data:'2026-12-07', setor:'Bar', por:'Garden', itens:[
     ['Gelo','5 sacos','?'], ['Água sem gás','5 pct','?'], ['Água com gás','5 pct','?'], ['Leite de coco','1 cx','?']]}
 ];
-const GERAL = {contaCNPJ:{banco:'Sicredi', maqs:['Stone']}, aliquotaSimples:4, encargosCLT:29, taxaServico:12, rateioPct:6,
+const GERAL = {siteURL:'https://fechamento-garden.netlify.app', waLori:'', // número do Lori com DDI e DDD, só dígitos (ex.: 5548999999999); vazio = escolher o contato no WhatsApp
+  contaCNPJ:{banco:'Sicredi', maqs:['Stone']}, aliquotaSimples:4, encargosCLT:29, taxaServico:12, rateioPct:6,
   // ===== Método GPS: indicadores para o antes × depois =====
   kpi: {
     marcoZero: {ini:'2026-11-28', fim:'2026-12-20'},   // organização dos processos; a média do período é a linha de base
@@ -1356,7 +1362,7 @@ const renderTodo = () => {
   el('todo').innerHTML = [...ab, ...(todoAll ? fe : [])].map(x => `<li class="${x.ok ? 'pdone' : ''}"><label class="pchk"><input type="checkbox" data-pend="${h(x.k)}"${x.ok ? ' checked' : ''} aria-label="Marcar como resolvida"></label><span><b>${x.t}</b><br><span class="small muted">${x.d}</span></span></li>`).join('')
     + (resto > 0 || (todoAll && abAll.length > 5) ? `<li class="pfoot"><button type="button" class="pbtn ghost" data-todoall style="width:100%">${todoAll ? 'Mostrar só as 5 principais' : 'Ver todas as pendências (+' + resto + ')'}</button></li>` : '')
     + (fe.length ? `<li class="pfoot"><span class="small muted">${fe.length} resolvida${fe.length > 1 ? 's' : ''} · marcadas neste aparelho</span> <button type="button" class="linkbtn" data-pendclear>desmarcar todas</button></li>` : '');
-  const c = el('pend-chip'); if (c) { c.textContent = ab.length ? ab.length + (ab.length === 1 ? ' pendência' : ' pendências') : '✓ sem pendências'; c.className = 'chip ' + (ab.length ? 'warn' : 'ok'); }
+  const c = el('pend-chip'); if (c) { c.textContent = abAll.length ? abAll.length + (abAll.length === 1 ? ' pendência' : ' pendências') : '✓ sem pendências'; c.className = 'chip ' + (abAll.length ? 'warn' : 'ok'); }
 };
 renderTodo();
 el('todo').addEventListener('change', e => { const c = e.target.closest('[data-pend]'); if (!c) return; lsSet0(c.dataset.pend, c.checked ? '1' : null); setTimeout(renderTodo, 180); });
@@ -1393,8 +1399,28 @@ el('tdah').innerHTML = `
     <ul class="tchk">${todos.map((t,i) => `<li><label><input type="checkbox" data-k="tdah-${D.data}-${i}"${store.get('tdah-'+D.data+'-'+i)==='1'?' checked':''}><span>${t}</span></label></li>`).join('')}</ul></div>
   <div class="tq"><div class="ey"><span class="e">${D.clima[1].ic}</span>Amanhã</div>
     <p><b>${D.clima[1].cond}, ${n1(D.clima[1].min)}–${n1(D.clima[1].max)} °C</b> · chuva ${D.clima[1].chuva}%.<br>Se o movimento cair, ajustar a escala.</p></div>
+  <a class="modebtn wabtn" data-wa href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin:4px 0 10px">📲 Mandar este resumo no WhatsApp</a>
   <button type="button" class="backbtn" data-act="full">← Ver painel completo</button>`;
 el('tdah').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) store.set(k, e.target.checked ? '1' : '0'); });
+
+/* ===================== RESUMO PARA WHATSAPP ===================== */
+{
+  const linhas = [];
+  const vAnt = ANT ? ANT.receita : null, dv = vAnt !== null ? r2(vendas - vAnt) : null;
+  linhas.push(`*Garden · fechamento ${abrev(D.data)} ${dm(D.data)}*`);
+  linhas.push(`💰 Vendeu ${money(vendas)}${dv !== null ? ` (${dv >= 0 ? '+' : ''}${money(dv)} vs ${dm(ANT.data)})` : ''}`);
+  linhas.push(`📈 Resultado do dia: ${money(resultado)}${(!D.despesasEnviadas || !D.ponto) ? ' (provisório)' : ''}`);
+  if (ANT && antTot) linhas.push(`🏦 Conferir hoje no extrato: ${money(antTot)} dos cartões de ${dm(ANT.data)}`);
+  const W = DAYS.slice(Math.max(0, SEL - 6), SEL + 1), vw = r2(sum(W.map(d => sum(d.recebimentos.map(r => r.valor)))));
+  linhas.push(`📅 Últimos ${W.length} dias: ${money(vw)} (média ${money(r2(vw / W.length))}/dia)`);
+  const top = pend.map((p, i) => ({p, i})).sort((a, b) => prio(a.p) - prio(b.p) || a.i - b.i).filter(x => lsG(pKey(x.p)) !== '1').slice(0, 3).map(x => x.p.t.replace(/<[^>]+>/g, ''));
+  if (top.length) { linhas.push('', '⚠️ *Prioridades*'); top.forEach((t, i) => linhas.push(`${i + 1}. ${t}`)); }
+  linhas.push('', `📊 Painel: ${D.siteURL}/?modo=tdah`);
+  const txt = linhas.join('\n');
+  const href = (D.waLori ? 'https://wa.me/' + D.waLori : 'https://wa.me/') + '?text=' + encodeURIComponent(txt);
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = href; });
+  window.RESUMO_WA = txt;
+}
 const vw = el('viewer');
 { const im = vw.querySelector('img'), f = (window.FOTOS || {})[D.data]; if (f) im.src = f; else document.querySelectorAll('[data-photo]').forEach(b => { b.hidden = true; }); el('vw-lbl').textContent = 'Foto enviada no WhatsApp · ficha de ' + dm(D.data); }
 document.addEventListener('click', e => {
