@@ -302,6 +302,14 @@ body:not(.tdah) #tdah{display:none}
 .lg-pri li.w::before{background:var(--warnbg);color:var(--warn)}
 .lg-pri li b{display:block}.lg-pri li span{color:var(--mut);font-size:12.5px}
 .lg-dec{margin-top:10px;border-radius:12px;padding:10px 12px;background:var(--okbg);font-size:13.5px}
+.sec.col>h2{cursor:pointer;user-select:none;padding:12px 14px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;flex-wrap:wrap}
+.sec.col.open>h2{margin-bottom:10px}
+.sec.col>h2 .sm{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:700;font-size:12.5px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.sec.col>h2 .chev{display:inline-block;transition:transform .2s;color:var(--mut);font-size:14px}
+.sec.col.open>h2 .chev{transform:rotate(90deg)}
+.sec.col:not(.open)>.colbody{display:none}
+.det-lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:26px 2px 8px}
+@media print{.sec.col>.colbody{display:block!important}}
 @media print{.nav{display:none}.card,.kpi{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -321,7 +329,7 @@ body:not(.tdah) #tdah{display:none}
 <section id="tdah" aria-live="polite"></section>
 <div class="full">
 <nav class="nav" aria-label="Seções">
-  <a href="#gerencial">Visão</a><a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#compras">Compras</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Taxa de serviço</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a><a href="#pendencias">Pendências</a>
+  <a href="#gerencial">Visão</a><a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#pendencias">Pendências</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#compras">Compras</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Taxa de serviço</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a>
 </nav>
 
 <section class="sec" id="gerencial">
@@ -374,6 +382,15 @@ body:not(.tdah) #tdah{display:none}
   </div>
 </section>
 
+<section class="sec" id="pendencias">
+  <h2><span class="n">11</span> Pendências</h2>
+  <div class="card">
+    <ul class="todo" id="todo"></ul>
+    <details class="more" style="margin-top:8px"><summary>Ver despesas do dia</summary><div id="desp" style="margin-top:6px"></div></details>
+  </div>
+</section>
+
+<div class="det-lbl" id="det-lbl">Detalhes · toque para abrir</div>
 <section class="sec" id="dre">
   <h2><span class="n">4</span> DRE gerencial</h2>
   <div class="card">
@@ -473,17 +490,10 @@ body:not(.tdah) #tdah{display:none}
   </div>
 </section>
 
-<section class="sec" id="pendencias">
-  <h2><span class="n">11</span> Pendências</h2>
-  <div class="card">
-    <ul class="todo" id="todo"></ul>
-    <details class="more" style="margin-top:8px"><summary>Ver despesas do dia</summary><div id="desp" style="margin-top:6px"></div></details>
-  </div>
-</section>
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 11h55.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h10.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -1232,6 +1242,43 @@ document.addEventListener('change', e => {
   const v = i.value.trim(); lsSet('pago-' + D.data + '-' + i.dataset.pago, v === '' ? null : String(Math.max(0, +v)));
   reloadKeep();
 });
+
+/* ===================== SEÇÕES RECOLHIDAS (detalhes) ===================== */
+{
+  const sn = [...notasAnt, ...D.despesas.filter(x => x.nota === false)];
+  const trab = D.equipe.filter(p => p.sit === 'Trabalhou').length;
+  const SUM = {
+    dre: () => ['Resultado do dia ' + money(resultado), resultado < 0 ? 'bad' : ''],
+    historico: () => { const ds = DAYS.slice(0, SEL + 1); return [ds.length + (ds.length === 1 ? ' dia' : ' dias') + ' · média ' + money(r2(sum(ds.map(d => sum(d.recebimentos.map(r => r.valor)))) / ds.length)), '']; },
+    gps: () => [D.data < D.kpi.conferencia ? 'Organização até ' + dm(D.kpi.marcoZero.fim) : 'Conferência', ''],
+    compras: () => [PC.fa.length ? PC.fa.length + ' itens em falta' : 'sem faltas', PC.fa.length ? 'bad' : 'ok'],
+    regularizar: () => [sn.length ? money(r2(sum(sn.map(x => x.valor)))) + ' sem nota' : 'nada a regularizar', sn.length ? 'warn' : 'ok'],
+    equipe: () => [(trab ? trab + ' no ponto' : 'ponto não enviado') + (minPonto ? ' · ' + money(r2(vendas / (minPonto / 60))) + '/h' : '') + (BATIDAS.length ? ' · ' + BATIDAS.length + ' saídas' : ''), BATIDAS.length ? 'warn' : ''],
+    servico: () => ['cenário hipotético', ''],
+    cmv: () => ['CMV ' + pct(vendas ? cmv / vendas * 100 : 0) + ' · imposto ' + money(imposto), ''],
+    clima: () => [D.clima[0].ic + ' ' + D.clima[0].cond, '']
+  };
+  const keyO = 'open-secs', getO = () => { try { return JSON.parse(sessionStorage.getItem(keyO) || '[]'); } catch (e) { return []; } }, setO = a => { try { sessionStorage.setItem(keyO, JSON.stringify(a)); } catch (e) {} };
+  let O = getO(); if (pesOpen && !O.includes('dre')) O.push('dre');
+  Object.keys(SUM).forEach(id => {
+    const sec = el(id); if (!sec) return;
+    const h2 = sec.querySelector(':scope>h2'), body = document.createElement('div'); body.className = 'colbody';
+    while (h2.nextSibling) body.appendChild(h2.nextSibling);
+    sec.appendChild(body); sec.classList.add('col'); if (O.includes(id)) sec.classList.add('open');
+    let sm = ['', '']; try { sm = SUM[id](); } catch (e) {}
+    h2.setAttribute('role', 'button'); h2.setAttribute('tabindex', '0'); h2.setAttribute('aria-expanded', O.includes(id) ? 'true' : 'false');
+    h2.insertAdjacentHTML('beforeend', `<span class="sm">${sm[0] ? (sm[1] ? `<span class="tag ${sm[1]}">${h(sm[0])}</span>` : h(sm[0])) : ''}<span class="chev">›</span></span>`);
+    const tog = (force) => { const op = force !== undefined ? force : !sec.classList.contains('open'); sec.classList.toggle('open', op); h2.setAttribute('aria-expanded', op ? 'true' : 'false'); const a = getO().filter(x => x !== id); if (op) a.push(id); setO(a); };
+    h2.addEventListener('click', () => tog()); h2.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    sec._tog = tog;
+  });
+  const openHash = hs => { const id = (hs || '').replace('#', ''); const sec = id && el(id); if (sec && sec._tog) sec._tog(true); };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) openHash(a.getAttribute('href')); });
+  window.addEventListener('hashchange', () => openHash(location.hash)); openHash(location.hash);
+}
+// numeração das seções na ordem em que aparecem
+{ let n = 0; document.querySelectorAll('.sec>h2 .n').forEach(x => { if (/^\d+$/.test(x.textContent.trim())) x.textContent = String(++n); }); }
+
 const y0 = ss.get('scrollY'); if (y0 !== null) { ss.del('scrollY'); document.documentElement.style.scrollBehavior = 'auto'; requestAnimationFrame(() => { window.scrollTo(0, +y0); document.documentElement.style.scrollBehavior = ''; }); }
 
 /* ===================== HISTÓRICO ===================== */
@@ -1302,16 +1349,20 @@ el('wx-read').innerHTML = `${D.clima[0].cond} hoje, ${n1(D.clima[0].min)}–${n1
 
 /* ===================== PENDÊNCIAS ===================== */
 const pKey = p => 'pend-' + p.t.replace(/<[^>]+>/g, '').trim();
+const PRIO = [/^Cobrar \d+ itens/, /dinheiro guardado/i, /saídas? não batidas?/, /total do sistema/, /conta não paga/, /despesas/i, /itens e nota/, /^Intervalo/, /notas das compras/, /taxas das maquininhas/, /troco/, /Corrigir o ponto/];
+const prio = p => { const t = p.t.replace(/<[^>]+>/g, ''); const i = PRIO.findIndex(r => r.test(t)); return i < 0 ? 99 : i; };
+let todoAll = false;
 const renderTodo = () => {
-  const xs = pend.map(p => ({...p, k: pKey(p), ok: lsG(pKey(p)) === '1'}));
-  const ab = xs.filter(x => !x.ok), fe = xs.filter(x => x.ok);
-  el('todo').innerHTML = [...ab, ...fe].map(x => `<li class="${x.ok ? 'pdone' : ''}"><label class="pchk"><input type="checkbox" data-pend="${h(x.k)}"${x.ok ? ' checked' : ''} aria-label="Marcar como resolvida"></label><span><b>${x.t}</b><br><span class="small muted">${x.d}</span></span></li>`).join('')
+  const xs = pend.map((p, i) => ({...p, i, k: pKey(p), ok: lsG(pKey(p)) === '1'})).sort((a, b) => prio(a) - prio(b) || a.i - b.i);
+  const abAll = xs.filter(x => !x.ok), fe = xs.filter(x => x.ok), ab = todoAll ? abAll : abAll.slice(0, 5), resto = abAll.length - ab.length;
+  el('todo').innerHTML = [...ab, ...(todoAll ? fe : [])].map(x => `<li class="${x.ok ? 'pdone' : ''}"><label class="pchk"><input type="checkbox" data-pend="${h(x.k)}"${x.ok ? ' checked' : ''} aria-label="Marcar como resolvida"></label><span><b>${x.t}</b><br><span class="small muted">${x.d}</span></span></li>`).join('')
+    + (resto > 0 || (todoAll && abAll.length > 5) ? `<li class="pfoot"><button type="button" class="pbtn ghost" data-todoall style="width:100%">${todoAll ? 'Mostrar só as 5 principais' : 'Ver todas as pendências (+' + resto + ')'}</button></li>` : '')
     + (fe.length ? `<li class="pfoot"><span class="small muted">${fe.length} resolvida${fe.length > 1 ? 's' : ''} · marcadas neste aparelho</span> <button type="button" class="linkbtn" data-pendclear>desmarcar todas</button></li>` : '');
   const c = el('pend-chip'); if (c) { c.textContent = ab.length ? ab.length + (ab.length === 1 ? ' pendência' : ' pendências') : '✓ sem pendências'; c.className = 'chip ' + (ab.length ? 'warn' : 'ok'); }
 };
 renderTodo();
 el('todo').addEventListener('change', e => { const c = e.target.closest('[data-pend]'); if (!c) return; lsSet0(c.dataset.pend, c.checked ? '1' : null); setTimeout(renderTodo, 180); });
-el('todo').addEventListener('click', e => { if (e.target.closest('[data-pendclear]')) { pend.forEach(p => lsSet0(pKey(p), null)); renderTodo(); } });
+el('todo').addEventListener('click', e => { if (e.target.closest('[data-todoall]')) { todoAll = !todoAll; renderTodo(); return; } if (e.target.closest('[data-pendclear]')) { pend.forEach(p => lsSet0(pKey(p), null)); renderTodo(); } });
 el('desp').innerHTML = D.despesas.length ? '' : (D.despesasEnviadas ? '<div class="small muted" style="padding:8px 0">Sem despesas neste dia (confirmado pelo Garden).</div>' : '<div class="small muted" style="padding:8px 0">Nenhuma despesa enviada para este dia.</div>');
 if (D.despesas.length) el('desp').innerHTML = D.despesas.map(d => `<div class="li"><span><b>${h(d.forn)}</b> <span class="tag ${d.cmv ? 'warn' : 'mut'}">${d.cmv ? 'entra no CMV' : 'fora do CMV'}</span><span class="d">${h(d.o)} · pago: ${h(d.pago)}</span></span><b class="num">${money(d.valor)}</b></div>`).join('');
 
