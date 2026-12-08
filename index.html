@@ -291,6 +291,17 @@ body:not(.tdah) #tdah{display:none}
 .pc-top b.h{color:var(--bad);display:block;margin-bottom:4px}
 .pc-top .r{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:3px 0}
 .pc-top .r span:last-child{flex:none;font-weight:700;color:var(--bad)}
+.lg-rit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.lg-rit div{border-radius:12px;padding:10px;background:var(--g2)}
+.lg-rit .l{display:block;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.lg-rit b{display:block;font-size:clamp(15px,4.2vw,19px);font-variant-numeric:tabular-nums;margin-top:2px}
+.lg-rit .s{display:block;font-size:12px;color:var(--mut)}
+.lg-pri{counter-reset:p;margin:0;padding:0;list-style:none}
+.lg-pri li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.lg-pri li::before{counter-increment:p;content:counter(p);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12.5px;background:var(--badbg);color:var(--bad)}
+.lg-pri li.w::before{background:var(--warnbg);color:var(--warn)}
+.lg-pri li b{display:block}.lg-pri li span{color:var(--mut);font-size:12.5px}
+.lg-dec{margin-top:10px;border-radius:12px;padding:10px 12px;background:var(--okbg);font-size:13.5px}
 @media print{.nav{display:none}.card,.kpi{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -310,8 +321,18 @@ body:not(.tdah) #tdah{display:none}
 <section id="tdah" aria-live="polite"></section>
 <div class="full">
 <nav class="nav" aria-label="Seções">
-  <a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#compras">Compras</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Taxa de serviço</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a><a href="#pendencias">Pendências</a>
+  <a href="#gerencial">Visão</a><a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#compras">Compras</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Taxa de serviço</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a><a href="#pendencias">Pendências</a>
 </nav>
+
+<section class="sec" id="gerencial">
+  <h2><span class="n">◎</span> Leitura gerencial · últimos 7 dias</h2>
+  <div class="card">
+    <div class="tiles" id="lg-tiles"></div>
+    <div class="lg-rit" id="lg-rit"></div>
+    <div id="lg-pri"></div>
+    <p class="small muted" style="margin:10px 0 0" id="lg-note"></p>
+  </div>
+</section>
 
 <section class="sec" id="espelho">
   <h2><span class="n">1</span> Espelho do caixa</h2>
@@ -448,7 +469,7 @@ body:not(.tdah) #tdah{display:none}
   <div class="card">
     <div class="wx" id="wx"></div>
     <p style="font-size:14.5px;line-height:1.45;margin:12px 0 0" id="wx-read"></p>
-    <p class="small muted" style="margin:6px 0 0">Previsão consultada em 04/12 às 08h05; pode mudar. A cada fechamento, o painel ganha histórico para comparar dias de chuva e de sol.</p>
+    <p class="small muted" style="margin:6px 0 0">Clima de cada dia pela previsão para Florianópolis no dia do fechamento. A cada fechamento, o painel ganha histórico para comparar dias de chuva e de sol.</p>
   </div>
 </section>
 
@@ -462,7 +483,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha de 28/11 a 07/12, digitados das fotos enviadas no WhatsApp (a foto de cada dia abre no botão do espelho do caixa). Em 02/12, a venda considera R$ 405,00 em dinheiro, conforme a observação da ficha; os R$ 1.150,00 escritos são o dinheiro guardado de 30/11, 01/12 e 02/12. 29 e 30/11 sem despesas (confirmado pelo Garden). Ponto de 01/12 e 02/12 enviado (Juan e Veronica de folga em 02/12; Veronica sem saída em 01/12, 8h estimadas; Graziela sem marcação em 01/12). Despesas: 02/12 só com a NF-e 285 da Nobre Sul Pescados (camarão, R$ 1.348,50, boleto 16/12), confirmado pelo Garden; 01/12 sem despesas (confirmado pelo Garden); 03/12 com PIX de R$ 1.889,58 à S O S Distribuidora de Alimentos (itens e nota a confirmar). Ponto de 03/12 ainda não enviado (Agustín de folga). 04 e 05/12: total do sistema bateu com a ficha; em 05/12 a Stone rodou em 2 maquininhas e R$ 9,80 da venda em dinheiro pagaram uma despesa do caixa. Espelhos de ponto de 01 a 07/12 de toda a equipe recebidos (dias sem marcação = folga); saídas não batidas estimadas em 8h e sinalizadas nas pendências. Despesas de 04 a 07/12 ainda não enviadas. Em 06/12 a Stone rodou em 2 maquininhas (nº de transações lido da foto, aproximado). Em 07/12: conta da Mesa 1 (R$ 102,00) não paga e R$ 100,00 separados para troco. Os valores pagos da equipe e as pendências marcadas ficam salvos no aparelho de quem marcou. Taxa do débito Azulzinha 1,45%, confirmada pelo extrato de 03/12; taxas da Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Clima: previsão para Florianópolis. <b id="versao">Versão publicada em 08/12/2026 às 10h52.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 11h55.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -489,7 +510,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:09', fim:'17:56', min:507, sit:'Trabalhou', intervalo:true, sal:3000, clt:false, rateio:507},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:09', fim:'17:56', min:526, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:526},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'09:55', fim:'18:36', min:520, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'09:55', fim:'18:36', min:520, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:50', fim:'18:12', min:501, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'🌦️', cond:'Garoa', min:18.9, max:20.8, chuva:45}, {ic:'☁️', cond:'Nublado', min:21.0, max:23.2, chuva:20}]},
@@ -507,7 +528,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'08:55', fim:'18:00', min:545, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:545},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'10:00', fim:'18:17', min:497, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'10:47', fim:'18:10', min:443, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'10:47', fim:'18:10', min:443, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'🌦️', cond:'Garoa leve', min:20.8, max:22.7, chuva:15}, {ic:'🌦️', cond:'Garoa', min:21.8, max:23.9, chuva:40}]},
@@ -526,7 +547,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:00', fim:'18:03', min:543, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:543},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:18', fim:'18:15', min:536, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:536},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'10:02', fim:'17:34', min:451, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:43', fim:'18:00', min:496, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'🌦️', cond:'Garoa', min:21.8, max:23.9, chuva:40}, {ic:'🌦️', cond:'Garoa', min:22.5, max:25.0, chuva:35}]},
@@ -542,7 +563,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:01', fim:'17:12', min:490, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:490},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'12:06', fim:'18:19', min:372, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:372},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'12:07', fim:'18:15', min:368, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'10:05', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'10:05', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'🌦️', cond:'Garoa', min:22.5, max:25.0, chuva:35}, {ic:'☁️', cond:'Nublado', min:19.1, max:28.0, chuva:30}]},
@@ -567,7 +588,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'08:43', fim:'17:58', min:554, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:554},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'11:24', fim:'17:57', min:392, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:51', fim:'17:57', min:485, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'🌦️', cond:'Garoa e vento', min:19.2, max:28.5, chuva:75}, {ic:'☁️', cond:'Nublado', min:17.7, max:21.5, chuva:10}]},
@@ -587,7 +608,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'08:45', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:12', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'10:01', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'10:21', fim:'22:11', min:710, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'10:21', fim:'22:11', min:710, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:49', fim:'22:12', min:742, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'☁️', cond:'Nublado', min:17.7, max:21.5, chuva:10}, {ic:'☁️', cond:'Nublado', min:17.9, max:21.0, chuva:25}]},
@@ -601,14 +622,14 @@ const DAYS = [
       {maq:'Caixa', forma:'Dinheiro', valor:326.00, trans:null, taxa:0, prazo:null}],
     despesas:[
       {forn:'Distribuidora Dequech', o:'NF-e 6338854 · alcaparra, cogumelo, farinha panko 10 kg, funghi seco 1 kg, gordura vegetal 29 kg e itens da pág. 2 · frete R$ 12,48 · recebida por Marcos', valor:895.28, pago:'Boleto 18/12', cmv:true, nota:true, compradora:'Garden'},
-      {forn:'Bebidas (fornecedor a confirmar)', o:'3 cx Original 600 (R$ 219,00/cx) + 1 cx Heineken 600 (R$ 242,00/cx) + entrega R$ 7,00 · recibo "pago", sem nota', valor:906.00, pago:'Dinheiro ou PIX', cmv:true, nota:false, compradora:'Garden'}],
+      {forn:'Store Beer', o:'3 cx Original 600 (R$ 219,00/cx) + 1 cx Heineken 600 (R$ 242,00/cx) + entrega R$ 7,00 · recibo "pago", sem nota', valor:906.00, pago:'Dinheiro ou PIX', cmv:true, nota:false, compradora:'Garden'}],
     equipe:[
       {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
       {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'10:54', fim:'19:30', min:516, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:516},
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:00', fim:'17:51', min:531, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:531},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:03', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'09:57', fim:'17:27', min:450, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'10:23', fim:'18:50', min:507, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'10:23', fim:'18:50', min:507, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:56', fim:'17:59', min:483, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'☁️', cond:'Nublado', min:17.9, max:21.0, chuva:25}, {ic:'☁️', cond:'Nublado', min:19.2, max:23.9, chuva:15}]},
@@ -630,7 +651,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'08:56', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:11', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'11:02', fim:'19:02', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'11:02', fim:'19:02', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'10:14', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'☁️', cond:'Nublado', min:19.2, max:23.9, chuva:15}, {ic:'☁️', cond:'Nublado', min:20.3, max:23.5, chuva:30}]},
@@ -651,7 +672,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:06', fim:'18:03', min:536, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:536},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'09:59', fim:'18:07', min:488, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'11:56', fim:'18:04', min:367, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'11:56', fim:'18:04', min:367, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:50', fim:'18:00', min:489, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'☁️', cond:'Nublado', min:20.3, max:23.5, chuva:30}, {ic:'☀️', cond:'Sol', min:20.4, max:26.3, chuva:15}]},
@@ -674,7 +695,7 @@ const DAYS = [
       {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:02', fim:'18:02', min:540, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:540},
       {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
       {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'10:02', fim:'18:09', min:487, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
-      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'09:50', fim:'17:47', min:476, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'09:50', fim:'17:47', min:476, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
     clima:[{ic:'☀️', cond:'Sol', min:20.4, max:26.3, chuva:15}, {ic:'⛅', cond:'Parcialmente nublado', min:20.4, max:25.3, chuva:10}]}
@@ -705,7 +726,7 @@ const PEDIDOS = [
   {data:'2026-12-01', setor:'Bar', por:'Garden', prazo:'para amanhã', itens:[
     ['Gelo','5 sacos','?'], ['Vinho para drink','3 gf','?'], ['Manga','2 kg','?'], ['Leite condensado','10 cx','?']]},
   {data:'2026-12-02', setor:'Bar', por:'Garden', obs:'Robson cobrou a previsão em 02 e 03/12', itens:[
-    ['Cerveja Original 600','2 cx','ok','2026-12-04','recibo de 04/12 (3 cx)'], ['Heineken 600','1 cx','ok','2026-12-04','recibo de 04/12'],
+    ['Cerveja Original 600','2 cx','ok','2026-12-04','Store Beer (3 cx)'], ['Heineken 600','1 cx','ok','2026-12-04','Store Beer'],
     ['Leite de coco','3 un','falta',null,'pedido de novo em 07/12'],
     ['Gelo','5 sacos','?'], ['Manga','6 un','?'], ['Morango','2 kg','?'], ['Coco','15 un','?'], ['Copo 500 ml','1 cx','?'], ['Canudo grosso','5 pct','?'], ['Abacaxi','3 un','?'], ['Laranja','1 cx','?'],
     ['Papel higiênico','3 pct','?'], ['Vinho para drink','3 L','?'], ['Leite condensado','4 un','?'], ['Curaçau blue','1 gf','?'], ['Palito','4 pct','?']]},
@@ -733,7 +754,7 @@ const GERAL = {contaCNPJ:{banco:'Sicredi', maqs:['Stone']}, aliquotaSimples:4, e
     fimVerao: '2027-03-31',
     congelado: {},           // valores do marco zero fixados manualmente, se preciso
     anoAnterior: null,       // {fatDia, ticket, transDia} do mesmo período de 2025/26 (relatório do sistema) — a enviar
-    metas: {ficha:100, dif:0.5, ponto:100, interv:100, cmv:32, pes:30, tax:1.2, marg:45, ticket:'+15%', vh:'+25%', trans:'+20%', fat:'+10% s/ 2025/26'},
+    metas: {ficha:100, dif:0.5, din:1, integ:98, interv:100, retorno:95, prazo:90, falta:0, cmv:32, pes:30, tax:1.2, marg:45, ticket:'+15%', vh:'+25%', trans:'+20%', fat:'+10% s/ 2025/26'},
     blindado: []             // valores economizados/recuperados comprovados: {data:'AAAA-MM-DD', o:'descrição', valor:0, tipo:'taxa|imposto|divergência|compra|outro'}
   }};
 const qsDia = (() => { try { return new URLSearchParams(location.search).get('dia'); } catch (e) { return null; } })();
@@ -880,20 +901,22 @@ const semSis0 = D.vendaSistema === null;
 const antProv = D.historico.filter(x => x.semDesp);
 const BATIDAS = DAYS.slice(0, SEL + 1).flatMap(d => d.equipe.filter(p => /^sem saída/.test(p.fim)).map(p => ({nome: p.nome.split(' ')[0], data: d.data, ini: p.ini})));
 const BAT_P = [...new Set(BATIDAS.map(x => x.nome))].map(n => ({n, xs: BATIDAS.filter(x => x.nome === n)}));
+const DESP_CONF = DAYS.slice(0, SEL + 1).flatMap(d => (d.despesas || []).filter(x => x.nota === null).map(x => ({...x, d: d.data})));
 const pend = [
-  ...(() => { const card = PEDIDOS.filter(p => p.setor === 'Cardápio novo').flatMap(p => p.itens.filter(i => i[2] === 'falta').map(i => i[0])); const all = PEDIDOS.flatMap(p => p.itens.filter(i => i[2] === 'falta')); return all.length ? [{t:`Cobrar ${all.length} itens de compra que não chegaram`, d:(card.length ? 'Do cardápio novo, pedido em 30/11: ' + [...new Set(card)].slice(0, 8).join(', ') + (card.length > 8 ? '…' : '.') + ' ' : '') + 'Lista completa e dias em aberto na seção Compras.'}] : []; })(),
+  ...(DESP_CONF.length ? [{t:'Confirmar itens e nota de ' + DESP_CONF.length + (DESP_CONF.length > 1 ? ' despesas' : ' despesa'), d: DESP_CONF.map(x => `${x.forn} ${money(x.valor)} (${dm(x.d)})`).join(' · ') + '. Sem isso, não dá para saber se é mercadoria (CMV) nem se precisa regularizar.'}] : []),
+  ...(() => { const card = PEDIDOS.filter(p => p.setor === 'Cardápio novo' && p.data <= D.data).flatMap(p => p.itens.filter(i => i[2] === 'falta').map(i => i[0])); const all = [...new Set(PEDIDOS.filter(p => p.data <= D.data).flatMap(p => p.itens.filter(i => i[2] === 'falta').map(i => i[0].toLowerCase())))]; return all.length ? [{t:`Cobrar ${all.length} itens de compra que não chegaram`, d:(card.length ? 'Do cardápio novo, pedido em 30/11: ' + [...new Set(card)].slice(0, 8).join(', ') + (card.length > 8 ? '…' : '.') + ' ' : '') + 'Lista completa e dias em aberto na seção Compras.'}] : []; })(),
   ...(BATIDAS.length ? [{t:`Cobrar e corrigir ${BATIDAS.length} saída${BATIDAS.length > 1 ? 's' : ''} não batida${BATIDAS.length > 1 ? 's' : ''}`, d: BAT_P.map(p => p.n + ' (' + p.xs.map(x => dm(x.data)).join(', ') + ')').join(' · ') + '. Lista completa na seção Equipe. Enquanto não corrigir, cada uma conta 8h.'}] : []),
-  ...(semSis0 ? [{t:'Confirmar o total do sistema', d: D.fichaObs ? `A ficha de ${hojeTxt} somou o dinheiro guardado de dias anteriores: escreveu ${money(D.fichaObs.vendaFicha)} na venda do dia e repetiu esse valor no total do sistema. A venda real do dia é ${money(vendas)} (com ${money(D.recebimentos.filter(r => r.maq === 'Caixa').reduce((a, r) => a + r.valor, 0))} em dinheiro). Confirmar no sistema. As fichas de 30/11 e 01/12 vieram sem o total do sistema.` : `A ficha de ${hojeTxt} veio sem o "Total sistema". Sem ele, não dá para confirmar que o caixa bateu.`}] : []),
+  ...(() => { const ds = DAYS.slice(0, SEL + 1).filter(d => d.vendaSistema === null); if (!ds.length) return []; return [{t:`Confirmar o total do sistema de ${ds.length} ${ds.length > 1 ? 'fichas' : 'ficha'}`, d:`Sem o total do sistema: ${ds.map(d => dm(d.data)).join(', ')}.${D.fichaObs ? ' A ficha de ' + hojeTxt + ' somou dinheiro guardado de outros dias na venda.' : ''} Tirar o relatório de vendas do sistema desses dias para provar que o caixa bateu.`}]; })(),
   ...(D.caixaGuardado && D.caixaGuardado.length > 1 ? [{t:'Depositar o dinheiro guardado no caixa', d:`${money(D.caixaGuardado.reduce((a, x) => a + x.v, 0))} em espécie, de ${D.caixaGuardado.map(x => x.data).join(', ')}, ainda não depositado.`}] : []),
   ...DAYS.slice(0, SEL + 1).flatMap(d => (d.naoPago || []).map(x => ({t:`Receber conta não paga de ${dm(d.data)}: ${money(x.valor)}`, d:`${h(x.o)}. A comanda veio junto da ficha marcada como "não foi pago". Não entrou na venda do dia.`}))),
   ...(D.trocoCaixa ? [{t:'Confirmar o troco do caixa', d:`A ficha separou ${money(D.trocoCaixa.troco)} para troco; o caixa fica com ${money(D.trocoCaixa.residual)}. Confirmar de onde saiu esse valor (do dinheiro guardado?).`}] : []),
   ...DAYS.slice(0, SEL + 1).filter(d => d.obsPonto).map(d => ({t:'Corrigir o ponto de ' + dm(d.data), d:d.obsPonto + '.'})),
   ...(() => { const ds = DAYS.slice(0, SEL + 1).filter(d => !d.ponto); if (!ds.length) return []; const nomes = [...new Set(ds.flatMap(d => d.equipe.filter(p => p.sit === 'Sem registro').map(p => p.nome.split(' ')[0])))]; return [{t:'Enviar o espelho de ponto de ' + ds.map(d => dm(d.data)).join(', '), d:(nomes.length ? 'Falta: ' + nomes.join(', ') + '. ' : '') + 'Sem o ponto completo, o dia fica sem venda por hora e a equipe vai pelo custo previsto.'}]; })(),
-  ...(antProv.length ? [{t:'Enviar as despesas de ' + antProv.map(x => ddmm(dt(x.data))).join(', '), d:(antProv.length > 1 ? 'Esses dias seguem provisórios' : 'O dia segue provisório') + ' no DRE e no histórico até chegarem as despesas.'}] : []),
+  ...(antProv.length ? [{t:'Fechar as despesas de ' + antProv.map(x => ddmm(dt(x.data))).join(', '), d:'Mandar as compras e pagamentos desses dias, ou avisar "sem despesas". ' + (antProv.length > 1 ? 'Esses dias seguem provisórios' : 'O dia segue provisório') + ' no DRE, no histórico e nos KPIs.'}] : []),
   ...(!D.despesasEnviadas ? [D.despesas.length ? {t:'Confirmar se houve outras despesas hoje', d:`Já lançado: ${D.despesas.map(x => x.forn + ' ' + money(x.valor)).join(', ')}. Se não houve mais nada, o dia fecha.`} : {t:'Enviar as despesas de hoje', d:'Sem elas, o CMV e o resultado do dia ficam maiores do que a realidade.'}] : []),
   {t:'Confirmar as taxas das maquininhas', d:`Stone débito 1,25% e Stone crédito 3,11% ainda são de tabela pública. Azulzinha débito 1,45% já confirmada pelo extrato (R$ 75,00 → R$ 73,91). PIX sem taxa. Afeta ${money(r2(sum(D.recebimentos.filter(r => r.maq !== 'Caixa').map(r => r.valor))))} em vendas hoje.`},
-  ...(semInt.length ? [{t:`${semInt.length} jornadas acima de 6h sem intervalo registrado`, d:`${semInt.map(p => p.nome).join(', ')}. Conferir com a contabilidade e registrar o intervalo.`}] : []),
-  ...(semNota.length ? [{t:'Pedir as notas das compras sem nota', d:`${semNota.map(d => d.forn + ' de ' + d.data + ' (' + money(d.valor) + ')').join(' e ')}.`}] : [])
+  ...(() => { const js = DAYS.slice(Math.max(0, SEL - 6), SEL + 1).flatMap(d => d.equipe.filter(p => p.sit === 'Trabalhou' && p.min > 360)); const sem = js.filter(p => !p.intervalo); return sem.length ? [{t:`Intervalo: ${sem.length} de ${js.length} jornadas acima de 6h sem registro (últimos 7 dias)`, d:'Risco trabalhista: jornada acima de 6h exige intervalo de pelo menos 1h. Combinar com a equipe e a contabilidade como registrar no Oppi.'}] : []; })(),
+  ...(semNota.length ? [{t:'Pedir as notas das compras sem nota', d:`${semNota.map(d => d.forn + ' de ' + d.data + ' (' + money(d.valor) + ')').join(' · ')}.`}] : [])
 ];
 el('chips').innerHTML = `${semSis0 ? '<span class="chip warn">Total do sistema a confirmar</span>' : Math.abs(vendas - D.vendaSistema) < 0.01 ? '<span class="chip ok">Caixa bateu com o sistema</span>' : '<span class="chip bad">Caixa com diferença</span>'}<span class="chip warn" id="pend-chip"></span>`;
 
@@ -983,6 +1006,11 @@ el('maqs').innerHTML = (ant.length ? `<div class="card" style="border:2px solid 
       nota: dsum ? sum(desp.filter(x => !x.nota).map(x => x.valor)) / dsum * 100 : null,
       ponto: cp.length / ds.length * 100,
       interv: jor.length ? jor.filter(p => p.intervalo).length / jor.length * 100 : null,
+      integ: (() => { const js = ds.flatMap(d => d.equipe.filter(p => p.sit === 'Trabalhou')); return js.length ? js.filter(p => !/^sem saída/.test(p.fim)).length / js.length * 100 : null; })(),
+      din: (() => { const l = ds[ds.length - 1], cg = l.caixaGuardado; if (!cg || !cg.length) return 0; const [d0, m0] = cg[0].data.split('/').map(Number); const y = +l.data.slice(0, 4) - (m0 > +l.data.slice(5, 7) ? 1 : 0); return Math.max(0, Math.round((Date.parse(l.data) - Date.UTC(y, m0 - 1, d0)) / 864e5)); })(),
+      ...(() => { const ini = ds[0].data, fim = ds[ds.length - 1].data; const its = PEDIDOS.filter(p => p.data >= ini && p.data <= fim).flatMap(p => p.itens.map(i => ({n:i[0], st:i[2], ch:i[3], p:p.data}))); if (!its.length) return {retorno:null, prazo:null, falta:null};
+        const che = its.filter(i => (i.st === 'ok' || i.st === 'parc') && i.ch); const fa = its.filter(i => i.st === 'falta'); 
+        return {retorno: its.filter(i => i.st !== '?').length / its.length * 100, prazo: che.length ? che.filter(i => (Date.parse(i.ch) - Date.parse(i.p)) / 864e5 <= 2).length / che.length * 100 : null, falta: new Set(fa.map(i => i.n.toLowerCase())).size}; })(),
       n: ds.length, nF: fech.length
     };
   };
@@ -999,12 +1027,19 @@ el('maqs').innerHTML = (ant.length ? `<div class="card" style="border:2px solid 
   const pc = v => v === null || v === undefined ? '—' : (Math.round(v * 10) / 10).toLocaleString('pt-BR', {maximumFractionDigits:1}) + '%';
   const mo = v => v === null || v === undefined ? '—' : money(R(v));
   const nu = v => v === null || v === undefined ? '—' : (Math.round(v * 10) / 10).toLocaleString('pt-BR', {maximumFractionDigits:1});
+  const dd = v => v === null || v === undefined ? '—' : Math.round(v) + (Math.round(v) === 1 ? ' dia' : ' dias');
   const PIL = [
-    {t:'Controle · Operação Blindada', it:[
+    {t:'Caixa · Operação Blindada', it:[
       {k:'ficha', n:'Fichas completas', f:pc, dir:1, how:'Dias com a ficha preenchida com o total do sistema ÷ dias lançados.'},
       {k:'dif', n:'Diferença caixa × sistema', f:pc, dir:-1, how:'Soma das diferenças (para mais ou para menos) ÷ venda dos dias com total do sistema.'},
-      {k:'ponto', n:'Dias com ponto enviado', f:pc, dir:1, how:'Dias com espelho de ponto ÷ dias lançados.'},
+      {k:'din', n:'Dinheiro sem depositar', f:dd, dir:-1, how:'Há quantos dias está guardado o dinheiro mais antigo que ainda não foi depositado (no último dia do período). Dinheiro parado no caixa é risco.'}]},
+    {t:'Equipe e ponto', it:[
+      {k:'integ', n:'Ponto íntegro', f:pc, dir:1, how:'Jornadas com entrada e saída batidas ÷ jornadas trabalhadas. Saída esquecida vira 24h no sistema e distorce banco de horas e folha.'},
       {k:'interv', n:'Jornadas >6h com intervalo', f:pc, dir:1, how:'Jornadas acima de 6h com intervalo registrado ÷ jornadas acima de 6h (risco trabalhista).'}]},
+    {t:'Compras', it:[
+      {k:'retorno', n:'Pedidos com retorno', f:pc, dir:1, how:'Itens pedidos no grupo Compras Garden com registro de entrega (chegou, chegou parte ou faltou) ÷ itens pedidos. Mede se o controle de entrada está funcionando.'},
+      {k:'prazo', n:'Entregas em até 2 dias', f:pc, dir:1, how:'Itens que chegaram em até 2 dias do pedido ÷ itens que chegaram. Pedidos feitos "para amanhã" que demoram mais viram falta de insumo.'},
+      {k:'falta', n:'Itens em falta', f:nu, dir:-1, how:'Itens diferentes pedidos no período que não chegaram (pedidos de novo ou "faltou"). Insumo do cardápio em falta é venda perdida.'}]},
     {t:'Resultado', it:[
       {k:'cmv', n:'CMV % da venda', f:pc, dir:-1, minF:28, how:'Compras de mercadoria ÷ venda, só dias fechados (com despesas e ponto). Sem estoque, as compras de um dia pagam vendas de vários: só vale na média de 30 dias.'},
       {k:'pes', n:'Pessoal % da venda', f:pc, dir:-1, how:'Custo da equipe (salário/30 + encargos CLT, ou o valor pago) ÷ venda.'},
@@ -1056,7 +1091,8 @@ if (BATIDAS.length) el('eq-bat').innerHTML = `<div class="batcard"><div class="b
 const PC = (() => {
   const ref = hojeReal, dd = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
   const it = PEDIDOS.filter(p => p.data <= (ULT ? '9999' : D.data)).flatMap(p => p.itens.map(([n, q, st, ch, ob]) => ({p, n, q, st, ch, ob: ob || '', dias: dd(p.data, ch || ref)})));
-  const ok = it.filter(x => x.st === 'ok'), pa = it.filter(x => x.st === 'parc'), fa = it.filter(x => x.st === 'falta'), sc = it.filter(x => x.st === '?');
+  const uniq = xs => xs.filter((x, i) => xs.findIndex(y => y.n.toLowerCase() === x.n.toLowerCase()) === i);
+  const ok = it.filter(x => x.st === 'ok'), pa = it.filter(x => x.st === 'parc'), fa = uniq(it.filter(x => x.st === 'falta')), sc = it.filter(x => x.st === '?');
   const lead = [...ok, ...pa].filter(x => x.ch);
   return {it, ok, pa, fa, sc, leadMed: lead.length ? Math.round(sum(lead.map(x => x.dias)) / lead.length * 10) / 10 : null};
 })();
@@ -1073,6 +1109,38 @@ const PC = (() => {
       ${p.obs ? `<p class="small muted" style="margin:6px 0 2px">${h(p.obs)}</p>` : ''}
       ${xs.map(x => `<div class="pc-it"><span class="x"><b>${h(x.n)}</b> <span class="small muted">${h(x.q)}</span>${x.ob || x.ch ? `<small>${x.ch ? 'em ' + dm(x.ch) + ' (' + x.dias + (x.dias === 1 ? ' dia' : ' dias') + ')' + (x.ob ? ' · ' : '') : ''}${h(x.ob)}</small>` : ''}</span>${tg[x.st]}</div>`).join('')}</details>`;
   }).join('');
+}
+
+/* ===================== LEITURA GERENCIAL ===================== */
+{
+  const W = DAYS.slice(Math.max(0, SEL - 6), SEL + 1), RW = W.map(resumoDia);
+  const vend = r2(sum(RW.map(r => r.receita))), res = r2(sum(RW.map(r => r.receita - r.imposto - r.cmv - r.taxas - r.equipe - r.outras)));
+  const prov = RW.filter(r => r.provisorio).length;
+  const cp = W.filter(d => d.ponto), mins = sum(cp.flatMap(d => d.equipe.map(p => p.min))), vh = mins ? r2(sum(cp.map(d => sum(d.recebimentos.map(r => r.valor)))) / (mins / 60)) : null;
+  const card = W.flatMap(d => d.recebimentos.filter(r => r.maq !== 'Caixa')), nT = sum(W.map(d => d.transCartao || sum(d.recebimentos.filter(r => r.maq !== 'Caixa').map(r => r.trans || 0))));
+  const tk = nT ? r2(sum(card.map(r => r.valor)) / nT) : null;
+  el('lg-tiles').innerHTML = `
+    <div class="tile"><span class="l">Vendas · ${W.length} dias</span><b class="num">${money(vend)}</b><span class="s">média ${money(r2(vend / W.length))} por dia</span></div>
+    <div class="tile"><span class="l">Resultado operacional</span><b class="num">${money(res)}</b><span class="s">${pct(vend ? res / vend * 100 : 0)} da venda${prov ? ' · ' + prov + (prov > 1 ? ' dias provisórios' : ' dia provisório') : ''} · sem fixos</span></div>
+    <div class="tile"><span class="l">Venda por hora</span><b class="num">${vh !== null ? money(vh) : '—'}</b><span class="s">${Math.round(mins / 60)}h de equipe no ponto</span></div>
+    <div class="tile"><span class="l">Ticket médio</span><b class="num">${tk !== null ? money(tk) : '—'}</b><span class="s">${nT} pagamentos em cartão e PIX</span></div>`;
+  // ritmo por dia da semana (todos os dias lançados até o dia aberto)
+  const ALL = DAYS.slice(0, SEL + 1), fds = d => [0, 5, 6].includes(new Date(d.data + 'T12:00:00Z').getUTCDay());
+  const grp = xs => { const v = xs.map(d => sum(d.recebimentos.map(r => r.valor))), cp2 = xs.filter(d => d.ponto), m2 = sum(cp2.flatMap(d => d.equipe.map(p => p.min))); return {n: xs.length, media: xs.length ? r2(sum(v) / xs.length) : 0, vh: m2 ? r2(sum(cp2.map(d => sum(d.recebimentos.map(r => r.valor)))) / (m2 / 60)) : null, h: cp2.length ? m2 / 60 / cp2.length : null}; };
+  const A1 = grp(ALL.filter(d => !fds(d))), A2 = grp(ALL.filter(fds));
+  el('lg-rit').innerHTML = `<div><span class="l">Seg a qui · ${A1.n} dias</span><b>${money(A1.media)}</b><span class="s">por dia · ${A1.vh !== null ? money(A1.vh) + '/h' : '—'}${A1.h ? ' · ' + A1.h.toFixed(0) + 'h de equipe' : ''}</span></div>
+    <div><span class="l">Sex a dom · ${A2.n} dias</span><b>${money(A2.media)}</b><span class="s">por dia · ${A2.vh !== null ? money(A2.vh) + '/h' : '—'}${A2.h ? ' · ' + A2.h.toFixed(0) + 'h de equipe' : ''}</span></div>`;
+  // prioridades (ordem: venda perdida, caixa, trabalhista, controle)
+  const P = [];
+  if (PC.fa.length) P.push(['', `Insumos em falta: ${PC.fa.length} itens`, `Há mais tempo: ${[...PC.fa].sort((x, y) => y.dias - x.dias).slice(0, 5).map(x => x.n.toLowerCase() + ' (' + x.dias + 'd)').join(', ')}. Insumo do cardápio em falta é venda perdida: cobrar o fornecedor hoje.`]);
+  const cg = D.caixaGuardado; if (cg && cg.length) P.push(['', `${money(r2(sum(cg.map(x => x.v))))} em dinheiro parado no caixa`, `Guardado desde ${cg[0].data}, sem depósito informado. Depositar e mandar o comprovante.`]);
+  if (BATIDAS.length) P.push(['', `Ponto: ${BATIDAS.length} saídas não batidas e intervalo não registrado`, `Risco trabalhista e banco de horas distorcido. Lista na seção Equipe.`]);
+  const semSisN = ALL.filter(d => d.vendaSistema === null).length; if (semSisN) P.push(['w', `${semSisN} de ${ALL.length} fichas sem o total do sistema`, `Sem esse número, não dá para provar que o caixa bateu.`]);
+  const sn = [...notasAnt, ...D.despesas.filter(x => x.nota === false)]; if (sn.length) P.push(['w', `${money(r2(sum(sn.map(x => x.valor))))} em compras sem nota`, sn.map(x => x.forn).filter((v, i, a) => a.indexOf(v) === i).join(', ') + '. Pedir a nota ou registrar como regularizar.']);
+  let dec = '';
+  if (A1.vh && A2.vh && A1.vh < A2.vh * 0.7) dec = `<div class="lg-dec">💡 <b>Escala:</b> de segunda a quinta a venda por hora (${money(A1.vh)}) é ${Math.round((1 - A1.vh / A2.vh) * 100)}% menor que no fim de semana (${money(A2.vh)}), com a equipe praticamente igual. Concentrar folgas de seg a qui e reforçar sex a dom aumenta o resultado sem cortar ninguém.</div>`;
+  el('lg-pri').innerHTML = `<div class="lbl" style="font-weight:700;margin:4px 0 2px">Prioridades da semana</div><ol class="lg-pri">${P.slice(0, 5).map(([c, t, d]) => `<li class="${c}"><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ol>${dec}`;
+  el('lg-note').textContent = `Período: ${dm(W[0].data)} a ${dm(W[W.length - 1].data)}. Resultado sem custos fixos (aluguel, energia, contador etc.). O ritmo por dia da semana usa todos os ${ALL.length} dias lançados.`;
 }
 
 /* ===================== REGULARIZAR ===================== */
@@ -1177,7 +1245,7 @@ el('h-sum').innerHTML = `<div><span class="l">Acumulado</span><b class="num">${m
 const vmax = Math.max(...hv), rmax = Math.max(...HIST.map(x => Math.abs(x.resultado)));
 el('h-vendas').innerHTML = HIST.map(x => `<div class="hb"><span class="d">${wdS(x.data)} ${ddmm(dt(x.data))}<small>${x.ic} ${x.clima.split(' · ')[0]}</small></span><span class="t"><i class="grow" style="left:0;width:${x.receita / vmax * 100}%;background:var(--g3)"></i></span><span class="v num">${money(x.receita)}</span></div>`).join('');
 el('h-res').innerHTML = HIST.map(x => `<div class="hb"><span class="d">${wdS(x.data)} ${ddmm(dt(x.data))}${x.provisorio ? '<small>provisório</small>' : ''}</span><span class="t"><i class="grow" style="left:0;width:${Math.abs(x.resultado) / rmax * 100}%;background:${x.resultado < 0 ? 'var(--bad)' : 'var(--ok)'}"></i></span><span class="v num" style="color:${x.resultado < 0 ? 'var(--bad)' : 'var(--ok)'}">${money(x.resultado)}</span></div>`).join('');
-el('h-tab').innerHTML = '<tr><th>Dia</th><th>Vendas</th><th>Ticket</th><th>CMV</th><th>CMO</th><th>Resultado</th></tr>' + HIST.map(x => `<tr><td>${wdS(x.data)} ${ddmm(dt(x.data))}</td><td>${money(x.receita)}</td><td>${money(x.ticket)}</td><td>${pct(x.cmv / x.receita * 100)}</td><td>${pct(x.equipe / x.receita * 100)}</td><td style="color:${x.resultado < 0 ? 'var(--bad)' : 'var(--ok)'}">${money(x.resultado)}${x.provisorio ? '*' : ''}</td></tr>`).join('') + `<tr><td colspan="6" class="small muted" style="text-align:left;white-space:normal">* provisório: ${!D.despesasEnviadas ? 'despesas' : ''}${!D.despesasEnviadas && !D.ponto ? ' e ' : ''}${!D.ponto ? 'ponto' : ''} do dia ainda não enviados.</td></tr>`;
+el('h-tab').innerHTML = '<tr><th>Dia</th><th>Vendas</th><th>Ticket</th><th>CMV</th><th>CMO</th><th>Resultado</th></tr>' + HIST.map(x => `<tr><td>${wdS(x.data)} ${ddmm(dt(x.data))}</td><td>${money(x.receita)}</td><td>${money(x.ticket)}</td><td>${pct(x.cmv / x.receita * 100)}</td><td>${pct(x.equipe / x.receita * 100)}</td><td style="color:${x.resultado < 0 ? 'var(--bad)' : 'var(--ok)'}">${money(x.resultado)}${x.provisorio ? '*' : ''}</td></tr>`).join('') + `<tr><td colspan="6" class="small muted" style="text-align:left;white-space:normal">* provisório: dia sem confirmação de todas as despesas ou do ponto.</td></tr>`;
 
 /* ===================== ACUMULADO DO MÊS: IMPOSTO E SICREDI ===================== */
 {
