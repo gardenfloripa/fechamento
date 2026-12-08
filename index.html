@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3d2e">
+<title>Garden Floripa · Fechamento 07/12 · NOAH | Método GPS</title>
+<style>
+:root{
+  --bg:#f3f5f1;--card:#ffffff;--ink:#13221b;--mut:#5f6d65;--line:#dfe5e0;
+  --g:#0f3d2e;--g2:#e2ede6;--g3:#1f6b45;--on:#ffffff;
+  --ok:#1f7a4c;--okbg:#e3f3ea;--warn:#a35f00;--warnbg:#fff2dc;--bad:#b3261e;--badbg:#fde9e7;
+  --stone:#00a868;--azul:#1f5fbf;--cash:#8a6d1f;--sic:#2f8f2f;
+  --r:16px;--shadow:0 1px 2px rgba(15,61,46,.06),0 6px 20px rgba(15,61,46,.06);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1511;--card:#14201a;--ink:#e9f1ec;--mut:#9db0a5;--line:#25352c;
+  --g:#7fd1a7;--g2:#1b2c23;--g3:#7fd1a7;--on:#0c1511;
+  --ok:#6fd39d;--okbg:#163024;--warn:#f2b45a;--warnbg:#33260f;--bad:#ff8f86;--badbg:#3a1a17;
+  --stone:#3bd396;--azul:#7aa8ff;--cash:#e0c36a;--sic:#7fd17f;--shadow:none}}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+/* topo */
+.top{background:var(--g);color:var(--on);padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px;margin:0 -14px}
+.top .brand{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.top h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,7vw,38px);line-height:1.05;margin:6px 0 6px}
+.top .meta{font-size:13.5px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+@media (prefers-color-scheme:dark){.chip{background:rgba(0,0,0,.18)}}
+.chip.ok::before{content:"✓ "}
+.chip.warn{background:#fff2dc;color:#8a4f00}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -14px;padding:10px 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-size:13px;font-weight:600;color:var(--g);background:var(--g2);text-decoration:none;padding:7px 12px;border-radius:99px}
+/* secções */
+.sec{margin-top:26px}
+.sec>h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;display:flex;align-items:center;gap:8px;font-weight:700}
+.sec>h2 .n{background:var(--g);color:var(--on);border-radius:7px;font-size:11px;padding:2px 7px;letter-spacing:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card+.card{margin-top:10px}
+.muted{color:var(--mut)}
+.small{font-size:12.5px;line-height:1.45}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;vertical-align:1px}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.mut{background:var(--g2);color:var(--mut)}
+/* resultado */
+.hero{padding:20px 18px}
+.hero .lbl{font-size:13px;color:var(--mut);font-weight:600}
+.hero .big{font-family:var(--serif);font-size:clamp(40px,11vw,58px);line-height:1;margin:4px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero .big.neg{color:var(--bad)}.hero .big.pos{color:var(--ok)}
+.hero .why{font-size:14.5px;line-height:1.45}
+.wf{margin-top:16px;display:grid;gap:7px}
+.wf .row{display:grid;grid-template-columns:118px 1fr 96px;align-items:center;gap:10px;font-size:13.5px}
+.wf .bar{position:relative;height:22px;background:var(--g2);border-radius:7px;overflow:hidden}
+.wf .bar i{position:absolute;top:0;bottom:0;border-radius:7px}
+.wf .v{text-align:right;font-weight:600}
+.wf .row.total{border-top:1px dashed var(--line);padding-top:8px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
+.kpi .l{font-size:12.5px;color:var(--mut);font-weight:600}
+.kpi .v{font-family:var(--serif);font-size:26px;line-height:1.15;margin:3px 0 2px}
+.kpi .s{font-size:12px;color:var(--mut);line-height:1.35}
+.meter{height:6px;background:var(--g2);border-radius:9px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;border-radius:9px}
+/* conciliação */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.flow div{border-radius:14px;padding:10px 10px}
+.flow .t{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.flow b{display:block;font-family:var(--serif);font-size:clamp(16px,4.6vw,22px);font-weight:500;margin-top:2px}
+.flow .s{font-size:11.5px;opacity:.85}
+.f-hoje{background:var(--okbg);color:var(--ok)}.f-amanha{background:var(--warnbg);color:var(--warn)}.f-caixa{background:var(--g2);color:var(--mut)}
+.maq{border-left:6px solid var(--c);padding-left:14px}
+.maq .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.maq .nm{font-size:18px;font-weight:700}
+.maq .tot{text-align:right}
+.maq .tot small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.maq .tot b{font-family:var(--serif);font-size:26px;font-weight:500}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line);margin-top:10px}
+.ln .a{flex:1 1 auto}.ln .a b{font-size:15px}
+.ln .a .d{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.ln .v{flex:none;font-size:16px;font-weight:700}
+/* listas */
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li>span:first-child{flex:1 1 auto}.li>b{flex:none}
+.li .d{display:block;font-size:12px;color:var(--mut);margin-top:2px;line-height:1.35}
+.big2{font-family:var(--serif);font-size:32px;line-height:1.1}
+/* equipe */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tile{background:var(--g2);border-radius:12px;padding:10px 12px}
+.tile .l{font-size:12px;color:var(--mut);font-weight:600}
+.tile b{display:block;font-size:19px;margin:1px 0}
+.tile .s{font-size:11.5px;color:var(--mut)}
+.person{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border-bottom:0}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff}
+.person .n{font-weight:700;font-size:14.5px}
+.person .d{font-size:12px;color:var(--mut);line-height:1.35}
+.person .h{text-align:right;font-weight:700}
+.person .h small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
+.hbar{height:5px;background:var(--g2);border-radius:9px;margin-top:5px;overflow:hidden}.hbar i{display:block;height:100%;background:var(--g3);border-radius:9px}
+.insight{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--warnbg);color:var(--ink);font-size:14px;line-height:1.45}
+.insight b{color:var(--warn)}
+/* rateio */
+.rt{display:grid;gap:9px;margin-top:12px}
+.rt .r{display:grid;grid-template-columns:92px 1fr 74px;gap:10px;align-items:center;font-size:13.5px}
+.rt .b{height:18px;background:var(--g2);border-radius:6px;overflow:hidden}.rt .b i{display:block;height:100%;background:var(--g3);border-radius:6px}
+/* formas */
+.stack{display:flex;height:16px;border-radius:9px;overflow:hidden;margin:10px 0}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13px}
+.legend span i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+/* clima */
+.wx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wx div{border:1px solid var(--line);border-radius:14px;padding:12px}
+.wx .ic{font-size:26px;line-height:1}
+.wx b{display:block;font-size:16px;margin-top:4px}
+/* pendências */
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.todo li:last-child{border-bottom:0}
+.todo .pchk{flex:none;display:flex;align-items:flex-start;padding-top:1px;cursor:pointer}
+.todo .pchk input{width:24px;height:24px;margin:0;accent-color:var(--ok);cursor:pointer}
+.todo li.pdone b{text-decoration:line-through;opacity:.55}.todo li.pdone .small{opacity:.55}
+.todo li.pfoot{justify-content:space-between;align-items:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--g3);font:600 12.5px system-ui;cursor:pointer;text-decoration:underline}
+.todo .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+details.more summary{cursor:pointer;font-weight:600;color:var(--g);padding:4px 0;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" ▾"}
+details.more[open] summary::after{content:" ▴"}
+.esp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+.esp3 div{background:var(--g2);border-radius:12px;padding:9px 10px}
+.esp3 .l{font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.esp3 b{display:block;font-size:17px}
+.esp3 .s{font-size:11.5px;color:var(--mut)}
+.seg{display:inline-flex;background:var(--g2);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--mut);font:700 13.5px system-ui;padding:8px 12px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dre{display:grid;margin-top:6px}
+.dre .dl{display:grid;grid-template-columns:1fr auto 58px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.dre .dl .p{text-align:right;font-size:12.5px;color:var(--mut)}
+.dre .dl .v{text-align:right}
+.dre .dl.sub{padding-left:14px;font-size:13.5px;color:var(--mut)}
+.dre .dl.sub .v{color:var(--ink)}
+.dre .dl.tot{font-weight:800;background:var(--g2);margin:4px -10px;padding:10px;border-radius:10px;border-bottom:0}
+.dre .dl.fin{font-weight:800;font-size:16px;border-bottom:0;border-top:2px solid var(--ink);margin-top:4px;padding-top:12px}
+.dre .neg{color:var(--bad)}
+.dlbtn{width:100%;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.dlbtn .pmini{display:block;font-size:11.5px;color:var(--g);font-weight:600;margin-top:2px}
+.pes{background:var(--g2);border-radius:12px;padding:6px 12px 12px;margin:2px 0 6px}
+.pp{display:grid;grid-template-columns:34px 1fr 118px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.pp .av{width:34px;height:34px;font-size:12px}
+.pp .pi b{display:block;font-size:14px}
+.pp .pi .d{display:block;font-size:11.5px;color:var(--mut);margin:1px 0 3px}
+.pin{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mut);font-weight:700}
+.pin input{width:100%;font:600 16px system-ui;padding:8px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.pin input::placeholder{color:var(--mut);opacity:.55;font-weight:400;font-style:italic}
+.ptot{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:10px 0 4px}
+.pact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pbtn{border:0;cursor:pointer;background:var(--g);color:var(--on);font:700 13.5px system-ui;padding:10px 12px;border-radius:10px}
+.pbtn.ghost{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.hsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hsum div{background:var(--g2);border-radius:12px;padding:10px}
+.hsum .l{font-size:11.5px;color:var(--mut);font-weight:700}
+.hsum b{display:block;font-size:16px;margin-top:2px}
+.hsum .s{font-size:11.5px;color:var(--mut)}
+.hbars{display:grid;gap:8px}
+.hb{display:grid;grid-template-columns:74px 1fr 98px;gap:10px;align-items:center;font-size:13px}
+.hb .d{line-height:1.2}.hb .d small{display:block;color:var(--mut);font-size:11px}
+.hb .t{height:22px;background:var(--g2);border-radius:7px;position:relative;overflow:hidden}
+.hb .t i{position:absolute;top:0;bottom:0;border-radius:7px}
+.hb .v{text-align:right;font-weight:700}
+.htab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.htab th,.htab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.htab th:first-child,.htab td:first-child{text-align:left}
+.htab th{font-size:11.5px;color:var(--mut)}
+.jt td.w{color:var(--warn);font-weight:700}
+.jt td.f{color:var(--mut);font-style:italic}
+#ac-tab th,#ac-tab td{padding:7px 3px}
+.jt tr.tt td{font-weight:800;border-top:2px solid var(--line)}
+.foot{margin-top:28px;font-size:12px;color:var(--mut);line-height:1.55;text-align:center}
+.two{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:640px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1fr 1fr}.two .card+.card{margin-top:0}}
+@media (max-width:370px){.wf .row{grid-template-columns:96px 1fr 84px;font-size:12.5px}.flow b{font-size:18px}.kpi .v{font-size:22px}}
+@media (prefers-reduced-motion:no-preference){.grow{animation:grow .7s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.grow{transform-origin:left}}
+.brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.glogo{height:40px;width:auto;display:block}
+.mlogo{display:inline-block;vertical-align:middle}
+.mlogo.st{height:26px}
+.maq .mlogo.st,.tm .mlogo.st{height:32px}
+.mlogo.az{height:24px;border-radius:6px}
+.maq .mlogo.az,.tm .mlogo.az{height:30px}
+.photobtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:1.5px solid var(--g);background:transparent;color:var(--g);font:700 15px system-ui;padding:12px;border-radius:12px;cursor:pointer}
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.viewer .bar span:first-child{font-size:12.5px;line-height:1.3}
+.viewer .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-size:14px}
+.viewer .bar button{white-space:nowrap;border:0;background:#fff;color:#111;font:700 14px system-ui;padding:9px 14px;border-radius:10px;cursor:pointer}
+.viewer .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;touch-action:pan-x pan-y pinch-zoom}
+.viewer img{width:100%;max-width:900px;height:auto;display:block}
+.viewer.zoom img{width:220%;max-width:none}
+.modebtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#fff;color:#0f3d2e;font:700 15px system-ui;padding:11px 16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.brandmark{display:inline-flex;align-items:center;gap:8px}
+.brandmark .leaf{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+body.tdah .full{display:none}
+body:not(.tdah) #tdah{display:none}
+#tdah{margin-top:18px;display:grid;gap:14px}
+.tq{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.tq .ey{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
+.tq .ey .e{font-size:20px}
+.tq .huge{font-family:var(--serif);font-size:clamp(44px,13vw,64px);line-height:1;margin:8px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tq p{font-size:16.5px;line-height:1.45;margin:6px 0 0}
+.tq.bad{border:2px solid var(--bad)}.tq.bad .huge{color:var(--bad)}
+.tm{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;padding:12px 0;border-top:1px dashed var(--line);font-size:16px}
+.tm:first-of-type{border-top:0}
+.tm .nm{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+.tm .nm i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.tm .x{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.tm .x span{font-size:15px;padding:6px 10px;border-radius:10px;font-weight:700}
+.tchk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.tchk label{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.4;padding:12px;border-radius:14px;background:var(--g2);cursor:pointer}
+.tchk input{width:24px;height:24px;flex:none;accent-color:var(--g3);margin-top:1px}
+.tchk input:checked+span{text-decoration:line-through;opacity:.55}
+.backbtn{width:100%;border:0;cursor:pointer;background:var(--g);color:var(--on);font:700 16px system-ui;padding:15px;border-radius:14px}
+/* dias e conciliação retroativa */
+.days{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;align-items:center}
+.days::-webkit-scrollbar{display:none}
+.days .dl{font-size:12px;opacity:.8;flex:none}
+.days a{flex:none;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,.35)}
+.days a.on{background:#fff;color:#0f3d2e;border-color:#fff}
+.pastbar{margin-top:10px;background:#fff2dc;color:#5c3500;border-radius:12px;padding:9px 12px;font-size:13px}
+.pastbar a{color:#5c3500;font-weight:800}
+.rsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.rsum div{border-radius:12px;padding:9px 8px;background:var(--g2);min-width:0}
+.rsum .l{display:block;font-size:11.5px;font-weight:700;color:var(--mut)}
+.rsum b{display:block;font-size:clamp(13px,3.9vw,17px);margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.2px}
+.rsum .s{display:block;font-size:11px;color:var(--mut)}
+.rsum .a{background:var(--badbg)}.rsum .a b,.rsum .a .l{color:var(--bad)}
+.rsum .o{background:var(--okbg)}.rsum .o b,.rsum .o .l{color:var(--ok)}
+.rday{border-top:1px solid var(--line);padding:8px 0}
+.rday>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.rday>summary::-webkit-details-marker{display:none}
+.rday>summary .st{flex:none}
+.rrow{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13.5px}
+.rrow input{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+.rrow .x{flex:1;min-width:0}
+.rrow .x small{display:block;color:var(--mut);font-size:11.5px}
+.rrow .v{flex:none;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.rrow.done .x b,.rrow.done .v{opacity:.55}
+.rlink{font-size:12.5px;font-weight:700;color:var(--g3)}
+
+/* KPIs GPS */
+.gpshead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.gscore{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--g2) 0)}
+.gscore span{width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1.05}
+.gscore small{display:block;font-size:10px;color:var(--mut);font-weight:600}
+.gpil{margin-top:14px}
+.gpil>h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.gk{border-top:1px solid var(--line);padding:9px 0}
+.gk .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px;font-weight:700}
+.gk .t .tag{flex:none}
+.gk .c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:5px}
+.gk .c3 div{font-size:11px;color:var(--mut)}
+.gk .c3 b{display:block;font-size:clamp(13px,3.8vw,15px);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gk .c3 b.wr{white-space:normal;font-size:12.5px;line-height:1.25}
+.gk .bar{height:6px;border-radius:9px;background:var(--g2);margin-top:6px;overflow:hidden}
+.gk .bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+.gk .bar i.w{background:var(--warn)}.gk .bar i.b{background:var(--bad)}
+.gk details{margin-top:4px}.gk summary{font-size:11.5px;color:var(--g3);cursor:pointer;font-weight:600}
+.gk details p{font-size:12px;color:var(--mut);margin:4px 0 0}
+.batcard{margin-top:12px;border:1px solid var(--bad);border-radius:14px;padding:10px 12px;background:var(--badbg)}
+.batcard .bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;color:var(--bad)}
+.batcard .bp{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}
+.batcard .bp>b{flex:none;width:74px}
+.batcard .bp .small{display:flex;flex-wrap:wrap;gap:4px 8px}
+.batcard .bd{white-space:nowrap}
+@media print{.nav{display:none}.card,.kpi{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brandrow"><img class="glogo" alt="Garden" src="data:image/png;base64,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"><span class="brand">Floripa · NOAH | Método GPS</span></div>
+  <h1>Fechamento do dia</h1>
+  <div class="meta"><span id="m-data"></span> · Turno: <b id="m-turno"></b> · Operador: <b id="m-op"></b></div>
+  <div class="chips" id="chips"></div>
+  <nav class="days" id="days" aria-label="Dias lançados"></nav>
+  <div id="pastbar"></div>
+  <button type="button" class="modebtn" id="modeBtn" aria-pressed="false">🧠 Modo TDAH</button>
+</header>
+
+<section id="tdah" aria-live="polite"></section>
+<div class="full">
+<nav class="nav" aria-label="Seções">
+  <a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Taxa de serviço</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a><a href="#pendencias">Pendências</a>
+</nav>
+
+<section class="sec" id="espelho">
+  <h2><span class="n">1</span> Espelho do caixa</h2>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><div class="muted small" style="font-weight:600">Venda do dia</div><div class="big2 num" id="e-venda" style="font-size:40px"></div></div>
+      <div style="text-align:right"><span class="tag ok" id="e-dif"></span><div class="small muted" style="margin-top:4px">Sistema: <b class="num" id="e-sis"></b></div></div>
+    </div>
+    <div class="stack" id="e-stack" style="height:14px"></div>
+    <div class="esp3" id="e-3"></div>
+    <div id="e-maq" style="margin-top:6px"></div>
+    <p class="small muted" style="margin:10px 0 0">Como na ficha de fechamento: valores brutos, antes das taxas. Despesas pagas em dinheiro: <span id="e-dcx">nenhuma</span>.</p>
+    <div id="e-cx"></div>
+    <button type="button" class="photobtn" data-photo>📷 Conferir a foto do fechamento (WhatsApp)</button>
+  </div>
+</section>
+
+<section class="sec" id="conciliacao">
+  <h2><span class="n">2</span> Conciliação por máquina</h2>
+  <div class="flow" id="flow"></div>
+  <div id="maqs"></div>
+  <p class="small muted" style="margin:8px 2px 0">Abra o extrato de cada máquina e confira linha por linha. Líquido = bruto − taxa estimada. Cartões caem em D+1; PIX no mesmo dia.</p>
+</section>
+
+<section class="sec" id="resultado">
+  <h2><span class="n">3</span> Resultado do dia</h2>
+  <div class="card hero">
+    <div class="lbl">Depois de taxas, despesas, imposto e equipe</div>
+    <div class="big num" id="r-big"></div>
+    <div class="why" id="r-why"></div>
+    <div class="wf" id="wf" role="img" aria-label="Do faturamento ao resultado do dia"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card" id="acum" style="margin-top:12px">
+    <div class="lbl" style="font-weight:700;margin-bottom:8px">📅 Acumulado do mês</div>
+    <div class="tiles" id="ac-tiles" style="margin-bottom:8px"></div>
+    <div style="overflow-x:auto"><table class="htab jt" id="ac-tab" style="font-size:12.5px"></table></div>
+    <p class="small muted" style="margin:8px 0 0" id="ac-note"></p>
+  </div>
+</section>
+
+<section class="sec" id="dre">
+  <h2><span class="n">4</span> DRE gerencial</h2>
+  <div class="card">
+    <div class="seg" role="group" aria-label="Período do DRE"><button type="button" data-dre="dia" class="on" id="dre-dbtn">Dia</button><button type="button" data-dre="mes">Novembro · acumulado</button></div>
+    <div class="small muted" id="dre-per" style="margin:8px 0 4px"></div>
+    <div class="dre" id="dre-tab"></div>
+    <div class="insight" style="background:var(--g2)" id="dre-ins"></div>
+    <p class="small muted" style="margin:10px 0 0">DRE gerencial pelo regime de caixa do dia: CMV = compras de mercadoria do período (sem estoque). Imposto = previsão do Simples a 4%. Equipe = salário ÷ 30 por dia + encargos dos CLT. Taxa de serviço fica fora (é repasse). <b>Ainda não entram custos fixos</b> (aluguel, energia, água, gás, internet, contador): quando forem informados, o resultado operacional fica completo.</p>
+  </div>
+</section>
+
+<section class="sec" id="historico">
+  <h2><span class="n">5</span> Histórico</h2>
+  <div class="card">
+    <div class="hsum" id="h-sum"></div>
+    <div class="muted small" style="font-weight:700;margin:14px 0 6px">Vendas por dia</div>
+    <div class="hbars" id="h-vendas" role="img" aria-label="Vendas por dia"></div>
+    <div class="muted small" style="font-weight:700;margin:14px 0 6px">Resultado por dia</div>
+    <div class="hbars" id="h-res" role="img" aria-label="Resultado por dia"></div>
+    <div class="muted small" style="font-weight:700;margin:16px 0 6px">Jornada por pessoa</div>
+    <div style="overflow-x:auto"><table class="htab jt" id="h-jor"></table></div>
+    <div class="small muted" style="margin-top:6px">Em amarelo: acima de 8h no dia. Folga e gerente (sem ponto) não somam horas.</div>
+    <details class="more" style="margin-top:12px"><summary>Ver tabela por dia</summary><div style="overflow-x:auto;margin-top:6px"><table class="htab" id="h-tab"></table></div></details>
+    <p class="small muted" style="margin:10px 0 0">Cada fechamento enviado vira uma linha. Com mais dias, entram as comparações por dia da semana e entre dias de chuva e de sol.</p>
+  </div>
+</section>
+
+<section class="sec" id="gps">
+  <h2><span class="n">★</span> Método GPS · indicadores</h2>
+  <div class="card">
+    <div class="gpshead" id="g-head"></div>
+    <div id="g-pil"></div>
+    <div id="g-bl"></div>
+    <p class="small muted" style="margin:10px 0 0" id="g-note"></p>
+  </div>
+</section>
+
+<section class="sec" id="regularizar">
+  <h2><span class="n">6</span> Para regularizar</h2>
+  <div class="card">
+    <div class="big2 num" id="reg-tot"></div>
+    <div class="small muted">em compras sem nota (de dias anteriores e de hoje) · pedir a nota no CNPJ de quem comprou</div>
+    <div id="reg-list" style="margin-top:6px"></div>
+  </div>
+</section>
+
+<section class="sec" id="equipe">
+  <h2><span class="n">7</span> Equipe do dia</h2>
+  <div class="card">
+    <div class="tiles" id="eq-tiles"></div>
+    <div id="eq-list"></div>
+    <div class="insight" id="eq-ins"></div>
+    <div id="eq-bat"></div>
+    <p class="small muted" style="margin:10px 0 0">Custo do dia = salário ÷ 30, com a folga incluída (é paga). CLT (Marcos e Graziela): + 29% de encargos — FGTS 8%, 13º 8,33%, férias com 1/3 11,11% e FGTS sobre 13º e férias 1,56%. INSS patronal já está no DAS (Simples, Anexo I). Sem vale-transporte e benefícios. Garçons e barman PJ com ponto: conferir o formato com a contabilidade.</p>
+  </div>
+</section>
+
+<section class="sec" id="servico">
+  <h2><span class="n">8</span> Taxa de serviço · cenário hipotético</h2>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="big2 num" id="sv-tot"></div><div class="small muted">12% sobre as vendas</div></div><div style="text-align:right"><b class="num" id="sv-pool" style="font-size:20px"></b><div class="small muted">6% para o rateio</div></div></div>
+    <div class="rt" id="sv-rt"></div>
+    <p class="small muted" style="margin:12px 0 0">Faz de conta que a taxa foi cobrada neste dia. O rateio usa as horas do ponto; o Jair (gerente) não bate ponto e entra com 8h de jornada padrão. Os outros 6% (<b class="num" id="sv-rest"></b>) têm destino a definir. A taxa é repassada, não entra no resultado.</p>
+  </div>
+</section>
+
+<section class="sec" id="cmv">
+  <h2><span class="n">9</span> CMV, imposto e recebimentos</h2>
+  <div class="two">
+    <div class="card"><div class="muted small" style="font-weight:600">CMV do dia</div><div class="big2 num" id="cmv-v"></div><div class="small" id="cmv-p"></div><div class="meter"><i id="cmv-bar" class="grow" style="background:var(--warn)"></i></div><p class="small muted" style="margin:10px 0 0">CMV = compras de mercadoria do dia. Material (como cardápios) fica fora. Uma compra abastece vários dias, então o CMV fica mais justo na semana.</p></div>
+    <div class="card"><div class="muted small" style="font-weight:600">Imposto previsto · Simples</div><div class="big2 num" id="das"></div><div class="small">4% sobre as vendas do dia</div><p class="small muted" style="margin:10px 0 0">Menor alíquota do Simples: Anexo I, 1ª faixa (até R$ 180 mil em 12 meses). Acima disso a alíquota sobe. O valor oficial sai da apuração da contabilidade.</p></div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <div class="muted small" style="font-weight:600">Como recebeu</div>
+    <div class="stack" id="stack"></div>
+    <div class="legend" id="legend"></div>
+    <div class="small muted" style="margin-top:8px">Ticket médio por pagamento: <b class="num" id="ticket"></b> (<span id="ticket-n"></span> pagamentos em cartão e PIX; o dinheiro não tem contagem).</div>
+  </div>
+</section>
+
+<section class="sec" id="clima">
+  <h2><span class="n">10</span> Clima × vendas</h2>
+  <div class="card">
+    <div class="wx" id="wx"></div>
+    <p style="font-size:14.5px;line-height:1.45;margin:12px 0 0" id="wx-read"></p>
+    <p class="small muted" style="margin:6px 0 0">Previsão consultada em 04/12 às 08h05; pode mudar. A cada fechamento, o painel ganha histórico para comparar dias de chuva e de sol.</p>
+  </div>
+</section>
+
+<section class="sec" id="pendencias">
+  <h2><span class="n">11</span> Pendências</h2>
+  <div class="card">
+    <ul class="todo" id="todo"></ul>
+    <details class="more" style="margin-top:8px"><summary>Ver despesas do dia</summary><div id="desp" style="margin-top:6px"></div></details>
+  </div>
+</section>
+
+</div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha de 28/11 a 07/12, digitados das fotos enviadas no WhatsApp (a foto de cada dia abre no botão do espelho do caixa). Em 02/12, a venda considera R$ 405,00 em dinheiro, conforme a observação da ficha; os R$ 1.150,00 escritos são o dinheiro guardado de 30/11, 01/12 e 02/12. 29 e 30/11 sem despesas (confirmado pelo Garden). Ponto de 01/12 e 02/12 enviado (Juan e Veronica de folga em 02/12; Veronica sem saída em 01/12, 8h estimadas; Graziela sem marcação em 01/12). Despesas: 02/12 só com a NF-e 285 da Nobre Sul Pescados (camarão, R$ 1.348,50, boleto 16/12), confirmado pelo Garden; 01/12 sem despesas (confirmado pelo Garden); 03/12 com PIX de R$ 1.889,58 à S O S Distribuidora de Alimentos (itens e nota a confirmar). Ponto de 03/12 ainda não enviado (Agustín de folga). 04 e 05/12: total do sistema bateu com a ficha; em 05/12 a Stone rodou em 2 maquininhas e R$ 9,80 da venda em dinheiro pagaram uma despesa do caixa. Espelhos de ponto de 01 a 07/12 de toda a equipe recebidos (dias sem marcação = folga); saídas não batidas estimadas em 8h e sinalizadas nas pendências. Despesas de 04 a 07/12 ainda não enviadas. Em 06/12 a Stone rodou em 2 maquininhas (nº de transações lido da foto, aproximado). Em 07/12: conta da Mesa 1 (R$ 102,00) não paga e R$ 100,00 separados para troco. Os valores pagos da equipe e as pendências marcadas ficam salvos no aparelho de quem marcou. Taxa do débito Azulzinha 1,45%, confirmada pelo extrato de 03/12; taxas da Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Clima: previsão para Florianópolis.</p>
+</div>
+
+<script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
+<script>
+(() => {
+/* ===================== DADOS DO DIA ===================== */
+/* ===================== DIAS LANÇADOS =====================
+   Cada fechamento é um dia completo. Para lançar um dia novo, copie o último bloco e troque os dados.
+   O painel abre no dia mais recente; ?dia=AAAA-MM-DD abre qualquer dia anterior. */
+const DAYS = [
+  {data:'2026-11-28', turno:'o dia todo', operador:'Jair', vendaSistema:1177.10, ponto:true, despesasEnviadas:true,
+    recebimentos:[
+      {maq:'Stone', forma:'Crédito', valor:754.10, trans:6, taxa:3.11, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:20.00, trans:1, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Débito', valor:65.00, trans:2, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:273.00, trans:3, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:65.00, trans:null, taxa:0, prazo:null}],
+    despesas:[
+      {forn:'Store Beer', o:'Bebidas: 5 cx água sem gás, 5 cx água com gás, 5 cx guaraná zero e entrega', valor:402.00, pago:'PIX', cmv:true, nota:false, compradora:'Garden'},
+      {forn:'Bricolage Papelaria', o:'4 cardápios A3 plastificados', valor:100.00, pago:'Dinheiro', cmv:false, nota:false, compradora:'a confirmar'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'11:04', fim:'19:08', min:463, sit:'Trabalhou', intervalo:true, sal:3000, clt:false, rateio:463},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:09', fim:'17:56', min:507, sit:'Trabalhou', intervalo:true, sal:3000, clt:false, rateio:507},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:09', fim:'17:56', min:526, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:526},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'09:55', fim:'18:36', min:520, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:50', fim:'18:12', min:501, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'🌦️', cond:'Garoa', min:18.9, max:20.8, chuva:45}, {ic:'☁️', cond:'Nublado', min:21.0, max:23.2, chuva:20}]},
+  {data:'2026-11-29', turno:'o dia todo', operador:'Jair', vendaSistema:3261.10, ponto:true, despesasEnviadas:true,
+    recebimentos:[
+      {maq:'Stone', forma:'Crédito', valor:1555.80, trans:7, taxa:3.11, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:180.00, trans:2, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Débito', valor:874.30, trans:5, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:1.00, trans:1, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:650.00, trans:null, taxa:0, prazo:null}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'08:59', fim:'18:00', min:541, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:541},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'08:55', fim:'18:00', min:545, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:545},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'10:00', fim:'18:17', min:497, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'10:47', fim:'18:10', min:443, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'🌦️', cond:'Garoa leve', min:20.8, max:22.7, chuva:15}, {ic:'🌦️', cond:'Garoa', min:21.8, max:23.9, chuva:40}]},
+  {data:'2026-11-30', turno:'o dia todo', operador:'Vinicius', vendaSistema:null, ponto:true, despesasEnviadas:true, transCartao:10,
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:20.00, trans:null, taxa:1.25, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:386.76, trans:null, taxa:3.11, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:160.00, trans:null, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Débito', valor:132.00, trans:1, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:739.80, trans:4, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:610.00, trans:null, taxa:0, prazo:null}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'09:00', fim:'18:00', min:539, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:539},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:00', fim:'18:03', min:543, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:543},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:18', fim:'18:15', min:536, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:536},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'10:02', fim:'17:34', min:451, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:43', fim:'18:00', min:496, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'🌦️', cond:'Garoa', min:21.8, max:23.9, chuva:40}, {ic:'🌦️', cond:'Garoa', min:22.5, max:25.0, chuva:35}]},
+  {data:'2026-12-01', turno:'o dia todo', operador:'Vinicius', vendaSistema:null, ponto:true, despesasEnviadas:true, transCartao:3,
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:10.00, trans:null, taxa:1.25, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:172.90, trans:null, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:135.00, trans:null, taxa:0, prazo:null}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'09:00', fim:'17:01', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:01', fim:'17:12', min:490, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:490},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'12:06', fim:'18:19', min:372, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:372},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'12:07', fim:'18:15', min:368, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'10:05', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'🌦️', cond:'Garoa', min:22.5, max:25.0, chuva:35}, {ic:'☁️', cond:'Nublado', min:19.1, max:28.0, chuva:30}]},
+  {data:'2026-12-02', turno:'o dia todo', operador:'Jair', vendaSistema:null, ponto:true, despesasEnviadas:true,
+    // valores conferidos no extrato (líquido que caiu de verdade), por máquina|forma
+    recebido:{'Azulzinha|Débito':73.91},
+    // a ficha somou na "venda do dia" e no "total sistema" o dinheiro guardado de dias anteriores
+    fichaObs:{vendaFicha:3394.78, sistemaFicha:3394.78},
+    // dinheiro guardado no caixa, ainda não depositado (observação da ficha)
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:128.00, trans:1, taxa:1.25, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:1119.58, trans:6, taxa:3.11, prazo:1},
+      {maq:'Azulzinha', forma:'Débito', valor:75.00, trans:2, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:922.20, trans:8, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:405.00, trans:null, taxa:0, prazo:null}],
+    despesas:[
+      {forn:'Nobre Sul Pescados', o:'Camarão cinza descascado 31/35 · 15 kg × R$ 89,90/kg · NF-e 285', valor:1348.50, pago:'Boleto 16/12', cmv:true, nota:true, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'09:06', fim:'18:01', min:535, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:535},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'08:43', fim:'17:58', min:554, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:554},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'11:24', fim:'17:57', min:392, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:51', fim:'17:57', min:485, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'🌦️', cond:'Garoa e vento', min:19.2, max:28.5, chuva:75}, {ic:'☁️', cond:'Nublado', min:17.7, max:21.5, chuva:10}]},
+  {data:'2026-12-03', turno:'o dia todo', operador:'Vinicius', vendaSistema:null, ponto:true, obsPonto:'Graziela e Veronica saíram às 22:12 e 22:11 (12h22 e 11h50), conferir se foi esquecimento', despesasEnviadas:false,
+    // dinheiro guardado no caixa: os R$ 1.150,00 até 02/12 + o dinheiro de 03/12 (até informarem o depósito)
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'Crédito', valor:2343.50, trans:7, taxa:3.11, prazo:1},
+      {maq:'Azulzinha', forma:'Débito', valor:229.40, trans:3, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:60.00, trans:1, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:10.00, trans:null, taxa:0, prazo:null}],
+    despesas:[
+      {forn:'S O S Distribuidora de Alimentos', o:'PIX de 03/12 · itens e nota a confirmar', valor:1889.58, pago:'PIX', cmv:true, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'08:45', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:12', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'10:01', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'10:21', fim:'22:11', min:710, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:49', fim:'22:12', min:742, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'☁️', cond:'Nublado', min:17.7, max:21.5, chuva:10}, {ic:'☁️', cond:'Nublado', min:17.9, max:21.0, chuva:25}]},
+  {data:'2026-12-04', turno:'o dia todo', operador:'Jair', vendaSistema:3778.70, ponto:true, despesasEnviadas:false,
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:100.00, trans:2, taxa:1.25, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:436.00, trans:6, taxa:3.11, prazo:1},
+      {maq:'Azulzinha', forma:'Débito', valor:2007.70, trans:40, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:909.00, trans:5, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:326.00, trans:null, taxa:0, prazo:null}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'10:54', fim:'19:30', min:516, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:516},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:00', fim:'17:51', min:531, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:531},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:03', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'09:57', fim:'17:27', min:450, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'10:23', fim:'18:50', min:507, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:56', fim:'17:59', min:483, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'☁️', cond:'Nublado', min:17.9, max:21.0, chuva:25}, {ic:'☁️', cond:'Nublado', min:19.2, max:23.9, chuva:15}]},
+  {data:'2026-12-05', turno:'o dia todo', operador:'Jair', vendaSistema:4781.00, ponto:true, despesasEnviadas:false,
+    // Stone em 2 maquininhas no dia (SUNMI R$ 2.214,30 + Positivo R$ 400,00), mesmo CNPJ do Garden
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:251.00, trans:4, taxa:1.25, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:1962.30, trans:13, taxa:3.11, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:401.00, trans:3, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Débito', valor:1124.40, trans:5, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:922.50, trans:9, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:119.80, trans:null, taxa:0, prazo:null}],
+    despesas:[
+      {forn:'Despesa do caixa', o:'Paga com dinheiro da venda (ficha: despesas R$ 9,80) · item a confirmar', valor:9.80, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'10:35', fim:'19:26', min:530, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:530},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'08:56', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'09:11', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'11:02', fim:'19:02', min:480, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'10:14', fim:'sem saída (8h estimadas)', min:480, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'☁️', cond:'Nublado', min:19.2, max:23.9, chuva:15}, {ic:'☁️', cond:'Nublado', min:20.3, max:23.5, chuva:30}]},
+  {data:'2026-12-06', turno:'o dia todo', operador:'Jair', vendaSistema:null, ponto:true, despesasEnviadas:false,
+    // Stone em 2 maquininhas (R$ 1.189,70 + R$ 1.157,50); nº de transações da Stone lido da foto, aproximado
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}, {data:'06/12', v:250.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:765.00, trans:5, taxa:1.25, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:1459.20, trans:8, taxa:3.11, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:123.00, trans:6, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Débito', valor:585.60, trans:5, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:1053.10, trans:7, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:250.00, trans:null, taxa:0, prazo:null}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'09:08', fim:'18:04', min:535, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:535},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:06', fim:'18:03', min:536, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:536},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'09:59', fim:'18:07', min:488, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'11:56', fim:'18:04', min:367, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:50', fim:'18:00', min:489, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'☁️', cond:'Nublado', min:20.3, max:23.5, chuva:30}, {ic:'☀️', cond:'Sol', min:20.4, max:26.3, chuva:15}]},
+  {data:'2026-12-07', turno:'o dia todo', operador:'Vinicius', vendaSistema:null, ponto:true, obsPonto:'Vinicius sem marcação (lançado como folga), mas assinou a ficha de caixa como operador: confirmar se trabalhou', despesasEnviadas:false,
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}, {data:'06/12', v:250.00}, {data:'07/12', v:86.00}],
+    // observação da ficha: R$ 100,00 separados para troco; o caixa fica com R$ 186,00
+    trocoCaixa:{troco:100.00, residual:186.00},
+    // conta não paga (comanda anexada à ficha)
+    naoPago:[{o:'Mesa 1 · água de coco (60,00) e batata frita (42,00)', valor:102.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:8.00, trans:1, taxa:1.25, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:955.20, trans:5, taxa:3.11, prazo:1},
+      {maq:'Azulzinha', forma:'Débito', valor:182.00, trans:4, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:735.60, trans:7, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:86.00, trans:null, taxa:0, prazo:null}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'09:18', fim:'18:00', min:522, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:522},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'09:02', fim:'18:02', min:540, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:540},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'10:02', fim:'18:09', min:487, sit:'Trabalhou', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira', area:'Cozinha', ini:'09:50', fim:'17:47', min:476, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3500, clt:true, rateio:0}
+    ],
+    clima:[{ic:'☀️', cond:'Sol', min:20.4, max:26.3, chuva:15}, {ic:'⛅', cond:'Parcialmente nublado', min:20.4, max:25.3, chuva:10}]}
+];
+const GERAL = {contaCNPJ:{banco:'Sicredi', maqs:['Stone']}, aliquotaSimples:4, encargosCLT:29, taxaServico:12, rateioPct:6,
+  // ===== Método GPS: indicadores para o antes × depois =====
+  kpi: {
+    marcoZero: {ini:'2026-11-28', fim:'2026-12-20'},   // organização dos processos; a média do período é a linha de base
+    conferencia: '2026-12-21',                         // a partir daqui, os números são comparados com o marco zero
+    fimVerao: '2027-03-31',
+    congelado: {},           // valores do marco zero fixados manualmente, se preciso
+    anoAnterior: null,       // {fatDia, ticket, transDia} do mesmo período de 2025/26 (relatório do sistema) — a enviar
+    metas: {ficha:100, dif:0.5, ponto:100, interv:100, cmv:32, pes:30, tax:1.2, marg:45, ticket:'+15%', vh:'+25%', trans:'+20%', fat:'+10% s/ 2025/26'},
+    blindado: []             // valores economizados/recuperados comprovados: {data:'AAAA-MM-DD', o:'descrição', valor:0, tipo:'taxa|imposto|divergência|compra|outro'}
+  }};
+const qsDia = (() => { try { return new URLSearchParams(location.search).get('dia'); } catch (e) { return null; } })();
+let SEL = DAYS.findIndex(d => d.data === qsDia); if (SEL < 0) SEL = DAYS.length - 1;
+const ULT = SEL === DAYS.length - 1;
+const DIA_ABR = ['dom','seg','ter','qua','qui','sex','sáb'];
+const isoAdd = (iso, k) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10); };
+const dm = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+const abrev = iso => DIA_ABR[new Date(iso + 'T12:00:00Z').getUTCDay()];
+DAYS.forEach(d => {
+  d.clima[0].dia = (ULT && d === DAYS[SEL] ? 'Hoje · ' : 'No dia · ') + abrev(d.data) + ' ' + dm(d.data);
+  d.clima[1].dia = 'Dia seguinte · ' + abrev(isoAdd(d.data, 1)) + ' ' + dm(isoAdd(d.data, 1));
+});
+const resumoDia = (d) => {
+  const R = x => Math.round(x * 100) / 100, S = a => a.reduce((t, x) => t + x, 0);
+  const rec = d.recebimentos.map(r => { const tx = R(r.valor * r.taxa / 100); return {...r, tx, liq: R(r.valor - tx)}; });
+  const receita = R(S(rec.map(r => r.valor))), taxas = R(S(rec.map(r => r.tx)));
+  const desp = d.despesas || [];
+  const cmv = R(S(desp.filter(x => x.cmv).map(x => x.valor))), outras = R(S(desp.filter(x => !x.cmv).map(x => x.valor)));
+  const imposto = R(receita * GERAL.aliquotaSimples / 100);
+  const equipe = R(S(d.equipe.map(p => { let v = null; try { v = localStorage.getItem('pago-' + d.data + '-' + p.nome); } catch (e) {} return v !== null && v !== '' && isFinite(+v) ? R(+v) : R(p.sal / 30 * (1 + (p.clt ? GERAL.encargosCLT / 100 : 0))); })));
+  const sic = rec.filter(r => GERAL.contaCNPJ.maqs.includes(r.maq));
+  const card = rec.filter(r => r.maq !== 'Caixa'), nT = d.transCartao || S(card.map(r => r.trans || 0));
+  const minT = S(d.equipe.map(p => p.min)), c0 = d.clima[0];
+  const n1 = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+  return {data:d.data, receita, imposto, cmv, taxas, equipe, outras, ticket: nT ? R(S(card.map(r => r.valor)) / nT) : 0,
+    sicBruto:R(S(sic.map(r => r.valor))), sicLiq:R(S(sic.map(r => r.liq))),
+    jornada:Object.fromEntries(d.equipe.map(p => [p.nome, p.sit === 'Folga' ? 'f' : p.sit === 'Sem ponto' ? 'sp' : p.sit === 'Trabalhou' ? p.min : 'nr'])),
+    vendaHora: minT && d.ponto ? R(receita / (minT / 60)) : null, horas: minT && d.ponto ? Math.floor(minT / 60) + 'h' + String(minT % 60).padStart(2, '0') : '—',
+    clima: c0.cond + ' · ' + n1(c0.min) + '–' + n1(c0.max) + ' °C', ic: c0.ic,
+    provisorio: !d.despesasEnviadas || !d.ponto, semPonto: !d.ponto, semDesp: !d.despesasEnviadas,
+    caiHoje: rec.filter(r => r.prazo === 1).map(r => ({maq:r.maq, forma:r.forma, liq:r.liq}))};
+};
+const notasAnt = DAYS.slice(0, SEL).flatMap(d => (d.despesas || []).filter(x => x.nota === false).map(x => ({...x, data: dm(d.data)})));
+const D = {...DAYS[SEL], ...GERAL, pendentes: notasAnt, historico: DAYS.slice(0, SEL).map(resumoDia)};
+
+/* ===================== CÁLCULOS ===================== */
+const ANT = D.historico.length ? D.historico[D.historico.length - 1] : null;
+const r2 = x => Math.round(x * 100) / 100;
+const sum = a => a.reduce((s, x) => s + x, 0);
+const money = v => (v < 0 ? '−' : '') + 'R$ ' + Math.abs(v).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+const pct = v => (v < 0 ? '−' : '') + (Math.round(Math.abs(v) * 10) / 10).toLocaleString('pt-BR', {minimumFractionDigits:1}) + '%';
+const hm = m => Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
+const el = (id) => document.getElementById(id);
+const h = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const n1h = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const WD = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const dt = (iso, add = 0) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + add)); };
+const ddmm = (x) => String(x.getUTCDate()).padStart(2, '0') + '/' + String(x.getUTCMonth() + 1).padStart(2, '0');
+const hojeTxt = ddmm(dt(D.data)), amanhaTxt = ddmm(dt(D.data, 1));
+const dataLonga = WD[dt(D.data).getUTCDay()] + ', ' + hojeTxt + '/' + D.data.slice(0, 4);
+const vendas = sum(D.recebimentos.map(r => r.valor));
+D.recebimentos.forEach(r => { r.tx = r2(r.valor * r.taxa / 100); r.liq = r2(r.valor - r.tx); });
+const taxas = r2(sum(D.recebimentos.map(r => r.tx)));
+const liquido = r2(vendas - taxas);
+const despesas = r2(sum(D.despesas.map(d => d.valor)));
+const cmv = r2(sum(D.despesas.filter(d => d.cmv).map(d => d.valor)));
+const imposto = r2(vendas * D.aliquotaSimples / 100);
+const salDia = r2(sum(D.equipe.map(p => p.sal / 30)));
+const encDia = r2(sum(D.equipe.filter(p => p.clt).map(p => p.sal / 30 * D.encargosCLT / 100)));
+const store0 = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}};
+D.equipe.forEach(p => {
+  p.prev = r2(p.sal / 30 * (1 + (p.clt ? D.encargosCLT / 100 : 0)));
+  const v = store0.get('pago-' + D.data + '-' + p.nome);
+  p.pago = v !== null && v !== '' && isFinite(+v) ? r2(+v) : null;
+  p.custo = p.pago !== null ? p.pago : p.prev;
+});
+const equipePrev = r2(sum(D.equipe.map(p => p.prev)));
+const equipe = r2(sum(D.equipe.map(p => p.custo)));
+const nPagos = D.equipe.filter(p => p.pago !== null).length;
+const resultado = r2(vendas - taxas - despesas - imposto - equipe);
+const trab = D.equipe.filter(p => p.sit !== 'Folga');
+const minPonto = D.ponto ? sum(D.equipe.map(p => p.min)) : 0;
+const minSalao = sum(D.equipe.filter(p => p.area === 'Salão').map(p => p.min));
+const card = D.recebimentos.filter(r => r.maq !== 'Caixa');
+const nTrans = D.transCartao || sum(card.map(r => r.trans || 0));
+const ticket = r2(sum(card.map(r => r.valor)) / nTrans);
+const semNota = [...D.pendentes, ...D.despesas.filter(d => d.nota === false).map(d => ({...d, data: hojeTxt}))];
+
+/* ===================== CONFERÊNCIA RETROATIVA ===================== */
+const hojeReal = (() => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); })();
+const lsG = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const RETRO = {itens: [], atras: [], tAtras: 0};
+const lsSet0 = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+const buildRetro = () => {
+  const it = [];
+  DAYS.forEach(d => d.recebimentos.forEach(r => {
+    const rv = d.recebido ? d.recebido[r.maq + '|' + r.forma] : undefined, ext = rv !== undefined;
+    const tx = r2(r.valor * r.taxa / 100), liq = ext ? rv : r2(r.valor - tx), prev = r2(r.valor - tx);
+    const cai = r.prazo === null ? null : isoAdd(d.data, r.prazo);
+    const key = 'conc-' + d.data + '-' + r.maq + '-' + r.forma;
+    const done = ext;
+    const st = done ? 'ok' : cai === null ? 'cx' : cai < hojeReal ? 'atras' : cai === hojeReal ? 'hoje' : 'futuro';
+    it.push({d: d.data, maq: r.maq, forma: r.forma, bruto: r.valor, liq, cai, key, done, st, ext, prev});
+  }));
+  RETRO.itens = it;
+  RETRO.atras = it.filter(x => x.st === 'atras');
+  RETRO.tAtras = r2(sum(RETRO.atras.map(x => x.liq)));
+};
+const stTag = x => x.ext ? '<span class="tag ok">✓ no extrato</span>' : x.st === 'ok' ? '<span class="tag ok">conferido</span>' : x.st === 'atras' ? `<span class="tag bad">caiu ${dm(x.cai)} · conferir</span>` : x.st === 'hoje' ? '<span class="tag warn">cai hoje</span>' : x.st === 'futuro' ? `<span class="tag mut">cai ${dm(x.cai)}</span>` : '<span class="tag warn">contar o dinheiro</span>';
+const renderRetro = () => {
+  buildRetro();
+  const it = RETRO.itens, ok = it.filter(x => x.done), fut = it.filter(x => !x.done && x.st !== 'atras');
+  el('r-sum').innerHTML = `<div class="a"><span class="l">Atrasado</span><b>${money(RETRO.tAtras)}</b><span class="s">${RETRO.atras.length} já deviam ter caído</span></div>
+    <div><span class="l">Em aberto</span><b>${money(r2(sum(fut.map(x => x.liq))))}</b><span class="s">${fut.length} a cair ou contar</span></div>
+    <div class="o"><span class="l">Conferido</span><b>${money(r2(sum(ok.map(x => x.liq))))}</b><span class="s">${ok.length} de ${it.length}</span></div>`;
+  el('r-days').innerHTML = [...DAYS].reverse().map(d => {
+    const xs = it.filter(x => x.d === d.data), pend = xs.filter(x => !x.done), at = xs.filter(x => x.st === 'atras');
+    const vd = r2(sum(d.recebimentos.map(r => r.valor)));
+    const sis = d.vendaSistema === null ? '<span class="tag warn">sistema a confirmar</span>' : Math.abs(vd - d.vendaSistema) < 0.01 ? '<span class="tag ok">bateu com o sistema</span>' : `<span class="tag bad">diferença ${money(r2(vd - d.vendaSistema))}</span>`;
+    const head = `<span><b>${abrev(d.data)} ${dm(d.data)}</b> <span class="small muted">· ${money(vd)} · ${h(d.operador)}</span></span><span class="st">${!pend.length ? '<span class="tag ok">✓ tudo conferido</span>' : at.length ? `<span class="tag bad">${at.length} a conferir</span>` : `<span class="tag mut">${pend.length} em aberto</span>`}</span>`;
+    const rows = xs.sort((a, b) => (a.cai || 'z').localeCompare(b.cai || 'z')).map(x => `<div class="rrow${x.done ? ' done' : ''}"><span class="x"><b>${x.maq === 'Caixa' ? '💵 Dinheiro no caixa' : x.maq + ' · ' + x.forma}</b><small>${x.maq === 'Caixa' ? 'venda em espécie do dia' : 'bruto ' + money(x.bruto) + (x.bruto !== x.liq ? ' − taxa ' + money(r2(x.bruto - x.liq)) : '') + (x.ext && x.prev !== x.liq ? ' (previsto ' + money(x.prev) + ')' : '') + ' · previsto ' + abrev(x.cai) + ' ' + dm(x.cai)}</small></span><span class="v">${money(x.liq)}<br>${stTag(x)}</span></div>`).join('');
+    return `<details class="rday"${at.length || d.data === D.data ? ' open' : ''}><summary>${head}</summary>
+      <div class="small" style="margin:6px 0 2px">Ficha: ${sis}${d.data !== D.data ? ` · <a class="rlink" href="${d === DAYS[DAYS.length - 1] ? '?' : '?dia=' + d.data}">abrir o caixa deste dia →</a>` : ''}</div>${rows}
+      </details>`;
+  }).join('');
+};
+if (el('retro')) renderRetro();
+if (el('retro')) el('retro').addEventListener('change', e => {
+  const c = e.target.closest('[data-conc]'); if (!c) return;
+  lsSet0(c.dataset.conc, c.checked ? '1' : null);
+  const op = [...el('r-days').querySelectorAll('details')].map(x => x.open); renderRetro(); [...el('r-days').querySelectorAll('details')].forEach((x, k) => { x.open = op[k]; });
+});
+if (el('retro')) el('retro').addEventListener('click', e => {
+  const b = e.target.closest('[data-concall]'); if (!b) return;
+  RETRO.itens.filter(x => x.d === b.dataset.concall).forEach(x => lsSet0(x.key, '1'));
+  const op = [...el('r-days').querySelectorAll('details')].map(x => x.open); renderRetro(); [...el('r-days').querySelectorAll('details')].forEach((x, k) => { x.open = op[k]; });
+});
+
+
+/* ===================== TOPO ===================== */
+el('m-turno').textContent = D.turno;
+el('days').innerHTML = '<span class="dl">Dias:</span>' + DAYS.map((d, k) => `<a href="${k === DAYS.length - 1 ? '?' : '?dia=' + d.data}"${k === SEL ? ' aria-current="page" class="on"' : ''}>${abrev(d.data)} ${dm(d.data)}</a>`).join('');
+if (!ULT) el('pastbar').innerHTML = `<div class="pastbar">📅 Você está vendo um dia anterior: <b>${abrev(D.data)} ${dm(D.data)}</b>. O histórico e o DRE vão até esse dia. <a href="?">Ir para o dia mais recente →</a></div>`;
+{ const t = document.querySelector('h1'); if (t && !ULT) t.textContent = 'Fechamento de ' + dm(D.data); }
+el('m-op').textContent = D.operador;
+el('m-data').textContent = WD[dt(D.data).getUTCDay()].slice(0, 3) + ' ' + hojeTxt + '/' + D.data.slice(0, 4);
+el('dre-dbtn').textContent = 'Dia ' + hojeTxt;
+{ const mb = document.querySelector('[data-dre=mes]'); if (mb) mb.textContent = MESES[+D.data.slice(5, 7) - 1].replace(/^./, c => c.toUpperCase()) + ' · acumulado'; }
+const semInt = trab.filter(p => p.sit === 'Trabalhou' && !p.intervalo && p.min > 360);
+const semSis0 = D.vendaSistema === null;
+const antProv = D.historico.filter(x => x.semDesp);
+const BATIDAS = DAYS.slice(0, SEL + 1).flatMap(d => d.equipe.filter(p => /^sem saída/.test(p.fim)).map(p => ({nome: p.nome.split(' ')[0], data: d.data, ini: p.ini})));
+const BAT_P = [...new Set(BATIDAS.map(x => x.nome))].map(n => ({n, xs: BATIDAS.filter(x => x.nome === n)}));
+const pend = [
+  ...(BATIDAS.length ? [{t:`Cobrar e corrigir ${BATIDAS.length} saída${BATIDAS.length > 1 ? 's' : ''} não batida${BATIDAS.length > 1 ? 's' : ''}`, d: BAT_P.map(p => p.n + ' (' + p.xs.map(x => dm(x.data)).join(', ') + ')').join(' · ') + '. Lista completa na seção Equipe. Enquanto não corrigir, cada uma conta 8h.'}] : []),
+  ...(semSis0 ? [{t:'Confirmar o total do sistema', d: D.fichaObs ? `A ficha de ${hojeTxt} somou o dinheiro guardado de dias anteriores: escreveu ${money(D.fichaObs.vendaFicha)} na venda do dia e repetiu esse valor no total do sistema. A venda real do dia é ${money(vendas)} (com ${money(D.recebimentos.filter(r => r.maq === 'Caixa').reduce((a, r) => a + r.valor, 0))} em dinheiro). Confirmar no sistema. As fichas de 30/11 e 01/12 vieram sem o total do sistema.` : `A ficha de ${hojeTxt} veio sem o "Total sistema". Sem ele, não dá para confirmar que o caixa bateu.`}] : []),
+  ...(D.caixaGuardado && D.caixaGuardado.length > 1 ? [{t:'Depositar o dinheiro guardado no caixa', d:`${money(D.caixaGuardado.reduce((a, x) => a + x.v, 0))} em espécie, de ${D.caixaGuardado.map(x => x.data).join(', ')}, ainda não depositado.`}] : []),
+  ...DAYS.slice(0, SEL + 1).flatMap(d => (d.naoPago || []).map(x => ({t:`Receber conta não paga de ${dm(d.data)}: ${money(x.valor)}`, d:`${h(x.o)}. A comanda veio junto da ficha marcada como "não foi pago". Não entrou na venda do dia.`}))),
+  ...(D.trocoCaixa ? [{t:'Confirmar o troco do caixa', d:`A ficha separou ${money(D.trocoCaixa.troco)} para troco; o caixa fica com ${money(D.trocoCaixa.residual)}. Confirmar de onde saiu esse valor (do dinheiro guardado?).`}] : []),
+  ...DAYS.slice(0, SEL + 1).filter(d => d.obsPonto).map(d => ({t:'Corrigir o ponto de ' + dm(d.data), d:d.obsPonto + '.'})),
+  ...(() => { const ds = DAYS.slice(0, SEL + 1).filter(d => !d.ponto); if (!ds.length) return []; const nomes = [...new Set(ds.flatMap(d => d.equipe.filter(p => p.sit === 'Sem registro').map(p => p.nome.split(' ')[0])))]; return [{t:'Enviar o espelho de ponto de ' + ds.map(d => dm(d.data)).join(', '), d:(nomes.length ? 'Falta: ' + nomes.join(', ') + '. ' : '') + 'Sem o ponto completo, o dia fica sem venda por hora e a equipe vai pelo custo previsto.'}]; })(),
+  ...(antProv.length ? [{t:'Enviar as despesas de ' + antProv.map(x => ddmm(dt(x.data))).join(', '), d:(antProv.length > 1 ? 'Esses dias seguem provisórios' : 'O dia segue provisório') + ' no DRE e no histórico até chegarem as despesas.'}] : []),
+  ...(!D.despesasEnviadas ? [D.despesas.length ? {t:'Confirmar se houve outras despesas hoje', d:`Já lançado: ${D.despesas.map(x => x.forn + ' ' + money(x.valor)).join(', ')}. Se não houve mais nada, o dia fecha.`} : {t:'Enviar as despesas de hoje', d:'Sem elas, o CMV e o resultado do dia ficam maiores do que a realidade.'}] : []),
+  {t:'Confirmar as taxas das maquininhas', d:`Stone débito 1,25% e Stone crédito 3,11% ainda são de tabela pública. Azulzinha débito 1,45% já confirmada pelo extrato (R$ 75,00 → R$ 73,91). PIX sem taxa. Afeta ${money(r2(sum(D.recebimentos.filter(r => r.maq !== 'Caixa').map(r => r.valor))))} em vendas hoje.`},
+  ...(semInt.length ? [{t:`${semInt.length} jornadas acima de 6h sem intervalo registrado`, d:`${semInt.map(p => p.nome).join(', ')}. Conferir com a contabilidade e registrar o intervalo.`}] : []),
+  ...(semNota.length ? [{t:'Pedir as notas das compras sem nota', d:`${semNota.map(d => d.forn + ' de ' + d.data + ' (' + money(d.valor) + ')').join(' e ')}.`}] : [])
+];
+el('chips').innerHTML = `${semSis0 ? '<span class="chip warn">Total do sistema a confirmar</span>' : Math.abs(vendas - D.vendaSistema) < 0.01 ? '<span class="chip ok">Caixa bateu com o sistema</span>' : '<span class="chip bad">Caixa com diferença</span>'}<span class="chip warn" id="pend-chip"></span>`;
+
+/* ===================== RESULTADO ===================== */
+const rb = el('r-big'); rb.textContent = money(resultado); rb.classList.add(resultado < 0 ? 'neg' : 'pos');
+el('r-why').innerHTML = resultado < 0
+  ? `Vendeu <b class="num">${money(vendas)}</b>, mas a equipe do dia custou <b class="num">${money(equipe)}</b>. A venda do dia <b>não pagou a operação</b>.`
+  : `Vendeu <b class="num">${money(vendas)}</b> e sobrou <b class="num">${money(resultado)}</b> depois de taxas, imposto e equipe.${D.despesasEnviadas ? '' : D.despesas.length ? ' <b>Atenção:</b> despesas parciais, falta confirmar se houve outras.' : ' <b>Atenção:</b> as despesas de hoje ainda não foram enviadas.'}`;
+const steps = [['Vendas', vendas, 'var(--g3)'], ['Taxas', -taxas, 'var(--mut)'], [D.despesasEnviadas ? 'Despesas' : 'Despesas*', -despesas, 'var(--warn)'], ['Imposto', -imposto, 'var(--mut)'], ['Equipe', -equipe, 'var(--bad)']];
+const maxV = vendas;
+el('wf').innerHTML = steps.map(([n, v, c]) => {
+  const wd = Math.max(1.5, Math.min(100, Math.abs(v) / maxV * 100));
+  return `<div class="row"><span>${n}</span><div class="bar"><i class="grow" style="left:0;width:${wd}%;background:${c}"></i></div><span class="v num">${v < 0 ? '−' : ''}${money(Math.abs(v))}</span></div>`;
+}).join('') + `<div class="row total"><span>Resultado</span><div class="bar">${resultado < 0 ? `<i class="grow" style="left:0;width:${Math.min(100, -resultado / maxV * 100)}%;background:var(--bad);opacity:.35"></i>` : `<i class="grow" style="left:0;width:${resultado / maxV * 100}%;background:var(--ok)"></i>`}</div><span class="v num" style="color:${resultado < 0 ? 'var(--bad)' : 'var(--ok)'}">${money(resultado)}</span></div>`;
+const cmo = equipe / vendas * 100, cmvP = cmv / vendas * 100;
+el('kpis').innerHTML = [
+  ['Vendeu', money(vendas), `ticket ${money(ticket)} por pagamento`, null],
+  ['Ficou após taxas', money(liquido), `taxas estimadas ${money(taxas)}`, null],
+  ['CMV', pct(cmvP), D.despesasEnviadas ? `${money(cmv)} em mercadoria` : D.despesas.length ? `${money(cmv)} em mercadoria · parcial` : 'compras de hoje não enviadas', [cmvP, 'var(--warn)']],
+  ['CMO (equipe)', pct(cmo), `${money(equipe)} no dia`, [cmo, 'var(--bad)']]
+].map(([l, v, s, m]) => `<div class="kpi"><div class="l">${l}</div><div class="v num">${v}</div><div class="s">${s}</div>${m ? `<div class="meter"><i class="grow" style="width:${Math.min(100, m[0])}%;background:${m[1]}"></i></div>` : ''}</div>`).join('');
+
+/* ===================== ESPELHO DO CAIXA ===================== */
+const LOGO = {Stone:'<img class="mlogo st" alt="Stone" src="data:image/png;base64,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">', Azulzinha:'<img class="mlogo az" alt="Azulzinha" src="data:image/jpeg;base64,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">'};
+const logoOf = (m, txt) => LOGO[m] || txt;
+const LOGO_ = (m) => LOGO[m] || m;
+el('e-venda').textContent = money(vendas);
+const semSis = D.vendaSistema === null;
+el('e-sis').textContent = semSis ? (D.fichaObs ? 'a confirmar' : 'não preenchido') : money(D.vendaSistema);
+if (ANT) { const dv = r2(vendas - ANT.receita); el('e-sis').insertAdjacentHTML('afterend', `<div class="small" style="margin-top:2px;color:${dv >= 0 ? 'var(--ok)' : 'var(--bad)'}"><b>${dv >= 0 ? '▲ +' : '▼ −'}${money(Math.abs(dv))}</b> vs ${ddmm(dt(ANT.data))}</div>`); }
+if (D.caixaGuardado && D.caixaGuardado.length) { const tg = r2(sum(D.caixaGuardado.map(x => x.v))); el('e-cx').innerHTML = `<div class="insight" style="margin-top:10px;background:var(--warnbg)"><b>💵 Dinheiro guardado no caixa: <span class="num">${money(tg)}</span></b><br><span class="small">${D.caixaGuardado.map(x => x.data + ' ' + money(x.v)).join(' + ')}. Ainda não depositado.${D.fichaObs ? ` A ficha de hoje escreveu ${money(D.fichaObs.vendaFicha)} como venda do dia porque somou esse dinheiro; aqui a venda de hoje conta só os ${money(D.caixaGuardado[D.caixaGuardado.length - 1].v)} do dia.` : ''}</span></div>`; }
+{ const dc = D.despesas.filter(x => x.pago === 'Dinheiro'); if (dc.length) el('e-dcx').textContent = dc.map(x => x.forn + ' ' + money(x.valor)).join(', '); }
+const dif = semSis ? 0 : r2(vendas - D.vendaSistema);
+const ed = el('e-dif'); ed.textContent = semSis ? 'Sistema a confirmar' : Math.abs(dif) < 0.01 ? '✓ Bateu com o sistema' : 'Diferença ' + money(dif); if (semSis) ed.className = 'tag warn'; else if (Math.abs(dif) >= 0.01) ed.className = 'tag bad';
+const grp = {Cartões: r2(sum(D.recebimentos.filter(r => r.forma === 'Crédito' || r.forma === 'Débito').map(r => r.valor))), PIX: r2(sum(D.recebimentos.filter(r => r.forma === 'PIX').map(r => r.valor))), Dinheiro: r2(sum(D.recebimentos.filter(r => r.forma === 'Dinheiro').map(r => r.valor)))};
+const gc = {Cartões:'var(--g3)', PIX:'var(--stone)', Dinheiro:'var(--cash)'};
+el('e-stack').innerHTML = Object.entries(grp).map(([k, v]) => `<span style="width:${v / vendas * 100}%;background:${gc[k]}"></span>`).join('');
+el('e-3').innerHTML = Object.entries(grp).map(([k, v]) => `<div><span class="l"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${gc[k]};margin-right:5px"></i>${k}</span><b class="num">${money(v)}</b><span class="s">${pct(v / vendas * 100)}</span></div>`).join('');
+const fOrder = ['Débito', 'Crédito', 'PIX', 'Dinheiro'];
+el('e-maq').innerHTML = [...new Set(D.recebimentos.map(r => r.maq))].map(m => {
+  const rs = D.recebimentos.filter(r => r.maq === m).sort((a, b) => fOrder.indexOf(a.forma) - fOrder.indexOf(b.forma));
+  return `<div class="li"><span><b>${m === 'Caixa' ? '💵 Espécie' : LOGO_(m)}</b><span class="d">${rs.map(r => r.forma + ' ' + money(r.valor) + (r.trans ? ' (' + r.trans + ')' : '')).join(' · ')}</span></span><b class="num">${money(r2(sum(rs.map(r => r.valor))))}</b></div>`;
+}).join('');
+
+/* ===================== CONCILIAÇÃO ===================== */
+const hoje = r2(sum(D.recebimentos.filter(r => r.prazo === 0).map(r => r.liq)));
+const amanha = r2(sum(D.recebimentos.filter(r => r.prazo === 1).map(r => r.liq)));
+const caixa = r2(sum(D.recebimentos.filter(r => r.prazo === null).map(r => r.liq)));
+el('flow').innerHTML = `<div class="f-hoje"><span class="t">Hoje</span><b class="num">${money(hoje)}</b><span class="s">${hojeTxt} · PIX</span></div><div class="f-amanha"><span class="t">Amanhã</span><b class="num">${money(amanha)}</b><span class="s">${amanhaTxt} · cartões</span></div><div class="f-caixa"><span class="t">No caixa</span><b class="num">${money(caixa)}</b><span class="s">dinheiro</span></div>`;
+const cores = {Stone:'var(--stone)', Azulzinha:'var(--azul)', Caixa:'var(--cash)'};
+const maqs = [...new Set(D.recebimentos.map(r => r.maq))];
+const ant = ANT && ANT.caiHoje ? ANT.caiHoje : [];
+const antTot = r2(sum(ant.map(r => r.liq)));
+el('maqs').innerHTML = (ant.length ? `<div class="card" style="border:2px solid var(--ok);margin-bottom:10px"><div class="hd" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><b>✅ Conferir hoje: cartões de ${ddmm(dt(ANT.data))}</b><b class="num" style="font-family:var(--serif);font-size:22px">${money(antTot)}</b></div>${ant.map(r => `<div class="ln"><span class="a">${logoOf(r.maq, r.maq)} <b>${r.forma}</b><span class="d">vendas de ${ddmm(dt(ANT.data))}, caem hoje (D+1)</span></span><span class="v num">${money(r.liq)}</span></div>`).join('')}</div>` : '') + maqs.map(m => {
+  const rs = D.recebimentos.filter(r => r.maq === m).sort((a, b) => (a.prazo ?? 9) - (b.prazo ?? 9));
+  return `<div class="card maq" style="--c:${cores[m]}"><div class="hd"><span class="nm">${m === 'Caixa' ? '💵 Caixa · dinheiro' : logoOf(m, m)}</span><span class="tot"><small>${m === 'Caixa' ? 'fica no caixa' : 'líquido total'}</small><b class="num">${money(sum(rs.map(r => r.liq)))}</b></span></div>` +
+    rs.map(r => `<div class="ln"><span class="a"><span class="tag ${r.prazo === 0 ? 'ok' : r.prazo === 1 ? 'warn' : 'mut'}">${r.prazo === 0 ? 'Hoje · ' + hojeTxt : r.prazo === 1 ? 'Amanhã · ' + amanhaTxt : 'No caixa'}</span> <b>${r.forma}</b><span class="d">bruto ${money(r.valor)} − taxa ${money(r.tx)} (${r.taxa.toLocaleString('pt-BR',{minimumFractionDigits:2})}%)${r.trans ? ' · ' + r.trans + (r.trans === 1 ? ' transação' : ' transações') : ''}</span></span><span class="v num">${money(r.liq)}</span></div>`).join('') + '</div>';
+}).join('');
+
+
+/* ===================== MÉTODO GPS · KPIs (antes × depois) ===================== */
+{
+  const K = D.kpi, R = x => Math.round(x * 100) / 100;
+  const recD = d => sum(d.recebimentos.map(r => r.valor));
+  const met = (ds) => {
+    if (!ds.length) return {};
+    buildRetro();
+    const rs = ds.map(resumoDia), rec = sum(rs.map(r => r.receita));
+    const fech = ds.filter(d => d.despesasEnviadas && d.ponto).map(resumoDia), recF = sum(fech.map(r => r.receita));
+    const card = ds.flatMap(d => d.recebimentos.filter(r => r.maq !== 'Caixa'));
+    const nT = sum(ds.map(d => d.transCartao || sum(d.recebimentos.filter(r => r.maq !== 'Caixa').map(r => r.trans || 0))));
+    const cp = ds.filter(d => d.ponto), min = sum(cp.flatMap(d => d.equipe.map(p => p.min))), recP = sum(cp.map(recD));
+    const cs = ds.filter(d => d.vendaSistema !== null), recS = sum(cs.map(recD));
+    const desp = ds.flatMap(d => d.despesas || []), dsum = sum(desp.map(x => x.valor));
+    const jor = cp.flatMap(d => d.equipe.filter(p => p.min > 360));
+    const its = RETRO.itens.filter(x => x.cai && x.cai <= isoAdd(hojeReal, -2) && ds.some(d => d.data === x.d));
+    return {
+      fat: rec / ds.length, ticket: nT ? sum(card.map(r => r.valor)) / nT : null, trans: nT / ds.length,
+      vh: min ? recP / (min / 60) : null,
+      cmv: recF ? sum(fech.map(r => r.cmv)) / recF * 100 : null,
+      pes: rec ? sum(rs.map(r => r.equipe)) / rec * 100 : null,
+      tax: rec ? sum(rs.map(r => r.taxas)) / rec * 100 : null,
+      marg: recF ? sum(fech.map(r => r.receita - r.imposto - r.cmv - r.taxas - r.equipe - r.outras)) / recF * 100 : null,
+      ficha: cs.length / ds.length * 100,
+      dif: recS ? sum(cs.map(d => Math.abs(recD(d) - d.vendaSistema))) / recS * 100 : null,
+      conc: its.length ? its.filter(x => x.done).length / its.length * 100 : null,
+      nota: dsum ? sum(desp.filter(x => !x.nota).map(x => x.valor)) / dsum * 100 : null,
+      ponto: cp.length / ds.length * 100,
+      interv: jor.length ? jor.filter(p => p.intervalo).length / jor.length * 100 : null,
+      n: ds.length, nF: fech.length
+    };
+  };
+  const upto = DAYS.slice(0, SEL + 1);
+  const baseDays = upto.filter(d => d.data >= K.marcoZero.ini && d.data <= K.marcoZero.fim);
+  const baseFull = DAYS.filter(d => d.data >= K.marcoZero.ini && d.data <= K.marcoZero.fim);
+  const B = {...met(baseDays), ...K.congelado};
+  const conf = D.data >= K.conferencia;
+  const atualDays = conf ? upto.filter(d => d.data >= K.conferencia) : [], A = conf ? met(atualDays) : {};
+  if (conf) { const A30 = met(upto.filter(d => d.data >= K.conferencia).slice(-30)); A.nF = A30.nF; if (A30.cmv !== null) A.cmv = A30.cmv; }
+  B.nF = met(baseDays).nF;
+  const diasBase = Math.round((Date.parse(K.marcoZero.fim) - Date.parse(K.marcoZero.ini)) / 864e5) + 1;
+  const emForm = D.data <= K.marcoZero.fim;
+  const pc = v => v === null || v === undefined ? '—' : (Math.round(v * 10) / 10).toLocaleString('pt-BR', {maximumFractionDigits:1}) + '%';
+  const mo = v => v === null || v === undefined ? '—' : money(R(v));
+  const nu = v => v === null || v === undefined ? '—' : (Math.round(v * 10) / 10).toLocaleString('pt-BR', {maximumFractionDigits:1});
+  const PIL = [
+    {t:'Controle · Operação Blindada', it:[
+      {k:'ficha', n:'Fichas completas', f:pc, dir:1, how:'Dias com a ficha preenchida com o total do sistema ÷ dias lançados.'},
+      {k:'dif', n:'Diferença caixa × sistema', f:pc, dir:-1, how:'Soma das diferenças (para mais ou para menos) ÷ venda dos dias com total do sistema.'},
+      {k:'ponto', n:'Dias com ponto enviado', f:pc, dir:1, how:'Dias com espelho de ponto ÷ dias lançados.'},
+      {k:'interv', n:'Jornadas >6h com intervalo', f:pc, dir:1, how:'Jornadas acima de 6h com intervalo registrado ÷ jornadas acima de 6h (risco trabalhista).'}]},
+    {t:'Resultado', it:[
+      {k:'cmv', n:'CMV % da venda', f:pc, dir:-1, minF:28, how:'Compras de mercadoria ÷ venda, só dias fechados (com despesas e ponto). Sem estoque, as compras de um dia pagam vendas de vários: só vale na média de 30 dias.'},
+      {k:'pes', n:'Pessoal % da venda', f:pc, dir:-1, how:'Custo da equipe (salário/30 + encargos CLT, ou o valor pago) ÷ venda.'},
+      {k:'tax', n:'Taxas de maquininha % da venda', f:pc, dir:-1, how:'Taxas estimadas ÷ venda total. Cai com renegociação ou mais PIX.'},
+      {k:'marg', n:'Margem antes dos custos fixos', f:pc, dir:1, how:'(Venda − imposto − CMV − taxas − equipe − outras despesas) ÷ venda, dias fechados.'}]},
+    {t:'Crescimento · GPS', it:[
+      {k:'ticket', n:'Ticket médio', f:mo, dir:1, how:'Venda em cartão e PIX ÷ número de transações. O dinheiro fica fora porque a ficha não traz o número de vendas em espécie.'},
+      {k:'vh', n:'Venda por hora trabalhada', f:mo, dir:1, how:'Venda ÷ horas do espelho de ponto (só dias com ponto). Mede produtividade e escala.'},
+      {k:'trans', n:'Vendas por dia (cartão e PIX)', f:nu, dir:1, how:'Número de transações ÷ dias. Indica atração de clientes.'},
+      {k:'fat', n:'Faturamento médio por dia', f:mo, dir:1, how:'Venda ÷ dias. O verão aumenta as vendas por si só: a comparação justa é com o mesmo período de 2025/26.'}]}
+  ];
+  const metaVal = (k, b) => { const m = K.metas[k]; if (typeof m === 'number') return m; if (typeof m === 'string' && /^\+\d+%$/.test(m) && b !== null && b !== undefined) return b * (1 + parseFloat(m.slice(1)) / 100); if (k === 'fat' && K.anoAnterior) return K.anoAnterior.fatDia * 1.10; return null; };
+  let na = 0, com = 0;
+  const card = (x) => {
+    const b = B[x.k], a = A[x.k], m = metaVal(x.k, b);
+    let st = '<span class="tag mut">sem dado</span>', cls = '', fr = 0;
+    if (!conf) { st = '<span class="tag mut">em formação</span>'; }
+    else if (x.minF && (A.nF || 0) < x.minF) st = `<span class="tag mut">vale com 1 mês · ${A.nF || 0} de ${x.minF} dias</span>`;
+    else if (a !== null && a !== undefined && m !== null) {
+      com++;
+      const ok = x.dir > 0 ? a >= m - 1e-9 : a <= m + 1e-9;
+      const melhor = b !== null && b !== undefined && (x.dir > 0 ? a > b + 1e-9 : a < b - 1e-9);
+      if (ok) { na++; st = '<span class="tag ok">✓ na meta</span>'; fr = 100; }
+      else { st = melhor ? '<span class="tag warn">↗ evoluindo</span>' : emForm ? '<span class="tag mut">marco zero</span>' : '<span class="tag bad">abaixo</span>'; cls = melhor ? 'w' : emForm ? '' : 'b';
+        fr = !melhor && emForm ? 0 : b === null || b === undefined || b === m ? 0 : Math.max(4, Math.min(96, (a - b) / (m - b) * 100)); }
+    }
+    const mTxt = typeof K.metas[x.k] === 'string' && m === null ? h(K.metas[x.k]) : (x.dir > 0 ? '≥ ' : '≤ ') + x.f(m);
+    return `<div class="gk"><div class="t"><span>${x.n}</span>${st}</div>
+      <div class="c3"><div>Marco zero · média<b>${x.f(b)}</b></div><div>${conf ? 'Desde ' + dm(K.conferencia) : 'Conferência'}<b${conf ? '' : ' class="wr"'}>${conf ? x.f(a) : 'a partir de ' + dm(K.conferencia)}</b></div><div>Meta fim do verão<b${m === null ? ' class="wr"' : ''}>${mTxt}</b></div></div>
+      <div class="bar"><i class="${cls}" style="width:${fr}%"></i></div>
+      <details><summary>Como calcula</summary><p>${x.how}${typeof K.metas[x.k] === 'string' ? ' Meta: ' + h(K.metas[x.k]) + (K.metas[x.k].includes('2025') ? '' : ' sobre o marco zero') + '.' : ''}</p></details></div>`;
+  };
+  el('g-pil').innerHTML = PIL.map(pl => `<div class="gpil"><h3>${pl.t}</h3>${pl.it.map(card).join('')}</div>`).join('');
+  const sc = com ? Math.round(na / com * 100) : 0;
+  const fv = dt(K.fimVerao), dias = Math.max(0, Math.round((Date.parse(K.fimVerao) - Date.parse(D.data)) / 864e5));
+  el('g-head').innerHTML = `<div class="gscore" style="--p:${conf ? sc : 0}"><span>${conf ? na + '/' + com : '—'}<small>${conf ? 'na meta' : 'placar'}</small></span></div>
+    <div><b>Placar GPS</b><div class="small muted"><b>Fase 1 · Organização:</b> ${dm(K.marcoZero.ini)} a ${dm(K.marcoZero.fim)} ${emForm ? `<span class="tag warn">marco zero em formação · ${baseDays.length} de ${diasBase} dias</span>` : '<span class="tag ok">marco zero fechado</span>'}<br><b>Fase 2 · Conferência:</b> a partir de ${dm(K.conferencia)}${conf ? ` · ${atualDays.length} dias` : ''} · fim do verão em ${ddmm(fv)} (faltam ${dias} dias)</div></div>`;
+  const tb = R(sum(K.blindado.map(x => x.valor)));
+  el('g-bl').innerHTML = `<div class="gpil"><h3>Valor blindado · comprovado</h3><div class="gk"><div class="t"><span>Economizado ou recuperado</span><b class="num">${money(tb)}</b></div>
+    ${K.blindado.length ? K.blindado.map(x => `<div class="small" style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><span>${dm(x.data)} · ${h(x.o)} <span class="tag mut">${h(x.tipo)}</span></span><b class="num">${money(x.valor)}</b></div>`).join('') : '<p class="small muted" style="margin:4px 0 0">Nenhum valor comprovado registrado ainda. Entram aqui: taxas renegociadas, diferenças de caixa encontradas, recebimentos que não caíram e foram recuperados, compras regularizadas com nota, impostos ou encargos ajustados. Cada valor com data e documento.</p>'}</div></div>`;
+  el('g-note').innerHTML = `Marco zero = média de todos os dias de ${dm(K.marcoZero.ini)} a ${dm(K.marcoZero.fim)}, período em que os processos estão sendo organizados. A partir de ${dm(K.conferencia)}, cada indicador mostra a média desde o início da conferência, comparada com o marco zero e com a meta. Metas propostas, a validar com o Lori. Controle e resultado são comparados em % da venda, o que tira o efeito da temporada. ${K.anoAnterior ? '' : 'Para provar o crescimento, falta o relatório do sistema do mesmo período de 2025/26 (faturamento, ticket e número de vendas).'}`;
+}
+
+/* ===================== SAÍDAS NÃO BATIDAS ===================== */
+if (BATIDAS.length) el('eq-bat').innerHTML = `<div class="batcard"><div class="bh"><b>⏰ Saídas não batidas · cobrar e corrigir</b><span class="tag bad">${BATIDAS.length}</span></div>
+  ${BAT_P.map(p => `<div class="bp"><b>${h(p.n)}</b><span class="small">${p.xs.map(x => `<span class="bd">${abrev(x.data)} ${dm(x.data)} · entrou ${h(x.ini)}</span>`).join('')}</span></div>`).join('')}
+  <p class="small muted" style="margin:6px 0 0">Até 07/12 o sistema de ponto somou cerca de 24h em cada uma (até a batida do dia seguinte). No painel, cada uma conta 8h estimadas. Corrigir no Oppi e reenviar o espelho.</p></div>`;
+/* ===================== REGULARIZAR ===================== */
+el('reg-tot').textContent = money(sum(semNota.map(d => d.valor)));
+el('reg-list').innerHTML = semNota.map(d => `<div class="li"><span><b>${h(d.forn)}</b> <span class="tag mut">${h(d.data)}</span><span class="d">${h(d.o)} · compradora: ${h(d.compradora)}</span></span><b class="num">${money(d.valor)}</b></div>`).join('');
+
+/* ===================== EQUIPE ===================== */
+el('eq-tiles').innerHTML = `
+  <div class="tile"><span class="l">Custo da equipe no dia</span><b class="num">${money(equipe)}</b><span class="s">CMO ${pct(cmo)} · encargos CLT ${money(encDia)}</span></div>
+  <div class="tile"><span class="l">Venda por hora trabalhada</span><b class="num">${minPonto ? money(r2(vendas / (minPonto / 60))) : '—'}</b><span class="s">${minPonto ? 'garçons: ' + money(r2(vendas / (minSalao / 60))) + '/h' : 'aguardando o ponto'}</span></div>
+  <div class="tile"><span class="l">Trabalharam</span><b>${D.ponto ? trab.length : D.equipe.length} pessoas</b><span class="s">${D.ponto ? D.equipe.filter(p => p.sit === 'Folga').length + ' de folga (' + D.equipe.filter(p => p.sit === 'Folga').map(p => p.nome.split(' ')[0]).join(', ') + ')' : 'presença a confirmar'}</span></div>
+  <div class="tile"><span class="l">Horas no ponto</span><b>${minPonto ? hm(minPonto) : '—'}</b><span class="s">${minPonto ? 'esperado 8h por pessoa' : 'ponto não enviado'}</span></div>`;
+const avc = {'Gerência':'#0f3d2e', 'Salão':'#1f6b45', 'Bar':'#2f6fb3', 'Cozinha':'#a35f00'};
+const ini = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
+el('eq-list').innerHTML = D.equipe.map(p => {
+  const dia = p.sal / 30, enc = p.clt ? dia * D.encargosCLT / 100 : 0;
+  const info = p.sit === 'Folga' ? 'Folga' : p.sit === 'Sem ponto' ? 'Não bate ponto' : p.sit === 'Sem registro' ? 'Ponto do dia não enviado' : `${p.ini}–${p.fim}${p.intervalo ? '' : ' · <span style="color:var(--warn)">sem intervalo</span>'}`;
+  return `<div class="person"><div class="av" style="background:${avc[p.area]}">${ini(p.nome)}</div><div><div class="n">${h(p.nome)} <span class="tag mut">${h(p.cargo)}${p.clt ? ' · CLT' : ''}</span></div><div class="d">${info}</div><div class="d">Salário ${money(p.sal)} · dia ${money(r2(dia))}${p.clt ? ' + encargos ' + money(r2(enc)) : ''}</div>${p.min ? `<div class="hbar"><i class="grow" style="width:${Math.min(100, p.min / 540 * 100)}%"></i></div>` : ''}</div><div class="h">${p.sit === 'Folga' ? 'folga' : p.sit !== 'Trabalhou' ? '—' : hm(p.min)}<small>${p.sit === 'Trabalhou' ? (p.min >= 480 ? '+' : '−') + hm(Math.abs(p.min - 480)) : ''}</small></div></div>`;
+}).join('');
+el('eq-ins').innerHTML = minPonto ? `<b>Leitura:</b> a venda por hora ficou em <b>${money(r2(vendas / (minPonto / 60)))}</b>${ANT && ANT.vendaHora ? `, contra ${money(ANT.vendaHora)} em ${ddmm(dt(ANT.data))} (${ANT.horas} no ponto). Hoje foram ${hm(minPonto)} no ponto, com ${(n => n + (n === 1 ? ' folga' : ' folgas'))(D.equipe.filter(p => p.sit === 'Folga').length)}` : ''}. O custo da equipe é fixo; o que muda o resultado é vender mais por hora.` : `<b>Leitura:</b> a equipe custou ${money(equipe)} (${pct(equipe / vendas * 100)} das vendas). Com ${money(vendas)} vendidos, <b>o dia pagou a equipe</b>${vendas > equipe ? '' : ' só em parte'}. Envie o ponto para ver horas e venda por hora.`;
+
+/* ===================== DRE (dia e mês acumulado) ===================== */
+// Cada fechamento enviado vira uma linha aqui. O mês soma todas as linhas do mês.
+const DIAS = [
+  ...D.historico,
+  {data:D.data, receita:vendas, imposto, cmv, taxas, equipe, outras:r2(despesas - cmv)}
+];
+const dreCalc = (lista) => {
+  const t = k => r2(sum(lista.map(d => d[k])));
+  const receita = t('receita'), imp = t('imposto'), c = t('cmv'), tx = t('taxas'), eq = t('equipe'), ou = t('outras');
+  const rl = r2(receita - imp), lb = r2(rl - c), mc = r2(lb - tx), ro = r2(mc - eq - ou);
+  return {receita, imp, rl, c, lb, tx, mc, eq, ou, ro, dias: lista.length};
+};
+let pesOpen = false, dreModo = 'dia';
+const pesPanel = () => {
+  const rows = D.equipe.map(p => {
+    const st = p.pago === null ? '<span class="tag mut">previsto</span>' : Math.abs(p.pago - p.prev) < 0.01 ? '<span class="tag ok">pago</span>' : `<span class="tag warn">pago · ${p.pago > p.prev ? '+' : '−'}${money(Math.abs(r2(p.pago - p.prev)))}</span>`;
+    return `<div class="pp"><div class="av" style="background:${({'Gerência':'#0f3d2e','Salão':'#1f6b45','Bar':'#2f6fb3','Cozinha':'#a35f00'})[p.area]}">${p.nome.split(' ').map(x => x[0]).slice(0, 2).join('')}</div>
+      <div class="pi"><b>${h(p.nome)}</b><span class="d">${h(p.cargo)}${p.clt ? ' · CLT' : ''} · previsto ${money(p.prev)}${p.sit === 'Folga' ? ' (folga paga)' : ''}</span>${st}</div>
+      <label class="pin"><span>Pago R$</span><input type="number" step="0.01" min="0" inputmode="decimal" data-pago="${h(p.nome)}" value="${p.pago === null ? '' : p.pago}" placeholder="${p.prev.toFixed(2)}" aria-label="Valor pago a ${h(p.nome)}"></label></div>`;
+  }).join('');
+  return `<div class="pes">${rows}
+    <div class="ptot"><span>Previsto ${money(equipePrev)}</span><span>No DRE <b>${money(equipe)}</b></span></div>
+    <div class="pact"><button type="button" class="pbtn" data-copy>📋 Copiar pagamentos para enviar</button><button type="button" class="pbtn ghost" data-clear>Limpar lançamentos</button></div>
+    <p class="small muted" style="margin:6px 0 0">Campo vazio = vale o previsto. O valor lançado substitui o previsto no DRE, no resultado e na equipe. Fica salvo neste aparelho; para atualizar o painel de todos, envie os valores pelo botão acima.</p></div>`;
+};
+const dreRender = (modo) => {
+  dreModo = modo;
+  const lista = modo === 'mes' ? DIAS.filter(d => d.data.slice(0, 7) === D.data.slice(0, 7)) : DIAS.filter(d => d.data === D.data);
+  const x = dreCalc(lista), P = v => x.receita ? pct(v / x.receita * 100) : '—';
+  const L = (cls, nome, v, neg) => `<div class="dl ${cls}"><span>${nome}</span><span class="v num${(neg ? -v : v) < 0 ? ' neg' : ''}">${neg && v ? '(' + money(v) + ')' : money(v)}</span><span class="p">${P(Math.abs(v))}</span></div>`;
+  el('dre-per').textContent = modo === 'mes' ? `${MESES[+D.data.slice(5, 7) - 1].replace(/^./, c => c.toUpperCase())}/${D.data.slice(0, 4)} · ${x.dias} dia(s) lançado(s) até agora` : dataLonga;
+  el('dre-tab').innerHTML = [
+    L('', 'Receita bruta de vendas', x.receita),
+    L('sub', '(−) Imposto sobre vendas · Simples 4%', x.imp, true),
+    L('tot', '= Receita líquida', x.rl),
+    L('sub', '(−) CMV · mercadorias', x.c, true),
+    L('tot', '= Lucro bruto', x.lb),
+    L('sub', '(−) Taxas das maquininhas', x.tx, true),
+    L('tot', '= Margem de contribuição', x.mc),
+    (modo === 'dia'
+      ? `<button type="button" class="dl sub dlbtn" data-pes aria-expanded="${pesOpen}"><span>${pesOpen ? '▾' : '▸'} (−) Pessoal · salários e encargos<span class="pmini">${nPagos} de ${D.equipe.length} com pagamento lançado · toque para abrir</span></span><span class="v num">(${money(x.eq)})</span><span class="p">${P(x.eq)}</span></button>` + (pesOpen ? pesPanel() : '')
+      : L('sub', '(−) Pessoal · salários e encargos', x.eq, true)),
+    L('sub', '(−) Outras despesas · material', x.ou, true),
+    `<div class="dl fin"><span>= Resultado operacional</span><span class="v num${x.ro < 0 ? ' neg' : ''}">${money(x.ro)}</span><span class="p">${P(x.ro)}</span></div>`
+  ].join('');
+  el('dre-ins').innerHTML = x.ro < 0
+    ? `<b>Leitura:</b> a margem de contribuição (${money(x.mc)}, ${P(x.mc)}) não cobriu a equipe (${money(x.eq)}). Para empatar só com a equipe e as despesas de hoje, seria preciso vender cerca de <b>${money(r2((x.eq + x.ou) / (x.mc / x.receita)))}</b> no dia, mantendo a mesma margem.`
+    : `<b>Leitura:</b> a margem de contribuição (${money(x.mc)}) cobriu pessoal e despesas, com ${money(x.ro)} de resultado.`;
+  document.querySelectorAll('[data-dre]').forEach(b => b.classList.toggle('on', b.dataset.dre === modo));
+};
+const ss = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}, del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const lsSet = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+if (ss.get('pes-open') === '1') { pesOpen = true; ss.del('pes-open'); }
+dreRender('dia');
+const reloadKeep = () => { ss.set('pes-open', '1'); ss.set('scrollY', String(window.scrollY)); location.reload(); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-dre]'); if (b) { dreRender(b.dataset.dre); return; }
+  if (e.target.closest('[data-pes]')) { pesOpen = !pesOpen; dreRender(dreModo); return; }
+  if (e.target.closest('[data-clear]')) { D.equipe.forEach(p => lsSet('pago-' + D.data + '-' + p.nome, null)); reloadKeep(); return; }
+  if (e.target.closest('[data-copy]')) {
+    const txt = 'Pagamentos da equipe · ' + D.data.split('-').reverse().join('/') + '\n' + D.equipe.map(p => `${p.nome}: ${p.pago === null ? 'não lançado (previsto ' + money(p.prev) + ')' : money(p.pago)}`).join('\n') + '\nTotal no DRE: ' + money(equipe);
+    const done = () => { const t = e.target.closest('[data-copy]'); t.textContent = '✓ Copiado'; setTimeout(() => t.textContent = '📋 Copiar pagamentos para enviar', 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => window.prompt('Copie o texto:', txt)); else window.prompt('Copie o texto:', txt);
+  }
+});
+document.addEventListener('change', e => {
+  const i = e.target.closest('[data-pago]'); if (!i) return;
+  const v = i.value.trim(); lsSet('pago-' + D.data + '-' + i.dataset.pago, v === '' ? null : String(Math.max(0, +v)));
+  reloadKeep();
+});
+const y0 = ss.get('scrollY'); if (y0 !== null) { ss.del('scrollY'); document.documentElement.style.scrollBehavior = 'auto'; requestAnimationFrame(() => { window.scrollTo(0, +y0); document.documentElement.style.scrollBehavior = ''; }); }
+
+/* ===================== HISTÓRICO ===================== */
+const HIST = [
+  ...D.historico.map(x => ({...x, resultado: r2(x.receita - x.imposto - x.cmv - x.taxas - x.equipe - x.outras)})),
+  {data:D.data, receita:vendas, sicBruto:r2(sum(D.recebimentos.filter(r => D.contaCNPJ.maqs.includes(r.maq)).map(r => r.valor))), sicLiq:r2(sum(D.recebimentos.filter(r => D.contaCNPJ.maqs.includes(r.maq)).map(r => r.liq))), ticket, clima:D.clima[0].cond + ' · ' + n1h(D.clima[0].min) + '–' + n1h(D.clima[0].max) + ' °C', ic:D.clima[0].ic, imposto, cmv, taxas, equipe, outras:r2(despesas - cmv), resultado, provisorio:!D.despesasEnviadas || !D.ponto}
+];
+const wdS = iso => WD[dt(iso).getUTCDay()].slice(0, 3);
+const hv = HIST.map(x => x.receita), media = r2(sum(hv) / hv.length), best = HIST.reduce((a, b) => b.receita > a.receita ? b : a);
+el('h-sum').innerHTML = `<div><span class="l">Acumulado</span><b class="num">${money(r2(sum(hv)))}</b><span class="s">${HIST.length} dias</span></div><div><span class="l">Média por dia</span><b class="num">${money(media)}</b><span class="s">vendas</span></div><div><span class="l">Melhor dia</span><b>${wdS(best.data)} ${ddmm(dt(best.data))}</b><span class="s">${money(best.receita)}</span></div>`;
+const vmax = Math.max(...hv), rmax = Math.max(...HIST.map(x => Math.abs(x.resultado)));
+el('h-vendas').innerHTML = HIST.map(x => `<div class="hb"><span class="d">${wdS(x.data)} ${ddmm(dt(x.data))}<small>${x.ic} ${x.clima.split(' · ')[0]}</small></span><span class="t"><i class="grow" style="left:0;width:${x.receita / vmax * 100}%;background:var(--g3)"></i></span><span class="v num">${money(x.receita)}</span></div>`).join('');
+el('h-res').innerHTML = HIST.map(x => `<div class="hb"><span class="d">${wdS(x.data)} ${ddmm(dt(x.data))}${x.provisorio ? '<small>provisório</small>' : ''}</span><span class="t"><i class="grow" style="left:0;width:${Math.abs(x.resultado) / rmax * 100}%;background:${x.resultado < 0 ? 'var(--bad)' : 'var(--ok)'}"></i></span><span class="v num" style="color:${x.resultado < 0 ? 'var(--bad)' : 'var(--ok)'}">${money(x.resultado)}</span></div>`).join('');
+el('h-tab').innerHTML = '<tr><th>Dia</th><th>Vendas</th><th>Ticket</th><th>CMV</th><th>CMO</th><th>Resultado</th></tr>' + HIST.map(x => `<tr><td>${wdS(x.data)} ${ddmm(dt(x.data))}</td><td>${money(x.receita)}</td><td>${money(x.ticket)}</td><td>${pct(x.cmv / x.receita * 100)}</td><td>${pct(x.equipe / x.receita * 100)}</td><td style="color:${x.resultado < 0 ? 'var(--bad)' : 'var(--ok)'}">${money(x.resultado)}${x.provisorio ? '*' : ''}</td></tr>`).join('') + `<tr><td colspan="6" class="small muted" style="text-align:left;white-space:normal">* provisório: ${!D.despesasEnviadas ? 'despesas' : ''}${!D.despesasEnviadas && !D.ponto ? ' e ' : ''}${!D.ponto ? 'ponto' : ''} do dia ainda não enviados.</td></tr>`;
+
+/* ===================== ACUMULADO DO MÊS: IMPOSTO E SICREDI ===================== */
+{
+  const mes = HIST.filter(x => x.data.slice(0, 7) === D.data.slice(0, 7));
+  const tRec = r2(sum(mes.map(x => x.receita))), tImp = r2(sum(mes.map(x => x.imposto)));
+  const tSb = r2(sum(mes.map(x => x.sicBruto || 0))), tSl = r2(sum(mes.map(x => x.sicLiq || 0)));
+  const bk = D.contaCNPJ.banco, mNome = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+D.data.slice(5, 7) - 1];
+  el('ac-tiles').innerHTML = `
+    <div class="tile"><span class="l">Imposto acumulado</span><b class="num">${money(tImp)}</b><span class="s">Simples ${D.aliquotaSimples}% sobre ${money(tRec)} · ${mes.length} ${mes.length === 1 ? 'dia' : 'dias'}</span></div>
+    <div class="tile"><span class="l">${bk} · CNPJ Garden</span><b class="num">${money(tSl)}</b><span class="s">líquido · bruto ${money(tSb)} · ${pct(tSb / tRec * 100)} das vendas</span></div>`;
+  el('ac-tab').innerHTML = `<tr><th>Dia</th><th>Vendas</th><th>Imposto</th><th>${bk}</th></tr>` +
+    mes.map(x => `<tr><td>${ddmm(dt(x.data))}</td><td>${money(x.receita)}</td><td>${money(x.imposto)}</td><td>${money(x.sicLiq || 0)}</td></tr>`).join('') +
+    `<tr class="tt"><td>Total</td><td>${money(tRec)}</td><td>${money(tImp)}</td><td>${money(tSl)}</td></tr>`;
+  el('ac-note').innerHTML = `${bk}: tudo o que passa na ${D.contaCNPJ.maqs.join(', ')} (débito, crédito e PIX), que é do CNPJ do Garden. Valores líquidos, depois da taxa da maquininha; os cartões caem no dia seguinte. Imposto: previsão do Simples a ${D.aliquotaSimples}% sobre toda a venda do dia, a pagar no DAS de ${mNome}.`;
+  el('ac-tab').parentElement.style.overflowX = 'auto';
+}
+
+const JDIAS = [
+  ...D.historico.filter(x => x.jornada).map(x => ({data:x.data, j:x.jornada, vh:x.vendaHora})),
+  {data:D.data, j:Object.fromEntries(D.equipe.map(p => [p.nome, p.sit === 'Folga' ? 'f' : p.sit === 'Sem ponto' ? 'sp' : p.sit === 'Trabalhou' ? p.min : 'nr'])), vh:minPonto ? r2(vendas / (minPonto / 60)) : null}
+];
+const jcell = v => v === 'f' ? '<td class="f">folga</td>' : v === 'sp' ? '<td class="f">sem ponto</td>' : v === 'nr' || v === undefined ? '<td class="f">—</td>' : `<td class="${v > 480 ? 'w' : ''}">${hm(v)}</td>`;
+const jtot = j => sum(Object.values(j).filter(v => typeof v === 'number'));
+el('h-jor').innerHTML = `<tr><th>Pessoa</th>${JDIAS.map(x => `<th>${wdS(x.data)} ${ddmm(dt(x.data))}</th>`).join('')}<th>Total</th><th>Folgas</th></tr>` +
+  D.equipe.map(p => { const vs = JDIAS.map(x => x.j[p.nome]); const t = sum(vs.filter(v => typeof v === 'number')); return `<tr><td>${h(p.nome.split(' ')[0])}</td>${vs.map(jcell).join('')}<td><b>${t ? hm(t) : '—'}</b></td><td>${vs.filter(v => v === 'f').length || '—'}</td></tr>`; }).join('') +
+  `<tr class="tt"><td>Equipe</td>${JDIAS.map(x => `<td>${jtot(x.j) ? hm(jtot(x.j)) : '—'}</td>`).join('')}<td>${hm(sum(JDIAS.map(x => jtot(x.j))))}</td><td>${sum(JDIAS.map(x => Object.values(x.j).filter(v => v === 'f').length))}</td></tr>` +
+  `<tr><td>Venda/hora</td>${JDIAS.map(x => `<td>${x.vh ? money(x.vh) : '—'}</td>`).join('')}<td>${(() => { const cd = JDIAS.filter(x => jtot(x.j) > 0 && x.vh); const rec = sum(HIST.filter(x => cd.some(c => c.data === x.data)).map(x => x.receita)); return cd.length ? money(r2(rec / (sum(cd.map(x => jtot(x.j))) / 60))) : '—'; })()}</td><td></td></tr>`;
+
+/* ===================== TAXA DE SERVIÇO ===================== */
+const svTot = r2(vendas * D.taxaServico / 100), pool = r2(vendas * D.rateioPct / 100);
+const rat = D.equipe.filter(p => p.rateio > 0 && p.sit !== 'Folga'), rMin = sum(rat.map(p => p.rateio));
+el('sv-tot').textContent = money(svTot); el('sv-pool').textContent = money(pool); el('sv-rest').textContent = money(r2(svTot - pool));
+const parts = rat.map(p => ({p, v: r2(pool * p.rateio / rMin)})).sort((a, b) => b.v - a.v);
+const pmax = Math.max(...parts.map(x => x.v));
+el('sv-rt').innerHTML = parts.map(({p, v}) => `<div class="r"><span>${h(p.nome.split(' ')[0])}<span class="small muted" style="display:block">${hm(p.rateio)}${p.sit !== 'Trabalhou' ? ' padrão' : ''}</span></span><div class="b"><i class="grow" style="width:${v / pmax * 100}%"></i></div><b class="num" style="text-align:right">${money(v)}</b></div>`).join('');
+
+/* ===================== CMV / IMPOSTO / FORMAS ===================== */
+el('cmv-v').textContent = money(cmv);
+el('cmv-p').innerHTML = `<b>${pct(cmvP)}</b> das vendas`;
+el('cmv-bar').style.width = Math.min(100, cmvP) + '%';
+el('das').textContent = money(imposto);
+const formas = {};
+D.recebimentos.forEach(r => { formas[r.forma] = (formas[r.forma] || 0) + r.valor; });
+const fc = {'Crédito':'var(--g3)', 'PIX':'var(--stone)', 'Débito':'var(--azul)', 'Dinheiro':'var(--cash)'};
+const fs = Object.entries(formas).sort((a, b) => b[1] - a[1]);
+el('stack').innerHTML = fs.map(([f, v]) => `<span style="width:${v / vendas * 100}%;background:${fc[f]}" title="${f}"></span>`).join('');
+el('legend').innerHTML = fs.map(([f, v]) => `<span><i style="background:${fc[f]}"></i>${f} <b class="num">${money(r2(v))}</b> <span class="muted">${pct(v / vendas * 100)}</span></span>`).join('');
+el('ticket').textContent = money(ticket); el('ticket-n').textContent = nTrans;
+
+/* ===================== CLIMA ===================== */
+const n1 = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+el('wx').innerHTML = D.clima.map(c => `<div><div class="ic">${c.ic}</div><b>${c.cond}, ${n1(c.min)}–${n1(c.max)} °C</b><span class="small muted">${c.dia} · chuva ${c.chuva}%</span></div>`).join('');
+el('wx-read').innerHTML = `${D.clima[0].cond} hoje, ${n1(D.clima[0].min)}–${n1(D.clima[0].max)} °C: o Garden vendeu <b class="num">${money(vendas)}</b>${ANT ? ` — <b>${vendas >= ANT.receita ? '+' : '−'}${money(Math.abs(r2(vendas - ANT.receita)))}</b> em relação a ${ddmm(dt(ANT.data))} (${money(ANT.receita)})` : ''}. Amanhã: ${D.clima[1].cond.toLowerCase()}, chuva ${D.clima[1].chuva}% — se o movimento cair, ajustar a escala.`;
+
+/* ===================== PENDÊNCIAS ===================== */
+const pKey = p => 'pend-' + p.t.replace(/<[^>]+>/g, '').trim();
+const renderTodo = () => {
+  const xs = pend.map(p => ({...p, k: pKey(p), ok: lsG(pKey(p)) === '1'}));
+  const ab = xs.filter(x => !x.ok), fe = xs.filter(x => x.ok);
+  el('todo').innerHTML = [...ab, ...fe].map(x => `<li class="${x.ok ? 'pdone' : ''}"><label class="pchk"><input type="checkbox" data-pend="${h(x.k)}"${x.ok ? ' checked' : ''} aria-label="Marcar como resolvida"></label><span><b>${x.t}</b><br><span class="small muted">${x.d}</span></span></li>`).join('')
+    + (fe.length ? `<li class="pfoot"><span class="small muted">${fe.length} resolvida${fe.length > 1 ? 's' : ''} · marcadas neste aparelho</span> <button type="button" class="linkbtn" data-pendclear>desmarcar todas</button></li>` : '');
+  const c = el('pend-chip'); if (c) { c.textContent = ab.length ? ab.length + (ab.length === 1 ? ' pendência' : ' pendências') : '✓ sem pendências'; c.className = 'chip ' + (ab.length ? 'warn' : 'ok'); }
+};
+renderTodo();
+el('todo').addEventListener('change', e => { const c = e.target.closest('[data-pend]'); if (!c) return; lsSet0(c.dataset.pend, c.checked ? '1' : null); setTimeout(renderTodo, 180); });
+el('todo').addEventListener('click', e => { if (e.target.closest('[data-pendclear]')) { pend.forEach(p => lsSet0(pKey(p), null)); renderTodo(); } });
+el('desp').innerHTML = D.despesas.length ? '' : (D.despesasEnviadas ? '<div class="small muted" style="padding:8px 0">Sem despesas neste dia (confirmado pelo Garden).</div>' : '<div class="small muted" style="padding:8px 0">Nenhuma despesa enviada para este dia.</div>');
+if (D.despesas.length) el('desp').innerHTML = D.despesas.map(d => `<div class="li"><span><b>${h(d.forn)}</b> <span class="tag ${d.cmv ? 'warn' : 'mut'}">${d.cmv ? 'entra no CMV' : 'fora do CMV'}</span><span class="d">${h(d.o)} · pago: ${h(d.pago)}</span></span><b class="num">${money(d.valor)}</b></div>`).join('');
+
+/* ===================== MODO TDAH ===================== */
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const byMaq = m => D.recebimentos.filter(r => r.maq === m);
+const linha = (r) => r.prazo === 0 ? `<span style="background:var(--okbg);color:var(--ok)">Hoje ${money(r.liq)}</span>` : r.prazo === 1 ? `<span style="background:var(--warnbg);color:var(--warn)">Amanhã ${money(r.liq)}</span>` : `<span style="background:var(--g2);color:var(--mut)">No caixa ${money(r.liq)}</span>`;
+const todos = [
+  ...(ANT ? ['Conferir se caíram hoje os cartões de ' + ddmm(dt(ANT.data)) + ' (' + money(antTot) + ') e o PIX de hoje.'] : ['Conferir o PIX de hoje.']),
+  'Amanhã: conferir os cartões de hoje (' + money(amanha) + ').',
+  ...(semSis0 ? ['Confirmar o total do sistema de ' + hojeTxt + (D.fichaObs ? ' (a ficha somou dinheiro de outros dias).' : ' (veio em branco na ficha).')] : []),
+  ...(() => { const f = [...(!D.despesasEnviadas && !D.despesas.length ? ['as despesas'] : []), ...(!D.ponto ? ['o ponto'] : [])]; const a = antProv.map(x => ddmm(dt(x.data))); return f.length || a.length ? ['Enviar ' + (f.length ? f.join(' e ') + ' de hoje' : '') + (f.length && a.length ? ' e ' : '') + (a.length ? 'as despesas de ' + a.join(', ') : '') + '.'] : []; })(),
+  ...(D.caixaGuardado && D.caixaGuardado.length > 1 ? ['Depositar o dinheiro guardado (' + money(r2(sum(D.caixaGuardado.map(x => x.v)))) + ').'] : []),
+  ...(D.historico.some(x => x.semPonto) ? ['Enviar o ponto de ' + D.historico.filter(x => x.semPonto).map(x => ddmm(dt(x.data))).join(', ') + '.'] : []),
+  ...(semNota.length ? ['Pedir as notas: ' + semNota.map(d => d.forn + ' (' + d.data + ')').join(', ') + '.'] : [])
+];
+el('tdah').innerHTML = `
+  <div class="tq"><div class="ey"><span class="e">🧾</span>Caixa do dia</div>
+    <div class="huge" style="font-size:clamp(40px,12vw,56px)">${money(vendas)}</div>
+    <p>${semSis ? '⚠️ <b>Total do sistema a confirmar.</b>' : Math.abs(dif) < 0.01 ? '✅ <b>Bateu com o sistema.</b>' : '⚠️ <b>Diferença de ' + money(dif) + ' com o sistema.</b>'}</p>
+    <div class="esp3" style="margin-top:10px">${Object.entries(grp).map(([k, v]) => `<div><span class="l">${k}</span><b class="num">${money(v)}</b></div>`).join('')}</div>
+    <button type="button" class="photobtn" data-photo>📷 Ver a foto do fechamento</button></div>
+  <div class="tq"><div class="ey"><span class="e">🏦</span>Confira no extrato</div>
+    ${['Stone','Azulzinha','Caixa'].map(m => `<div class="tm"><span class="nm">${m === 'Caixa' ? '💵 Dinheiro' : logoOf(m, m)}</span><b class="num">${money(sum(byMaq(m).map(r => r.liq)))}</b><div class="x">${byMaq(m).sort((a,b)=>(a.prazo??9)-(b.prazo??9)).map(linha).join('')}</div></div>`).join('')}
+  </div>
+  <div class="tq ${resultado < 0 ? 'bad' : ''}"><div class="ey"><span class="e">${resultado < 0 ? '🔻' : '✅'}</span>Resultado de hoje</div>
+    <div class="huge">${money(resultado)}</div>
+    <p>${resultado < 0 ? `Vendeu <b>${money(vendas)}</b>, mas a equipe custou <b>${money(equipe)}</b>. A venda do dia não pagou a operação.` : `Sobrou depois de taxas, imposto e equipe.${D.despesasEnviadas ? '' : ' Despesas de hoje ainda não enviadas.'}`}</p></div>
+  <div class="tq"><div class="ey"><span class="e">✔️</span>Fazer agora</div>
+    <ul class="tchk">${todos.map((t,i) => `<li><label><input type="checkbox" data-k="tdah-${D.data}-${i}"${store.get('tdah-'+D.data+'-'+i)==='1'?' checked':''}><span>${t}</span></label></li>`).join('')}</ul></div>
+  <div class="tq"><div class="ey"><span class="e">${D.clima[1].ic}</span>Amanhã</div>
+    <p><b>${D.clima[1].cond}, ${n1(D.clima[1].min)}–${n1(D.clima[1].max)} °C</b> · chuva ${D.clima[1].chuva}%.<br>Se o movimento cair, ajustar a escala.</p></div>
+  <button type="button" class="backbtn" data-act="full">← Ver painel completo</button>`;
+el('tdah').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) store.set(k, e.target.checked ? '1' : '0'); });
+const vw = el('viewer');
+{ const im = vw.querySelector('img'), f = (window.FOTOS || {})[D.data]; if (f) im.src = f; else document.querySelectorAll('[data-photo]').forEach(b => { b.hidden = true; }); el('vw-lbl').textContent = 'Foto enviada no WhatsApp · ficha de ' + dm(D.data); }
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-photo]')) { vw.hidden = false; vw.classList.remove('zoom'); vw.querySelector('[data-zoom]').textContent = '🔍 Ampliar'; document.body.style.overflow = 'hidden'; }
+  else if (e.target.closest('[data-close]')) { vw.hidden = true; document.body.style.overflow = ''; }
+  else if (e.target.closest('[data-zoom]')) { const z = vw.classList.toggle('zoom'); e.target.closest('[data-zoom]').textContent = z ? '↩ Ajustar' : '🔍 Ampliar'; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !vw.hidden) { vw.hidden = true; document.body.style.overflow = ''; } });
+const setMode = (on) => {
+  document.body.classList.toggle('tdah', on);
+  const b = el('modeBtn'); b.textContent = on ? '← Painel completo' : '🧠 Modo TDAH'; b.setAttribute('aria-pressed', String(on));
+  store.set('modo', on ? 'tdah' : 'completo');
+};
+el('modeBtn').addEventListener('click', () => { setMode(!document.body.classList.contains('tdah')); window.scrollTo({top:0, behavior:'smooth'}); });
+el('tdah').addEventListener('click', e => { if (e.target.closest('[data-act=full]')) { setMode(false); window.scrollTo({top:0}); } });
+const q = new URLSearchParams(location.search).get('modo');
+setMode(q ? q === 'tdah' : store.get('modo') === 'tdah');
+})();
+</script>
+</body>
+</html>
