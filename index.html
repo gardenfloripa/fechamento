@@ -280,6 +280,17 @@ body:not(.tdah) #tdah{display:none}
 .batcard .bp>b{flex:none;width:74px}
 .batcard .bp .small{display:flex;flex-wrap:wrap;gap:4px 8px}
 .batcard .bd{white-space:nowrap}
+.pc-ped{border-top:1px solid var(--line);padding:8px 0}
+.pc-ped>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.pc-ped>summary::-webkit-details-marker{display:none}
+.pc-it{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:13.5px;border-bottom:1px dashed var(--line)}
+.pc-it:last-child{border-bottom:0}
+.pc-it .x{flex:1;min-width:0}.pc-it .x small{display:block;color:var(--mut);font-size:11.5px}
+.pc-it .tag{flex:none}
+.pc-top{background:var(--badbg);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.pc-top b.h{color:var(--bad);display:block;margin-bottom:4px}
+.pc-top .r{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:3px 0}
+.pc-top .r span:last-child{flex:none;font-weight:700;color:var(--bad)}
 @media print{.nav{display:none}.card,.kpi{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -299,7 +310,7 @@ body:not(.tdah) #tdah{display:none}
 <section id="tdah" aria-live="polite"></section>
 <div class="full">
 <nav class="nav" aria-label="Seções">
-  <a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Taxa de serviço</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a><a href="#pendencias">Pendências</a>
+  <a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#compras">Compras</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Taxa de serviço</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a><a href="#pendencias">Pendências</a>
 </nav>
 
 <section class="sec" id="espelho">
@@ -379,6 +390,16 @@ body:not(.tdah) #tdah{display:none}
   </div>
 </section>
 
+<section class="sec" id="compras">
+  <h2><span class="n">🛒</span> Compras · pedidos × entregas</h2>
+  <div class="card">
+    <div class="rsum" id="pc-sum"></div>
+    <div id="pc-top"></div>
+    <div id="pc-list"></div>
+    <p class="small muted" style="margin:10px 0 0">Fonte: grupo "Compras Garden" no WhatsApp, cruzado com notas, recibos e a entrada de insumos da cozinha. "Sem confirmação" = foi pedido e ninguém registrou se chegou. Para fechar o controle, cada entrega precisa de uma mensagem de entrada (como a da cozinha em 07/12) ou a foto da nota.</p>
+  </div>
+</section>
+
 <section class="sec" id="regularizar">
   <h2><span class="n">6</span> Para regularizar</h2>
   <div class="card">
@@ -441,7 +462,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha de 28/11 a 07/12, digitados das fotos enviadas no WhatsApp (a foto de cada dia abre no botão do espelho do caixa). Em 02/12, a venda considera R$ 405,00 em dinheiro, conforme a observação da ficha; os R$ 1.150,00 escritos são o dinheiro guardado de 30/11, 01/12 e 02/12. 29 e 30/11 sem despesas (confirmado pelo Garden). Ponto de 01/12 e 02/12 enviado (Juan e Veronica de folga em 02/12; Veronica sem saída em 01/12, 8h estimadas; Graziela sem marcação em 01/12). Despesas: 02/12 só com a NF-e 285 da Nobre Sul Pescados (camarão, R$ 1.348,50, boleto 16/12), confirmado pelo Garden; 01/12 sem despesas (confirmado pelo Garden); 03/12 com PIX de R$ 1.889,58 à S O S Distribuidora de Alimentos (itens e nota a confirmar). Ponto de 03/12 ainda não enviado (Agustín de folga). 04 e 05/12: total do sistema bateu com a ficha; em 05/12 a Stone rodou em 2 maquininhas e R$ 9,80 da venda em dinheiro pagaram uma despesa do caixa. Espelhos de ponto de 01 a 07/12 de toda a equipe recebidos (dias sem marcação = folga); saídas não batidas estimadas em 8h e sinalizadas nas pendências. Despesas de 04 a 07/12 ainda não enviadas. Em 06/12 a Stone rodou em 2 maquininhas (nº de transações lido da foto, aproximado). Em 07/12: conta da Mesa 1 (R$ 102,00) não paga e R$ 100,00 separados para troco. Os valores pagos da equipe e as pendências marcadas ficam salvos no aparelho de quem marcou. Taxa do débito Azulzinha 1,45%, confirmada pelo extrato de 03/12; taxas da Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Clima: previsão para Florianópolis. <b id="versao">Versão publicada em 08/12/2026 às 10h16.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha de 28/11 a 07/12, digitados das fotos enviadas no WhatsApp (a foto de cada dia abre no botão do espelho do caixa). Em 02/12, a venda considera R$ 405,00 em dinheiro, conforme a observação da ficha; os R$ 1.150,00 escritos são o dinheiro guardado de 30/11, 01/12 e 02/12. 29 e 30/11 sem despesas (confirmado pelo Garden). Ponto de 01/12 e 02/12 enviado (Juan e Veronica de folga em 02/12; Veronica sem saída em 01/12, 8h estimadas; Graziela sem marcação em 01/12). Despesas: 02/12 só com a NF-e 285 da Nobre Sul Pescados (camarão, R$ 1.348,50, boleto 16/12), confirmado pelo Garden; 01/12 sem despesas (confirmado pelo Garden); 03/12 com PIX de R$ 1.889,58 à S O S Distribuidora de Alimentos (itens e nota a confirmar). Ponto de 03/12 ainda não enviado (Agustín de folga). 04 e 05/12: total do sistema bateu com a ficha; em 05/12 a Stone rodou em 2 maquininhas e R$ 9,80 da venda em dinheiro pagaram uma despesa do caixa. Espelhos de ponto de 01 a 07/12 de toda a equipe recebidos (dias sem marcação = folga); saídas não batidas estimadas em 8h e sinalizadas nas pendências. Despesas de 04 a 07/12 ainda não enviadas. Em 06/12 a Stone rodou em 2 maquininhas (nº de transações lido da foto, aproximado). Em 07/12: conta da Mesa 1 (R$ 102,00) não paga e R$ 100,00 separados para troco. Os valores pagos da equipe e as pendências marcadas ficam salvos no aparelho de quem marcou. Taxa do débito Azulzinha 1,45%, confirmada pelo extrato de 03/12; taxas da Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Clima: previsão para Florianópolis. <b id="versao">Versão publicada em 08/12/2026 às 10h52.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -658,6 +679,52 @@ const DAYS = [
     ],
     clima:[{ic:'☀️', cond:'Sol', min:20.4, max:26.3, chuva:15}, {ic:'⛅', cond:'Parcialmente nublado', min:20.4, max:25.3, chuva:10}]}
 ];
+
+/* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================
+   Cada item: [nome, quantidade, status, data em que chegou, observação]
+   status: 'ok' chegou · 'parc' chegou só parte · 'falta' não chegou (pedido de novo, ou "faltou") · '?' sem confirmação de entrega */
+const PEDIDOS = [
+  {data:'2026-11-27', setor:'Cozinha', por:'Marcos', prazo:'para amanhã', obs:'Financeiro: o fornecedor atrasou a entrega do dia', itens:[
+    ['Panko','5 kg','ok','2026-12-04','NF Dequech (10 kg)'], ['Farinha de trigo','10 kg','ok','2026-12-07','entrada da cozinha'], ['Alho','1 kg','ok','2026-12-07','entrada da cozinha'],
+    ['Farinha de rosca','5 kg','falta',null,'pedida de novo em 06/12'], ['Óleo','1 cx','falta',null,'pedido de novo em 06/12'],
+    ['Espetos de bambu 18 cm','10 pct','falta',null,'pedidos de novo em 07/12'], ['Saco de lixo 200 L','1 pct','falta',null,'pedido de novo em 04, 06 e 07/12'],
+    ['Gás P13','1 un','?',null,'cobrado em 02/12'], ['Feijão','10 kg','?'], ['Arroz','20 kg','?'], ['Vinagre de álcool','5 gf','?'], ['Açúcar','10 kg','?'], ['Ketchup sachê','1 cx','?'], ['Maionese sachê','1 cx','?'],
+    ['Saco de lixo 100 L','1 pct','?'], ['Água sanitária','1 cx','?'], ['Marmita','50 un','?'], ['Isqueiro','1 un','?']]},
+  {data:'2026-11-27', setor:'Bar', por:'Robson', itens:[
+    ['Água sem gás','5 cx','ok','2026-11-28','Store Beer'], ['Água com gás','5 cx','ok','2026-11-28','Store Beer'], ['Guaraná zero','5 cx','ok','2026-11-28','Store Beer'],
+    ['Copos descartáveis 300 e 500 ml','—','?'], ['Cachaça 5 L','—','?']]},
+  {data:'2026-11-30', setor:'Cardápio novo', por:'Marcos', prazo:'para amanhã', obs:'Cozinha: "estamos perdendo várias vendas por faltar insumos do cardápio"', itens:[
+    ['Ostras','10 dz','falta',null,'pedidas de novo em 07/12'], ['Siri','10 kg','falta',null,'pedido de novo em 07/12'], ['Camarão miolo','1 cx','parc','2026-12-02','chegou camarão cinza 15 kg (Nobre Sul), mas foi pedido de novo em 07/12'],
+    ['Carne moída','10 kg','falta',null,'pedida de novo em 07/12'], ['Hambúrguer de cordeiro','1 cx','falta',null,'pedido de novo em 07/12'], ['Linguiça fininha','10 pct','falta',null,'pedida de novo em 04 e 06/12'],
+    ['Queijo parmesão','5 kg','falta',null,'pedido de novo em 07/12'], ['Queijo provolone','500 g','falta',null,'pedido de novo em 07/12'], ['Queijo gorgonzola','400 g','falta',null,'pedido de novo em 07/12'],
+    ['Queijo cheddar','5 kg','falta',null,'pedido de novo (bisnaga) em 04, 06 e 07/12'], ['Ravióli de frango','10 kg','falta',null,'pedido de novo em 07/12'], ['Ravióli de carne','10 kg','falta',null,'pedido de novo em 07/12'],
+    ['Espaguete','5 kg','falta',null,'pedido de novo em 07/12'], ['Nhoque','10 kg','falta',null,'pedido de novo em 07/12'], ['Pão francês','20 un','falta',null,'pedido de novo em 04/12'],
+    ['Funghi','2 kg','parc','2026-12-04','NF Dequech: 1 kg'], ['Champignon','3 kg','parc','2026-12-04','NF Dequech: cogumelo 1,8 kg'], ['Alcaparras','3 kg','parc','2026-12-04','NF Dequech: 1,8 kg'],
+    ['Alho','2 kg','ok','2026-12-07','entrada da cozinha'],
+    ['Bacon','5 kg','?'], ['Presunto fatiado','1 kg','?'], ['Manteiga','15 kg','?'], ['Queijo mussarela fatiado','3 kg','?'], ['Massa de pastel','5 pct','?'], ['Batata descascada','5 kg','?']]},
+  {data:'2026-12-01', setor:'Bar', por:'Garden', prazo:'para amanhã', itens:[
+    ['Gelo','5 sacos','?'], ['Vinho para drink','3 gf','?'], ['Manga','2 kg','?'], ['Leite condensado','10 cx','?']]},
+  {data:'2026-12-02', setor:'Bar', por:'Garden', obs:'Robson cobrou a previsão em 02 e 03/12', itens:[
+    ['Cerveja Original 600','2 cx','ok','2026-12-04','recibo de 04/12 (3 cx)'], ['Heineken 600','1 cx','ok','2026-12-04','recibo de 04/12'],
+    ['Leite de coco','3 un','falta',null,'pedido de novo em 07/12'],
+    ['Gelo','5 sacos','?'], ['Manga','6 un','?'], ['Morango','2 kg','?'], ['Coco','15 un','?'], ['Copo 500 ml','1 cx','?'], ['Canudo grosso','5 pct','?'], ['Abacaxi','3 un','?'], ['Laranja','1 cx','?'],
+    ['Papel higiênico','3 pct','?'], ['Vinho para drink','3 L','?'], ['Leite condensado','4 un','?'], ['Curaçau blue','1 gf','?'], ['Palito','4 pct','?']]},
+  {data:'2026-12-04', setor:'Cozinha', por:'Marcos', prazo:'para amanhã', itens:[
+    ['Páprica defumada','1 kg','ok','2026-12-07','entrada da cozinha'], ['Chimichurri','2 pct','ok','2026-12-07','entrada: 1 kg'], ['Alho fresco','1 kg','ok','2026-12-07','entrada da cozinha'],
+    ['Ketchup','3 gf','parc','2026-12-07','entrada: 1 garrafa de 3 kg'],
+    ['Pimenta-do-reino em grão','500 g','falta',null,'pedida de novo em 06/12'], ['Queijo cheddar','2 bisnagas','falta',null,'pedido de novo em 06 e 07/12'],
+    ['Saco picotado 5 kg','2 un','falta',null,'pedido de novo em 06 e 07/12'], ['Copo descartável 50 ml','1 cx','falta',null,'pedido de novo em 06 e 07/12'], ['Alho congelado','1 kg','?']]},
+  {data:'2026-12-06', setor:'CEASA', por:'Marcos', prazo:'CEASA de 07/12', itens:[
+    ['Alface','10 un','ok','2026-12-07','chegaram 15'], ['Alho com casca','1 kg','ok','2026-12-07',''], ['Alho sem casca','1 kg','ok','2026-12-07',''], ['Salsa','10 un','ok','2026-12-07',''],
+    ['Cebola','10 kg','parc','2026-12-07','chegaram 8,15 kg'], ['Tomate','10 kg','parc','2026-12-07','chegaram 8,95 kg'],
+    ['Ovos','½ cx','falta',null,'"faltou ovos"'], ['Pimentão verde','3 kg','falta',null,'não veio na entrada de 07/12']]},
+  {data:'2026-12-06', setor:'Bar', por:'Jair', itens:[
+    ['Gelo','—','?'], ['Maracujá','—','?'], ['Cachaça branca','—','?'], ['Brahma','3 cx','?'], ['Original','3 cx','?'], ['Heineken','2 cx','?'], ['Palitos 18 cm','5 pct','?'], ['Cerveja sem álcool','—','?']]},
+  {data:'2026-12-07', setor:'Cardápio novo', por:'Marcos', obs:'Repete a lista de 30/11 (ostras, siri, camarão, carne moída, queijos, massas) e acrescenta:', itens:[
+    ['Hambúrguer de costela','30 un','?'], ['Espetos de bambu 18 cm','1 cx','?']]},
+  {data:'2026-12-07', setor:'Bar', por:'Garden', itens:[
+    ['Gelo','5 sacos','?'], ['Água sem gás','5 pct','?'], ['Água com gás','5 pct','?'], ['Leite de coco','1 cx','?']]}
+];
 const GERAL = {contaCNPJ:{banco:'Sicredi', maqs:['Stone']}, aliquotaSimples:4, encargosCLT:29, taxaServico:12, rateioPct:6,
   // ===== Método GPS: indicadores para o antes × depois =====
   kpi: {
@@ -814,6 +881,7 @@ const antProv = D.historico.filter(x => x.semDesp);
 const BATIDAS = DAYS.slice(0, SEL + 1).flatMap(d => d.equipe.filter(p => /^sem saída/.test(p.fim)).map(p => ({nome: p.nome.split(' ')[0], data: d.data, ini: p.ini})));
 const BAT_P = [...new Set(BATIDAS.map(x => x.nome))].map(n => ({n, xs: BATIDAS.filter(x => x.nome === n)}));
 const pend = [
+  ...(() => { const card = PEDIDOS.filter(p => p.setor === 'Cardápio novo').flatMap(p => p.itens.filter(i => i[2] === 'falta').map(i => i[0])); const all = PEDIDOS.flatMap(p => p.itens.filter(i => i[2] === 'falta')); return all.length ? [{t:`Cobrar ${all.length} itens de compra que não chegaram`, d:(card.length ? 'Do cardápio novo, pedido em 30/11: ' + [...new Set(card)].slice(0, 8).join(', ') + (card.length > 8 ? '…' : '.') + ' ' : '') + 'Lista completa e dias em aberto na seção Compras.'}] : []; })(),
   ...(BATIDAS.length ? [{t:`Cobrar e corrigir ${BATIDAS.length} saída${BATIDAS.length > 1 ? 's' : ''} não batida${BATIDAS.length > 1 ? 's' : ''}`, d: BAT_P.map(p => p.n + ' (' + p.xs.map(x => dm(x.data)).join(', ') + ')').join(' · ') + '. Lista completa na seção Equipe. Enquanto não corrigir, cada uma conta 8h.'}] : []),
   ...(semSis0 ? [{t:'Confirmar o total do sistema', d: D.fichaObs ? `A ficha de ${hojeTxt} somou o dinheiro guardado de dias anteriores: escreveu ${money(D.fichaObs.vendaFicha)} na venda do dia e repetiu esse valor no total do sistema. A venda real do dia é ${money(vendas)} (com ${money(D.recebimentos.filter(r => r.maq === 'Caixa').reduce((a, r) => a + r.valor, 0))} em dinheiro). Confirmar no sistema. As fichas de 30/11 e 01/12 vieram sem o total do sistema.` : `A ficha de ${hojeTxt} veio sem o "Total sistema". Sem ele, não dá para confirmar que o caixa bateu.`}] : []),
   ...(D.caixaGuardado && D.caixaGuardado.length > 1 ? [{t:'Depositar o dinheiro guardado no caixa', d:`${money(D.caixaGuardado.reduce((a, x) => a + x.v, 0))} em espécie, de ${D.caixaGuardado.map(x => x.data).join(', ')}, ainda não depositado.`}] : []),
@@ -984,6 +1052,29 @@ el('maqs').innerHTML = (ant.length ? `<div class="card" style="border:2px solid 
 if (BATIDAS.length) el('eq-bat').innerHTML = `<div class="batcard"><div class="bh"><b>⏰ Saídas não batidas · cobrar e corrigir</b><span class="tag bad">${BATIDAS.length}</span></div>
   ${BAT_P.map(p => `<div class="bp"><b>${h(p.n)}</b><span class="small">${p.xs.map(x => `<span class="bd">${abrev(x.data)} ${dm(x.data)} · entrou ${h(x.ini)}</span>`).join('')}</span></div>`).join('')}
   <p class="small muted" style="margin:6px 0 0">Até 07/12 o sistema de ponto somou cerca de 24h em cada uma (até a batida do dia seguinte). No painel, cada uma conta 8h estimadas. Corrigir no Oppi e reenviar o espelho.</p></div>`;
+/* ===================== COMPRAS · PEDIDOS × ENTREGAS ===================== */
+const PC = (() => {
+  const ref = hojeReal, dd = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const it = PEDIDOS.filter(p => p.data <= (ULT ? '9999' : D.data)).flatMap(p => p.itens.map(([n, q, st, ch, ob]) => ({p, n, q, st, ch, ob: ob || '', dias: dd(p.data, ch || ref)})));
+  const ok = it.filter(x => x.st === 'ok'), pa = it.filter(x => x.st === 'parc'), fa = it.filter(x => x.st === 'falta'), sc = it.filter(x => x.st === '?');
+  const lead = [...ok, ...pa].filter(x => x.ch);
+  return {it, ok, pa, fa, sc, leadMed: lead.length ? Math.round(sum(lead.map(x => x.dias)) / lead.length * 10) / 10 : null};
+})();
+{
+  const tg = {ok:'<span class="tag ok">chegou</span>', parc:'<span class="tag warn">chegou parte</span>', falta:'<span class="tag bad">faltando</span>', '?':'<span class="tag mut">sem confirmação</span>'};
+  el('pc-sum').innerHTML = `<div class="a"><span class="l">Faltando</span><b>${PC.fa.length}</b><span class="s">itens · pedidos de novo</span></div>
+    <div><span class="l">Sem confirmação</span><b>${PC.sc.length}</b><span class="s">pedidos sem registro</span></div>
+    <div class="o"><span class="l">Chegou</span><b>${PC.ok.length + PC.pa.length}</b><span class="s">${PC.pa.length} só em parte · ${PC.leadMed !== null ? 'média ' + String(PC.leadMed).replace('.', ',') + ' dias' : ''}</span></div>`;
+  const top = [...PC.fa].sort((a, b) => b.dias - a.dias).filter((x, i, arr) => arr.findIndex(y => y.n === x.n) === i).slice(0, 8);
+  el('pc-top').innerHTML = top.length ? `<div class="pc-top"><b class="h">⚠️ Faltando há mais tempo</b>${top.map(x => `<div class="r"><span>${h(x.n)} <span class="small muted">· pedido ${dm(x.p.data)} (${h(x.p.setor)})</span></span><span>${x.dias} dias</span></div>`).join('')}</div>` : '';
+  el('pc-list').innerHTML = [...PEDIDOS].filter(p => p.data <= (ULT ? '9999' : D.data)).reverse().map(p => {
+    const xs = PC.it.filter(x => x.p === p), f = xs.filter(x => x.st === 'falta').length, o = xs.filter(x => x.st === 'ok' || x.st === 'parc').length;
+    return `<details class="pc-ped"><summary><span><b>${abrev(p.data)} ${dm(p.data)} · ${h(p.setor)}</b> <span class="small muted">· ${h(p.por)}${p.prazo ? ' · ' + h(p.prazo) : ''}</span></span><span>${f ? `<span class="tag bad">${f} faltando</span>` : ''} <span class="tag ${o === xs.length ? 'ok' : 'mut'}">${o}/${xs.length}</span></span></summary>
+      ${p.obs ? `<p class="small muted" style="margin:6px 0 2px">${h(p.obs)}</p>` : ''}
+      ${xs.map(x => `<div class="pc-it"><span class="x"><b>${h(x.n)}</b> <span class="small muted">${h(x.q)}</span>${x.ob || x.ch ? `<small>${x.ch ? 'em ' + dm(x.ch) + ' (' + x.dias + (x.dias === 1 ? ' dia' : ' dias') + ')' + (x.ob ? ' · ' : '') : ''}${h(x.ob)}</small>` : ''}</span>${tg[x.st]}</div>`).join('')}</details>`;
+  }).join('');
+}
+
 /* ===================== REGULARIZAR ===================== */
 el('reg-tot').textContent = money(sum(semNota.map(d => d.valor)));
 el('reg-list').innerHTML = semNota.map(d => `<div class="li"><span><b>${h(d.forn)}</b> <span class="tag mut">${h(d.data)}</span><span class="d">${h(d.o)} · compradora: ${h(d.compradora)}</span></span><b class="num">${money(d.valor)}</b></div>`).join('');
@@ -1167,6 +1258,7 @@ const todos = [
   ...(() => { const f = [...(!D.despesasEnviadas && !D.despesas.length ? ['as despesas'] : []), ...(!D.ponto ? ['o ponto'] : [])]; const a = antProv.map(x => ddmm(dt(x.data))); return f.length || a.length ? ['Enviar ' + (f.length ? f.join(' e ') + ' de hoje' : '') + (f.length && a.length ? ' e ' : '') + (a.length ? 'as despesas de ' + a.join(', ') : '') + '.'] : []; })(),
   ...(D.caixaGuardado && D.caixaGuardado.length > 1 ? ['Depositar o dinheiro guardado (' + money(r2(sum(D.caixaGuardado.map(x => x.v)))) + ').'] : []),
   ...(D.historico.some(x => x.semPonto) ? ['Enviar o ponto de ' + D.historico.filter(x => x.semPonto).map(x => ddmm(dt(x.data))).join(', ') + '.'] : []),
+  ...(PEDIDOS.some(p => p.itens.some(i => i[2] === 'falta')) ? ['Cobrar os itens de compra que não chegaram (cardápio novo desde 30/11).'] : []),
   ...(semNota.length ? ['Pedir as notas: ' + semNota.map(d => d.forn + ' (' + d.data + ')').join(', ') + '.'] : [])
 ];
 el('tdah').innerHTML = `
