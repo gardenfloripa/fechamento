@@ -499,7 +499,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h38.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h49.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -617,7 +617,8 @@ const DAYS = [
       {maq:'Azulzinha', forma:'PIX', valor:60.00, trans:1, taxa:0, prazo:0},
       {maq:'Caixa', forma:'Dinheiro', valor:10.00, trans:null, taxa:0, prazo:null}],
     despesas:[
-      {forn:'S O S Distribuidora de Alimentos', o:'PIX de 03/12 · itens e nota a confirmar', valor:1889.58, pago:'PIX', cmv:true, nota:null, compradora:'Garden'}],
+      {forn:'S O S Distribuidora de Alimentos', o:'PIX de 03/12 · itens e nota a confirmar', valor:1889.58, pago:'PIX', cmv:true, nota:null, compradora:'Garden'},
+      {forn:'Gás', o:'1 botijão P13 + 1 botijão P45 · último pagamento de gás', valor:610.00, pago:'a confirmar', cmv:false, compradora:'Garden'}],
     equipe:[
       {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
       {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
@@ -725,7 +726,7 @@ const PEDIDOS = [
     ['Panko','5 kg','ok','2026-12-04','NF Dequech (10 kg)'], ['Farinha de trigo','10 kg','ok','2026-12-07','entrada da cozinha'], ['Alho','1 kg','ok','2026-12-07','entrada da cozinha'],
     ['Farinha de rosca','5 kg','falta',null,'pedida de novo em 06/12'], ['Óleo','1 cx','falta',null,'pedido de novo em 06/12'],
     ['Espetos de bambu 18 cm','10 pct','falta',null,'pedidos de novo em 07/12'], ['Saco de lixo 200 L','1 pct','falta',null,'pedido de novo em 04, 06 e 07/12'],
-    ['Gás P13','1 un','?',null,'cobrado em 02/12'], ['Feijão','10 kg','?'], ['Arroz','20 kg','?'], ['Vinagre de álcool','5 gf','?'], ['Açúcar','10 kg','?'], ['Ketchup sachê','1 cx','?'], ['Maionese sachê','1 cx','?'],
+    ['Gás P13','1 un','ok','2026-12-03','veio P13 + P45, R$ 610,00'], ['Feijão','10 kg','?'], ['Arroz','20 kg','?'], ['Vinagre de álcool','5 gf','?'], ['Açúcar','10 kg','?'], ['Ketchup sachê','1 cx','?'], ['Maionese sachê','1 cx','?'],
     ['Saco de lixo 100 L','1 pct','?'], ['Água sanitária','1 cx','?'], ['Marmita','50 un','?'], ['Isqueiro','1 un','?']]},
   {data:'2026-11-27', setor:'Bar', por:'Robson', itens:[
     ['Água sem gás','5 cx','ok','2026-11-28','Store Beer'], ['Água com gás','5 cx','ok','2026-11-28','Store Beer'], ['Guaraná zero','5 cx','ok','2026-11-28','Store Beer'],
@@ -1242,7 +1243,7 @@ const dreRender = (modo) => {
     (modo === 'dia'
       ? `<button type="button" class="dl sub dlbtn" data-pes aria-expanded="${pesOpen}"><span>${pesOpen ? '▾' : '▸'} (−) Pessoal · salários e encargos<span class="pmini">${nPagos} de ${D.equipe.length} com pagamento lançado · toque para abrir</span></span><span class="v num">(${money(x.eq)})</span><span class="p">${P(x.eq)}</span></button>` + (pesOpen ? pesPanel() : '')
       : L('sub', '(−) Pessoal · salários e encargos', x.eq, true)),
-    L('sub', '(−) Outras despesas · material', x.ou, true),
+    L('sub', '(−) Outras despesas · gás e material', x.ou, true),
     L('sub', '(−) Custos fixos · ' + fixoInfo(D.data).map(f => f.nome.toLowerCase() + (f.est ? ' (estimada)' : '')).join(' e '), x.fx, true),
     `<div class="dl fin"><span>= Resultado operacional</span><span class="v num${x.ro < 0 ? ' neg' : ''}">${money(x.ro)}</span><span class="p">${P(x.ro)}</span></div>`
   ].join('');
