@@ -334,7 +334,7 @@ body:not(.tdah) #tdah{display:none}
 <section id="tdah" aria-live="polite"></section>
 <div class="full">
 <nav class="nav" aria-label="Seções">
-  <a href="#gerencial">Visão</a><a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#pendencias">Pendências</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#compras">Compras</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Taxa de serviço</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a>
+  <a href="#gerencial">Visão</a><a href="#espelho">Caixa</a><a href="#conciliacao">Conciliação</a><a href="#resultado">Resultado</a><a href="#pendencias">Pendências</a><a href="#dre">DRE</a><a href="#historico">Histórico</a><a href="#gps">KPIs GPS</a><a href="#compras">Compras</a><a href="#regularizar">Regularizar</a><a href="#equipe">Equipe</a><a href="#servico">Comissão</a><a href="#cmv">CMV e imposto</a><a href="#clima">Clima</a>
 </nav>
 
 <section class="sec" id="gerencial">
@@ -460,16 +460,16 @@ body:not(.tdah) #tdah{display:none}
     <div id="eq-list"></div>
     <div class="insight" id="eq-ins"></div>
     <div id="eq-bat"></div>
-    <p class="small muted" style="margin:10px 0 0">Custo do dia = salário ÷ 30, com a folga incluída (é paga). CLT (Marcos e Graziela): + 29% de encargos — FGTS 8%, 13º 8,33%, férias com 1/3 11,11% e FGTS sobre 13º e férias 1,56%. INSS patronal já está no DAS (Simples, Anexo I). Sem vale-transporte e benefícios. Garçons e barman PJ com ponto: conferir o formato com a contabilidade.</p>
+    <p class="small muted" style="margin:10px 0 0">Custo do dia = salário ÷ 30, com a folga incluída (é paga), + comissão de 5% da equipe de vendas (seção Comissão). CLT (Marcos e Graziela): + 29% de encargos — FGTS 8%, 13º 8,33%, férias com 1/3 11,11% e FGTS sobre 13º e férias 1,56%. INSS patronal já está no DAS (Simples, Anexo I). Sem vale-transporte e benefícios. Garçons e barman PJ com ponto: conferir o formato com a contabilidade.</p>
   </div>
 </section>
 
 <section class="sec" id="servico">
-  <h2><span class="n">8</span> Taxa de serviço · cenário hipotético</h2>
+  <h2><span class="n">8</span> Comissão de vendas · 5%</h2>
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="big2 num" id="sv-tot"></div><div class="small muted">12% sobre as vendas</div></div><div style="text-align:right"><b class="num" id="sv-pool" style="font-size:20px"></b><div class="small muted">6% para o rateio</div></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="big2 num" id="sv-tot"></div><div class="small muted">5% sobre as vendas do dia</div></div><div style="text-align:right"><b class="num" id="sv-mes" style="font-size:20px"></b><div class="small muted">no mês até agora</div></div></div>
     <div class="rt" id="sv-rt"></div>
-    <p class="small muted" style="margin:12px 0 0">Faz de conta que a taxa foi cobrada neste dia. O rateio usa as horas do ponto; o Jair (gerente) não bate ponto e entra com 8h de jornada padrão. Os outros 6% (<b class="num" id="sv-rest"></b>) têm destino a definir. A taxa é repassada, não entra no resultado.</p>
+    <p class="small muted" style="margin:12px 0 0" id="sv-note"></p>
   </div>
 </section>
 
@@ -499,7 +499,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h52.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 13h07.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -806,6 +806,19 @@ DAYS.forEach(d => {
   d.clima[0].dia = (ULT && d === DAYS[SEL] ? 'Hoje · ' : 'No dia · ') + abrev(d.data) + ' ' + dm(d.data);
   d.clima[1].dia = 'Dia seguinte · ' + abrev(isoAdd(d.data, 1)) + ' ' + dm(isoAdd(d.data, 1));
 });
+// ===== EQUIPE DE VENDAS: salário base + 5% de comissão sobre as vendas de cada um =====
+// Até chegar o relatório de vendas por garçom do sistema, a comissão do dia = 5% da venda total, dividida pelas horas no ponto.
+const COMISSAO = {pct:5, ini:'2026-12-01', nomes:['Agustín', 'Juan Sebastián', 'Vinicius', 'Fernanda'], base:{'2026-12':2146, '2027-01':2295}};
+const baseVendas = iso => { const ks = Object.keys(COMISSAO.base).sort(), k = ks.filter(x => x <= iso.slice(0, 7)).pop(); return k ? COMISSAO.base[k] : null; };
+DAYS.forEach(d => { if (d.data < COMISSAO.ini) return; const b = baseVendas(d.data); d.equipe.forEach(p => { if (COMISSAO.nomes.includes(p.nome) && b) p.sal = b; }); });
+const comissaoDia = d => {
+  const out = {}; if (d.data < COMISSAO.ini) return out;
+  const venda = d.recebimentos.reduce((t, r) => t + r.valor, 0), pool = venda * COMISSAO.pct / 100;
+  const ms = d.equipe.filter(p => COMISSAO.nomes.includes(p.nome) && p.sit !== 'Folga');
+  const w = p => (d.ponto && p.min > 0 ? p.min : 480), tw = ms.reduce((t, p) => t + w(p), 0);
+  ms.forEach(p => { out[p.nome] = tw ? Math.round(pool * w(p) / tw * 100) / 100 : 0; });
+  return out;
+};
 const resumoDia = (d) => {
   const R = x => Math.round(x * 100) / 100, S = a => a.reduce((t, x) => t + x, 0);
   const rec = d.recebimentos.map(r => { const tx = R(r.valor * r.taxa / 100); return {...r, tx, liq: R(r.valor - tx)}; });
@@ -813,7 +826,8 @@ const resumoDia = (d) => {
   const desp = d.despesas || [];
   const cmv = R(S(desp.filter(x => x.cmv).map(x => x.valor))), outras = R(S(desp.filter(x => !x.cmv).map(x => x.valor)));
   const imposto = R(receita * GERAL.aliquotaSimples / 100);
-  const equipe = R(S(d.equipe.map(p => { let v = null; try { v = localStorage.getItem('pago-' + d.data + '-' + p.nome); } catch (e) {} return v !== null && v !== '' && isFinite(+v) ? R(+v) : R(p.sal / 30 * (1 + (p.clt ? GERAL.encargosCLT / 100 : 0))); })));
+  const cm = comissaoDia(d);
+  const equipe = R(S(d.equipe.map(p => { let v = null; try { v = localStorage.getItem('pago-' + d.data + '-' + p.nome); } catch (e) {} return v !== null && v !== '' && isFinite(+v) ? R(+v) : R(p.sal / 30 * (1 + (p.clt ? GERAL.encargosCLT / 100 : 0)) + (cm[p.nome] || 0)); })));
   const sic = rec.filter(r => GERAL.contaCNPJ.maqs.includes(r.maq));
   const card = rec.filter(r => r.maq !== 'Caixa'), nT = d.transCartao || S(card.map(r => r.trans || 0));
   const minT = S(d.equipe.map(p => p.min)), c0 = d.clima[0];
@@ -856,8 +870,10 @@ const imposto = r2(vendas * D.aliquotaSimples / 100);
 const salDia = r2(sum(D.equipe.map(p => p.sal / 30)));
 const encDia = r2(sum(D.equipe.filter(p => p.clt).map(p => p.sal / 30 * D.encargosCLT / 100)));
 const store0 = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}};
+const COM = comissaoDia(D), comTot = r2(sum(Object.values(COM)));
 D.equipe.forEach(p => {
-  p.prev = r2(p.sal / 30 * (1 + (p.clt ? D.encargosCLT / 100 : 0)));
+  p.com = COM[p.nome] || 0;
+  p.prev = r2(p.sal / 30 * (1 + (p.clt ? D.encargosCLT / 100 : 0)) + p.com);
   const v = store0.get('pago-' + D.data + '-' + p.nome);
   p.pago = v !== null && v !== '' && isFinite(+v) ? r2(+v) : null;
   p.custo = p.pago !== null ? p.pago : p.prev;
@@ -1198,7 +1214,7 @@ const ini = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
 el('eq-list').innerHTML = D.equipe.map(p => {
   const dia = p.sal / 30, enc = p.clt ? dia * D.encargosCLT / 100 : 0;
   const info = p.sit === 'Folga' ? 'Folga' : p.sit === 'Sem ponto' ? 'Não bate ponto' : p.sit === 'Sem registro' ? 'Ponto do dia não enviado' : `${p.ini}–${p.fim}${p.intervalo ? '' : ' · <span style="color:var(--warn)">sem intervalo</span>'}`;
-  return `<div class="person"><div class="av" style="background:${avc[p.area]}">${ini(p.nome)}</div><div><div class="n">${h(p.nome)} <span class="tag mut">${h(p.cargo)}${p.clt ? ' · CLT' : ''}</span></div><div class="d">${info}</div><div class="d">Salário ${money(p.sal)} · dia ${money(r2(dia))}${p.clt ? ' + encargos ' + money(r2(enc)) : ''}</div>${p.min ? `<div class="hbar"><i class="grow" style="width:${Math.min(100, p.min / 540 * 100)}%"></i></div>` : ''}</div><div class="h">${p.sit === 'Folga' ? 'folga' : p.sit !== 'Trabalhou' ? '—' : hm(p.min)}<small>${p.sit === 'Trabalhou' ? (p.min >= 480 ? '+' : '−') + hm(Math.abs(p.min - 480)) : ''}</small></div></div>`;
+  return `<div class="person"><div class="av" style="background:${avc[p.area]}">${ini(p.nome)}</div><div><div class="n">${h(p.nome)} <span class="tag mut">${h(p.cargo)}${p.clt ? ' · CLT' : ''}</span></div><div class="d">${info}</div><div class="d">Salário ${money(p.sal)} · dia ${money(r2(dia))}${p.clt ? ' + encargos ' + money(r2(enc)) : ''}${p.com ? ' + comissão ' + money(p.com) : ''}</div>${p.min ? `<div class="hbar"><i class="grow" style="width:${Math.min(100, p.min / 540 * 100)}%"></i></div>` : ''}</div><div class="h">${p.sit === 'Folga' ? 'folga' : p.sit !== 'Trabalhou' ? '—' : hm(p.min)}<small>${p.sit === 'Trabalhou' ? (p.min >= 480 ? '+' : '−') + hm(Math.abs(p.min - 480)) : ''}</small></div></div>`;
 }).join('');
 el('eq-ins').innerHTML = minPonto ? `<b>Leitura:</b> a venda por hora ficou em <b>${money(r2(vendas / (minPonto / 60)))}</b>${ANT && ANT.vendaHora ? `, contra ${money(ANT.vendaHora)} em ${ddmm(dt(ANT.data))} (${ANT.horas} no ponto). Hoje foram ${hm(minPonto)} no ponto, com ${(n => n + (n === 1 ? ' folga' : ' folgas'))(D.equipe.filter(p => p.sit === 'Folga').length)}` : ''}. O custo da equipe é fixo; o que muda o resultado é vender mais por hora.` : `<b>Leitura:</b> a equipe custou ${money(equipe)} (${pct(equipe / vendas * 100)} das vendas). Com ${money(vendas)} vendidos, <b>o dia pagou a equipe</b>${vendas > equipe ? '' : ' só em parte'}. Envie o ponto para ver horas e venda por hora.`;
 
@@ -1285,7 +1301,7 @@ document.addEventListener('change', e => {
     compras: () => [PC.fa.length ? PC.fa.length + ' itens em falta' : 'sem faltas', PC.fa.length ? 'bad' : 'ok'],
     regularizar: () => [sn.length ? money(r2(sum(sn.map(x => x.valor)))) + ' sem nota' : 'nada a regularizar', sn.length ? 'warn' : 'ok'],
     equipe: () => [(trab ? trab + ' no ponto' : 'ponto não enviado') + (minPonto ? ' · ' + money(r2(vendas / (minPonto / 60))) + '/h' : '') + (BATIDAS.length ? ' · ' + BATIDAS.length + ' saídas' : ''), BATIDAS.length ? 'warn' : ''],
-    servico: () => ['cenário hipotético', ''],
+    servico: () => [comTot ? money(comTot) + ' no dia' : 'sem comissão', ''],
     cmv: () => ['CMV ' + pct(vendas ? cmv / vendas * 100 : 0) + ' · imposto ' + money(imposto), ''],
     clima: () => [D.clima[0].ic + ' ' + D.clima[0].cond, '']
   };
@@ -1354,13 +1370,14 @@ el('h-jor').innerHTML = `<tr><th>Pessoa</th>${JDIAS.map(x => `<th>${wdS(x.data)}
   `<tr class="tt"><td>Equipe</td>${JDIAS.map(x => `<td>${jtot(x.j) ? hm(jtot(x.j)) : '—'}</td>`).join('')}<td>${hm(sum(JDIAS.map(x => jtot(x.j))))}</td><td>${sum(JDIAS.map(x => Object.values(x.j).filter(v => v === 'f').length))}</td></tr>` +
   `<tr><td>Venda/hora</td>${JDIAS.map(x => `<td>${x.vh ? money(x.vh) : '—'}</td>`).join('')}<td>${(() => { const cd = JDIAS.filter(x => jtot(x.j) > 0 && x.vh); const rec = sum(HIST.filter(x => cd.some(c => c.data === x.data)).map(x => x.receita)); return cd.length ? money(r2(rec / (sum(cd.map(x => jtot(x.j))) / 60))) : '—'; })()}</td><td></td></tr>`;
 
-/* ===================== TAXA DE SERVIÇO ===================== */
-const svTot = r2(vendas * D.taxaServico / 100), pool = r2(vendas * D.rateioPct / 100);
-const rat = D.equipe.filter(p => p.rateio > 0 && p.sit !== 'Folga'), rMin = sum(rat.map(p => p.rateio));
-el('sv-tot').textContent = money(svTot); el('sv-pool').textContent = money(pool); el('sv-rest').textContent = money(r2(svTot - pool));
-const parts = rat.map(p => ({p, v: r2(pool * p.rateio / rMin)})).sort((a, b) => b.v - a.v);
-const pmax = Math.max(...parts.map(x => x.v));
-el('sv-rt').innerHTML = parts.map(({p, v}) => `<div class="r"><span>${h(p.nome.split(' ')[0])}<span class="small muted" style="display:block">${hm(p.rateio)}${p.sit !== 'Trabalhou' ? ' padrão' : ''}</span></span><div class="b"><i class="grow" style="width:${v / pmax * 100}%"></i></div><b class="num" style="text-align:right">${money(v)}</b></div>`).join('');
+/* ===================== COMISSÃO DE VENDAS ===================== */
+{
+  const mesC = DAYS.slice(0, SEL + 1).filter(d => d.data.slice(0, 7) === D.data.slice(0, 7)).reduce((t, d) => t + Object.values(comissaoDia(d)).reduce((a, b) => a + b, 0), 0);
+  el('sv-tot').textContent = money(comTot); el('sv-mes').textContent = money(r2(mesC));
+  const parts = Object.entries(COM).map(([n, v]) => ({p: D.equipe.find(x => x.nome === n), v})).sort((a, b) => b.v - a.v), pmax = Math.max(1, ...parts.map(x => x.v));
+  el('sv-rt').innerHTML = parts.length ? parts.map(({p, v}) => `<div class="r"><span>${h(p.nome.split(' ')[0])}<span class="small muted" style="display:block">${p.min && D.ponto ? hm(p.min) : '8h padrão'}</span></span><div class="b"><i class="grow" style="width:${v / pmax * 100}%"></i></div><b class="num" style="text-align:right">${money(v)}</b></div>`).join('') : '<div class="small muted">Sem comissão neste dia (antes de ' + dm(COMISSAO.ini) + ').</div>';
+  el('sv-note').innerHTML = `Equipe de vendas (${COMISSAO.nomes.map(n => n.split(' ')[0]).join(', ')}): ${D.data >= COMISSAO.ini ? 'salário base ' + money(baseVendas(D.data)) + ' + ' + COMISSAO.pct + '% das próprias vendas' : 'salário base + ' + COMISSAO.pct + '% das próprias vendas a partir de ' + dm(COMISSAO.ini)}. Base: R$ 2.146,00 em dezembro e R$ 2.295,00 a partir de janeiro. <b>Estimativa:</b> enquanto não chega o relatório de vendas por garçom do sistema, a comissão do dia é ${COMISSAO.pct}% da venda total, dividida pelas horas no ponto. A comissão entra no custo da equipe, no DRE e no resultado.`;
+}
 
 /* ===================== CMV / IMPOSTO / FORMAS ===================== */
 el('cmv-v').textContent = money(cmv);
