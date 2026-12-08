@@ -404,7 +404,7 @@ body:not(.tdah) #tdah{display:none}
     <div class="small muted" id="dre-per" style="margin:8px 0 4px"></div>
     <div class="dre" id="dre-tab"></div>
     <div class="insight" style="background:var(--g2)" id="dre-ins"></div>
-    <p class="small muted" style="margin:10px 0 0">DRE gerencial pelo regime de caixa do dia: CMV = compras de mercadoria do período (sem estoque). Imposto = previsão do Simples a 4%. Equipe = salário ÷ 30 por dia + encargos dos CLT. Taxa de serviço fica fora (é repasse). Custos fixos: <b>energia</b> entra rateada por dia (conta do mês ÷ dias do mês; enquanto a conta de dezembro não chega, vale a de novembro, R$ 1.992,49). <b>Ainda faltam</b> aluguel, água, gás, internet e contador: quando forem informados, o resultado operacional fica completo.</p>
+    <p class="small muted" style="margin:10px 0 0">DRE gerencial pelo regime de caixa do dia: CMV = compras de mercadoria do período (sem estoque). Imposto = previsão do Simples a 4%. Equipe = salário ÷ 30 por dia + encargos dos CLT. Taxa de serviço fica fora (é repasse). Custos fixos: <b>energia</b> (Celesc) e <b>água</b> (Casan, matrícula em nome da Masseria) entram rateadas por dia (conta do mês ÷ dias do mês; mês sem conta usa a última, como estimativa). <b>Ainda faltam</b> aluguel, gás, internet e contador: quando forem informados, o resultado operacional fica completo.</p>
   </div>
 </section>
 
@@ -499,7 +499,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custo fixo de energia rateado por dia (contas da Celesc); demais custos fixos ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h19.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h38.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -764,11 +764,16 @@ const PEDIDOS = [
 ];
 // ===== CUSTOS FIXOS DO GARDEN (rateados por dia: valor do mês ÷ dias do mês; mês sem conta usa a última conta, como estimativa) =====
 const FIXOS = [
-  {nome:'Energia', det:'Celesc · UC 565.091.011-53', mes:{'2026-10':1598.20, '2026-11':1992.49}}
+  {nome:'Energia', det:'Celesc · UC 565.091.011-53', mes:{'2026-10':1598.20, '2026-11':1992.49}},
+  // Água: matrícula Casan 2002833-4, cadastrada no nome da Masseria (R. Antenor Borges, 31), mas é do Garden.
+  // Conta de referência 12/2026 = consumo de 06/11 a 07/12 (28 m³); vale para novembro e dezembro até chegar a próxima.
+  {nome:'Água', det:'Casan · matrícula 2002833-4 (em nome da Masseria)', mes:{'2026-10':581.32, '2026-11':922.23, '2026-12':922.23}}
 ];
 // ===== CONTAS A PAGAR (vencimentos conhecidos) =====
 const CONTAS = [
   {o:'Energia Garden · outubro/26', valor:1630.70, orig:1598.20, venc:null, vencida:true},
+  {o:'Água Garden · Casan 10/2026 e 11/2026', valor:810.20, orig:810.20, venc:'2026-12-04', vencida:true, corte:'2026-12-11', obs:'R$ 228,88 (venceu 04/11) + R$ 581,32 (venceu 04/12), sem contar multa da próxima conta'},
+  {o:'Água Garden · Casan 12/2026', valor:922.23, venc:'2027-01-04'},
   {o:'Nobre Sul Pescados · camarão (NF-e 285)', valor:1348.50, venc:'2026-12-16'},
   {o:'Distribuidora Dequech (NF-e 6338854)', valor:895.28, venc:'2026-12-18'},
   {o:'Energia Garden · novembro/26', valor:1992.49, venc:'2026-12-24'}
@@ -935,8 +940,8 @@ const BATIDAS = DAYS.slice(0, SEL + 1).flatMap(d => d.equipe.filter(p => /^sem s
 const BAT_P = [...new Set(BATIDAS.map(x => x.nome))].map(n => ({n, xs: BATIDAS.filter(x => x.nome === n)}));
 const DESP_CONF = DAYS.slice(0, SEL + 1).flatMap(d => (d.despesas || []).filter(x => x.nota === null).map(x => ({...x, d: d.data})));
 const pend = [
-  ...CONTAS.filter(c => c.vencida).map(c => ({t:`Pagar conta vencida: ${c.o} · ${money(c.valor)}`, d:`Valor original ${money(c.orig)}; já tem ${money(r2(c.valor - (c.orig || c.valor)))} de multa e juros. Conta de energia vencida tem risco de corte: pagar e mandar o comprovante.`})),
-  ...(() => { const lim = isoAdd(D.data, 20), xs = CONTAS.filter(c => !c.vencida && c.venc >= D.data && c.venc <= lim).sort((a, b) => a.venc.localeCompare(b.venc)); return xs.length ? [{t:`Próximos vencimentos: ${money(r2(sum(xs.map(c => c.valor))))}`, d: xs.map(c => `${dm(c.venc)} ${c.o} ${money(c.valor)}`).join(' · ') + '.'}] : []; })(),
+  ...CONTAS.filter(c => c.vencida).sort((a, b) => (a.corte ? 0 : 1) - (b.corte ? 0 : 1)).map(c => ({t:`Pagar conta vencida: ${c.o} · ${money(c.valor)}`, d: c.corte ? `<b>Corte a partir de ${dm(c.corte)}.</b> ${c.obs}. Pagar e mandar o comprovante.` : `Valor original ${money(c.orig)}; já tem ${money(r2(c.valor - (c.orig || c.valor)))} de multa e juros. Conta vencida tem risco de corte: pagar e mandar o comprovante.`})),
+  ...(() => { const lim = isoAdd(D.data, 30), xs = CONTAS.filter(c => !c.vencida && c.venc >= D.data && c.venc <= lim).sort((a, b) => a.venc.localeCompare(b.venc)); return xs.length ? [{t:`Próximos vencimentos: ${money(r2(sum(xs.map(c => c.valor))))}`, d: xs.map(c => `${dm(c.venc)} ${c.o} ${money(c.valor)}`).join(' · ') + '.'}] : []; })(),
   ...(DESP_CONF.length ? [{t:'Confirmar o que foi ' + (DESP_CONF.length > 1 ? 'comprado em ' + DESP_CONF.length + ' despesas' : 'comprado em 1 despesa'), d: DESP_CONF.map(x => `${x.forn} ${money(x.valor)} (${dm(x.d)})`).join(' · ') + '. Sem isso, não dá para saber se entra no CMV.'}] : []),
   ...(() => { const card = PEDIDOS.filter(p => p.setor === 'Cardápio novo' && p.data <= D.data).flatMap(p => p.itens.filter(i => i[2] === 'falta').map(i => i[0])); const all = [...new Set(PEDIDOS.filter(p => p.data <= D.data).flatMap(p => p.itens.filter(i => i[2] === 'falta').map(i => i[0].toLowerCase())))]; return all.length ? [{t:`Cobrar ${all.length} itens de compra que não chegaram`, d:(card.length ? 'Do cardápio novo, pedido em 30/11: ' + [...new Set(card)].slice(0, 8).join(', ') + (card.length > 8 ? '…' : '.') + ' ' : '') + 'Lista completa e dias em aberto na seção Compras.'}] : []; })(),
   ...(BATIDAS.length ? [{t:`Cobrar e corrigir ${BATIDAS.length} saída${BATIDAS.length > 1 ? 's' : ''} não batida${BATIDAS.length > 1 ? 's' : ''}`, d: BAT_P.map(p => p.n + ' (' + p.xs.map(x => dm(x.data)).join(', ') + ')').join(' · ') + '. Lista completa na seção Equipe. Enquanto não corrigir, cada uma conta 8h.'}] : []),
@@ -957,8 +962,8 @@ el('chips').innerHTML = `${semSis0 ? '<span class="chip warn">Total do sistema a
 const rb = el('r-big'); rb.textContent = money(resultado); rb.classList.add(resultado < 0 ? 'neg' : 'pos');
 el('r-why').innerHTML = resultado < 0
   ? `Vendeu <b class="num">${money(vendas)}</b>, mas a equipe do dia custou <b class="num">${money(equipe)}</b>. A venda do dia <b>não pagou a operação</b>.`
-  : `Vendeu <b class="num">${money(vendas)}</b> e sobrou <b class="num">${money(resultado)}</b> depois de taxas, imposto, equipe e energia.${D.despesasEnviadas ? '' : D.despesas.length ? ' <b>Atenção:</b> despesas parciais, falta confirmar se houve outras.' : ' <b>Atenção:</b> as despesas de hoje ainda não foram enviadas.'}`;
-const steps = [['Vendas', vendas, 'var(--g3)'], ['Taxas', -taxas, 'var(--mut)'], [D.despesasEnviadas ? 'Despesas' : 'Despesas*', -despesas, 'var(--warn)'], ['Imposto', -imposto, 'var(--mut)'], ['Equipe', -equipe, 'var(--bad)'], ['Energia', -fixos, 'var(--mut)']];
+  : `Vendeu <b class="num">${money(vendas)}</b> e sobrou <b class="num">${money(resultado)}</b> depois de taxas, imposto, equipe, energia e água.${D.despesasEnviadas ? '' : D.despesas.length ? ' <b>Atenção:</b> despesas parciais, falta confirmar se houve outras.' : ' <b>Atenção:</b> as despesas de hoje ainda não foram enviadas.'}`;
+const steps = [['Vendas', vendas, 'var(--g3)'], ['Taxas', -taxas, 'var(--mut)'], [D.despesasEnviadas ? 'Despesas' : 'Despesas*', -despesas, 'var(--warn)'], ['Imposto', -imposto, 'var(--mut)'], ['Equipe', -equipe, 'var(--bad)'], ['Fixos', -fixos, 'var(--mut)']];
 const maxV = vendas;
 el('wf').innerHTML = steps.map(([n, v, c]) => {
   const wd = Math.max(1.5, Math.min(100, Math.abs(v) / maxV * 100));
@@ -1154,7 +1159,7 @@ const PC = (() => {
   const tk = nT ? r2(sum(card.map(r => r.valor)) / nT) : null;
   el('lg-tiles').innerHTML = `
     <div class="tile"><span class="l">Vendas · ${W.length} dias</span><b class="num">${money(vend)}</b><span class="s">média ${money(r2(vend / W.length))} por dia</span></div>
-    <div class="tile"><span class="l">Resultado operacional</span><b class="num">${money(res)}</b><span class="s">${pct(vend ? res / vend * 100 : 0)} da venda${prov ? ' · ' + prov + (prov > 1 ? ' dias provisórios' : ' dia provisório') : ''} · com energia, sem os demais fixos</span></div>
+    <div class="tile"><span class="l">Resultado operacional</span><b class="num">${money(res)}</b><span class="s">${pct(vend ? res / vend * 100 : 0)} da venda${prov ? ' · ' + prov + (prov > 1 ? ' dias provisórios' : ' dia provisório') : ''} · com energia e água, sem os demais fixos</span></div>
     <div class="tile"><span class="l">Venda por hora</span><b class="num">${vh !== null ? money(vh) : '—'}</b><span class="s">${Math.round(mins / 60)}h de equipe no ponto</span></div>
     <div class="tile"><span class="l">Ticket médio</span><b class="num">${tk !== null ? money(tk) : '—'}</b><span class="s">${nT} pagamentos em cartão e PIX</span></div>`;
   // ritmo por dia da semana (todos os dias lançados até o dia aberto)
@@ -1165,7 +1170,7 @@ const PC = (() => {
     <div><span class="l">Sex a dom · ${A2.n} dias</span><b>${money(A2.media)}</b><span class="s">por dia · ${A2.vh !== null ? money(A2.vh) + '/h' : '—'}${A2.h ? ' · ' + A2.h.toFixed(0) + 'h de equipe' : ''}</span></div>`;
   // prioridades (ordem: venda perdida, caixa, trabalhista, controle)
   const P = [];
-  CONTAS.filter(c => c.vencida).forEach(c => P.push(['', `Conta vencida: ${c.o} · ${money(c.valor)}`, `Risco de corte. Já são ${money(r2(c.valor - c.orig))} de multa e juros.`]));
+  CONTAS.filter(c => c.vencida).sort((a, b) => (a.corte ? 0 : 1) - (b.corte ? 0 : 1)).forEach(c => P.push(['', `Conta vencida: ${c.o} · ${money(c.valor)}`, c.corte ? `Corte a partir de ${dm(c.corte)}. Pagar hoje.` : `Risco de corte. Já são ${money(r2(c.valor - c.orig))} de multa e juros.`]));
   if (PC.fa.length) P.push(['', `Insumos em falta: ${PC.fa.length} itens`, `Há mais tempo: ${[...PC.fa].sort((x, y) => y.dias - x.dias).slice(0, 5).map(x => x.n.toLowerCase() + ' (' + x.dias + 'd)').join(', ')}. Insumo do cardápio em falta é venda perdida: cobrar o fornecedor hoje.`]);
   const cg = D.caixaGuardado; if (cg && cg.length) P.push(['', `${money(r2(sum(cg.map(x => x.v))))} em dinheiro parado no caixa`, `Guardado desde ${cg[0].data}, sem depósito informado. Depositar e mandar o comprovante.`]);
   if (BATIDAS.length) P.push(['', `Ponto: ${BATIDAS.length} saídas não batidas e intervalo não registrado`, `Risco trabalhista e banco de horas distorcido. Lista na seção Equipe.`]);
@@ -1173,7 +1178,7 @@ const PC = (() => {
   let dec = '';
   if (A1.vh && A2.vh && A1.vh < A2.vh * 0.7) dec = `<div class="lg-dec">💡 <b>Escala:</b> de segunda a quinta a venda por hora (${money(A1.vh)}) é ${Math.round((1 - A1.vh / A2.vh) * 100)}% menor que no fim de semana (${money(A2.vh)}), com a equipe praticamente igual. Concentrar folgas de seg a qui e reforçar sex a dom aumenta o resultado sem cortar ninguém.</div>`;
   el('lg-pri').innerHTML = `<div class="lbl" style="font-weight:700;margin:4px 0 2px">Prioridades da semana</div><ol class="lg-pri">${P.slice(0, 5).map(([c, t, d]) => `<li class="${c}"><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ol>${dec}`;
-  el('lg-note').textContent = `Período: ${dm(W[0].data)} a ${dm(W[W.length - 1].data)}. Resultado já desconta a energia; ainda sem aluguel, água, gás, internet e contador. O ritmo por dia da semana usa todos os ${ALL.length} dias lançados.`;
+  el('lg-note').textContent = `Período: ${dm(W[0].data)} a ${dm(W[W.length - 1].data)}. Resultado já desconta energia e água; ainda sem aluguel, gás, internet e contador. O ritmo por dia da semana usa todos os ${ALL.length} dias lançados.`;
 }
 
 /* ===================== REGULARIZAR ===================== */
@@ -1238,7 +1243,7 @@ const dreRender = (modo) => {
       ? `<button type="button" class="dl sub dlbtn" data-pes aria-expanded="${pesOpen}"><span>${pesOpen ? '▾' : '▸'} (−) Pessoal · salários e encargos<span class="pmini">${nPagos} de ${D.equipe.length} com pagamento lançado · toque para abrir</span></span><span class="v num">(${money(x.eq)})</span><span class="p">${P(x.eq)}</span></button>` + (pesOpen ? pesPanel() : '')
       : L('sub', '(−) Pessoal · salários e encargos', x.eq, true)),
     L('sub', '(−) Outras despesas · material', x.ou, true),
-    L('sub', '(−) Custos fixos · energia' + (fixoInfo(D.data).some(f => f.est) ? ' (estimada)' : ''), x.fx, true),
+    L('sub', '(−) Custos fixos · ' + fixoInfo(D.data).map(f => f.nome.toLowerCase() + (f.est ? ' (estimada)' : '')).join(' e '), x.fx, true),
     `<div class="dl fin"><span>= Resultado operacional</span><span class="v num${x.ro < 0 ? ' neg' : ''}">${money(x.ro)}</span><span class="p">${P(x.ro)}</span></div>`
   ].join('');
   el('dre-ins').innerHTML = x.ro < 0
@@ -1420,7 +1425,7 @@ el('tdah').innerHTML = `
   </div>
   <div class="tq ${resultado < 0 ? 'bad' : ''}"><div class="ey"><span class="e">${resultado < 0 ? '🔻' : '✅'}</span>Resultado de hoje</div>
     <div class="huge">${money(resultado)}</div>
-    <p>${resultado < 0 ? `Vendeu <b>${money(vendas)}</b>, mas equipe (${money(equipe)})${cmv ? ', compras (' + money(cmv) + ')' : ''} e taxas passaram da venda. ${cmv ? 'As compras abastecem vários dias.' : 'A venda do dia não pagou a operação.'}` : `Sobrou depois de taxas, imposto, equipe e energia.${D.despesasEnviadas ? '' : ' Despesas de hoje ainda não enviadas.'}`}</p></div>
+    <p>${resultado < 0 ? `Vendeu <b>${money(vendas)}</b>, mas equipe (${money(equipe)})${cmv ? ', compras (' + money(cmv) + ')' : ''} e taxas passaram da venda. ${cmv ? 'As compras abastecem vários dias.' : 'A venda do dia não pagou a operação.'}` : `Sobrou depois de taxas, imposto, equipe, energia e água.${D.despesasEnviadas ? '' : ' Despesas de hoje ainda não enviadas.'}`}</p></div>
   <div class="tq"><div class="ey"><span class="e">✔️</span>Fazer agora</div>
     <ul class="tchk">${todos.map((t,i) => `<li><label><input type="checkbox" data-k="tdah-${D.data}-${i}"${store.get('tdah-'+D.data+'-'+i)==='1'?' checked':''}><span>${t}</span></label></li>`).join('')}</ul></div>
   <div class="tq"><div class="ey"><span class="e">${D.clima[1].ic}</span>Amanhã</div>
