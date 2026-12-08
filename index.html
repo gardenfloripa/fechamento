@@ -493,7 +493,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h10.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% confirmada pelo extrato; Stone pela tabela pública, a confirmar; cartões em D+1 corrido. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Ainda sem custos fixos. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 12h20.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
@@ -913,7 +913,7 @@ const BATIDAS = DAYS.slice(0, SEL + 1).flatMap(d => d.equipe.filter(p => /^sem s
 const BAT_P = [...new Set(BATIDAS.map(x => x.nome))].map(n => ({n, xs: BATIDAS.filter(x => x.nome === n)}));
 const DESP_CONF = DAYS.slice(0, SEL + 1).flatMap(d => (d.despesas || []).filter(x => x.nota === null).map(x => ({...x, d: d.data})));
 const pend = [
-  ...(DESP_CONF.length ? [{t:'Confirmar itens e nota de ' + DESP_CONF.length + (DESP_CONF.length > 1 ? ' despesas' : ' despesa'), d: DESP_CONF.map(x => `${x.forn} ${money(x.valor)} (${dm(x.d)})`).join(' · ') + '. Sem isso, não dá para saber se é mercadoria (CMV) nem se precisa regularizar.'}] : []),
+  ...(DESP_CONF.length ? [{t:'Confirmar o que foi ' + (DESP_CONF.length > 1 ? 'comprado em ' + DESP_CONF.length + ' despesas' : 'comprado em 1 despesa'), d: DESP_CONF.map(x => `${x.forn} ${money(x.valor)} (${dm(x.d)})`).join(' · ') + '. Sem isso, não dá para saber se entra no CMV.'}] : []),
   ...(() => { const card = PEDIDOS.filter(p => p.setor === 'Cardápio novo' && p.data <= D.data).flatMap(p => p.itens.filter(i => i[2] === 'falta').map(i => i[0])); const all = [...new Set(PEDIDOS.filter(p => p.data <= D.data).flatMap(p => p.itens.filter(i => i[2] === 'falta').map(i => i[0].toLowerCase())))]; return all.length ? [{t:`Cobrar ${all.length} itens de compra que não chegaram`, d:(card.length ? 'Do cardápio novo, pedido em 30/11: ' + [...new Set(card)].slice(0, 8).join(', ') + (card.length > 8 ? '…' : '.') + ' ' : '') + 'Lista completa e dias em aberto na seção Compras.'}] : []; })(),
   ...(BATIDAS.length ? [{t:`Cobrar e corrigir ${BATIDAS.length} saída${BATIDAS.length > 1 ? 's' : ''} não batida${BATIDAS.length > 1 ? 's' : ''}`, d: BAT_P.map(p => p.n + ' (' + p.xs.map(x => dm(x.data)).join(', ') + ')').join(' · ') + '. Lista completa na seção Equipe. Enquanto não corrigir, cada uma conta 8h.'}] : []),
   ...(() => { const ds = DAYS.slice(0, SEL + 1).filter(d => d.vendaSistema === null); if (!ds.length) return []; return [{t:`Confirmar o total do sistema de ${ds.length} ${ds.length > 1 ? 'fichas' : 'ficha'}`, d:`Sem o total do sistema: ${ds.map(d => dm(d.data)).join(', ')}.${D.fichaObs ? ' A ficha de ' + hojeTxt + ' somou dinheiro guardado de outros dias na venda.' : ''} Tirar o relatório de vendas do sistema desses dias para provar que o caixa bateu.`}]; })(),
@@ -926,7 +926,6 @@ const pend = [
   ...(!D.despesasEnviadas ? [D.despesas.length ? {t:'Confirmar se houve outras despesas hoje', d:`Já lançado: ${D.despesas.map(x => x.forn + ' ' + money(x.valor)).join(', ')}. Se não houve mais nada, o dia fecha.`} : {t:'Enviar as despesas de hoje', d:'Sem elas, o CMV e o resultado do dia ficam maiores do que a realidade.'}] : []),
   {t:'Confirmar as taxas das maquininhas', d:`Stone débito 1,25% e Stone crédito 3,11% ainda são de tabela pública. Azulzinha débito 1,45% já confirmada pelo extrato (R$ 75,00 → R$ 73,91). PIX sem taxa. Afeta ${money(r2(sum(D.recebimentos.filter(r => r.maq !== 'Caixa').map(r => r.valor))))} em vendas hoje.`},
   ...(() => { const js = DAYS.slice(Math.max(0, SEL - 6), SEL + 1).flatMap(d => d.equipe.filter(p => p.sit === 'Trabalhou' && p.min > 360)); const sem = js.filter(p => !p.intervalo); return sem.length ? [{t:`Intervalo: ${sem.length} de ${js.length} jornadas acima de 6h sem registro (últimos 7 dias)`, d:'Risco trabalhista: jornada acima de 6h exige intervalo de pelo menos 1h. Combinar com a equipe e a contabilidade como registrar no Oppi.'}] : []; })(),
-  ...(semNota.length ? [{t:'Pedir as notas das compras sem nota', d:`${semNota.map(d => d.forn + ' de ' + d.data + ' (' + money(d.valor) + ')').join(' · ')}.`}] : [])
 ];
 el('chips').innerHTML = `${semSis0 ? '<span class="chip warn">Total do sistema a confirmar</span>' : Math.abs(vendas - D.vendaSistema) < 0.01 ? '<span class="chip ok">Caixa bateu com o sistema</span>' : '<span class="chip bad">Caixa com diferença</span>'}<span class="chip warn" id="pend-chip"></span>`;
 
@@ -1146,7 +1145,6 @@ const PC = (() => {
   const cg = D.caixaGuardado; if (cg && cg.length) P.push(['', `${money(r2(sum(cg.map(x => x.v))))} em dinheiro parado no caixa`, `Guardado desde ${cg[0].data}, sem depósito informado. Depositar e mandar o comprovante.`]);
   if (BATIDAS.length) P.push(['', `Ponto: ${BATIDAS.length} saídas não batidas e intervalo não registrado`, `Risco trabalhista e banco de horas distorcido. Lista na seção Equipe.`]);
   const semSisN = ALL.filter(d => d.vendaSistema === null).length; if (semSisN) P.push(['w', `${semSisN} de ${ALL.length} fichas sem o total do sistema`, `Sem esse número, não dá para provar que o caixa bateu.`]);
-  const sn = [...notasAnt, ...D.despesas.filter(x => x.nota === false)]; if (sn.length) P.push(['w', `${money(r2(sum(sn.map(x => x.valor))))} em compras sem nota`, sn.map(x => x.forn).filter((v, i, a) => a.indexOf(v) === i).join(', ') + '. Pedir a nota ou registrar como regularizar.']);
   let dec = '';
   if (A1.vh && A2.vh && A1.vh < A2.vh * 0.7) dec = `<div class="lg-dec">💡 <b>Escala:</b> de segunda a quinta a venda por hora (${money(A1.vh)}) é ${Math.round((1 - A1.vh / A2.vh) * 100)}% menor que no fim de semana (${money(A2.vh)}), com a equipe praticamente igual. Concentrar folgas de seg a qui e reforçar sex a dom aumenta o resultado sem cortar ninguém.</div>`;
   el('lg-pri').innerHTML = `<div class="lbl" style="font-weight:700;margin:4px 0 2px">Prioridades da semana</div><ol class="lg-pri">${P.slice(0, 5).map(([c, t, d]) => `<li class="${c}"><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ol>${dec}`;
@@ -1349,7 +1347,7 @@ el('wx-read').innerHTML = `${D.clima[0].cond} hoje, ${n1(D.clima[0].min)}–${n1
 
 /* ===================== PENDÊNCIAS ===================== */
 const pKey = p => 'pend-' + p.t.replace(/<[^>]+>/g, '').trim();
-const PRIO = [/^Cobrar \d+ itens/, /dinheiro guardado/i, /saídas? não batidas?/, /total do sistema/, /conta não paga/, /despesas/i, /itens e nota/, /^Intervalo/, /notas das compras/, /taxas das maquininhas/, /troco/, /Corrigir o ponto/];
+const PRIO = [/^Cobrar \d+ itens/, /dinheiro guardado/i, /saídas? não batidas?/, /total do sistema/, /conta não paga/, /despesas/i, /o que foi comprado/, /^Intervalo/, /taxas das maquininhas/, /troco/, /Corrigir o ponto/];
 const prio = p => { const t = p.t.replace(/<[^>]+>/g, ''); const i = PRIO.findIndex(r => r.test(t)); return i < 0 ? 99 : i; };
 let todoAll = false;
 const renderTodo = () => {
@@ -1378,7 +1376,6 @@ const todos = [
   ...(D.caixaGuardado && D.caixaGuardado.length > 1 ? ['Depositar o dinheiro guardado (' + money(r2(sum(D.caixaGuardado.map(x => x.v)))) + ').'] : []),
   ...(D.historico.some(x => x.semPonto) ? ['Enviar o ponto de ' + D.historico.filter(x => x.semPonto).map(x => ddmm(dt(x.data))).join(', ') + '.'] : []),
   ...(PEDIDOS.some(p => p.itens.some(i => i[2] === 'falta')) ? ['Cobrar os itens de compra que não chegaram (cardápio novo desde 30/11).'] : []),
-  ...(semNota.length ? ['Pedir as notas: ' + semNota.map(d => d.forn + ' (' + d.data + ')').join(', ') + '.'] : [])
 ];
 el('tdah').innerHTML = `
   <div class="tq"><div class="ey"><span class="e">🧾</span>Caixa do dia</div>
