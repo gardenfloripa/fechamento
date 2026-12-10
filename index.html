@@ -499,10 +499,10 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% (confirmada pelo extrato); Stone débito 0,89% e crédito 2,25% + antecipação 1,60% (app da Stone, Mastercard). Cartões caem no próximo dia útil. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 08/12/2026 às 13h48.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone e Azulzinha (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% (confirmada pelo extrato); Stone débito 0,89% e crédito 2,25% + antecipação 1,60% (app da Stone, Mastercard). Cartões caem no próximo dia útil. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 10/12/2026 às 09h14.</b></p>
 </div>
 
-<script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg'};</script>
+<script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg','2026-12-08':'fotos/2026-12-08.jpg','2026-12-09':'fotos/2026-12-09.jpg'};</script>
 <script>
 (() => {
 /* ===================== DADOS DO DIA ===================== */
@@ -715,7 +715,45 @@ const DAYS = [
       {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'09:50', fim:'17:47', min:476, sit:'Trabalhou', intervalo:false, sal:3000, clt:false, rateio:0},
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3500, clt:true, rateio:0}
     ],
-    clima:[{ic:'☀️', cond:'Sol', min:20.4, max:26.3, chuva:15}, {ic:'⛅', cond:'Parcialmente nublado', min:20.4, max:25.3, chuva:10}]}
+    clima:[{ic:'☀️', cond:'Sol', min:20.4, max:26.3, chuva:15}, {ic:'⛅', cond:'Parcialmente nublado', min:20.4, max:25.3, chuva:10}]},
+  {data:'2026-12-08', turno:'o dia todo', operador:'Vinicius', vendaSistema:null, ponto:false, despesasEnviadas:false,
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}, {data:'06/12', v:250.00}, {data:'07/12', v:86.00}, {data:'08/12', v:550.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:121.00, trans:1, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:1547.70, trans:7, taxa:3.85, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:835.70, trans:null, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:550.00, trans:null, taxa:0, prazo:null}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'⛅', cond:'Parcialmente nublado', min:20.4, max:25.3, chuva:10}, {ic:'🌧️', cond:'Chuva', min:21.1, max:23.4, chuva:55}]},
+  {data:'2026-12-09', turno:'o dia todo', operador:'Fernanda', vendaSistema:null, ponto:false, despesasEnviadas:false,
+    // Stone sem nenhuma transação no dia (relatório de fechamento zerado); só Azulzinha e dinheiro. Ficha: "troco 186" no caixa.
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}, {data:'06/12', v:250.00}, {data:'07/12', v:86.00}, {data:'08/12', v:550.00}, {data:'09/12', v:150.00}],
+    recebimentos:[
+      {maq:'Azulzinha', forma:'Débito', valor:273.00, trans:1, taxa:1.45, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:172.00, trans:3, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:150.00, trans:null, taxa:0, prazo:null}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌧️', cond:'Chuva', min:21.1, max:23.4, chuva:55}, {ic:'☁️', cond:'Nublado', min:22.8, max:27.9, chuva:10}]}
 ];
 
 /* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================
@@ -832,7 +870,7 @@ const resumoDia = (d) => {
   const cm = comissaoDia(d);
   const equipe = R(S(d.equipe.map(p => { let v = null; try { v = localStorage.getItem('pago-' + d.data + '-' + p.nome); } catch (e) {} return v !== null && v !== '' && isFinite(+v) ? R(+v) : R(p.sal / 30 * (1 + (p.clt ? GERAL.encargosCLT / 100 : 0)) + (cm[p.nome] || 0)); })));
   const sic = rec.filter(r => GERAL.contaCNPJ.maqs.includes(r.maq));
-  const card = rec.filter(r => r.maq !== 'Caixa'), nT = d.transCartao || S(card.map(r => r.trans || 0));
+  const card = d.transCartao ? rec.filter(r => r.maq !== 'Caixa') : rec.filter(r => r.maq !== 'Caixa' && r.trans), nT = d.transCartao || S(card.map(r => r.trans || 0));
   const minT = S(d.equipe.map(p => p.min)), c0 = d.clima[0];
   const n1 = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
   return {data:d.data, receita, imposto, cmv, taxas, equipe, outras, fixos: fixoDia(d.data), ticket: nT ? R(S(card.map(r => r.valor)) / nT) : 0,
@@ -891,9 +929,9 @@ const resultado = r2(vendas - taxas - despesas - imposto - equipe - fixos);
 const trab = D.equipe.filter(p => p.sit !== 'Folga');
 const minPonto = D.ponto ? sum(D.equipe.map(p => p.min)) : 0;
 const minSalao = sum(D.equipe.filter(p => p.area === 'Salão').map(p => p.min));
-const card = D.recebimentos.filter(r => r.maq !== 'Caixa');
+const card = D.transCartao ? D.recebimentos.filter(r => r.maq !== 'Caixa') : D.recebimentos.filter(r => r.maq !== 'Caixa' && r.trans);
 const nTrans = D.transCartao || sum(card.map(r => r.trans || 0));
-const ticket = r2(sum(card.map(r => r.valor)) / nTrans);
+const ticket = nTrans ? r2(sum(card.map(r => r.valor)) / nTrans) : null;
 const semNota = [...D.pendentes, ...D.despesas.filter(d => d.nota === false).map(d => ({...d, data: hojeTxt}))];
 
 /* ===================== CONFERÊNCIA RETROATIVA ===================== */
@@ -994,7 +1032,7 @@ el('wf').innerHTML = steps.map(([n, v, c]) => {
 }).join('') + `<div class="row total"><span>Resultado</span><div class="bar">${resultado < 0 ? `<i class="grow" style="left:0;width:${Math.min(100, -resultado / maxV * 100)}%;background:var(--bad);opacity:.35"></i>` : `<i class="grow" style="left:0;width:${resultado / maxV * 100}%;background:var(--ok)"></i>`}</div><span class="v num" style="color:${resultado < 0 ? 'var(--bad)' : 'var(--ok)'}">${money(resultado)}</span></div>`;
 const cmo = equipe / vendas * 100, cmvP = cmv / vendas * 100;
 el('kpis').innerHTML = [
-  ['Vendeu', money(vendas), `ticket ${money(ticket)} por pagamento`, null],
+  ['Vendeu', money(vendas), (ticket !== null ? `ticket ${money(ticket)} por pagamento` : 'ticket sem número de vendas'), null],
   ['Ficou após taxas', money(liquido), `taxas estimadas ${money(taxas)}`, null],
   ['CMV', pct(cmvP), D.despesasEnviadas ? `${money(cmv)} em mercadoria` : D.despesas.length ? `${money(cmv)} em mercadoria · parcial` : 'compras de hoje não enviadas', [cmvP, 'var(--warn)']],
   ['CMO (equipe)', pct(cmo), `${money(equipe)} no dia`, [cmo, 'var(--bad)']]
@@ -1047,7 +1085,7 @@ el('maqs').innerHTML = (ant.length ? `<div class="card" style="border:2px solid 
     buildRetro();
     const rs = ds.map(resumoDia), rec = sum(rs.map(r => r.receita));
     const fech = ds.filter(d => d.despesasEnviadas && d.ponto).map(resumoDia), recF = sum(fech.map(r => r.receita));
-    const card = ds.flatMap(d => d.recebimentos.filter(r => r.maq !== 'Caixa'));
+    const card = ds.flatMap(d => d.recebimentos.filter(r => r.maq !== 'Caixa' && (d.transCartao || r.trans)));
     const nT = sum(ds.map(d => d.transCartao || sum(d.recebimentos.filter(r => r.maq !== 'Caixa').map(r => r.trans || 0))));
     const cp = ds.filter(d => d.ponto), min = sum(cp.flatMap(d => d.equipe.map(p => p.min))), recP = sum(cp.map(recD));
     const cs = ds.filter(d => d.vendaSistema !== null), recS = sum(cs.map(recD));
@@ -1178,7 +1216,7 @@ const PC = (() => {
   const vend = r2(sum(RW.map(r => r.receita))), res = r2(sum(RW.map(r => r.receita - r.imposto - r.cmv - r.taxas - r.equipe - r.outras - (r.fixos || 0))));
   const prov = RW.filter(r => r.provisorio).length;
   const cp = W.filter(d => d.ponto), mins = sum(cp.flatMap(d => d.equipe.map(p => p.min))), vh = mins ? r2(sum(cp.map(d => sum(d.recebimentos.map(r => r.valor)))) / (mins / 60)) : null;
-  const card = W.flatMap(d => d.recebimentos.filter(r => r.maq !== 'Caixa')), nT = sum(W.map(d => d.transCartao || sum(d.recebimentos.filter(r => r.maq !== 'Caixa').map(r => r.trans || 0))));
+  const card = W.flatMap(d => d.recebimentos.filter(r => r.maq !== 'Caixa' && (d.transCartao || r.trans))), nT = sum(W.map(d => d.transCartao || sum(d.recebimentos.filter(r => r.maq !== 'Caixa').map(r => r.trans || 0))));
   const tk = nT ? r2(sum(card.map(r => r.valor)) / nT) : null;
   el('lg-tiles').innerHTML = `
     <div class="tile"><span class="l">Vendas · ${W.length} dias</span><b class="num">${money(vend)}</b><span class="s">média ${money(r2(vend / W.length))} por dia</span></div>
@@ -1395,7 +1433,7 @@ const fc = {'Crédito':'var(--g3)', 'PIX':'var(--stone)', 'Débito':'var(--azul)
 const fs = Object.entries(formas).sort((a, b) => b[1] - a[1]);
 el('stack').innerHTML = fs.map(([f, v]) => `<span style="width:${v / vendas * 100}%;background:${fc[f]}" title="${f}"></span>`).join('');
 el('legend').innerHTML = fs.map(([f, v]) => `<span><i style="background:${fc[f]}"></i>${f} <b class="num">${money(r2(v))}</b> <span class="muted">${pct(v / vendas * 100)}</span></span>`).join('');
-el('ticket').textContent = money(ticket); el('ticket-n').textContent = nTrans;
+el('ticket').textContent = ticket !== null ? money(ticket) : '—'; el('ticket-n').textContent = nTrans;
 
 /* ===================== CLIMA ===================== */
 const n1 = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
