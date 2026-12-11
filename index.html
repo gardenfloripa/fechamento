@@ -499,7 +499,7 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone, Azulzinha e PagBank (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% (confirmada pelo extrato); Stone débito 0,89% e crédito 2,25% + antecipação 1,60% (app da Stone, Mastercard); PagBank estimada pela tabela "receba na hora" (débito 1,99%, crédito 4,99%, cai no mesmo dia) e Azulzinha crédito estimada em 3,15%, até conferir no extrato. Stone e Azulzinha caem no próximo dia útil. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 11/12/2026 às 09h48.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone, Azulzinha e PagBank (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% (confirmada pelo extrato); Stone débito 0,89% e crédito 2,25% + antecipação 1,60% (app da Stone, Mastercard); PagBank estimada pela tabela "receba na hora" (débito 1,99%, crédito 4,99%, cai no mesmo dia) e Azulzinha crédito estimada em 3,15%, até conferir no extrato. Stone e Azulzinha caem no próximo dia útil. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 11/12/2026 às 09h54.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg','2026-12-08':'fotos/2026-12-08.jpg','2026-12-09':'fotos/2026-12-09.jpg','2026-12-10':'fotos/2026-12-10.jpg'};</script>
@@ -769,7 +769,9 @@ const DAYS = [
     transCartao:16,
     confirmar:[{t:'Confirmar os R$ 80,00 do Lori na ficha de 10/12', d:'A ficha de 10/12 traz "Lori 80,00" no quadro "Sendo" e uma nota de R$ 20 presa no papel. Confirmar se foi retirada do caixa, consumo do Lori ou pagamento, e onde está a nota de R$ 20. Não entrou na venda do dia (R$ 2.456,46 = cartões + PIX + R$ 64 em dinheiro).'}],
     obsPonto:'Veronica não bateu a saída em 10/12 e o Oppi fechou o turno às 09:50 de 11/12 (23h59 trabalhadas, 7h de adicional noturno e +15h59 no banco). Corrigir a saída antes de fechar a folha',
-    despesas:[],
+    despesas:[
+      {forn:'Nobre Sul Pescados', o:'Camarão cinza descascado 31/35 · 15 kg × R$ 89,90/kg · NF-e 299', valor:1348.50, pago:'Boleto 24/12', cmv:true, nota:true, compradora:'Garden'},
+      {forn:'Distribuidora Dequech', o:'NF-e 6348010 · farinha panko 10 kg, óleo de soja 1 cx (20 × 900 ml), açúcar refinado 20 kg, leite de coco 6 L, leite integral 12 L, farinha de rosca 10 kg, bobina picotada 2 un, sal grosso e sal refinado 10 kg cada · frete R$ 12,48', valor:774.63, pago:'Boleto (vencimento a confirmar)', cmv:true, nota:true, compradora:'Garden'}],
     equipe:[
       {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
       {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:3000, clt:false, rateio:480},
@@ -789,15 +791,15 @@ const DAYS = [
 const PEDIDOS = [
   {data:'2026-11-27', setor:'Cozinha', por:'Marcos', prazo:'para amanhã', obs:'Financeiro: o fornecedor atrasou a entrega do dia', itens:[
     ['Panko','5 kg','ok','2026-12-04','NF Dequech (10 kg)'], ['Farinha de trigo','10 kg','ok','2026-12-07','entrada da cozinha'], ['Alho','1 kg','ok','2026-12-07','entrada da cozinha'],
-    ['Farinha de rosca','5 kg','falta',null,'pedida de novo em 06/12'], ['Óleo','1 cx','falta',null,'pedido de novo em 06/12'],
+    ['Farinha de rosca','5 kg','ok','2026-12-10','NF Dequech: 2 × 5 kg'], ['Óleo','1 cx','ok','2026-12-10','NF Dequech: 1 cx soja 20 × 900 ml'],
     ['Espetos de bambu 18 cm','10 pct','falta',null,'pedidos de novo em 07/12'], ['Saco de lixo 200 L','1 pct','falta',null,'pedido de novo em 04, 06 e 07/12'],
-    ['Gás P13','1 un','ok','2026-12-03','veio P13 + P45, R$ 610,00'], ['Feijão','10 kg','?'], ['Arroz','20 kg','?'], ['Vinagre de álcool','5 gf','?'], ['Açúcar','10 kg','?'], ['Ketchup sachê','1 cx','?'], ['Maionese sachê','1 cx','?'],
+    ['Gás P13','1 un','ok','2026-12-03','veio P13 + P45, R$ 610,00'], ['Feijão','10 kg','?'], ['Arroz','20 kg','?'], ['Vinagre de álcool','5 gf','?'], ['Açúcar','10 kg','ok','2026-12-10','NF Dequech: 2 fardos (20 kg)'], ['Ketchup sachê','1 cx','?'], ['Maionese sachê','1 cx','?'],
     ['Saco de lixo 100 L','1 pct','?'], ['Água sanitária','1 cx','?'], ['Marmita','50 un','?'], ['Isqueiro','1 un','?']]},
   {data:'2026-11-27', setor:'Bar', por:'Robson', itens:[
     ['Água sem gás','5 cx','ok','2026-11-28','Store Beer'], ['Água com gás','5 cx','ok','2026-11-28','Store Beer'], ['Guaraná zero','5 cx','ok','2026-11-28','Store Beer'],
     ['Copos descartáveis 300 e 500 ml','—','?'], ['Cachaça 5 L','—','?']]},
   {data:'2026-11-30', setor:'Cardápio novo', por:'Marcos', prazo:'para amanhã', obs:'Cozinha: "estamos perdendo várias vendas por faltar insumos do cardápio"', itens:[
-    ['Ostras','10 dz','falta',null,'pedidas de novo em 07/12'], ['Siri','10 kg','falta',null,'pedido de novo em 07/12'], ['Camarão miolo','1 cx','parc','2026-12-02','chegou camarão cinza 15 kg (Nobre Sul), mas foi pedido de novo em 07/12'],
+    ['Ostras','10 dz','falta',null,'pedidas de novo em 07/12'], ['Siri','10 kg','falta',null,'pedido de novo em 07/12'], ['Camarão miolo','1 cx','ok','2026-12-10','veio camarão cinza 15 kg (Nobre Sul) em 02/12 e mais 15 kg em 10/12'],
     ['Carne moída','10 kg','falta',null,'pedida de novo em 07/12'], ['Hambúrguer de cordeiro','1 cx','falta',null,'pedido de novo em 07/12'], ['Linguiça fininha','10 pct','falta',null,'pedida de novo em 04 e 06/12'],
     ['Queijo parmesão','5 kg','falta',null,'pedido de novo em 07/12'], ['Queijo provolone','500 g','falta',null,'pedido de novo em 07/12'], ['Queijo gorgonzola','400 g','falta',null,'pedido de novo em 07/12'],
     ['Queijo cheddar','5 kg','falta',null,'pedido de novo (bisnaga) em 04, 06 e 07/12'], ['Ravióli de frango','10 kg','falta',null,'pedido de novo em 07/12'], ['Ravióli de carne','10 kg','falta',null,'pedido de novo em 07/12'],
@@ -809,7 +811,7 @@ const PEDIDOS = [
     ['Gelo','5 sacos','?'], ['Vinho para drink','3 gf','?'], ['Manga','2 kg','?'], ['Leite condensado','10 cx','?']]},
   {data:'2026-12-02', setor:'Bar', por:'Garden', obs:'Robson cobrou a previsão em 02 e 03/12', itens:[
     ['Cerveja Original 600','2 cx','ok','2026-12-04','Store Beer (3 cx)'], ['Heineken 600','1 cx','ok','2026-12-04','Store Beer'],
-    ['Leite de coco','3 un','falta',null,'pedido de novo em 07/12'],
+    ['Leite de coco','3 un','ok','2026-12-10','NF Dequech: 6 × 1 L'],
     ['Gelo','5 sacos','?'], ['Manga','6 un','?'], ['Morango','2 kg','?'], ['Coco','15 un','?'], ['Copo 500 ml','1 cx','?'], ['Canudo grosso','5 pct','?'], ['Abacaxi','3 un','?'], ['Laranja','1 cx','?'],
     ['Papel higiênico','3 pct','?'], ['Vinho para drink','3 L','?'], ['Leite condensado','4 un','?'], ['Curaçau blue','1 gf','?'], ['Palito','4 pct','?']]},
   {data:'2026-12-04', setor:'Cozinha', por:'Marcos', prazo:'para amanhã', itens:[
@@ -843,7 +845,9 @@ const CONTAS = [
   {o:'Água Garden · Casan 12/2026', valor:922.23, venc:'2027-01-04'},
   {o:'Nobre Sul Pescados · camarão (NF-e 285)', valor:1348.50, venc:'2026-12-16'},
   {o:'Distribuidora Dequech (NF-e 6338854)', valor:895.28, venc:'2026-12-18'},
-  {o:'Energia Garden · novembro/26', valor:1992.49, venc:'2026-12-24'}
+  {o:'Energia Garden · novembro/26', valor:1992.49, venc:'2026-12-24'},
+  {o:'Nobre Sul Pescados · camarão (NF-e 299)', valor:1348.50, venc:'2026-12-24'},
+  {o:'Distribuidora Dequech (NF-e 6348010)', valor:774.63, venc:'2026-12-24', obs:'Vencimento estimado (14 dias, como a nota anterior da Dequech); confirmar no boleto'}
 ];
 const fixoInfo = iso => { const ym = iso.slice(0, 7), dim = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7), 0)).getUTCDate();
   return FIXOS.map(f => { const ks = Object.keys(f.mes).sort(), k = f.mes[ym] !== undefined ? ym : ks.filter(x => x < ym).pop(); return k ? {nome:f.nome, det:f.det, ref:k, est:k !== ym, mensal:f.mes[k], dia:Math.round(f.mes[k] / dim * 100) / 100} : null; }).filter(Boolean); };
