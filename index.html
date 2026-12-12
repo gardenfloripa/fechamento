@@ -501,10 +501,10 @@ body:not(.tdah) #tdah{display:none}
 
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone, Azulzinha e PagBank (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% (confirmada pelo extrato); Stone débito 0,89% e crédito 2,25% + antecipação 1,60% (app da Stone, Mastercard); PagBank estimada pela tabela "receba na hora" (débito 1,99%, crédito 4,99%, cai no mesmo dia) e Azulzinha crédito estimada em 3,15%, até conferir no extrato. Stone e Azulzinha caem no próximo dia útil. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 11/12/2026 às 19h44.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone, Azulzinha e PagBank (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% (confirmada pelo extrato); Stone débito 0,89% e crédito 2,25% + antecipação 1,60% (app da Stone, Mastercard); PagBank estimada pela tabela "receba na hora" (débito 1,99%, crédito 4,99%, cai no mesmo dia) e Azulzinha crédito estimada em 3,15%, até conferir no extrato. Stone e Azulzinha caem no próximo dia útil. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 12/12/2026 às 18h45.</b></p>
 </div>
 
-<script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg','2026-12-08':'fotos/2026-12-08.jpg','2026-12-09':'fotos/2026-12-09.jpg','2026-12-10':'fotos/2026-12-10.jpg','2026-12-11':'fotos/2026-12-11.jpg'};</script>
+<script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg','2026-12-08':'fotos/2026-12-08.jpg','2026-12-09':'fotos/2026-12-09.jpg','2026-12-10':'fotos/2026-12-10.jpg','2026-12-11':'fotos/2026-12-11.jpg','2026-12-12':'fotos/2026-12-12.jpg'};</script>
 <script>
 (() => {
 /* ===================== DADOS DO DIA ===================== */
@@ -812,7 +812,31 @@ const DAYS = [
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
-    clima:[{ic:'🌦️', cond:'Garoa', min:18.3, max:26.0, chuva:69}, {ic:'☁️', cond:'Nublado', min:18.9, max:22.1, chuva:15}]}
+    clima:[{ic:'🌦️', cond:'Garoa', min:18.3, max:26.0, chuva:69}, {ic:'☁️', cond:'Nublado', min:18.9, max:22.1, chuva:15}]},
+  {data:'2026-12-12', turno:'o dia todo', operador:'Vinicius', vendaSistema:null, ponto:false, despesasEnviadas:false,
+    // Ficha impressa com o cabeçalho "COSTILLAS", mas é do Garden (comprovantes Stone e PagBank do Garden). Espécie: dinheiro R$ 50, despesas R$ 120, subtotal R$ 0 (fora da venda).
+    // Vouchers/pendências: "120,00 José lançar"; "fundo de caixa para amanhã 119,00".
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}, {data:'06/12', v:250.00}, {data:'07/12', v:86.00}, {data:'08/12', v:550.00}, {data:'09/12', v:150.00}, {data:'10/12', v:64.00}, {data:'11/12', v:10.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'PIX', valor:667.44, trans:6, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:255.48, trans:5, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:693.28, trans:2, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:551.96, trans:6, taxa:0, prazo:0}],
+    transCartao:19,
+    confirmar:[{t:'Conferir o dinheiro da ficha de 12/12', d:'A ficha de 12/12 não tem venda em espécie (subtotal R$ 0): anota R$ 50 em dinheiro, R$ 120 de despesas ("120,00 José lançar") e deixa R$ 119 de fundo de caixa para domingo. Confirmar de onde saíram os R$ 120 pagos ao José, o que foi pago e se o fundo de R$ 119 bate com o caixa contado.'}],
+    despesas:[
+      {forn:'José', o:'Pago com dinheiro do caixa (ficha: "120,00 José lançar") · item a confirmar', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'☁️', cond:'Nublado', min:18.9, max:22.1, chuva:15}, {ic:'🌧️', cond:'Chuva', min:21.4, max:23.5, chuva:75}]}
 ];
 
 /* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================
@@ -1527,7 +1551,7 @@ const byMaq = m => D.recebimentos.filter(r => r.maq === m);
 const linha = (r) => r.prazo === 0 ? `<span style="background:var(--okbg);color:var(--ok)">Hoje ${money(r.liq)}</span>` : r.prazo === 1 ? `<span style="background:var(--warnbg);color:var(--warn)">Amanhã ${money(r.liq)}</span>` : `<span style="background:var(--g2);color:var(--mut)">No caixa ${money(r.liq)}</span>`;
 const todos = [
   ...(CAI.length ? ['Conferir se caíram hoje os cartões de ' + caiTxt + ' (' + money(antTot) + ') e o PIX de hoje.'] : ['Conferir o PIX de hoje' + (CAI.length ? '' : ' (hoje não cai cartão: não é dia útil ou não houve venda no último dia útil)') + '.']),
-  'Amanhã: conferir os cartões de hoje (' + money(amanha) + ').',
+  ...(amanha > 0 ? [(amanhaLbl || 'Amanhã') + ': conferir os cartões de hoje (' + money(amanha) + ').'] : []),
   ...(semSis0 ? ['Confirmar o total do sistema de ' + hojeTxt + (D.fichaObs ? ' (a ficha somou dinheiro de outros dias).' : ' (veio em branco na ficha).')] : []),
   ...(() => { const f = [...(!D.despesasEnviadas && !D.despesas.length ? ['as despesas'] : []), ...(!D.ponto ? ['o ponto'] : [])]; const a = antProv.map(x => ddmm(dt(x.data))); return f.length || a.length ? ['Enviar ' + (f.length ? f.join(' e ') + ' de hoje' : '') + (f.length && a.length ? ' e ' : '') + (a.length ? 'as despesas de ' + a.join(', ') : '') + '.'] : []; })(),
   ...(D.caixaGuardado && D.caixaGuardado.length > 1 ? ['Depositar o dinheiro guardado (' + money(r2(sum(D.caixaGuardado.map(x => x.v)))) + ').'] : []),
