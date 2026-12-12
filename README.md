@@ -13,3 +13,6 @@ Atualizado a cada fechamento; o GitHub Pages publica sozinho a cada envio para a
 - `garden/`: versão simples do Garden, no padrão de Costillas e Masseria. É gerada a partir do `DAYS` do painel completo: depois de atualizar o `index.html`, rode `node scripts/gerar_garden.js .`
 - `costillas/`, `masseria/`: painéis simples de fechamento.
 - `geral/`: painel geral das três casas (lê o Garden do `index.html` completo).
+
+## Equipe · regras de lançamento
+- Carlos Mainero (chef de bar): PJ sem ponto de 01/12 a 14/12; **CLT a partir de 15/12** (`clt:true`, com encargos). Salário R$ 3.900.
