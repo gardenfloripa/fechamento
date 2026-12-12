@@ -86,7 +86,7 @@ const SNAPSHOT = {"garden": {"2026-11-28": [{"t": "Dia", "maq": {"Stone": 774.1,
 /* ================================================================================================ */
 (() => {
 const CASAS = [
-  {id:'garden', nome:'Garden', cor:'var(--garden)', hex:'#0e8a68', url:'../', turnos:1},
+  {id:'garden', nome:'Garden', cor:'var(--garden)', hex:'#0e8a68', url:'../', link:'../garden/', turnos:1},
   {id:'costillas', nome:'Costillas', cor:'var(--costillas)', hex:'#e0892c', url:'../costillas/', turnos:2},
   {id:'masseria', nome:'Masseria', cor:'var(--masseria)', hex:'#9a3c5c', url:'../masseria/', turnos:2}];
 const MIX = [{k:'maq',n:'Máquinas',c:'#5b544b'},{k:'esp',n:'Espécie',c:'#a89c8c'},{k:'rec',n:'A receber',c:'#d9cfc1'}];
@@ -208,7 +208,7 @@ function render(dados, fonte){
       <div class="mixl">${parts.map(m=>`<span><i style="background:${m.c}"></i>${m.n} ${(m.v/s.tot*100).toFixed(0)}%</span>`).join('')}</div>
       <div class="spark"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Faturamento diário ${c.nome}">${bars}</svg></div>
       ${s.falta.length?`<div class="alert">⚠ Sem ficha: ${s.falta.join(', ')}</div>`:''}
-      <a href="${c.url}">Abrir painel ${c.nome} →</a></div>`;
+      <a href="${c.link||c.url}">Abrir painel ${c.nome} →</a></div>`;
   }).join('');
 
   // gráfico diário empilhado

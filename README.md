@@ -8,3 +8,8 @@ Painel diário de fechamento do Garden Floripa, publicado pelo GitHub Pages em h
 - `_headers`: usado só quando o site estava no Netlify.
 
 Atualizado a cada fechamento; o GitHub Pages publica sozinho a cada envio para a branch `main`.
+
+## Painéis por casa
+- `garden/`: versão simples do Garden, no padrão de Costillas e Masseria. É gerada a partir do `DAYS` do painel completo: depois de atualizar o `index.html`, rode `node scripts/gerar_garden.js .`
+- `costillas/`, `masseria/`: painéis simples de fechamento.
+- `geral/`: painel geral das três casas (lê o Garden do `index.html` completo).
