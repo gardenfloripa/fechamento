@@ -849,7 +849,35 @@ const DAYS = [
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
-    clima:[{ic:'☁️', cond:'Nublado', min:18.9, max:22.1, chuva:15}, {ic:'🌧️', cond:'Chuva', min:21.4, max:23.5, chuva:75}]}
+    clima:[{ic:'☁️', cond:'Nublado', min:18.9, max:22.1, chuva:15}, {ic:'🌧️', cond:'Chuva', min:21.4, max:23.5, chuva:75}]},
+  {data:'2026-12-13', turno:'o dia todo', operador:'Vinicius', vendaSistema:null, ponto:false, despesasEnviadas:false,
+    // Ficha impressa com o cabeçalho "COSTILLAS", mas é do Garden (relatório Stone do Garden, 21 transações). Venda do dia R$ 3.737,88 = cartões R$ 3.706,88 + R$ 31,00 em dinheiro.
+    // Espécie na ficha: dinheiro R$ 31,00; despesas R$ 15?,0? (parte coberta na foto); "sobra" R$ 68,00. Vouchers/pendências: "Despesas 32,00 Insumos".
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}, {data:'06/12', v:250.00}, {data:'07/12', v:86.00}, {data:'08/12', v:550.00}, {data:'09/12', v:150.00}, {data:'10/12', v:64.00}, {data:'11/12', v:10.00}],
+    recebimentos:[
+      {maq:'Stone', forma:'Débito', valor:627.28, trans:null, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:55.00, trans:null, taxa:3.85, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:995.44, trans:null, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Crédito', valor:849.44, trans:null, taxa:3.15, prazo:1},
+      {maq:'PagBank', forma:'Débito', valor:384.60, trans:null, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:437.20, trans:null, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:357.92, trans:null, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:31.00, trans:null, taxa:0, prazo:null}],
+    confirmar:[{t:'Conferir o dinheiro da ficha de 13/12', d:'A ficha traz R$ 31,00 de venda em dinheiro, uma linha de despesas (R$ 15?,0?, parte coberta na foto) e "sobra R$ 68,00", com "Despesas 32,00 Insumos" nas pendências. O domingo começou com R$ 119 de fundo de caixa. Confirmar o valor da linha de despesas, o que foi pago e quanto ficou de fundo para segunda.'}],
+    despesas:[
+      {forn:'Despesa do caixa', o:'Insumos pagos com dinheiro do caixa (ficha: "Despesas 32,00 Insumos") · item a confirmar', valor:32.00, pago:'Dinheiro', cmv:true, nota:false, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:3900, clt:false, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌧️', cond:'Chuva', min:21.4, max:23.5, chuva:75}, {ic:'🌦️', cond:'Pancadas isoladas', min:22, max:29, chuva:40}]}
 ];
 
 /* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================
