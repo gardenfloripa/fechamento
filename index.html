@@ -886,7 +886,7 @@ const DAYS = [
   {data:'2026-12-14', turno:'o dia todo', operador:'Vinicius', vendaSistema:1257.41, ponto:false, despesasEnviadas:false,
     // Comprovantes do Garden. Só PagBank no dia (relatório resumido 12:24 às 17:43, 10 transações, R$ 1.081,65).
     // A ficha inverteu débito e crédito do PagBank (débito 431,09 / crédito 260,80); vale o comprovante: crédito Master R$ 431,09, débito Maestro R$ 260,80, PIX R$ 389,76.
-    // Venda do dia na ficha R$ 1.177,65 = PagBank R$ 1.081,65 + R$ 96,00 de dinheiro (sangria "venda do dia em dinheiro R$ 96,00", 18:08). A linha "dinheiro" da ficha traz R$ 596,00.
+    // Venda do dia na ficha R$ 1.177,65 = PagBank R$ 1.081,65 + R$ 96,00 de dinheiro (sangria "venda do dia em dinheiro R$ 96,00", 18:08). A linha "dinheiro" da ficha traz R$ 596,00 = R$ 96 de venda + R$ 500 de fundo de caixa (confirmado em 14/12). Stone fora de uso.
     // Sistema (SGBr): R$ 1.257,41 (10 mesas R$ 1.247,41 + 1 venda rápida R$ 10,00); taxa de serviço R$ 131,51 (Agustín 20,76 · Juan 4,80 · Vinicius 105,95).
     // NFC-e 000031671 de 14/12 11:43: 3 copos 550 ml Copozan (C50), R$ 39,90, pago em dinheiro.
     caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}, {data:'06/12', v:250.00}, {data:'07/12', v:86.00}, {data:'08/12', v:550.00}, {data:'09/12', v:150.00}, {data:'10/12', v:64.00}, {data:'11/12', v:10.00}],
@@ -896,7 +896,7 @@ const DAYS = [
       {maq:'PagBank', forma:'PIX', valor:389.76, trans:2, taxa:0, prazo:0},
       {maq:'Caixa', forma:'Dinheiro', valor:96.00, trans:null, taxa:0, prazo:null}],
     transCartao:10,
-    confirmar:[{t:'Conferir o dinheiro da ficha de 14/12 (R$ 596 × R$ 96)', d:'A venda do dia (R$ 1.177,65) usa R$ 96,00 em dinheiro, que bate com a sangria. Mas a linha "dinheiro" da ficha traz R$ 596,00. Confirmar se os R$ 500 a mais são fundo de caixa ou troco e quanto ficou no caixa. O sistema marca R$ 1.257,41, R$ 79,76 acima da ficha: verificar se a diferença é a compra de copos (R$ 39,90, paga em dinheiro) ou outra saída.'}],
+    confirmar:[{t:'Diferença de R$ 79,76 entre o sistema e a ficha de 14/12', d:'O sistema marca R$ 1.257,41 (10 mesas + 1 venda rápida) e a ficha R$ 1.177,65 (PagBank R$ 1.081,65 + R$ 96,00 em dinheiro). Verificar se parte da diferença é a compra de copos (R$ 39,90, paga em dinheiro) ou outra saída.'}],
     despesas:[
       {forn:'Copozan (NFC-e 000031671)', o:'Copos descartáveis 550 ml C50 (3 un.), pagos em dinheiro', valor:39.90, pago:'Dinheiro', cmv:false, nota:true, compradora:'Garden'}],
     equipe:[
