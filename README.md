@@ -20,4 +20,7 @@ A cada fechamento do Garden: atualizar o `index.html` (pocket), rodar `node scri
 - Carlos Mainero (chef de bar): PJ sem ponto de 01/12 a 14/12; **CLT a partir de 15/12** (`clt:true`, com encargos). Salário R$ 3.900.
 
 ## Regra do tempo (escala 5x2)
-Quando a previsão do dia seguinte trouxer alerta do Inmet, tempestade, trovoada, granizo ou chuva de 70% ou mais, o relatório diário e o painel simples do Garden mostram um alerta para avaliar folga coletiva ou equipe mínima. Com chuva de 50% a 69% ou pancadas, o alerta é de equipe reduzida. Em qualquer caso, a folga conta como a folga semanal da escala 5x2.
+Vale para o relatório diário, o Garden simples e o Painel Geral. Olha a previsão do dia seguinte (`clima[1]` do último dia no `index.html`) e os alertas oficiais do dia (`alertas`: Inmet, Defesa Civil etc.).
+- Alerta oficial, tempestade, trovoada, granizo, chuva de 70% ou mais, ou vento de 50 km/h ou mais: avaliar folga coletiva ou equipe mínima.
+- Pancadas ou garoa, chuva de 50% a 69%, ou vento de 35 km/h ou mais: equipe reduzida, com o resto de sobreaviso.
+A folga conta como a folga semanal da escala 5x2.
