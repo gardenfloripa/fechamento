@@ -18,3 +18,6 @@ A cada fechamento do Garden: atualizar o `index.html` (pocket), rodar `node scri
 
 ## Equipe · regras de lançamento
 - Carlos Mainero (chef de bar): PJ sem ponto de 01/12 a 14/12; **CLT a partir de 15/12** (`clt:true`, com encargos). Salário R$ 3.900.
+
+## Regra do tempo (escala 5x2)
+Quando a previsão do dia seguinte trouxer alerta do Inmet, tempestade, trovoada, granizo ou chuva de 70% ou mais, o relatório diário e o painel simples do Garden mostram um alerta para avaliar folga coletiva ou equipe mínima. Com chuva de 50% a 69% ou pancadas, o alerta é de equipe reduzida. Em qualquer caso, a folga conta como a folga semanal da escala 5x2.

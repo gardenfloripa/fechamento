@@ -29,6 +29,13 @@ const fl=Object.entries(forma).sort((a,b)=>b[1]-a[1]);
 const split=fl.map(([k,v])=>{const p=v/tot.m*100;const lab=k==='Débito'?'Déb.':k;return `<div style="width:${p.toFixed(1)}%;background:${FC[k]||'#b9ada1'}">${p>=8?lab+' '+Math.round(p)+'%':''}</div>`;}).join('\n');
 const maqTxt=r=>maqNomes.filter(k=>r.maq[k]).map(k=>`${k} ${fm(r.maq[k])}`).join('<br>')||'—';
 const ult=rows[rows.length-1];
+// Regra da escala 5x2: previsão do dia seguinte com tempestade/trovoada/granizo ou chuva >= 70% => folga; chuva 50-69% ou pancadas => equipe reduzida.
+const cAm=(DAYS[DAYS.length-1].clima||[])[1];
+let alerta='';
+if(cAm){const ch=+cAm.chuva||0,txt=(cAm.cond||'').toLowerCase();
+  const forte=/trovoad|tempestade|granizo|forte/.test(txt)||ch>=70, media=!forte&&(/chuva|pancada/.test(txt)||ch>=50);
+  const amanha=(()=>{const d=new Date(ult.data+'T12:00');d.setDate(d.getDate()+1);return d.toISOString().slice(0,10);})();
+  if(forte||media) alerta=`<section class="resumo"><h2>⚠️ Escala de amanhã · ${dd(amanha)} <small>(${wd(amanha)})</small></h2><p style="margin:0">${cAm.ic||''} ${cAm.cond} · ${cAm.min}–${cAm.max} °C · chuva ${cAm.chuva}%</p><p style="margin:6px 0 0"><b>${forte?'Avaliar folga coletiva ou equipe mínima':'Equipe reduzida, com o resto de sobreaviso'}</b>, contando como folga da escala 5x2.</p></section>`;}
 const ultMaq=maqNomes.filter(k=>ult.maq[k]).map(k=>`<div><span>${k}</span><span>${fm(ult.maq[k])}</span></div>`).join('');
 const linhas=[...rows].reverse().map(r=>`<tr><td>${dd(r.data)} <em>${wd(r.data)}</em></td><td>${r.op}</td><td>${maqTxt(r)}</td><td>${fm(r.esp)}</td><td>—</td><td><b>${fm(r.total)}</b></td></tr>`+(r.obs.length?`<tr class="obs"><td colspan="6"><div>A conferir: ${r.obs.join(' · ')}</div></td></tr>`:'')).join('');
 const css=fs.readFileSync(repo+'/costillas/index.html','utf8').match(/<style>([\s\S]*?)<\/style>/)[1]
@@ -44,7 +51,7 @@ const out=`<!DOCTYPE html>
 <header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../costillas/">Costillas</a><a href="../masseria/">Masseria</a><a href="../">Painel completo do Garden</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Garden · Dezembro 2026</h1>
 <p>Faturamento por adquirente · fichas de ${ini} a ${fim}</p></div></header>
 <main>
-
+${alerta}
 <section><h2>Acumulado do mês <small>· ${ini.slice(0,2)} a ${fim}</small></h2>
 <div class="grid">
 <div class="card hl"><span>Total geral</span><b>${fm(tot.total)}</b><small>máquinas + espécie</small></div>
