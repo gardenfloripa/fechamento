@@ -882,7 +882,35 @@ const DAYS = [
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'09:13', fim:'17:54', min:521, sit:'Trabalhou', intervalo:false, sal:3500, clt:true, rateio:0},
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Folga', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
-    clima:[{ic:'🌧️', cond:'Chuva', min:21.4, max:23.5, chuva:75}, {ic:'🌦️', cond:'Pancadas isoladas', min:22, max:29, chuva:40}]}
+    clima:[{ic:'🌧️', cond:'Chuva', min:21.4, max:23.5, chuva:75}, {ic:'🌦️', cond:'Pancadas isoladas', min:22, max:29, chuva:40}]},
+  {data:'2026-12-14', turno:'o dia todo', operador:'Vinicius', vendaSistema:1257.41, ponto:false, despesasEnviadas:false,
+    // Comprovantes do Garden. Só PagBank no dia (relatório resumido 12:24 às 17:43, 10 transações, R$ 1.081,65).
+    // A ficha inverteu débito e crédito do PagBank (débito 431,09 / crédito 260,80); vale o comprovante: crédito Master R$ 431,09, débito Maestro R$ 260,80, PIX R$ 389,76.
+    // Venda do dia na ficha R$ 1.177,65 = PagBank R$ 1.081,65 + R$ 96,00 de dinheiro (sangria "venda do dia em dinheiro R$ 96,00", 18:08). A linha "dinheiro" da ficha traz R$ 596,00.
+    // Sistema (SGBr): R$ 1.257,41 (10 mesas R$ 1.247,41 + 1 venda rápida R$ 10,00); taxa de serviço R$ 131,51 (Agustín 20,76 · Juan 4,80 · Vinicius 105,95).
+    // NFC-e 000031671 de 14/12 11:43: 3 copos 550 ml Copozan (C50), R$ 39,90, pago em dinheiro.
+    caixaGuardado:[{data:'30/11', v:610.00}, {data:'01/12', v:135.00}, {data:'02/12', v:405.00}, {data:'03/12', v:10.00}, {data:'04/12', v:326.00}, {data:'05/12', v:110.00}, {data:'06/12', v:250.00}, {data:'07/12', v:86.00}, {data:'08/12', v:550.00}, {data:'09/12', v:150.00}, {data:'10/12', v:64.00}, {data:'11/12', v:10.00}],
+    recebimentos:[
+      {maq:'PagBank', forma:'Débito', valor:260.80, trans:4, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:431.09, trans:4, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:389.76, trans:2, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:96.00, trans:null, taxa:0, prazo:null}],
+    transCartao:10,
+    confirmar:[{t:'Conferir o dinheiro da ficha de 14/12 (R$ 596 × R$ 96)', d:'A venda do dia (R$ 1.177,65) usa R$ 96,00 em dinheiro, que bate com a sangria. Mas a linha "dinheiro" da ficha traz R$ 596,00. Confirmar se os R$ 500 a mais são fundo de caixa ou troco e quanto ficou no caixa. O sistema marca R$ 1.257,41, R$ 79,76 acima da ficha: verificar se a diferença é a compra de copos (R$ 39,90, paga em dinheiro) ou outra saída.'}],
+    despesas:[
+      {forn:'Copozan (NFC-e 000031671)', o:'Copos descartáveis 550 ml C50 (3 un.), pagos em dinheiro', valor:39.90, pago:'Dinheiro', cmv:false, nota:true, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:3900, clt:false, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Pancadas isoladas', min:22, max:29, chuva:40}, {ic:'❔', cond:'Previsão a confirmar', min:22, max:29, chuva:'?'}]}
 ];
 
 /* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================
