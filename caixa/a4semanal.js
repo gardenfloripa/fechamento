@@ -113,7 +113,7 @@ window.folhaSemanalA4 = function(o){
   <table class="hl"><colgroup><col style="width:11mm"><col><col style="width:30mm"><col style="width:29mm"><col style="width:29mm"></colgroup>
     <tr><td class="emp" colspan="3"><div class="hl-emp"><img src="${LOGO[c.id]}" alt=""><div><b>${esc(c.razao)}</b><br>CNPJ ${esc(c.cnpj)}<br>${esc(c.end1)}<br>${esc(c.end2)}</div></div></td>
         <td class="tit" colspan="2"><b>RECIBO DE PAGAMENTO</b><span>${Q ? 'Quinzena' : 'Extra semanal'} · ${br(st.ini).slice(0,5)} a ${br(fim)}</span><span>Nº ${esc(num.slice(3))}</span></td></tr>
-    <tr><td colspan="2"><small>Nome do trabalhador</small><b>${esc(st.nome || '')}</b>&nbsp;</td>
+    <tr><td colspan="2"><small>Nome do colaborador</small><b>${esc(st.nome || '')}</b>&nbsp;</td>
         <td colspan="2"><small>CPF</small><b>${st.cpf ? esc(cpfFmt(st.cpf)) : ''}</b>&nbsp;</td>
         <td><small>Função</small><b>${esc(st.funcao || '')}</b>&nbsp;</td></tr>
     <tr><th class="cod" style="text-align:center">Cód.</th><th>Descrição</th><th class="n">Referência</th><th class="n">Vencimentos</th><th class="n">Descontos</th></tr>
@@ -133,7 +133,7 @@ window.folhaSemanalA4 = function(o){
         <td><small>Pagamento</small><b>${br(st.pag)}</b></td>
         <td class="n lq" colspan="2"><small>Valor líquido ⇒</small><b>R$ ${fm(T)}</b></td></tr>
     <tr><td class="dec" colspan="2">${Q ? 'O valor pago' : 'O valor das diárias'} já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, em dinheiro, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</td>
-        <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${br(st.pag)}</span></div><div class="hl-sg"><div class="hl-ln">Trabalhador</div><div class="hl-ln">Responsável · ${esc(c.fantasia)}</div></div></td></tr>
+        <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${br(st.pag)}</span></div><div class="hl-sg"><div class="hl-ln">Colaborador</div><div class="hl-ln">Responsável · ${esc(c.fantasia)}</div></div></td></tr>
   </table>
   <div class="via"><span>${Q ? `Quinzena ${+st.ini.slice(8,10) <= 15 ? 1 : 2} · ${st.ini.slice(5,7)}/${st.ini.slice(0,4)}` : `Semana ${sem}/${ano}`}</span><span>Via da empresa</span></div>
   </div>`;
@@ -146,13 +146,13 @@ window.folhaSemanalA4 = function(o){
     if(!d.on) return `<tr class="folga">${dia}<td colspan="${tem4 ? 5 : 4}">folga</td><td class="ass"></td></tr>`;
     return `<tr>${dia}<td>${d.ini}${d.padrao ? '*' : ''}</td>${intCel(d)}<td>${d.fim}</td><td>${hTxt(d.m)}</td><td class="ass"></td></tr>`; }).join('');
   const ponto = `<div class="meia">
-    <div class="cab"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>FOLHA DE PONTO ${Q ? 'QUINZENAL' : 'SEMANAL'}</b><span>${esc(st.nome || 'Trabalhador')} · ${esc(st.funcao || '')} · ${br(st.ini)} a ${br(fim)}</span><span>${esc(c.razao)} · CNPJ ${esc(c.cnpj)}</span></div></div>
-    <table class="pt${N > 8 ? ' q' : ''}"><tr><th>Dia</th><th>Entrada</th>${tem4 ? '<th>Saída intervalo</th><th>Volta intervalo</th>' : '<th>Intervalo</th>'}<th>Saída</th><th>Horas</th><th>Assinatura do trabalhador</th></tr>
+    <div class="cab"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>FOLHA DE PONTO ${Q ? 'QUINZENAL' : 'SEMANAL'}</b><span>${esc(st.nome || 'Colaborador')} · ${esc(st.funcao || '')} · ${br(st.ini)} a ${br(fim)}</span><span>${esc(c.razao)} · CNPJ ${esc(c.cnpj)}</span></div></div>
+    <table class="pt${N > 8 ? ' q' : ''}"><tr><th>Dia</th><th>Entrada</th>${tem4 ? '<th>Saída intervalo</th><th>Volta intervalo</th>' : '<th>Intervalo</th>'}<th>Saída</th><th>Horas</th><th>Assinatura do colaborador</th></tr>
       ${linhasPonto}
       <tr class="tot"><td class="d">Total</td><td colspan="${tem4 ? 4 : 3}" style="text-align:left">${branco ? '' : on.length + (on.length===1?' dia':' dias')}</td><td>${branco ? '' : hTxt(M)}</td><td></td></tr>
     </table>
     <div class="obs">Observações:${E ? ' Horas extras: ' + extrasSem.map(x => { const f = somaDia(x.s0, 6); return `semana ${dm(x.s0 < st.ini ? st.ini : x.s0)} a ${dm(f > fim ? fim : f)}: ${hTxt(x.m)} trabalhadas, ${hTxt(x.e)} extras`; }).join('; ') + '.' : ''}${pad ? ' * horário sem marcação no ponto, lançado pela jornada padrão.' : ''}${st.obs ? ' ' + esc(st.obs) : ''}</div>
-    <div class="sigs"><div>${esc(st.nome || 'Trabalhador')}<small>Confirmo os dias e horários</small></div><div>Gerente · ${esc(c.fantasia)}<small>Conferido por</small></div></div>
+    <div class="sigs"><div>${esc(st.nome || 'Colaborador')}<small>Confirmo os dias e horários</small></div><div>Gerente · ${esc(c.fantasia)}<small>Conferido por</small></div></div>
   </div>`;
 
 
