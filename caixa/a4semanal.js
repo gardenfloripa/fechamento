@@ -3,6 +3,9 @@
 // folhaSemanalA4({casa, logoBase, nome, cpf, funcao, ini, pag, dias:[7 x {on,ini,fim,intv,valor}], branco, num}) -> HTML
 (function(){
 const CSS = `/* ---------- folha A4 (econômica: sem fundos, só linhas finas) ---------- */
+.folha table{border-collapse:collapse;width:100%;font-size:inherit;margin:0}
+.folha th,.folha td{text-align:left;vertical-align:middle;border:0;padding:0;white-space:normal;font-weight:inherit;color:inherit;background:none}
+.folha table.pt td,.folha table.pt th{text-align:center}
 .folha{width:210mm;height:297mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.18);padding:11mm 13mm;display:flex;flex-direction:column;color:#111;
   font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:8.8pt;line-height:1.35}
 .meia{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -12,7 +15,7 @@ const CSS = `/* ---------- folha A4 (econômica: sem fundos, só linhas finas) -
 .corte::before,.corte::after{content:"";flex:1;border-top:.25mm dashed #aaa}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:6mm;padding-bottom:2.4mm;border-bottom:.5mm solid #111}
 .cab img{height:9mm;max-width:46mm;object-fit:contain}
-.cab .tt{text-align:right}.cab .tt b{display:block;font-size:11pt;letter-spacing:.3px}.cab .tt span{font-size:7.6pt;color:#555}
+.cab .tt{text-align:right}.cab .tt b{display:block;font-size:11pt;letter-spacing:.3px}.cab .tt span{display:block;font-size:7.6pt;color:#555}
 .info{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;margin-top:2.6mm}
 .info div{display:flex;justify-content:space-between;gap:4mm;padding:1mm 0;border-bottom:.2mm solid #ddd;font-size:8.4pt}
 .info div span{color:#666}.info div b{text-align:right;font-weight:600}
@@ -46,11 +49,11 @@ table.hl .lq b{font-size:11.5pt}
 .bases{display:flex;justify-content:space-between;gap:3mm}.bases span{display:block}
 table.hl .dec{font-size:7.1pt;color:#222;vertical-align:top}
 table.hl .ass{vertical-align:bottom}.hl-dt{display:flex;justify-content:space-between;font-size:7pt}
-.hl-ln{border-top:.25mm solid #111;text-align:center;font-size:7pt;padding-top:.8mm;margin-top:13mm}
+.hl-sg{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.hl-ln{border-top:.25mm solid #111;text-align:center;font-size:7pt;padding-top:.8mm;margin-top:13mm}
 .via{display:flex;justify-content:space-between;font-size:6.6pt;color:#777;margin-top:1mm}
 table.pt{width:100%;border-collapse:collapse;margin-top:3mm;font-size:8.6pt}
-table.pt th{font-size:6.6pt;text-transform:uppercase;letter-spacing:.4px;color:#555;font-weight:600;padding:1.2mm 1.4mm;border:.2mm solid #999;text-align:center}
-table.pt td{border:.2mm solid #999;padding:0 1.4mm;height:8.6mm;text-align:center;font-variant-numeric:tabular-nums}
+table.pt th{font-size:6.6pt;text-transform:uppercase;letter-spacing:.4px;color:#555;font-weight:600;padding:1.2mm 1.4mm;border:.25mm solid #777;text-align:center}
+table.pt td{border:.25mm solid #777;padding:0 1.4mm;height:8.6mm;text-align:center;font-variant-numeric:tabular-nums}
 table.pt td.d{text-align:left;width:22mm}table.pt td.d span{color:#777;font-size:7.4pt;margin-left:1mm}
 table.pt td.ass{width:46mm}table.pt tr.folga td{color:#aaa}
 table.pt tr.tot td{font-weight:700;height:7mm}
@@ -97,7 +100,7 @@ window.folhaSemanalA4 = function(o){
   const it = (cod, desc, ref, v) => `<tr class="it"><td class="cod">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${v}</td><td class="n"></td></tr>`;
   const hol = `<div class="meia top">
   <table class="hl"><colgroup><col style="width:11mm"><col><col style="width:30mm"><col style="width:29mm"><col style="width:29mm"></colgroup>
-    <tr><td class="emp" colspan="3"><div class="hl-emp"><img src="${LOGO[c.id]}" alt=""><div><b>${esc(c.razao)}</b><br>CNPJ ${esc(c.cnpj)}<br>${esc(c.end1)} · ${esc(c.end2)}</div></div></td>
+    <tr><td class="emp" colspan="3"><div class="hl-emp"><img src="${LOGO[c.id]}" alt=""><div><b>${esc(c.razao)}</b><br>CNPJ ${esc(c.cnpj)}<br>${esc(c.end1)}<br>${esc(c.end2)}</div></div></td>
         <td class="tit" colspan="2"><b>RECIBO DE PAGAMENTO</b><span>Extra semanal · ${br(st.ini).slice(0,5)} a ${br(fim)}</span><span>Nº ${esc(num.slice(3))}</span></td></tr>
     <tr><td colspan="2"><small>Nome do trabalhador</small><b>${esc(st.nome || '')}</b>&nbsp;</td>
         <td colspan="2"><small>CPF</small><b>${st.cpf ? esc(cpfFmt(st.cpf)) : ''}</b>&nbsp;</td>
@@ -109,7 +112,7 @@ window.folhaSemanalA4 = function(o){
     ${it('004', '1/3 constitucional de férias', '1/3', fm(k.ter))}
     ${it('005', '13º salário proporcional', '1/12', fm(k.dec))}
     <tr class="fill"><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td colspan="3" style="vertical-align:middle;font-size:7.2pt;color:#333">${extenso(T)}</td>
+    <tr><td colspan="3" style="vertical-align:middle;font-size:7.6pt;color:#222"><small>Valor por extenso</small>${(e => e.charAt(0).toUpperCase() + e.slice(1))(extenso(T))}</td>
         <td class="n"><small>Total vencimentos</small><b>${fm(T)}</b></td><td class="n"><small>Total descontos</small><b>0,00</b></td></tr>
     <tr><td colspan="2"><div class="bases">
           <span><small>Dias</small><b>${on.length}</b></span><span><small>Horas</small><b>${hTxt(M)}</b></span>
@@ -118,9 +121,9 @@ window.folhaSemanalA4 = function(o){
         <td><small>Pagamento</small><b>${br(st.pag)}</b></td>
         <td class="n lq" colspan="2"><small>Valor líquido ⇒</small><b>R$ ${fm(T)}</b></td></tr>
     <tr><td class="dec" colspan="2">O valor das diárias já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, em dinheiro, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</td>
-        <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${br(st.pag)}</span></div><div class="hl-ln">Assinatura do trabalhador</div></td></tr>
+        <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${br(st.pag)}</span></div><div class="hl-sg"><div class="hl-ln">Trabalhador</div><div class="hl-ln">Responsável · ${esc(c.fantasia)}</div></div></td></tr>
   </table>
-  <div class="via"><span>${esc(c.fantasia)} · responsável: ______________________________</span><span>Via da empresa</span></div>
+  <div class="via"><span>Semana ${sem}/${ano}</span><span>Via da empresa</span></div>
   </div>`;
 
   const branco = st.branco;
@@ -130,7 +133,7 @@ window.folhaSemanalA4 = function(o){
     if(!d.on) return `<tr class="folga">${dia}<td colspan="4">folga</td><td class="ass"></td></tr>`;
     return `<tr>${dia}<td>${d.ini}</td><td>${d.intv ? d.intv + ' min' : '—'}</td><td>${d.fim}</td><td>${hTxt(d.m)}</td><td class="ass"></td></tr>`; }).join('');
   const ponto = `<div class="meia">
-    <div class="cab"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>FOLHA DE PONTO SEMANAL</b><span>${esc(st.nome || 'Trabalhador')} · ${esc(st.funcao || '')} · ${br(st.ini)} a ${br(fim)}</span></div></div>
+    <div class="cab"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>FOLHA DE PONTO SEMANAL</b><span>${esc(st.nome || 'Trabalhador')} · ${esc(st.funcao || '')} · ${br(st.ini)} a ${br(fim)}</span><span>${esc(c.razao)} · CNPJ ${esc(c.cnpj)}</span></div></div>
     <table class="pt"><tr><th>Dia</th><th>Entrada</th><th>Intervalo</th><th>Saída</th><th>Horas</th><th>Assinatura do trabalhador</th></tr>
       ${linhasPonto}
       <tr class="tot"><td class="d">Total</td><td colspan="3" style="text-align:left">${branco ? '' : on.length + (on.length===1?' dia':' dias')}</td><td>${branco ? '' : hTxt(M)}</td><td></td></tr>
