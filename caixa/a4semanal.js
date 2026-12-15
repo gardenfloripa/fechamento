@@ -11,31 +11,31 @@ const CSS = `/* ---------- folha A4 (econômica: sem fundos, só linhas finas) -
 .meia{flex:1;display:flex;flex-direction:column;min-height:0}
 .meia>*{flex-shrink:0}
 .meia.top{flex:none;height:136mm}
-.corte{height:10mm;display:flex;align-items:center;gap:3mm;color:#999;font-size:7pt;letter-spacing:.4px}
-.corte::before,.corte::after{content:"";flex:1;border-top:.25mm dashed #aaa}
+.corte{height:10mm;display:flex;align-items:center;gap:3mm;color:#444;font-size:7pt;letter-spacing:.4px}
+.corte::before,.corte::after{content:"";flex:1;border-top:.25mm dashed #555}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:6mm;padding-bottom:2.4mm;border-bottom:.5mm solid #111}
 .cab img{height:9mm;max-width:46mm;object-fit:contain}
-.cab .tt{text-align:right}.cab .tt b{display:block;font-size:11pt;letter-spacing:.3px}.cab .tt span{display:block;font-size:7.6pt;color:#555}
+.cab .tt{text-align:right}.cab .tt b{display:block;font-size:11pt;letter-spacing:.3px}.cab .tt span{display:block;font-size:7.6pt;color:#2b2b2b}
 .info{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;margin-top:2.6mm}
-.info div{display:flex;justify-content:space-between;gap:4mm;padding:1mm 0;border-bottom:.2mm solid #ddd;font-size:8.4pt}
-.info div span{color:#666}.info div b{text-align:right;font-weight:600}
+.info div{display:flex;justify-content:space-between;gap:4mm;padding:1mm 0;border-bottom:.2mm solid #888;font-size:8.4pt}
+.info div span{color:#2b2b2b}.info div b{text-align:right;font-weight:600}
 table.hol{width:100%;border-collapse:collapse;margin-top:3.4mm;font-size:8.6pt}
-table.hol th{font-size:6.8pt;text-transform:uppercase;letter-spacing:.5px;color:#555;text-align:left;font-weight:600;padding:0 0 1.2mm;border-bottom:.35mm solid #111}
-table.hol td{padding:1.3mm 0;border-bottom:.2mm solid #ddd}
+table.hol th{font-size:6.8pt;text-transform:uppercase;letter-spacing:.5px;color:#2b2b2b;text-align:left;font-weight:600;padding:0 0 1.2mm;border-bottom:.35mm solid #111}
+table.hol td{padding:1.3mm 0;border-bottom:.2mm solid #888}
 table.hol .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.hol tr.sub td{border-bottom:.35mm solid #111;font-weight:600}
 .liq{display:flex;justify-content:flex-end;align-items:baseline;gap:6mm;margin-top:2.2mm}
-.liq span{font-size:8pt;text-transform:uppercase;letter-spacing:.5px;color:#555}.liq b{font-size:13pt}
+.liq span{font-size:8pt;text-transform:uppercase;letter-spacing:.5px;color:#2b2b2b}.liq b{font-size:13pt}
 .ext{margin-top:1mm;font-size:8pt;text-align:right;color:#333}
 .decl{margin-top:2.6mm;font-size:7.6pt;color:#333}
 .sigs{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:auto;padding-top:10mm}
 .sigs div{border-top:.25mm solid #111;padding-top:1mm;text-align:center;font-size:7.6pt}
-.sigs div small{display:block;color:#777;font-size:6.8pt}
+.sigs div small{display:block;color:#333;font-size:6.8pt}
 .local{font-size:7.6pt;color:#333;margin-top:1.8mm}
 /* holerite: uma única tabela, todas as linhas verticais alinhadas */
 table.hl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.4pt;border:.3mm solid #111}
 table.hl td,table.hl th{border:.25mm solid #111;padding:1.2mm 2mm;vertical-align:top}
-table.hl small{display:block;white-space:nowrap;font-size:6.2pt;text-transform:uppercase;letter-spacing:.4px;color:#555;font-weight:400}
+table.hl small{display:block;white-space:nowrap;font-size:6.2pt;text-transform:uppercase;letter-spacing:.4px;color:#2b2b2b;font-weight:400}
 table.hl b{font-weight:600}
 table.hl .emp{vertical-align:middle}.hl-emp{display:flex;align-items:center;gap:4mm}
 .hl-emp img{height:8mm;max-width:32mm;object-fit:contain}.hl-emp div{font-size:7.4pt;line-height:1.3}.hl-emp div b{font-size:8.4pt}
@@ -50,15 +50,15 @@ table.hl .lq b{font-size:11.5pt}
 table.hl .dec{font-size:7.1pt;color:#222;vertical-align:top}
 table.hl .ass{vertical-align:bottom}.hl-dt{display:flex;justify-content:space-between;font-size:7pt}
 .hl-sg{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.hl-ln{border-top:.25mm solid #111;text-align:center;font-size:7pt;padding-top:.8mm;margin-top:13mm}
-.via{display:flex;justify-content:space-between;font-size:6.6pt;color:#777;margin-top:1mm}
+.via{display:flex;justify-content:space-between;font-size:6.6pt;color:#333;margin-top:1mm}
 table.pt{width:100%;border-collapse:collapse;margin-top:3mm;font-size:8.6pt}
-table.pt th{font-size:6.6pt;text-transform:uppercase;letter-spacing:.4px;color:#555;font-weight:600;padding:1.2mm 1.4mm;border:.25mm solid #777;text-align:center}
-table.pt td{border:.25mm solid #777;padding:0 1.4mm;height:8.6mm;text-align:center;font-variant-numeric:tabular-nums}
-table.pt td.d{text-align:left;width:22mm}table.pt td.d span{color:#777;font-size:7.4pt;margin-left:1mm}
-table.pt td.ass{width:46mm}table.pt tr.folga td{color:#aaa}
+table.pt th{font-size:6.6pt;text-transform:uppercase;letter-spacing:.4px;color:#2b2b2b;font-weight:600;padding:1.2mm 1.4mm;border:.25mm solid #333;text-align:center}
+table.pt td{border:.25mm solid #333;padding:0 1.4mm;height:8.6mm;text-align:center;font-variant-numeric:tabular-nums}
+table.pt td.d{text-align:left;width:22mm}table.pt td.d span{color:#333;font-size:7.4pt;margin-left:1mm}
+table.pt td.ass{width:46mm}table.pt tr.folga td{color:#555}
 table.pt tr.tot td{font-weight:700;height:7mm}
 .folha table.pt.q td{height:4.6mm;font-size:7.8pt}.folha table.pt.q th{padding:.8mm 1.2mm}.folha table.pt.q td.d span{font-size:6.8pt}
-.obs{margin-top:2.4mm;font-size:7.4pt;color:#777;border-bottom:.2mm solid #999;padding-bottom:6mm}
+.obs{margin-top:2.4mm;font-size:7.4pt;color:#333;border-bottom:.2mm solid #444;padding-bottom:6mm}
 `;
 if(!document.getElementById('css-a4semanal')){ const st = document.createElement('style'); st.id = 'css-a4semanal'; st.textContent = CSS; document.head.appendChild(st); }
 const WD = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
