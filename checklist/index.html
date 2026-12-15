@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist semanal — Garden Floripa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe2,#0b1a24);--card:light-dark(#fff,#12293a);--ink:light-dark(#13222c,#e9f1f3);--mut:light-dark(#5f727b,#9db3bc);--sea:#0f3b57;--sand:light-dark(#efe2c8,#1c3445);--line:light-dark(#dde6e9,#21405a);--coral:#e2674a;--c:#1b7f84}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}.es{display:block;font-size:.82em;color:var(--mut);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sea);color:#fff;padding:18px 0 16px}
+.tr{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.top h1{font-size:clamp(28px,6vw,38px);line-height:1.05;margin:0;font-weight:800}.top p{margin:4px 0 0;color:#bfe3e4;font-size:15px}
+.lang{display:flex;border:1px solid #2f6585;border-radius:12px;overflow:hidden;flex:none}.lang button{background:none;border:0;color:#bfe3e4;padding:8px 12px;min-height:44px;font-weight:600}.lang button[aria-pressed=true]{background:#fff;color:var(--sea)}
+.wkr{display:flex;align-items:center;gap:8px;margin-top:14px}.wkr button{background:#163f5c;border:1px solid #2f6585;border-radius:10px;color:#fff;min-width:44px;min-height:44px;font-size:20px}
+.wkr b{flex:1;text-align:center;font-size:17px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;background:#0a2a3f;border-radius:14px;padding:4px}.mode button{border:0;background:none;color:#bfe3e4;border-radius:10px;min-height:44px;font-weight:600}.mode button[aria-pressed=true]{background:#fff;color:var(--sea)}
+.bar{height:10px;background:#0a2a3f;border-radius:6px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#38aab0,#7fe0c8);width:0;transition:width .3s}
+#ptxt{font-size:14px;color:#bfe3e4;margin-top:6px}
+</style>
+<header class="top"><div class="wrap"><div class="tr"><div><h1>Checklist semanal</h1><p id="sub">Garden Floripa · limpeza pesada das 09h até abrir</p></div>
+<div class="lang"><button id="lpt" aria-pressed="true">PT</button><button id="les" aria-pressed="false">ES</button></div></div>
+<div class="mode"><button id="mdia" aria-pressed="true">Hoje · diário</button><button id="msem" aria-pressed="false">Semana · limpeza pesada</button></div>
+<div class="wkr"><button id="prev" aria-label="Semana anterior">‹</button><b id="wkl"></b><button id="next" aria-label="Próxima semana">›</button></div>
+<div class="bar"><i id="pbar"></i></div><div id="ptxt"></div></div></header>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.tab{flex:none;border:1px solid var(--line);border-top:4px solid var(--c);background:var(--card);border-radius:12px;padding:6px 12px;min-height:48px;text-align:left;line-height:1.2}
+.tab small{display:block;font-size:13px;color:var(--mut)}.tab[aria-selected=true]{background:var(--c);color:#fff;border-color:var(--c)}.tab[aria-selected=true] small{color:#ffffffcc}
+.tab.ok small::after{content:" ✓";font-weight:800}.tab.td{box-shadow:0 0 0 2px var(--coral)}
+</style>
+<main class="wrap" id="dmain" style="padding:16px 16px 0"><div id="dly"></div></main>
+<style>.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}.sc .dh{padding:12px 18px}.mo{padding:12px 18px 2px;font-weight:800;color:var(--c);display:flex;justify-content:space-between;gap:8px}.mo small{font-weight:500;color:var(--mut)}.sc .foot{padding:12px 18px 16px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;padding:12px 18px 16px}.rg button{border:2px solid var(--c);background:none;border-radius:12px;min-height:52px;font-weight:700}.rg button[aria-pressed=true]{background:var(--c);color:#fff}</style>
+<nav class="tabs" id="wnav"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<style>
+main{padding:16px 0 40px}.day{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.dh{background:var(--c);color:#fff;padding:14px 18px}.dh h2{margin:0;font-size:26px;line-height:1.1}.dh p{margin:2px 0 0;font-weight:500;color:#ffffffdd}
+.pill{display:inline-block;margin-top:8px;background:#0003;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.tip{margin:0;padding:10px 18px;background:var(--sand);font-size:15px}
+ul.list{list-style:none;margin:0;padding:4px 0}
+.it{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.ck{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--c);display:grid;place-items:center}
+.ck svg{width:18px;height:18px;opacity:0}.done .ck{background:var(--c)}.done .ck svg{opacity:1}
+.tx{flex:1}.done .tx>span:first-child{color:var(--mut);text-decoration:line-through}
+.nv{font-size:12px;background:var(--coral);color:#fff;border-radius:6px;padding:1px 6px;font-weight:600;margin-left:6px}
+.foot{padding:14px 18px 18px;display:grid;gap:14px}
+.lbl{font-size:14px;color:var(--mut);margin-bottom:6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;font-size:16px;min-height:70px;resize:vertical}
+</style>
+<main class="wrap" id="wmain"><section class="day" id="day"></section>
+<style>
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;background:#1f9d55;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}.msg{font-size:14px;color:var(--mut)}
+details.box{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:0 18px}
+details.box summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}details.box>div{padding-bottom:16px;display:grid;gap:12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}.sec{border-left:5px solid var(--c);background:var(--bg);border-radius:8px;padding:8px 12px}.sec b{color:var(--c)}
+.rules{margin:0;padding-left:20px}.rules li{margin:6px 0}
+#copytxt{width:100%;min-height:160px;font-size:14px}
+</style>
+<div class="acts"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar resumo no WhatsApp</a><button class="btn alt" id="copy">Copiar resumo</button><span class="msg" id="msg" role="status"></span></div>
+<textarea id="copytxt" hidden aria-label="Resumo"></textarea>
+<details class="box" id="fbox" data-w><summary id="fsum">Fechamento da semana</summary><div id="fech"></div></details>
+<details class="box"><summary id="tsum">Equipe e regras</summary><div><div class="team" id="team"></div><ul class="rules" id="rules"></ul></div></details>
+<p class="msg" id="note" style="margin-top:14px"></p>
+</main>
+<script>{
+const C={"daily": [{"id": "sal", "pt": "Salão e banheiros", "es": "Salón y baños", "quem": "Vinicius e Fernanda", "c": "#1b7f84", "m": [["ab", [["Banheiros: louças, pias, espelhos e piso", "Baños: sanitarios, lavatorios, espejos y piso"], ["Repor papel, sabonete e álcool em gel", "Reponer papel, jabón y alcohol en gel"], ["Salão varrido, mesas limpas e alinhadas", "Salón barrido, mesas limpias y alineadas"], ["Mesas montadas: saleiro, guardanapo, cardápio", "Mesas armadas: salero, servilleta, carta"]]], ["tu", [["Ronda dos banheiros a cada 2 horas", "Ronda de baños cada 2 horas"], ["Mesa vaga: limpar e montar na hora", "Mesa libre: limpiar y armar enseguida"]]], ["fe", [["Banheiros lavados e lixo retirado", "Baños lavados y basura retirada"], ["Salão varrido e mesas limpas", "Salón barrido y mesas limpias"], ["Lixo para fora, luzes e gás desligados", "Basura afuera, luces y gas apagados"]]]]}, {"id": "pra", "pt": "Praia", "es": "Playa", "quem": "Agustín e Juan", "c": "#b8741f", "m": [["ab", [["Rastelar a areia e recolher lixo e bitucas", "Rastrillar la arena y juntar basura y colillas"], ["Montar mesas e cadeiras alinhadas", "Armar mesas y sillas alineadas"], ["Abrir ombrelones (ver o vento antes)", "Abrir sombrillas (mirar el viento antes)"]]], ["tu", [["Rastelar após o almoço e recolher copos e bitucas", "Rastrillar después del almuerzo y juntar vasos y colillas"], ["Vento forte: fechar ombrelones na hora", "Viento fuerte: cerrar sombrillas enseguida"]]], ["fe", [["Fechar e prender ombrelones", "Cerrar y atar sombrillas"], ["Recolher e empilhar mesas e cadeiras", "Juntar y apilar mesas y sillas"], ["Esvaziar lixeiras e trocar o saco", "Vaciar cestos y cambiar la bolsa"]]]]}, {"id": "bar", "pt": "Bar", "es": "Barra", "quem": "Carlos Mainero", "c": "#8a3b5c", "m": [["ab", [["Gelo, frutas e insumos do dia prontos", "Hielo, frutas e insumos del día listos"], ["Geladeiras abastecidas e na temperatura", "Heladeras abastecidas y en temperatura"], ["Bancada, tábuas e utensílios limpos", "Mesada, tablas y utensilios limpios"]]], ["tu", [["Bancada seca e organizada", "Mesada seca y ordenada"], ["Repor gelo e copos limpos", "Reponer hielo y vasos limpios"]]], ["fe", [["Louça do bar lavada e guardada", "Vajilla de barra lavada y guardada"], ["Bancada, pia e piso do bar limpos", "Mesada, pileta y piso de barra limpios"], ["Geladeiras fechadas e anotar o que faltou", "Heladeras cerradas y anotar lo que faltó"]]]]}], "mom": {"ab": ["Abertura", "Apertura", "09h até abrir"], "tu": ["Durante o turno", "Durante el turno", "de tempo em tempo"], "fe": ["Fechamento", "Cierre", "antes de sair"]}, "ronda": ["10h", "12h", "14h", "16h", "18h"], "days": [{"id": "seg", "pt": "Segunda", "es": "Lunes", "fpt": "Vidros e esquadrias", "fes": "Vidrios y aberturas", "c": "#b8741f", "quem": "Agustín e Juan", "dpt": "Trilhos primeiro: a sujeira que cai não estraga o vidro já limpo.", "des": "Primero los rieles: la suciedad que cae no arruina el vidrio limpio.", "it": [["Escovar e lavar trilhos e esquadrias", "Cepillar y lavar rieles y marcos", 0], ["Vidros internos", "Vidrios interiores", 0], ["Vidros externos que se alcançam do chão", "Vidrios exteriores que se alcanzan desde el piso", 0], ["Portas de vidro e puxadores (marcas de mão)", "Puertas de vidrio y manijas (marcas de manos)", 0], ["Cantos e marcas acumuladas", "Rincones y marcas acumuladas", 0], ["Conferir trincos, fechaduras e roldanas", "Revisar trabas, cerraduras y roldanas", 1]]}, {"id": "ter", "pt": "Terça", "es": "Martes", "fpt": "Utensílios e apresentação", "fes": "Utensilios y presentación", "c": "#1b7f84", "quem": "Vinicius e Fernanda · copos: Carlos", "dpt": "Separe o que está lascado antes de polir: não vale polir o que vai sair de uso.", "des": "Separá lo astillado antes de pulir: no vale pulir lo que se va a descartar.", "it": [["Separar louça lascada (sai de uso)", "Separar vajilla astillada (sale de uso)", 0], ["Polir pratos e louças", "Pulir platos y vajilla", 0], ["Polir e ensacar talheres", "Pulir y embolsar cubiertos", 0], ["Polir copos e taças (Carlos)", "Pulir vasos y copas (Carlos)", 1], ["Lavar bandejas e porta-contas", "Lavar bandejas y porta-cuentas", 0], ["Saleiros, pimenteiros e guardanapeiras", "Saleros, pimenteros y servilleteros", 0], ["Trocar cardápios rasgados ou manchados", "Cartas: cambiar las rotas o manchadas", 0]]}, {"id": "qua", "pt": "Quarta", "es": "Miércoles", "fpt": "Banheiros a fundo", "fes": "Baños a fondo", "c": "#1b7f84", "quem": "Vinicius e Fernanda", "dpt": "Vazamento se confere antes de molhar tudo. Limpe de cima para baixo, rodapé por último.", "des": "Las pérdidas se revisan antes de mojar todo. Limpiá de arriba hacia abajo, zócalos al final.", "it": [["Conferir torneiras, descargas e vazamentos", "Revisar canillas, descargas y pérdidas", 0], ["Paredes, portas e divisórias", "Paredes, puertas y divisiones", 0], ["Louças, espelhos e bancadas", "Sanitarios, espejos y mesadas", 0], ["Rejuntes", "Juntas de azulejos", 0], ["Lixeiras por dentro e por fora", "Cestos por dentro y por fuera", 0], ["Cantos e rodapés", "Rincones y zócalos", 0], ["Repor sabonete, papel e álcool em gel", "Reponer jabón, papel y alcohol en gel", 1]]}, {"id": "qui", "pt": "Quinta", "es": "Jueves", "fpt": "Mobiliário, deck e praia", "fes": "Mobiliario, deck y playa", "c": "#b8741f", "quem": "Agustín e Juan", "dpt": "Mesa ou cadeira bamba sai na hora e vai para o registro de quebrados.", "des": "Mesa o silla floja se retira en el momento y se anota en roturas.", "it": [["Conferir parafusos e peças bambas", "Revisar tornillos y piezas flojas", 0], ["Mesas: tampo, pés e parte de baixo", "Mesas: tapa, patas y parte de abajo", 0], ["Cadeiras", "Sillas", 0], ["Deck: cantos, rodapés e areia entre as tábuas", "Deck: rincones, zócalos y arena entre las tablas", 1], ["Ombrelones: tecido, abertura e base", "Sombrillas: tela, apertura y base", 0], ["Estruturas, suportes e lugares difíceis", "Estructuras, soportes y lugares difíciles", 0]]}, {"id": "sex", "pt": "Sexta", "es": "Viernes", "fpt": "Bar e estoque", "fes": "Barra y depósito", "c": "#8a3b5c", "quem": "Carlos · apoio: Vinicius", "dpt": "Validade primeiro, limpeza depois, organização no fim. Faça cedo, antes do movimento.", "des": "Vencimientos primero, limpieza después, orden al final. Hacelo temprano, antes del movimiento.", "it": [["Validade: descartar o vencido e anotar", "Vencimientos: descartar lo vencido y anotar", 0], ["Produtos abertos com etiqueta e data", "Productos abiertos con etiqueta y fecha", 0], ["Geladeiras e freezers: limpar e ver temperatura", "Heladeras y freezers: limpiar y revisar temperatura", 1], ["Prateleiras, equipamentos e recipientes", "Estantes, equipos y recipientes", 0], ["Bebidas e estoque: mais antigo na frente", "Bebidas y depósito: lo más viejo adelante", 0], ["Anotar o que precisa comprar", "Anotar lo que hay que comprar", 0]]}, {"id": "sab", "pt": "Sábado", "es": "Sábado", "fpt": "Revisão antes de abrir", "fes": "Revisión antes de abrir", "c": "#0f3b57", "quem": "Todos, cada um no seu setor", "dpt": "Tudo pronto antes do primeiro cliente. Vinicius e Fernanda passam conferindo.", "des": "Todo listo antes del primer cliente. Vinicius y Fernanda pasan revisando.", "it": [["Salão pronto", "Salón listo", 0], ["Praia pronta: mesas, cadeiras e ombrelones", "Playa lista: mesas, sillas y sombrillas", 0], ["Banheiros", "Baños", 0], ["Vidros e portas de contato", "Vidrios y puertas de contacto", 0], ["Bar abastecido", "Barra abastecida", 0], ["Corrigir o que ficou pendente na semana", "Corregir lo que quedó pendiente en la semana", 0]]}, {"id": "dom", "pt": "Domingo", "es": "Domingo", "fpt": "Fechamento da semana", "fes": "Cierre de la semana", "c": "#0f3b57", "quem": "Cada setor · fecha: Vinicius ou Fernanda", "dpt": "O domingo fecha a semana: o que quebrou ou faltou vai para o papel e para o Robson.", "des": "El domingo cierra la semana: lo que se rompió o faltó se anota y va para Robson.", "it": [["Organizar o próprio setor", "Ordenar el propio sector", 0], ["Repor materiais", "Reponer materiales", 0], ["Conferir equipamentos", "Revisar equipos", 0], ["Anotar o que quebrou", "Anotar lo que se rompió", 0], ["Anotar o que comprar", "Anotar lo que hay que comprar", 0], ["Mandar o resumo da semana ao Robson", "Enviar el resumen de la semana a Robson", 1]]}], "rules": [["Das 09h até abrir: limpeza pesada.", "De 09h hasta abrir: limpieza profunda."], ["Luva e calçado antiderrapante, sempre.", "Guantes y calzado antideslizante, siempre."], ["Nunca misture produtos de limpeza.", "Nunca mezclar productos de limpieza."], ["Escada só com alguém segurando.", "Escalera solo con alguien sosteniendo."], ["Responsável de folga? O colega do setor faz.", "¿Responsable de franco? Lo hace el compañero del sector."], ["Chuva e casa vazia? Adiante uma tarefa pesada.", "¿Lluvia y casa vacía? Adelantá una tarea pesada."], ["Achou problema ou não deu tempo? Anote.", "¿Encontraste un problema o no llegaste? Anotalo."]], "team": [["Salão e supervisão", "Salón y supervisión", ["Vinicius", "Fernanda"], "#1b7f84"], ["Praia", "Playa", ["Agustín", "Juan"], "#b8741f"], ["Bar", "Barra", ["Carlos Mainero"], "#8a3b5c"]]},K='garden-checklist-v2',$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={w:{},lang:'pt'};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const PEOPLE=C.team.flatMap(t=>t[2]),SUP=['Vinicius','Fernanda'];
+const T={pt:{sub:'Garden Floripa · limpeza pesada das 09h até abrir',of:'de',done:'tarefas feitas na semana',tip:'',who:'Quem fez',chk:'Conferido por',oc:'Ocorrências',ocp:'Vazamento, peça quebrada, produto vencido, tarefa que não deu…',f:'Fechamento da semana',fq:'Quebrou / danificado',fc:'Comprar / repor',fp:'Pendências para a próxima semana',t:'Equipe e regras',wa:'Enviar resumo no WhatsApp',cp:'Copiar resumo',ok:'Resumo copiado.',sel:'Copie o texto acima.',wk:'Semana de',note:'As marcações ficam salvas neste aparelho. Use sempre o mesmo celular ou tablet da casa.'},
+ es:{sub:'Garden Floripa · limpieza profunda de 09h hasta abrir',of:'de',done:'tareas hechas en la semana',who:'Quién lo hizo',chk:'Revisado por',oc:'Novedades',ocp:'Pérdida, pieza rota, producto vencido, tarea que no se pudo…',f:'Cierre de la semana',fq:'Roto / dañado',fc:'Comprar / reponer',fp:'Pendientes para la próxima semana',t:'Equipo y reglas',wa:'Enviar resumen por WhatsApp',cp:'Copiar resumen',ok:'Resumen copiado.',sel:'Copiá el texto de arriba.',wk:'Semana del',note:'Lo marcado queda guardado en este aparato. Usen siempre el mismo celular o tablet de la casa.'}};
+const L=()=>T[S.lang];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const mon=d=>{d=new Date(d.getFullYear(),d.getMonth(),d.getDate());d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dm=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+const thisWk=ymd(mon(new Date()));let wk=thisWk;
+const W=()=>S.w[wk]||(S.w[wk]={ck:{},d:{},f:{}});
+const todayIdx=(new Date().getDay()+6)%7;let cur=C.days[todayIdx].id;
+const total=C.days.reduce((a,d)=>a+d.it.length,0);
+const cnt=d=>d.it.filter((_,i)=>W().ck[d.id+i]).length;
+const dateOf=i=>{const d=parse(wk);d.setDate(d.getDate()+i);return d};
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const nm=(d,k)=>S.lang=='es'?d[k=='d'?'es':'fes']:d[k=='d'?'pt':'fpt'];
+function head(){const s=parse(wk),e=dateOf(6);$('wkl').textContent=`${L().wk} ${dm(s)} a ${dm(e)}`;const n=C.days.reduce((a,d)=>a+cnt(d),0);
+ $('ptxt').textContent=`${n} ${L().of} ${total} ${L().done}`;$('pbar').style.width=(n/total*100)+'%';$('sub').textContent=L().sub;
+ $('lpt').setAttribute('aria-pressed',S.lang=='pt');$('les').setAttribute('aria-pressed',S.lang=='es');document.documentElement.lang=S.lang=='es'?'es':'pt-BR'}
+function tabs(){$('tabs').innerHTML=C.days.map((d,i)=>{const n=cnt(d);return `<button class="tab${n==d.it.length?' ok':''}${wk==thisWk&&i==todayIdx?' td':''}" style="--c:${d.c}" role="tab" aria-selected="${d.id==cur}" data-d="${d.id}">${esc(nm(d,'d'))}<small>${dm(dateOf(i))} · ${n}/${d.it.length}</small></button>`}).join('')}
+function chips(list,sel,k){return `<div class="chips">${list.map(p=>`<button class="chip" data-k="${k}" data-p="${esc(p)}" aria-pressed="${(sel||[]).includes(p)}">${esc(p)}</button>`).join('')}</div>`}
+function day(){const d=C.days.find(x=>x.id==cur),w=W(),dd=w.d[d.id]||{},es=S.lang=='es';
+ const tx=(p,s)=>es?`<span>${esc(s)}</span><span class="es">${esc(p)}</span>`:`<span>${esc(p)}</span><span class="es">${esc(s)}</span>`;
+ $('day').style.setProperty('--c',d.c);
+ $('day').innerHTML=`<div class="dh"><h2>${esc(nm(d,'d'))}</h2><p>${esc(nm(d,'f'))}</p><span class="pill">${esc(d.quem)}</span></div><p class="tip">${esc(es?d.des:d.dpt)}</p>
+ <ul class="list">${d.it.map(([p,s,n],i)=>`<li><button class="it${w.ck[d.id+i]?' done':''}" role="checkbox" aria-checked="${!!w.ck[d.id+i]}" data-i="${i}"><span class="ck">${tick}</span><span class="tx">${tx(p,s)}</span></button></li>`).join('')}</ul>
+ <div class="foot"><div><div class="lbl">${L().who}</div>${chips(PEOPLE,dd.who,'who')}</div><div><div class="lbl">${L().chk}</div>${chips(SUP,dd.chk,'chk')}</div>
+ <label><div class="lbl">${L().oc}</div><textarea id="oc" placeholder="${esc(L().ocp)}">${esc(dd.oc)}</textarea></label></div>`}
+function fech(){const f=W().f;$('fsum').textContent=L().f;$('tsum').textContent=L().t;
+ $('fech').innerHTML=[['q',L().fq],['c',L().fc],['p',L().fp]].map(([k,l])=>`<label><div class="lbl">${l}</div><textarea data-f="${k}">${esc(f[k])}</textarea></label>`).join('');
+ $('team').innerHTML=C.team.map(t=>`<div class="sec" style="--c:${t[3]}"><b>${esc(S.lang=='es'?t[1]:t[0])}</b><div>${esc(t[2].join(' · '))}</div></div>`).join('');
+ $('rules').innerHTML=C.rules.map(r=>`<li>${esc(S.lang=='es'?r[1]:r[0])}</li>`).join('');
+ $('copy').textContent=L().cp;$('wa').textContent=L().wa;$('note').textContent=L().note}
+function resumo(){const keep=S.lang;S.lang='pt';const r=resumo2();S.lang=keep;return r}
+function resumo2(){const w=W(),es=false,n=C.days.reduce((a,d)=>a+cnt(d),0);
+ let t=`*Checklist semanal — Garden Floripa*\nSemana de ${dm(parse(wk))} a ${dm(dateOf(6))}\n${es?'Hecho':'Feito'}: ${n}/${total}\n`;
+ C.days.forEach(d=>{const dd=w.d[d.id]||{},pend=d.it.map((x,i)=>w.ck[d.id+i]?null:(es?x[1]:x[0])).filter(Boolean),k=d.it.length-pend.length;
+  t+=`\n${k==d.it.length?'✅':k?'🟡':'⬜'} *${nm(d,'d')}* — ${nm(d,'f')}: ${k}/${d.it.length}`;
+  if(dd.who?.length)t+=`\n${L().who}: ${dd.who.join(', ')}`;if(dd.chk?.length)t+=` · ${L().chk}: ${dd.chk.join(', ')}`;
+  if(k&&pend.length)t+=`\n${es?'Falta':'Falta'}: ${pend.join('; ')}`;if(dd.oc)t+=`\n${L().oc}: ${dd.oc}`});
+ [['q',L().fq],['c',L().fc],['p',L().fp]].forEach(([k,l])=>{if(w.f[k])t+=`\n\n*${l}:* ${w.f[k]}`});return t}
+
+let mode=S.mode||'dia',dia=ymd(new Date());
+const DW=()=>(S.dd||(S.dd={}))[dia]||(S.dd[dia]={ck:{},chk:{},r:{},oc:''});
+const dtot=C.daily.reduce((a,d)=>a+d.m.reduce((b,m)=>b+m[1].length,0),0);
+const dcnt=()=>Object.values(DW().ck).filter(Boolean).length;
+const WD={pt:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],es:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado']};
+function dhead(){const d=parse(dia);$('wkl').textContent=`${WD[S.lang][d.getDay()]} ${dm(d)}`;const n=dcnt();$('ptxt').textContent=`${n} ${L().of} ${dtot} ${S.lang=='es'?'tareas de hoy':'tarefas de hoje'}`;$('pbar').style.width=(n/dtot*100)+'%';$('sub').textContent=L().sub}
+function daily(){const w=DW(),es=S.lang=='es';
+ const tx=(p,s)=>es?`<span>${esc(s)}</span><span class="es">${esc(p)}</span>`:`<span>${esc(p)}</span><span class="es">${esc(s)}</span>`;
+ let h=C.daily.map(d=>`<section class="sc" style="--c:${d.c}"><div class="dh"><h2>${esc(es?d.es:d.pt)}</h2><span class="pill">${esc(d.quem)}</span></div>`+
+  d.m.map(([k,its])=>`<div class="mo"><span>${esc(es?C.mom[k][1]:C.mom[k][0])}</span><small>${esc(C.mom[k][2])}</small></div><ul class="list">`+its.map(([p,e],i)=>{const id=d.id+k+i;return `<li><button class="it${w.ck[id]?' done':''}" role="checkbox" aria-checked="${!!w.ck[id]}" data-x="${id}"><span class="ck">${tick}</span><span class="tx">${tx(p,e)}</span></button></li>`}).join('')+'</ul>').join('')+
+  `<div class="foot"><div class="lbl">${L().chk}</div>${chips(SUP,w.chk[d.id],'dchk:'+d.id)}</div></section>`).join('');
+ h+=`<section class="sc" style="--c:#0f3b57"><div class="dh"><h2>${es?'Ronda de baños':'Ronda do banheiro'}</h2><span class="pill">${es?'cada 2 horas: papel, jabón, basura, piso':'a cada 2 horas: papel, sabonete, lixo, piso'}</span></div><div class="rg">${C.ronda.map(r=>`<button data-r="${r}" aria-pressed="${!!w.r[r]}">${r}${w.r[r]?' ✓':''}</button>`).join('')}</div>
+ <div class="foot"><label><div class="lbl">${L().oc}</div><textarea id="doc" placeholder="${esc(L().ocp)}">${esc(w.oc)}</textarea></label></div></section>`;
+ $('dly').innerHTML=h}
+function dres(){const w=DW(),d=parse(dia);let t=`*Checklist diário — Garden Floripa*\n${WD.pt[d.getDay()]} ${dm(d)} · ${dcnt()}/${dtot}\n`;
+ C.daily.forEach(s=>{const all=s.m.flatMap(([k,its])=>its.map((x,i)=>[s.id+k+i,x[0]])),f=all.filter(a=>!w.ck[a[0]]);
+  t+=`\n${f.length?(f.length==all.length?'⬜':'🟡'):'✅'} *${s.pt}*: ${all.length-f.length}/${all.length}`;if(w.chk[s.id]?.length)t+=` · conferido: ${w.chk[s.id].join(', ')}`;if(f.length&&f.length<all.length)t+=`\nFalta: ${f.map(a=>a[1]).join('; ')}`});
+ const r=C.ronda.filter(x=>w.r[x]);t+=`\n\n*Ronda do banheiro:* ${r.length?r.join(', '):'nenhuma'}`;if(w.oc)t+=`\n*Ocorrências:* ${w.oc}`;return t}
+function all(){const d=mode=='dia';$('mdia').setAttribute('aria-pressed',d);$('msem').setAttribute('aria-pressed',!d);
+ $('dmain').hidden=!d;$('wnav').hidden=d;$('day').hidden=d;document.querySelectorAll('[data-w]').forEach(e=>e.hidden=d);
+ $('prev').setAttribute('aria-label',d?'Dia anterior':'Semana anterior');$('next').setAttribute('aria-label',d?'Próximo dia':'Próxima semana');
+ fech();if(d){head();dhead();daily()}else{head();tabs();day()}wa()}
+function wa(){$('wa').href='https://wa.me/?text='+encodeURIComponent(mode=='dia'?dres():resumo())}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.d;tabs();day()});
+$('day').addEventListener('click',e=>{const it=e.target.closest('.it'),ch=e.target.closest('.chip'),w=W();
+ if(it){const k=cur+it.dataset.i;w.ck[k]=!w.ck[k];if(!w.ck[k])delete w.ck[k];save();head();tabs();day();wa()}
+ if(ch){const dd=w.d[cur]||(w.d[cur]={}),a=dd[ch.dataset.k]||(dd[ch.dataset.k]=[]),p=ch.dataset.p,i=a.indexOf(p);i<0?a.push(p):a.splice(i,1);save();day();wa()}});
+document.addEventListener('input',e=>{const t=e.target,w=W();if(t.id=='oc'){(w.d[cur]||(w.d[cur]={})).oc=t.value;save();wa()}if(t.dataset.f){w.f[t.dataset.f]=t.value;save();wa()}});
+const shift=n=>{if(mode=='dia'){const d=parse(dia);d.setDate(d.getDate()+n);dia=ymd(d)}else{const d=parse(wk);d.setDate(d.getDate()+7*n);wk=ymd(d)}all()};$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+$('lpt').onclick=()=>{S.lang='pt';save();all()};$('les').onclick=()=>{S.lang='es';save();all()};
+$('mdia').onclick=()=>{mode='dia';S.mode=mode;save();all()};$('msem').onclick=()=>{mode='sem';S.mode=mode;save();all()};
+$('dly').addEventListener('click',e=>{const it=e.target.closest('.it'),ch=e.target.closest('.chip'),rb=e.target.closest('[data-r]'),w=DW();
+ if(it){w.ck[it.dataset.x]=!w.ck[it.dataset.x];}
+ if(ch){const id=ch.dataset.k.split(':')[1],a=w.chk[id]||(w.chk[id]=[]),p=ch.dataset.p,i=a.indexOf(p);i<0?a.push(p):a.splice(i,1)}
+ if(rb){w.r[rb.dataset.r]=!w.r[rb.dataset.r]}
+ if(it||ch||rb){save();dhead();daily();wa()}});
+$('dly').addEventListener('input',e=>{if(e.target.id=='doc'){DW().oc=e.target.value;save();wa()}});
+$('copy').onclick=async()=>{const t=mode=='dia'?dres():resumo(),ta=$('copytxt');try{await navigator.clipboard.writeText(t);ta.hidden=true;$('msg').textContent=L().ok}catch(e){ta.value=t;ta.hidden=false;ta.select();$('msg').textContent=L().sel}};
+all();
+}</script></body></html>
