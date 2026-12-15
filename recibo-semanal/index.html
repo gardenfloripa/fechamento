@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recibo semanal do extra · A4</title>
+<style>
+:root{--bg:#eceae6;--ink:#1c1a17;--mut:#6f685f;--line:#ddd6cc;--acc:#163f35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+/* ---------- editor (tela) ---------- */
+.app{display:grid;grid-template-columns:400px 1fr;min-height:100vh}
+@media(max-width:1000px){.app{grid-template-columns:1fr}}
+aside{background:#fff;border-right:1px solid var(--line);padding:18px;overflow:auto;max-height:100vh;position:sticky;top:0}
+@media(max-width:1000px){aside{position:static;max-height:none}}
+aside h1{font-size:18px;margin:0 0 2px}aside .sub{color:var(--mut);font-size:12.5px;margin:0 0 14px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px;font-weight:600}
+input,select{font:inherit;width:100%;padding:8px 9px;border:1px solid #cfc5b9;border-radius:8px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:flex;gap:6px}.seg button{flex:1;font:inherit;font-weight:700;padding:8px;border:1.5px solid #cfc5b9;border-radius:9px;background:#fff;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table.dias{width:100%;border-collapse:collapse;font-size:12.5px}
+table.dias th{font-size:10.5px;color:var(--mut);text-transform:uppercase;text-align:left;padding:4px 3px}
+table.dias td{padding:3px}
+table.dias input,table.dias select{padding:5px 4px;font-size:12.5px;border-radius:6px}
+table.dias input[type=checkbox]{width:auto}
+table.dias tr.off td:not(:first-child){opacity:.35}
+.btn{font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;border:0;background:var(--ink);color:#fff;cursor:pointer;width:100%}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid #cfc5b9;margin-top:8px}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.msg{font-size:12.5px;margin-top:6px;padding:7px 9px;border-radius:8px;background:#eef6f2;color:#17734d;display:none}
+.msg.err{background:#fdecea;color:#b42318}
+main.prev{padding:24px;overflow:auto;display:flex;justify-content:center}
+.zoom{transform-origin:top center}
+/* ---------- folha A4 ---------- */
+.folha{width:210mm;height:297mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.18);padding:9mm 11mm;display:flex;flex-direction:column;color:#16130f;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:8.6pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.meia{flex:1;display:flex;flex-direction:column;min-height:0}
+.meia>*{flex-shrink:0}
+.meia.top{flex:none;height:142mm}
+.corte{height:9mm;display:flex;align-items:center;gap:3mm;color:#9a9188;font-size:7pt;letter-spacing:.4px;text-transform:uppercase}
+.corte::before,.corte::after{content:"";flex:1;border-top:1px dashed #b8afa4}
+.band{display:flex;align-items:center;justify-content:space-between;gap:6mm;background:var(--b,#163f35);color:var(--bi,#fff);border-radius:2.5mm;padding:2.6mm 5mm;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.2mm;background:var(--bs,none)}
+.band img{height:10mm;max-width:52mm;object-fit:contain}
+.band .tt{text-align:right}.band .tt b{display:block;font-size:11.5pt;letter-spacing:.3px}
+.band .tt span{font-size:7.6pt;opacity:.85}
+.f-costillas .band{--b:#141110;--bs:linear-gradient(90deg,#f2b705,#e3641c)}
+.f-masseria .band{--b:#fbf6ee;--bi:#16130f;--bs:linear-gradient(90deg,#1f7a3f 0 33.3%,#e9e2d6 33.3% 66.6%,#b3202a 66.6%)}
+.f-masseria .band img{height:12mm}
+.grid{display:grid;gap:1.6mm;margin-top:2.4mm}
+.g2{grid-template-columns:1.45fr 1fr}.g5{grid-template-columns:2.2fr 1.2fr 1.2fr .8fr .8fr}
+.box{border:.25mm solid #cfc7bc;border-radius:1.6mm;padding:1.5mm 2.4mm}
+.box small{display:block;font-size:6.4pt;text-transform:uppercase;letter-spacing:.5px;color:#7a7268;margin-bottom:.4mm}
+.box b{font-size:9pt}.box .l2{font-size:7.6pt;color:#3b362f}
+table.hol{width:100%;border-collapse:collapse;margin-top:2.4mm;font-size:8.4pt}
+table.hol th{background:#f1ede6;font-size:6.6pt;text-transform:uppercase;letter-spacing:.5px;color:#5c554c;text-align:left;padding:1.4mm 2mm;border-top:.25mm solid #cfc7bc;border-bottom:.25mm solid #cfc7bc}
+table.hol td{padding:1.05mm 2mm;border-bottom:.2mm solid #ebe5dc}
+table.hol .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.hol .c{color:#7a7268;width:9mm}
+.tots{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:1.6mm;margin-top:2.2mm}
+.tots .box{text-align:right}.tots .liq{background:var(--b,#163f35);border-color:var(--b,#163f35);color:var(--bi,#fff)}
+.tots .liq small{color:inherit;opacity:.8}.tots .liq b{font-size:12.5pt}
+.f-masseria .tots .liq{background:#1f7a3f;border-color:#1f7a3f;color:#fff}
+.ext{margin-top:1.8mm;font-size:7.8pt}
+.decl{margin-top:1.4mm;font-size:7.4pt;color:#3b362f}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:auto;padding-top:9mm}
+.sigs div{border-top:.3mm solid #16130f;padding-top:1mm;text-align:center;font-size:7.4pt}
+.sigs div small{display:block;color:#7a7268;font-size:6.6pt}
+.local{display:flex;justify-content:space-between;font-size:7.4pt;color:#3b362f;margin-top:1.6mm}
+/* ponto */
+.ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.5mm solid var(--b,#163f35);padding-bottom:1.6mm}
+.f-masseria .ph{border-color:#1f7a3f}
+.ph b{font-size:11pt;letter-spacing:.2px}.ph span{font-size:7.6pt;color:#3b362f;text-align:right}
+table.pt{width:100%;border-collapse:collapse;margin-top:2.4mm;font-size:8.4pt}
+table.pt th{background:#f1ede6;font-size:6.4pt;text-transform:uppercase;letter-spacing:.4px;color:#5c554c;padding:1.4mm 1.6mm;border:.25mm solid #cfc7bc;text-align:center}
+table.pt td{border:.25mm solid #cfc7bc;padding:0 1.6mm;height:8.2mm;text-align:center;font-variant-numeric:tabular-nums}
+table.pt td.d{text-align:left;font-weight:700;width:17mm}table.pt td.d span{display:block;font-weight:400;color:#7a7268;font-size:7pt}
+table.pt td.ass{width:44mm}table.pt tr.folga td{color:#9a9188;background:#faf8f5}
+table.pt tr.tot td{background:#f1ede6;font-weight:700;height:7mm}
+.obs{margin-top:2mm;border:.25mm solid #cfc7bc;border-radius:1.6mm;padding:1.4mm 2.4mm;height:10mm;font-size:6.6pt;color:#7a7268;text-transform:uppercase;letter-spacing:.4px}
+.rod{margin-top:1.6mm;font-size:6.4pt;color:#9a9188;display:flex;justify-content:space-between}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  aside{display:none}.app{display:block}main.prev{padding:0;display:block}
+  .zoom{transform:none!important}
+  .folha{box-shadow:none;margin:0}
+}
+</style>
+</head><body>
+<div class="app">
+<aside>
+  <h1>Recibo semanal do extra</h1>
+  <p class="sub">Holerite em cima, folha de ponto embaixo · A4 para imprimir</p>
+
+  <fieldset><legend>Casa</legend><div class="seg" id="casaSeg"></div></fieldset>
+
+  <fieldset><legend>Extra</legend>
+    <label for="nome">Nome completo</label><input id="nome" list="nomes" autocomplete="off" placeholder="Digite ou escolha">
+    <datalist id="nomes"></datalist>
+    <div class="row">
+      <div><label for="cpf">CPF</label><input id="cpf" inputmode="numeric" placeholder="000.000.000-00"></div>
+      <div><label for="funcao">Função</label><input id="funcao" list="funcoes" placeholder="Garçom"></div>
+    </div>
+    <datalist id="funcoes"><option>Garçom</option><option>Cumim</option><option>Barman</option><option>Caixa</option><option>Cozinheiro</option><option>Auxiliar de cozinha</option><option>Churrasqueiro</option><option>Pizzaiolo</option><option>Copeiro</option><option>Lavador de louça</option><option>Auxiliar de limpeza</option><option>Recepção/Hostess</option></datalist>
+    <p class="hint">Nome, CPF e função ficam guardados só neste computador para a próxima semana.</p>
+  </fieldset>
+
+  <fieldset><legend>Semana</legend>
+    <div class="row">
+      <div><label for="ini">Segunda-feira</label><input type="date" id="ini"></div>
+      <div><label for="pag">Data do pagamento</label><input type="date" id="pag"></div>
+    </div>
+    <button class="btn sec" id="bBuscar" type="button">Puxar os recibos da semana (planilha)</button>
+    <div class="msg" id="msg"></div>
+  </fieldset>
+
+  <fieldset><legend>Dias trabalhados</legend>
+    <table class="dias" id="tDias"></table>
+    <p class="hint">Desmarque os dias de folga. Horas e composição são recalculadas na hora.</p>
+  </fieldset>
+
+  <fieldset><legend>Folha de ponto</legend>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600"><input type="checkbox" id="pontoBranco" style="width:auto"> Imprimir o ponto em branco (preencher à mão)</label>
+  </fieldset>
+
+  <button class="btn" id="bPrint" type="button">Imprimir A4</button>
+  <p class="hint">Na impressão: papel A4, margens "Nenhuma", escala 100% e "gráficos de fundo" ligado.</p>
+</aside>
+<main class="prev"><div class="zoom" id="zoom"><div id="folha"></div></div></main>
+</div>
+<script src="../caixa/casas.js"></script>
+<script>
+(() => {
+const CASAS = window.CASAS_RECIBO;
+const LOGO = {garden:'../caixa/img/garden.png', costillas:'../caixa/img/costillas.png', masseria:'../caixa/img/masseria.png'};
+const DIARIAS = [120,150,180,200];
+const WD = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const r2 = v => Math.round(v*100)/100;
+const fm = v => v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const br = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4) : '';
+const dm = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
+const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const cpfFmt = s => { const d = String(s||'').replace(/\D/g,''); return d.length===11 ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4') : String(s||''); };
+const somaDia = (iso,n) => { const d = new Date(iso+'T12:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const hoje = new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+const segunda = iso => { const d = new Date(iso+'T12:00'), w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d.toISOString().slice(0,10); };
+const ld = (k,d) => { try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } };
+const sv = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const min = t => { const [h,m] = (t||'0:0').split(':').map(Number); return h*60+m; };
+const hTxt = m => `${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`;
+function isoSemana(iso){ const d = new Date(iso+'T12:00'); d.setDate(d.getDate()+3-((d.getDay()+6)%7)); const a = new Date(d.getFullYear(),0,4,12);
+  return [d.getFullYear(), 1+Math.round(((d-a)/864e5 - 3 + ((a.getDay()+6)%7))/7)]; }
+
+/* valor por extenso (reais e centavos) */
+const U = ['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+const D = ['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+const C = ['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+function ate999(n){ if(n===100) return 'cem'; const c=Math.floor(n/100), r=n%100, p=[];
+  if(c) p.push(C[c]); if(r){ if(r<20) p.push(U[r]); else { const d=Math.floor(r/10), u=r%10; p.push(u ? D[d]+' e '+U[u] : D[d]); } } return p.join(' e '); }
+function extenso(v){ const re = Math.floor(v+1e-9), ce = Math.round((v-re)*100), p = [];
+  if(re){ const mil = Math.floor(re/1000), r = re%1000; let s = '';
+    if(mil) s = (mil===1?'mil':ate999(mil)+' mil') + (r ? (r<100 || r%100===0 ? ' e ' : ' ') + ate999(r) : '');
+    else s = ate999(r);
+    p.push(s + (re===1?' real':' reais')); }
+  if(ce) p.push(ate999(ce) + (ce===1?' centavo':' centavos'));
+  return p.join(' e ') || 'zero reais'; }
+
+/* estado */
+let st = Object.assign({casa:'garden', ini:segunda(hoje), pag:hoje, nome:'', cpf:'', funcao:'Garçom', branco:false, dias:[]}, ld('rs_estado', {}));
+st.ini = st.ini || segunda(hoje);
+let cad = ld('rs_cadastro', {});  // nome normalizado -> {nome,cpf,funcao}
+const novoDia = () => ({on:false, ini:'09:00', fim:'18:00', intv:60, valor:120});
+if(!Array.isArray(st.dias) || st.dias.length !== 7) st.dias = Array.from({length:7}, novoDia);
+
+/* composição (mesma regra do recibo diário): total = (horas + DSR) + férias 1/12 + 1/3 + 13º 1/12 */
+function compor(T){ const R = T*36/43, fer = r2(R/12), ter = r2(R/36), dec = r2(R/12), rem = r2(T-fer-ter-dec), dsr = r2(rem/7), hrs = r2(rem-dsr); return {hrs,dsr,rem,fer,ter,dec}; }
+
+/* ---------- formulário ---------- */
+function montar(){
+  $('casaSeg').innerHTML = CASAS.map(c => `<button type="button" data-c="${c.id}" class="${c.id===st.casa?'on':''}">${c.nome}</button>`).join('');
+  $('nome').value = st.nome; $('cpf').value = cpfFmt(st.cpf); $('funcao').value = st.funcao;
+  $('ini').value = st.ini; $('pag').value = st.pag; $('pontoBranco').checked = st.branco;
+  $('nomes').innerHTML = Object.values(cad).map(c => `<option value="${esc(c.nome)}">`).join('');
+  $('tDias').innerHTML = '<tr><th></th><th>Dia</th><th>Entrada</th><th>Saída</th><th>Int.</th><th>Diária</th></tr>' + st.dias.map((d,i) => {
+    const iso = somaDia(st.ini, i);
+    return `<tr class="${d.on?'':'off'}" data-i="${i}"><td><input type="checkbox" data-k="on" ${d.on?'checked':''}></td>
+      <td><b>${WD[new Date(iso+'T12:00').getDay()].slice(0,3)}</b> ${dm(iso)}</td>
+      <td><input type="time" data-k="ini" value="${d.ini}"></td><td><input type="time" data-k="fim" value="${d.fim}"></td>
+      <td><input type="number" data-k="intv" value="${d.intv}" min="0" step="5" style="width:52px"></td>
+      <td><select data-k="valor">${DIARIAS.map(v => `<option value="${v}" ${v==d.valor?'selected':''}>${v}</option>`).join('')}</select></td></tr>`; }).join('');
+}
+function salvar(){ sv('rs_estado', st); }
+$('casaSeg').onclick = e => { const b = e.target.closest('button'); if(!b) return; st.casa = b.dataset.c; salvar(); montar(); render(); };
+$('nome').addEventListener('change', () => { const c = cad[norm($('nome').value)]; if(c){ $('cpf').value = cpfFmt(c.cpf); $('funcao').value = c.funcao || $('funcao').value; } ler(); });
+['nome','cpf','funcao','ini','pag'].forEach(id => $(id).addEventListener('input', ler));
+$('cpf').addEventListener('blur', () => { $('cpf').value = cpfFmt($('cpf').value); });
+$('pontoBranco').onchange = ler;
+$('ini').addEventListener('change', () => { $('ini').value = segunda($('ini').value || hoje); ler(); montar(); });
+$('tDias').addEventListener('input', e => { const tr = e.target.closest('tr[data-i]'); if(!tr) return; const d = st.dias[+tr.dataset.i], k = e.target.dataset.k;
+  d[k] = k === 'on' ? e.target.checked : k === 'intv' || k === 'valor' ? +e.target.value : e.target.value; tr.className = d.on ? '' : 'off'; salvar(); render(); });
+function ler(){
+  st.nome = $('nome').value.trim().replace(/\s+/g,' '); st.cpf = $('cpf').value.replace(/\D/g,''); st.funcao = $('funcao').value.trim();
+  st.ini = $('ini').value || st.ini; st.pag = $('pag').value || hoje; st.branco = $('pontoBranco').checked;
+  if(st.nome.split(' ').length >= 2){ cad[norm(st.nome)] = {nome:st.nome, cpf:st.cpf, funcao:st.funcao}; sv('rs_cadastro', cad); }
+  salvar(); render();
+}
+
+/* puxar os recibos diários da planilha */
+$('bBuscar').onclick = async () => {
+  const m = $('msg'); m.className = 'msg'; m.style.display = 'block'; m.textContent = 'Buscando na planilha…';
+  if(!st.nome){ m.className = 'msg err'; m.textContent = 'Digite o nome do extra primeiro.'; return; }
+  try{
+    const s = document.createElement('script'); s.src = '../caixa/dados.js?v=' + Date.now();
+    await new Promise((ok, no) => { s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    const url = window.CAIXA.planilha.url;
+    const j = await (await fetch(url + '?desde=' + st.ini)).json();
+    const fim = somaDia(st.ini, 6);
+    const L = (j.recibos||[]).filter(r => !r.cancelado && r.casa === st.casa && r.data >= st.ini && r.data <= fim && norm(r.nome) === norm(st.nome));
+    st.dias = Array.from({length:7}, novoDia);
+    L.forEach(r => { const i = Math.round((new Date(r.data+'T12:00') - new Date(st.ini+'T12:00'))/864e5);
+      if(i>=0 && i<7) st.dias[i] = {on:true, ini:r.ini, fim:r.fim, intv: Math.max(0, ((min(r.fim)-min(r.ini)+1440)%1440) - Math.round(r.horas*60)), valor:+r.valor}; });
+    if(L.length) st.funcao = L[0].funcao;
+    salvar(); montar(); render();
+    m.textContent = L.length ? `${L.length} ${L.length>1?'diárias encontradas':'diária encontrada'} e lançadas na semana.` : 'Nenhum recibo diário desse extra nesta semana. Marque os dias à mão.';
+    if(!L.length) m.className = 'msg err';
+  }catch(e){ m.className = 'msg err'; m.textContent = 'Não consegui ler a planilha agora. Marque os dias à mão.'; }
+};
+
+/* ---------- folha A4 ---------- */
+function render(){
+  const c = CASAS.find(x => x.id === st.casa);
+  const dias = st.dias.map((d,i) => { const iso = somaDia(st.ini, i), bruto = (min(d.fim)-min(d.ini)+1440)%1440 || 1440, m = d.on ? Math.max(0, bruto - (+d.intv||0)) : 0;
+    return Object.assign({}, d, {iso, wd: WD[new Date(iso+'T12:00').getDay()], m}); });
+  const on = dias.filter(d => d.on), T = on.reduce((a,d) => a + d.valor, 0), M = on.reduce((a,d) => a + d.m, 0), k = compor(T);
+  const [ano, sem] = isoSemana(st.ini), num = `RS-${c.sigla}-${ano}${String(sem).padStart(2,'0')}-${(st.nome||'XX').split(' ').map(p=>p[0]).join('').slice(0,3).toUpperCase()}`;
+  const fim = somaDia(st.ini, 6), vals = [...new Set(on.map(d => d.valor))];
+  const refDiarias = on.length ? (vals.length === 1 ? `${on.length} × R$ ${fm(vals[0])}` : `${on.length} diárias`) : '—';
+  const vh = M ? k.hrs / (M/60) : 0;
+  const linha = (cod, desc, ref, prov) => `<tr><td class="c">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${prov}</td><td class="n"></td></tr>`;
+
+  const hol = `<div class="meia top">
+    <div class="band"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>RECIBO DE PAGAMENTO SEMANAL</b><span>Trabalho extra (freelancer) · Nº ${esc(num)}</span></div></div>
+    <div class="grid g2">
+      <div class="box"><small>Empregador</small><b>${esc(c.razao)}</b><div class="l2">CNPJ ${esc(c.cnpj)} · ${esc(c.end1)}, ${esc(c.end2)}</div></div>
+      <div class="box"><small>Período de referência</small><b>${br(st.ini)} a ${br(fim)}</b><div class="l2">Semana ${sem}/${ano} · pago em ${br(st.pag)} · dinheiro</div></div>
+    </div>
+    <div class="grid g5">
+      <div class="box"><small>Trabalhador</small><b>${esc(st.nome || '________________________')}</b></div>
+      <div class="box"><small>CPF</small><b>${st.cpf ? esc(cpfFmt(st.cpf)) : '___.___.___-__'}</b></div>
+      <div class="box"><small>Função</small><b>${esc(st.funcao || '—')}</b></div>
+      <div class="box"><small>Diárias</small><b>${on.length}</b></div>
+      <div class="box"><small>Horas</small><b>${hTxt(M)}</b></div>
+    </div>
+    <table class="hol"><tr><th></th><th>Descrição</th><th class="n">Referência</th><th class="n">Proventos (R$)</th><th class="n">Descontos (R$)</th></tr>
+      ${linha('001', `Horas trabalhadas · ${refDiarias}`, `${hTxt(M)} × ${vh ? vh.toFixed(3).replace('.',',') : '0,000'}`, fm(k.hrs))}
+      ${linha('002', 'Descanso semanal remunerado (DSR)', '1/6', fm(k.dsr))}
+      ${linha('003', 'Férias proporcionais', '1/12', fm(k.fer))}
+      ${linha('004', '1/3 constitucional sobre férias', '1/3', fm(k.ter))}
+      ${linha('005', '13º salário proporcional', '1/12', fm(k.dec))}
+    </table>
+    <div class="tots">
+      <div class="box"><small>Total de proventos</small><b>${fm(T)}</b></div>
+      <div class="box"><small>Total de descontos</small><b>0,00</b></div>
+      <div class="box liq"><small>Líquido a receber</small><b>R$ ${fm(T)}</b></div>
+    </div>
+    <div class="ext"><b>Valor por extenso:</b> ${extenso(T)}.</div>
+    <div class="decl">O valor das diárias já engloba a remuneração das horas trabalhadas e os encargos trabalhistas proporcionais (DSR, férias + 1/3 e 13º), conforme discriminado acima. Declaro que recebi a quantia líquida acima, em dinheiro, referente aos dias trabalhados no período, conforme a folha de ponto abaixo, dando plena quitação, nada mais tendo a reclamar referente a este período.</div>
+    <div class="local"><span>${esc(c.cidade)}, ${br(st.pag)}</span><span>Via da empresa</span></div>
+    <div class="sigs"><div>${esc(st.nome || 'Trabalhador')}<small>Assinatura do trabalhador</small></div><div>Responsável · ${esc(c.fantasia)}<small>Assinatura e carimbo</small></div></div>
+  </div>`;
+
+  const branco = st.branco;
+  const linhasPonto = dias.map(d => {
+    if(branco) return `<tr><td class="d">${d.wd}<span>${dm(d.iso)}</span></td><td></td><td></td><td></td><td></td><td></td><td class="ass"></td></tr>`;
+    if(!d.on) return `<tr class="folga"><td class="d">${d.wd}<span>${dm(d.iso)}</span></td><td colspan="5">folga / não trabalhou</td><td class="ass"></td></tr>`;
+    return `<tr><td class="d">${d.wd}<span>${dm(d.iso)}</span></td><td>${d.ini}</td><td>${d.intv ? d.intv + ' min' : '—'}</td><td>${d.fim}</td><td>${hTxt(d.m)}</td><td>R$ ${fm(d.valor)}</td><td class="ass"></td></tr>`; }).join('');
+  const ponto = `<div class="meia">
+    <div class="ph"><div><b>FOLHA DE PONTO SEMANAL</b><div style="font-size:7.6pt;color:#3b362f;margin-top:.6mm">${esc(c.fantasia)} · ${esc(c.razao)} · CNPJ ${esc(c.cnpj)}</div></div>
+      <span>${esc(st.nome || 'Trabalhador')} · ${esc(st.funcao || '')}<br>${br(st.ini)} a ${br(fim)} · Nº ${esc(num)}</span></div>
+    <table class="pt"><tr><th>Dia</th><th>Entrada</th><th>Intervalo</th><th>Saída</th><th>Horas</th><th>Diária</th><th>Assinatura do trabalhador</th></tr>
+      ${linhasPonto}
+      <tr class="tot"><td class="d">Total</td><td colspan="3" style="text-align:left">${branco ? '' : on.length + (on.length===1?' dia trabalhado':' dias trabalhados')}</td><td>${branco ? '' : hTxt(M)}</td><td>${branco ? '' : 'R$ ' + fm(T)}</td><td></td></tr>
+    </table>
+    <div class="obs">Observações</div>
+    <div class="sigs"><div>${esc(st.nome || 'Trabalhador')}<small>Confirmo os dias e horários acima</small></div><div>Gerente · ${esc(c.fantasia)}<small>Conferido por</small></div></div>
+    <div class="rod"><span>NOAH | Método GPS · controle de extras</span><span>Jornada acima de 10 h ou o mesmo extra 3+ dias por semana: avaliar contratação</span></div>
+  </div>`;
+
+  $('folha').innerHTML = `<div class="folha f-${c.id}">${hol}<div class="corte">✂ destacar · recibo em cima, ponto embaixo</div>${ponto}</div>`;
+  ajustar();
+}
+function ajustar(){
+  const z = $('zoom'), w = z.parentElement.clientWidth - 48, f = 210 * 3.7795;
+  const s = Math.min(1, w / f); z.style.transform = `scale(${s})`; z.style.height = (297*3.7795*s) + 'px';
+}
+window.addEventListener('resize', ajustar);
+$('bPrint').onclick = () => { ler(); window.print(); };
+
+montar(); render();
+})();
+</script>
+</body></html>

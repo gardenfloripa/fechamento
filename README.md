@@ -48,3 +48,6 @@ A cada fechamento: copiar para `CAIXA.diarias.recibos` as linhas do texto "DIÁR
 ### Reservas das ceias (Natal e Réveillon 2026)
 `reservas/` é o sistema de reservas do Costilla's (Natal 24/12 e Réveillon 31/12) e do Garden (Réveillon 31/12). Grava na planilha Google "Reservas Ceias 2026" pelo Apps Script "API Reservas Ceias 2026" (URL em `API_URL` na página). Acesso por PIN: os PINs ficam só no script do Google, nunca neste repositório. Preços e eventos ficam na lista `EVENTOS` da página.
 Informações das ceias para os caixas (valores, cardápio, regras): `caixa/ceias.js`. Atualize lá e rode `python3 scripts/gerar_caixa.py` (troca o `?v=` para os caixas pegarem a versão nova).
+
+## Recibo semanal do extra (A4)
+`recibo-semanal/` — página da gestão (não vai para os caixas) para imprimir em A4: holerite semanal em cima (proventos discriminados: horas, DSR, férias 1/12, 1/3, 13º 1/12; líquido e valor por extenso) e folha de ponto dos 7 dias embaixo, com assinatura por dia. Puxa da planilha os recibos diários do extra na semana (mesma casa e nome) ou aceita os dias marcados à mão; opção de ponto em branco. Nome, CPF e função ficam só no navegador de quem emite.
