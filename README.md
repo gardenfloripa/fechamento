@@ -47,3 +47,4 @@ A cada fechamento: copiar para `CAIXA.diarias.recibos` as linhas do texto "DIÁR
 
 ### Reservas das ceias (Natal e Réveillon 2026)
 `reservas/` é o sistema de reservas do Costilla's (Natal 24/12 e Réveillon 31/12) e do Garden (Réveillon 31/12). Grava na planilha Google "Reservas Ceias 2026" pelo Apps Script "API Reservas Ceias 2026" (URL em `API_URL` na página). Acesso por PIN: os PINs ficam só no script do Google, nunca neste repositório. Preços e eventos ficam na lista `EVENTOS` da página.
+Informações das ceias para os caixas (valores, cardápio, regras): `caixa/ceias.js`. Atualize lá e rode `python3 scripts/gerar_caixa.py` (troca o `?v=` para os caixas pegarem a versão nova).
