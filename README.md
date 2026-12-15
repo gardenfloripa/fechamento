@@ -34,3 +34,6 @@ Link aberto para o pessoal do caixa, sem links para os painéis: https://gardenf
 - `caixa/diarias.js`: bloco "Diárias de extras" (recibos × caixa, com alertas) no Garden completo, Garden simples, Costillas, Masseria e Geral.
 
 A cada fechamento: copiar para `CAIXA.diarias.recibos` as linhas do texto "DIÁRIAS EXTRAS" enviado com a ficha (sem CPF), lançar em `CAIXA.diarias.caixa` as diárias que aparecem na ficha (despesas ou lateral), atualizar `CAIXA.diarias.fichas` com a data da última ficha de cada casa e, se a ficha trouxer o nome do operador de Costillas ou Masseria, lançar em `CAIXA.operadores`.
+
+### Planilha dos recibos (automático)
+`scripts/planilha_recibos.gs` é o Apps Script de uma planilha Google (aba "Recibos"). Com a URL do app da Web em `CAIXA.planilha.url`, cada recibo emitido (e cada cancelamento) vai para a planilha na hora, com CPF; se o aparelho estiver sem internet, vai quando voltar. Os painéis leem a planilha ao abrir (sem CPF) e juntam com `CAIXA.diarias.recibos`. A chave em `CAIXA.planilha.chave` tem de ser igual à `CHAVE` do script.

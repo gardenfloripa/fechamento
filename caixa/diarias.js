@@ -3,7 +3,17 @@
 // O atributo data-casa da seção filtra a casa (garden, costillas, masseria); sem ele, mostra as três.
 (function(){
   const box = document.getElementById('diarias'); if(!box || !window.CAIXA) return;
-  const D = window.CAIXA.diarias, casaF = box.dataset.casa || '';
+  const PL = window.CAIXA.planilha || {}, D0 = window.CAIXA.diarias;
+  if(PL.url){
+    box.innerHTML = '<h2>Diárias de extras</h2><p style="color:#70675d;font-size:13px">Carregando os recibos da planilha…</p>';
+    fetch(PL.url + '?desde=' + D0.inicio).then(r => r.json()).then(j => {
+      const vistos = new Set((D0.recibos||[]).map(r => r.casa+'|'+r.n+'|'+r.data));
+      const extra = (j.recibos||[]).filter(r => !r.cancelado && !vistos.has(r.casa+'|'+r.n+'|'+r.data));
+      desenhar(Object.assign({}, D0, {recibos:(D0.recibos||[]).concat(extra)}), 'planilha');
+    }).catch(() => desenhar(D0, 'falhou'));
+  } else desenhar(D0, '');
+  function desenhar(D, fonte){
+  const casaF = box.dataset.casa || '';
   const NOMES = {garden:'Garden', costillas:'Costillas', masseria:'Masseria'};
   const fm = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
   const dd = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
@@ -53,7 +63,8 @@
   box.innerHTML = `<h2>Diárias de extras <small>· recibos × caixa, desde ${dd(D.inicio)}</small></h2>
   <div class="dx-g"><div class="dx-c"><span>Diárias com recibo</span><b>${recs.length}</b></div><div class="dx-c"><span>Total em recibos</span><b>${fm(tot)}</b></div>
   <div class="dx-c"><span>Conferidas no caixa</span><b>${conf} de ${linhas.length}</b></div><div class="dx-c"><span>Pago sem recibo</span><b>${fm(semRec)}</b></div></div>
-  <ul class="dx-a">${alertas.length ? alertas.map(a => `<li class="${a.nv}">⚠️ ${esc(a.t)}</li>`).join('') : `<li class="ok">${linhas.length ? 'Todas as diárias batem com o caixa.' : 'Nenhuma diária registrada ainda.'}</li>`}</ul>
+  <ul class="dx-a">${alertas.length ? alertas.map(a => `<li class="${a.nv}">⚠️ ${esc(a.t)}</li>`).join('') : `<li class="ok">${!linhas.length ? 'Nenhuma diária registrada ainda.' : linhas.some(l => l.s.k === '') ? `Nenhum problema até agora · ${linhas.filter(l => l.s.k === '').length} aguardando a ficha do caixa.` : 'Todas as diárias batem com o caixa.'}</li>`}</ul>
   ${linhas.length ? `<div class="dx-s"><table><tr><th>Data</th>${casaF?'':'<th>Casa</th>'}<th>Nº</th><th>Extra</th><th>Função · horário</th><th>Valor</th><th>Caixa</th></tr>${linhas.slice(0,40).map(l => `<tr><td>${dd(l.data)}</td>${casaF?'':`<td>${NOMES[l.casa]}</td>`}<td>${esc(l.n)}</td><td>${esc(l.nome)}</td><td>${esc(l.funcao)}${l.ini?` · ${l.ini}–${l.fim}`:''}</td><td>${fm(l.valor)}</td><td><span class="dx-t ${l.s.k}">${l.s.t}</span></td></tr>`).join('')}</table></div>` : ''}
-  <p class="dx-n">Os recibos são emitidos no Painel do Caixa e conferidos com a ficha de cada fechamento. Diárias pagas sem recibo, recibos fora da ficha, valores diferentes, jornadas acima de 10 h e o mesmo extra 3 vezes ou mais em 7 dias geram alerta.</p>`;
+  <p class="dx-n">${fonte === 'planilha' ? 'Recibos lidos agora da planilha, na hora em que são emitidos. ' : fonte === 'falhou' ? '<b>Não consegui ler a planilha agora; mostrando só os recibos já lançados.</b> ' : ''}Os recibos são emitidos no Painel do Caixa e conferidos com a ficha de cada fechamento. Diárias pagas sem recibo, recibos fora da ficha, valores diferentes, jornadas acima de 10 h e o mesmo extra 3 vezes ou mais em 7 dias geram alerta.</p>`;
+  }
 })();

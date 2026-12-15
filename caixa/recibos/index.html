@@ -145,6 +145,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 
 </main>
 <div id="printArea"></div>
+<script src="../dados.js"></script>
 <script src="casas.js"></script>
 <script>
 const CASAS = window.CASAS_RECIBO;
@@ -315,8 +316,28 @@ $('bSalvar').onclick = () => {
   if(altas.length && !confirm('Atenção:\n\n' + altas.map(a => '• ' + a.t).join('\n') + '\n\nSalvar e imprimir mesmo assim?')) return;
   r.n = proxNum(r.casa, true); r.criado = new Date().toISOString(); r.alertas = al.map(a => a.t);
   hist.push(r); sv(K.hist, hist);
-  imprimir(r); renderHist();
+  imprimir(r); renderHist(); setTimeout(sincronizar, 800);
 };
+
+/* ---------- planilha (envio automático de cada recibo) ---------- */
+const PL = (window.CAIXA || {}).planilha || {};
+async function enviar(r, acao){
+  if(!PL.url) return false;
+  try{ const res = await fetch(PL.url, {method:'POST', body: JSON.stringify(Object.assign({}, r, {acao, chave: PL.chave}))}); const j = await res.json(); return !!j.ok; }
+  catch(e){ return false; }
+}
+let sincronizando = false;
+async function sincronizar(){
+  if(!PL.url || sincronizando) return; sincronizando = true;
+  try{
+    for(const r of hist){
+      if(!r.enviado && await enviar(r, 'novo')){ r.enviado = true; sv(K.hist, hist); }
+      if(r.cancelado && r.enviado && !r.cancEnviado && await enviar(r, 'cancelar')){ r.cancEnviado = true; sv(K.hist, hist); }
+    }
+  } finally { sincronizando = false; }
+  if(!$('t-hist').classList.contains('hid')) renderHist();
+}
+window.addEventListener('online', sincronizar);
 
 /* ---------- histórico e alertas ---------- */
 function renderHist(){
@@ -327,9 +348,9 @@ function renderHist(){
   const tot = L.filter(h => !h.cancelado).reduce((a,h) => a + h.valor, 0);
   $('tHist').innerHTML = L.length ? `<tr><th>Data</th><th>Nº</th><th>Colaborador</th><th>Função · horário</th><th>Valor</th><th></th></tr>` + L.map(h => `<tr>
     <td>${br(h.data).slice(0,5)}<br><span class="tag">${casa(h.casa).nome}</span></td><td>${esc(h.n)}${h.cancelado?'<br><span class="tag c">cancelado</span>':''}</td>
-    <td>${esc(h.nome)}</td><td>${esc(h.funcao)}<br>${h.ini}–${h.fim} (${hTxt(h.min)})</td><td class="n">R$ ${fm(h.valor)}<br><span class="tag">${esc(h.pag)}</span></td>
+    <td>${esc(h.nome)}${PL.url ? `<br><span class="tag ${h.enviado?'':'c'}">${h.enviado?'na planilha ✓':'aguardando envio'}</span>` : ''}</td><td>${esc(h.funcao)}<br>${h.ini}–${h.fim} (${hTxt(h.min)})</td><td class="n">R$ ${fm(h.valor)}<br><span class="tag">${esc(h.pag)}</span></td>
     <td><button class="btn sec small" data-re="${esc(h.n)}">Reimprimir</button> ${h.cancelado?'':`<button class="btn red small" data-cx="${esc(h.n)}">Cancelar</button>`}</td></tr>`).join('')
-    + `<tr><td colspan="4"><b>Total do mês (${L.filter(h=>!h.cancelado).length} diárias)</b></td><td class="n"><b>R$ ${fm(tot)}</b></td><td></td></tr>`
+    + `<tr><td colspan="4"><b>Total do mês (${L.filter(h=>!h.cancelado).length} ${L.filter(h=>!h.cancelado).length===1?'diária':'diárias'})</b></td><td class="n"><b>R$ ${fm(tot)}</b></td><td></td></tr>`
     : '<tr><td class="empty">Nenhum recibo neste mês.</td></tr>';
   // alertas gerais dos últimos 30 dias
   const d = new Date(hoje()+'T12:00'); d.setDate(d.getDate()-30); const lim = d.toISOString().slice(0,10);
@@ -348,7 +369,7 @@ $('fMes').onchange = renderHist;
 $('tHist').onclick = e => {
   const re = e.target.dataset.re, cx = e.target.dataset.cx;
   if(re){ imprimir(hist.find(h => h.n === re)); }
-  if(cx && confirm(`Cancelar o recibo ${cx}? Ele continua na lista, marcado como cancelado.`)){ hist.find(h => h.n === cx).cancelado = new Date().toISOString(); sv(K.hist, hist); renderHist(); }
+  if(cx && confirm(`Cancelar o recibo ${cx}? Ele continua na lista, marcado como cancelado.`)){ hist.find(h => h.n === cx).cancelado = new Date().toISOString(); sv(K.hist, hist); renderHist(); sincronizar(); }
 };
 
 /* ---------- texto para o caixa ---------- */
@@ -431,6 +452,6 @@ document.querySelector('.tabs').onclick = e => { const b = e.target.closest('but
 
 $('voltar').href = '../?casa='+sel.casa;
 $('data').value = hoje(); $('largura').value = pref.larg || '80';
-montarSegs(); opcoesColab(); atualizar();
+montarSegs(); opcoesColab(); atualizar(); sincronizar();
 </script>
 </body></html>

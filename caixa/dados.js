@@ -13,6 +13,10 @@ window.CAIXA = {
   // fixo: um valor em reais que substitui a regra (null = usa a regra).
   cambio: {base:'turismo', desconto:10, fixo:null},
 
+  // Planilha Google que recebe cada recibo na hora (Apps Script em scripts/planilha_recibos.gs).
+  // url vazia = recibos só no aparelho do caixa, conferidos pelo texto enviado com a ficha.
+  planilha: {url: '', chave: 'gfc-recibos-2026'},
+
   // Operador de cada turno de Costillas e Masseria (o Garden já traz o operador no painel). Chave: 'AAAA-MM-DD|Turno'.
   operadores: {costillas:{}, masseria:{}},
 
