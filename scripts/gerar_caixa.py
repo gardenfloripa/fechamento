@@ -19,6 +19,17 @@ def cartao_reservas(casa):
       f'    <span><b>Reservas das ceias</b><small>{ev}</small><span class="pin">PIN {pin}</span></span>\n'
       '    <span class="go">›</span>\n  </a>\n')
 
+def bloco_ceias(casa):
+    if casa not in RESERVAS: return ''
+    return ('  <section class="card ceia" aria-label="Ceias de Natal e Réveillon">\n'
+      '    <p class="lbl">Ceias de fim de ano <span id="ceiaAt"></span></p>\n    <div id="ceias"></div>\n  </section>\n'
+      '  <script src="../ceias.js?v={V}"></script>\n' +
+      '  <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.' + casa + '||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]})};'
+      'document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";'
+      'document.getElementById("ceias").innerHTML=L.map(function(e,i){return "<details"+(i===0?" open":"")+"><summary><span><b>"+x(e.nome)+"</b><small>"+x(e.quando)+"</small></span><span class=\\"chev\\">›</span></summary><ul>"+e.valores.map(function(v){return "<li>"+x(v)+"</li>"}).join("")+"</ul>"+e.cardapio.map(function(c){return "<div class=\\"cd\\"><b>"+x(c[0])+"</b>"+x(c[1])+"</div>"}).join("")+((e.obs||[]).length?"<ul>"+e.obs.map(function(o){return "<li>"+x(o)+"</li>"}).join("")+"</ul>":"")+"</details>"}).join("")+((E.regras||[]).length?"<div class=\\"rg\\"><b>Para todas as ceias</b><ul>"+E.regras.map(function(r){return "<li>"+x(r)+"</li>"}).join("")+"</ul></div>":"");})();</script>\n')
+
+import time
+V = time.strftime('%Y%m%d%H%M')
 raiz = pathlib.Path(__file__).resolve().parent.parent
 cx = raiz / 'caixa'
 painel = (cx / 'modelo' / 'painel.html').read_text(encoding='utf-8')
@@ -45,6 +56,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, '  <div class="trocar" id="trocar"></div>\n', '')
     p = troca(p, "get('../')", "get('../../')")
     p = troca(p, '  <!--RESERVAS-->\n', cartao_reservas(casa))
+    p = troca(p, '  <!--CEIAS-->\n', bloco_ceias(casa).replace('{V}', V))
     if casa != 'garden':   # previsão do tempo só no caixa do Garden
         p = troca(p, r'\n    <section class="card" aria-label="Tempo">.*?</section>', '', regex=True)
         p = troca(p, '<div class="duo">', '<div class="duo" style="grid-template-columns:1fr">')

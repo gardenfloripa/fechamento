@@ -34,6 +34,7 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 8px}
 .cta b{display:block;font-size:17px}.cta small{display:block;font-size:13px;opacity:.9;margin-top:1px}
 .cta .go{margin-left:auto;font-size:26px;opacity:.9;line-height:1}
 .cta:active{transform:scale(.99)}
+.ceia details{border-top:1px solid rgba(0,0,0,.08);padding:10px 0}.ceia details:first-of-type{border-top:0;padding-top:0}.ceia summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px}.ceia summary::-webkit-details-marker{display:none}.ceia summary b{display:block;font-size:16px}.ceia summary small{display:block;font-size:13px;color:var(--mut)}.ceia summary .chev{transition:transform .2s}.ceia details[open] .chev{transform:rotate(90deg)}.ceia ul{margin:6px 0 8px;padding-left:18px;font-size:15px;line-height:1.5}.ceia .cd{font-size:14px;margin:6px 0}.ceia .cd b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}.ceia .rg{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(122,15,18,.07);font-size:14px}.ceia .rg ul{margin:4px 0 0}
 .cta.res{background:#7a0f12;color:#fff3cf}
 .cta.res .pin{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:#fff3cf;color:#7a0f12;font-weight:800;font-size:15px;letter-spacing:.12em}
 .ajuda{display:block;text-align:center;margin:-4px 0 12px;padding:10px;border:1.5px dashed #cfc5b9;border-radius:12px;color:var(--ink);text-decoration:none;font-size:14.5px;background:#fff}
@@ -93,6 +94,12 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <span><b>Reservas das ceias</b><small>Natal (24/12) e Réveillon (31/12)</small><span class="pin">PIN 2412</span></span>
     <span class="go">›</span>
   </a>
+  <section class="card ceia" aria-label="Ceias de Natal e Réveillon">
+    <p class="lbl">Ceias de fim de ano <span id="ceiaAt"></span></p>
+    <div id="ceias"></div>
+  </section>
+  <script src="../ceias.js?v=202612151128"></script>
+  <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.costillas||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";document.getElementById("ceias").innerHTML=L.map(function(e,i){return "<details"+(i===0?" open":"")+"><summary><span><b>"+x(e.nome)+"</b><small>"+x(e.quando)+"</small></span><span class=\"chev\">›</span></summary><ul>"+e.valores.map(function(v){return "<li>"+x(v)+"</li>"}).join("")+"</ul>"+e.cardapio.map(function(c){return "<div class=\"cd\"><b>"+x(c[0])+"</b>"+x(c[1])+"</div>"}).join("")+((e.obs||[]).length?"<ul>"+e.obs.map(function(o){return "<li>"+x(o)+"</li>"}).join("")+"</ul>":"")+"</details>"}).join("")+((E.regras||[]).length?"<div class=\"rg\"><b>Para todas as ceias</b><ul>"+E.regras.map(function(r){return "<li>"+x(r)+"</li>"}).join("")+"</ul></div>":"");})();</script>
 
   <div class="duo" style="grid-template-columns:1fr">
     <section class="card" aria-label="Dólar no caixa">
