@@ -81,8 +81,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 </div>
 <label>Diária</label>
 <div class="seg" id="diariaSeg"></div>
-<label>Pagamento</label>
-<div class="seg" id="pagSeg"></div>
+<p class="hint">Pagamento sempre em dinheiro, no caixa.</p>
 <div class="calc" id="calc"></div>
 <ul class="al" id="alertas"></ul>
 <div class="acts">
@@ -147,7 +146,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <script>
 const CASAS = window.CASAS_RECIBO;
 const DIARIAS = [120,150,180,200];
-const PAGS = ['Pix','Dinheiro','Transferência'];
+const PAGS = ['Dinheiro']; // extras recebem sempre em dinheiro
 const FUNC_PADRAO = ['Garçom','Cumim','Barman','Bartender','Caixa','Recepção/Hostess','Cozinheiro','Auxiliar de cozinha','Churrasqueiro','Pizzaiolo','Copeiro','Lavador de louça','Auxiliar de limpeza'];
 const K = {colab:'rd_colab', func:'rd_func', hist:'rd_hist', seq:'rd_seq', pref:'rd_pref'};
 const ld = (k,d) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } };
@@ -231,7 +230,7 @@ function cupomHTML(r, larg){
   <div style="text-align:right" class="sm">(${extenso(r.valor)})</div>
   <div class="xs" style="margin-top:1.5mm">O valor da diária já engloba a remuneração das horas trabalhadas e os encargos trabalhistas proporcionais (DSR, férias + 1/3 e 13º), conforme discriminado acima.</div>
   <div class="hr"></div>
-  ${kv('Pagamento:', esc(r.pag))}
+  ${kv('Pagamento:', 'Dinheiro')}
   <div class="sm" style="margin-top:2mm">Declaro que recebi a quantia acima, referente à diária de trabalho extra prestada na data indicada, já incluídos os encargos discriminados neste recibo, dando plena quitação, nada mais tendo a reclamar referente a esta diária.</div>
   <div style="margin-top:2mm">${esc(c.cidade)}, ${br(r.data)}</div>
   <div class="sig">${esc(r.nome)} · Trabalhador</div>
@@ -253,7 +252,7 @@ function imprimir(r){
 /* ---------- formulário ---------- */
 const qCasa = new URLSearchParams(location.search).get('casa');
 if(CASAS.some(c=>c.id===qCasa)) pref.casa = qCasa;
-let sel = {casa: CASAS.some(c=>c.id===pref.casa) ? pref.casa : 'garden', valor:120, pag:'Pix'};
+let sel = {casa: CASAS.some(c=>c.id===pref.casa) ? pref.casa : 'garden', valor:120, pag:'Dinheiro'};
 function seg(el, itens, atual, cb, lab = x => x){
   el.innerHTML = itens.map(x => `<button type="button" data-v="${esc(x)}" class="${String(x)===String(atual)?'on':''}">${esc(lab(x))}</button>`).join('');
   el.onclick = e => { const b = e.target.closest('button'); if(!b) return; cb(b.dataset.v); };
@@ -261,7 +260,6 @@ function seg(el, itens, atual, cb, lab = x => x){
 function montarSegs(){
   seg($('casaSeg'), CASAS.map(c=>c.id), sel.casa, v => { sel.casa = v; pref.casa = v; sv(K.pref, pref); $('voltar').href = '../?casa='+v; montarSegs(); atualizar(); }, id => casa(id).nome);
   seg($('diariaSeg'), DIARIAS, sel.valor, v => { sel.valor = +v; montarSegs(); atualizar(); }, v => 'R$ '+v);
-  seg($('pagSeg'), PAGS, sel.pag, v => { sel.pag = v; montarSegs(); atualizar(); });
 }
 function opcoesColab(){
   const ord = colabs.slice().sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));
