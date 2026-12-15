@@ -20,6 +20,12 @@ window.RADAR = {
   LEMBRETES: [
     /* exemplo: {t:'Decidir a escala de Natal', ate:'2026-12-20'} */
   ],
+  INFORMACOES: [
+    /* avisos para o Lori saber (sem ação dele). de/ate = período em que aparece (AAAA-MM-DD). */
+    {t:'Ombrelones entregues', ate:'2026-12-15'},
+    {t:'Tenda agendada para 15/12', ate:'2026-12-15'},
+    {t:'Providenciar biometria AthosPay'}
+  ],
   RESOLVIDOS: [
     /* exemplo: {t:'Frimazo: mercadoria chegou', em:'2026-12-14'} */
   ]

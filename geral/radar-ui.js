@@ -64,6 +64,7 @@ window.desenharRadar = function(dados){
   const aPagarHoje = sum(Object.fromEntries(atras.concat(pHoje).map((p,i)=>[i,p.valor||0])));
   const lembr = (R.LEMBRETES||[]).filter(l=>!l.ate || l.ate >= hoje);
   const resolv = (R.RESOLVIDOS||[]).filter(r=>r.em === ontem);
+  const infos = (R.INFORMACOES||[]).filter(i=>(!i.de || i.de <= hoje) && (!i.ate || i.ate >= hoje));
 
   // cobrar (automático)
   const cobrar = [];
@@ -104,40 +105,38 @@ window.desenharRadar = function(dados){
   }
 
   // ===== texto WhatsApp =====
-  const L = [`🧭 *RADAR · ${WDL[dt(hoje).getDay()]} ${dd(hoje)}*`];
+  const MESC = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+ym.slice(5)-1];
+  const cab = `${WDL[dt(hoje).getDay()]} ${dd(hoje)}`;
+  // ===== mensagem 1/2: o que fazer =====
+  const A = [`🧭 *RADAR · ${cab}* (1/2)`];
   const topo = [];
   atras.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''}${p.valor?' · '+fm(p.valor):''} · ATRASADO`));
   pHoje.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''}${p.valor?' · '+fm(p.valor):''} · vence hoje`));
   if(escala) topo.push('Escala de hoje: '+escala);
   lembr.forEach(l=>topo.push(l.t));
-  if(topo.length){ L.push('', '🔴 *HOJE*'); topo.slice(0,3).forEach((t,i)=>L.push(`${i+1}. ${t}`)); }
-
-  L.push('', `💰 *DINHEIRO DE HOJE*`);
-  L.push(`🏦 Na conta hoje: *R$ ${mil(contaTot)}*${temTaxa?'':' (bruto)'}`);
-  adqs.forEach(a=>{ const cs = CASAS.filter(c=>a.o[c.id]);
-    L.push(`   • ${a.k}: ${mil(a.t)} (${cs.length>1 ? cs.map(c=>c.em+' '+mil(a.o[c.id])).join(' · ') : cs[0].em})`); });
-  L.push(`💵 Espécie de ontem: *R$ ${mil(espTot)}*`);
-  L.push('   ' + CASAS.map(c=>`${c.em} ${mil(esp[c.id])}`).join('  '));
-  if(aPagarHoje>0) L.push(`💸 A pagar hoje: *R$ ${mil(aPagarHoje)}*`);
-
-  if(pSem.length || negoc.length || semData.length || atras.length>3){
-    L.push('', '📅 *PAGAMENTOS*');
-    pSem.forEach(p=>L.push(`• ${WDL[dt(p.venc).getDay()]} ${dd(p.venc)} · ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
-    semData.forEach(p=>L.push(`• ${p.quem}${p.o?' · '+p.o:''} · valor e data a confirmar`));
-    negoc.forEach(p=>L.push(`🤝 Negociando: ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
+  if(topo.length){ A.push('', '🔴 *HOJE*'); topo.slice(0,3).forEach((t,i)=>A.push(`${i+1}. ${t}`)); }
+  if(tempoHoje){ A.push('', '🌤️ *TEMPO HOJE*', tempoHoje);
+    alH.forEach(a=>A.push(`⚠️ Alerta ${a.nivel?a.nivel.toLowerCase()+' ':''}do ${a.fonte}: ${a.t.toLowerCase()}${a.d?', '+a.d.charAt(0).toLowerCase()+a.d.slice(1):''}`)); }
+  if(pSem.length || negoc.length || semData.length || aPagarHoje>0){
+    A.push('', '📅 *PAGAMENTOS*');
+    if(aPagarHoje>0) A.push(`💸 A pagar hoje: *R$ ${mil(aPagarHoje)}*`);
+    pSem.forEach(p=>A.push(`• ${WDL[dt(p.venc).getDay()]} ${dd(p.venc)} · ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
+    semData.forEach(p=>A.push(`• ${p.quem}${p.o?' · '+p.o:''} · valor e data a confirmar`));
+    negoc.forEach(p=>A.push(`🤝 Negociando: ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
   }
-
-  L.push('', `📊 *CASAS · ontem | ${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+ym.slice(5)-1]}*`);
-  CASAS.forEach(c=>L.push(`${c.em} ${c.nome}: ${mil(ontemTot[c.id])} | ${mil(mes[c.id])}`));
-  L.push(`*Grupo: ${mil(sum(ontemTot))} | ${mil(sum(mes))}*`);
-
-  if(tempoHoje){ L.push('', '🌤️ *TEMPO HOJE*', tempoHoje);
-    alH.forEach(a=>L.push(`⚠️ Alerta ${a.nivel?a.nivel.toLowerCase()+' ':''}do ${a.fonte}: ${a.t.toLowerCase()}${a.d?', '+a.d.charAt(0).toLowerCase()+a.d.slice(1):''}`));
-    if(escala) L.push('👥 '+escala.charAt(0).toUpperCase()+escala.slice(1)); }
-  if(cobrar.length){ L.push('', '⚠️ *COBRAR*'); cobrar.slice(0,5).forEach(t=>L.push('• '+t)); }
-  if(resolv.length){ L.push('', '✅ *RESOLVIDO ONTEM*'); resolv.forEach(r=>L.push('• '+r.t)); }
-  L.push('', '📲 Dashboard Geral (detalhes): gardenfloripa.github.io/fechamento/geral/');
-  const texto = L.join('\n');
+  if(cobrar.length){ A.push('', '⚠️ *COBRAR*'); cobrar.slice(0,5).forEach(t=>A.push('• '+t)); }
+  if(infos.length){ A.push('', 'ℹ️ *INFORMAÇÕES*'); infos.forEach(i=>A.push('• '+i.t)); }
+  if(resolv.length){ A.push('', '✅ *RESOLVIDO ONTEM*'); resolv.forEach(r=>A.push('• '+r.t)); }
+  // ===== mensagem 2/2: números =====
+  const B = [`💰 *RADAR · ${cab}* (2/2)`, '', `🏦 Na conta hoje: *R$ ${mil(contaTot)}*${temTaxa?'':' (bruto)'}`];
+  adqs.forEach(a=>{ const cs = CASAS.filter(c=>a.o[c.id]);
+    B.push(`   • ${a.k}: ${mil(a.t)} (${cs.length>1 ? cs.map(c=>c.em+' '+mil(a.o[c.id])).join(' · ') : cs[0].em})`); });
+  B.push('', `💵 Espécie de ontem: *R$ ${mil(espTot)}*`, '   ' + CASAS.map(c=>`${c.em} ${mil(esp[c.id])}`).join('  '));
+  B.push('', `📊 *CASAS · ontem | ${MESC}*`);
+  CASAS.forEach(c=>B.push(`${c.em} ${c.nome}: ${mil(ontemTot[c.id])} | ${mil(mes[c.id])}`));
+  B.push(`*Grupo: ${mil(sum(ontemTot))} | ${mil(sum(mes))}*`);
+  B.push('', '📲 Dashboard Geral (detalhes): gardenfloripa.github.io/fechamento/geral/');
+  const texto1 = A.join('\n'), texto2 = B.join('\n'), texto = texto1 + '\n\n' + texto2;
 
   // ===== visual =====
   const maxAdq = Math.max(1, ...adqs.map(a=>a.t));
@@ -164,7 +163,7 @@ window.desenharRadar = function(dados){
 
   box.innerHTML = `
   <div class="r-top"><div><div class="r-sig">Radar do dia</div><h2>${WDL[dt(hoje).getDay()]} ${dd(hoje)} <small>· com base nos 5 caixas de ${dd(ontem)}</small></h2></div>
-  <button id="r-copy">Copiar radar</button></div>
+  <div class="r-btns"><button id="r-c1">Copiar 1/2 · ações</button><button id="r-c2">Copiar 2/2 · números</button></div></div>
   <div class="r-kpi">
     <div class="k1"><span>🏦 Na conta hoje</span><b>${fm(contaTot)}</b><small>${temTaxa?'já sem as taxas':'valor bruto · taxas a incluir'}</small></div>
     <div class="k2"><span>💵 Espécie de ontem</span><b>${fm(espTot)}</b><small>dinheiro nos caixas</small></div>
@@ -177,17 +176,17 @@ window.desenharRadar = function(dados){
   </div>
   <div class="r-grid">
     <div><h3>Pagamentos</h3><ul class="r-pg">${pgHtml}</ul></div>
-    <div><h3>Cobrar</h3><ul class="r-pg">${cobrar.length?cobrar.map(t=>`<li class="cob">${esc(t)}</li>`).join(''):'<li class="vazio">Nada pendente.</li>'}</ul></div>
+    <div><h3>Cobrar</h3><ul class="r-pg">${cobrar.length?cobrar.map(t=>`<li class="cob">${esc(t)}</li>`).join(''):'<li class="vazio">Nada pendente.</li>'}</ul>
+    <h3 style="margin-top:14px">Informações</h3><ul class="r-pg">${infos.length?infos.map(i=>`<li class="inf">${esc(i.t)}</li>`).join(''):'<li class="vazio">Nenhuma informação.</li>'}</ul></div>
   </div>
-  <details><summary>Ver o texto do WhatsApp</summary><pre>${esc(texto)}</pre></details>`;
+  <details><summary>Ver o texto do WhatsApp (2 mensagens)</summary><pre>${esc(texto1)}</pre><pre>${esc(texto2)}</pre></details>`;
   box.hidden = false;
-  const b = document.getElementById('r-copy');
-  b.onclick = async () => {
-    try { await navigator.clipboard.writeText(texto); }
-    catch(e){ const t=document.createElement('textarea'); t.value=texto; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-    b.textContent = '✓ Copiado'; setTimeout(()=>b.textContent='Copiar radar', 2500);
-  };
-  window.__RADAR_TEXTO = texto;
+  const copiar = (id, t, rot) => { const b = document.getElementById(id); b.onclick = async () => {
+    try { await navigator.clipboard.writeText(t); }
+    catch(e){ const x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); }
+    b.textContent = '✓ Copiado'; b.classList.add('ok'); setTimeout(()=>{ b.textContent=rot; b.classList.remove('ok'); }, 2500); }; };
+  copiar('r-c1', texto1, 'Copiar 1/2 · ações'); copiar('r-c2', texto2, 'Copiar 2/2 · números');
+  window.__RADAR_TEXTO = texto; window.__RADAR_1 = texto1; window.__RADAR_2 = texto2;
 };
 })();
 if(window.__DADOS) window.desenharRadar(window.__DADOS);

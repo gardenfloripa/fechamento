@@ -20,4 +20,4 @@ Mais detalhes no README.md.
 
 ## Radar do dia (Lori, WhatsApp)
 - Tela própria em `geral/?radar` (link "Radar do dia" no topo do Painel Geral; o dashboard normal não mostra o radar), código em `geral/radar-ui.js`, montado com o último dia com os 5 caixas: dinheiro na conta hoje por casa e adquirente (prazos e taxas em `geral/radar.js`), espécie de ontem, pagamentos, cobranças automáticas, tempo, casas e link do Dashboard Geral.
-- Pagamentos, lembretes e resolvidos ficam em `geral/radar.js`: atualize quando o Robson avisar ("paguei X", "entra o boleto Y dia 20"). Máximo 3 itens em "HOJE".
+- Duas mensagens: 1/2 ações (hoje, tempo, pagamentos, cobrar, informações, resolvidos) e 2/2 números (conta por adquirente, espécie, casas, link). Pagamentos, lembretes, informações e resolvidos ficam em `geral/radar.js`: atualize quando o Robson avisar ("paguei X", "entra o boleto Y dia 20"). Máximo 3 itens em "HOJE".
