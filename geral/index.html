@@ -309,5 +309,5 @@ function desenharTempo(){
 carregar().then(d=>render(d,'vivo')).catch(err=>{ console.warn('Leitura automática falhou:',err); if(SNAPSHOT) render(SNAPSHOT,'copia'); else el('periodo').textContent='Não foi possível ler os painéis agora.'; });
 })();
 </script>
-<script src="../caixa/dados.js"></script><script src="../caixa/diarias.js"></script>
+<script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
 </body></html>

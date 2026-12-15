@@ -7,7 +7,9 @@ raiz = pathlib.Path(__file__).resolve().parent.parent
 LINKS = {'garden': 'garden-1c4d64', 'costillas': 'costillas-aea081', 'masseria': 'masseria-79fe1d'}
 
 def scripts(pre):
-    return f'<script src="{pre}caixa/dados.js"></script><script src="{pre}caixa/diarias.js"></script>\n'
+    # carrega sempre a versão mais nova (o navegador guardava a antiga por até 10 minutos)
+    return ('<script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}'
+            f'L("{pre}caixa/dados.js",function(){{L("{pre}caixa/diarias.js")}})}})()</script>\n')
 
 def garante(arq, secao, pre, casa=None, antes_de='</main>', fim='</body>'):
     p = raiz / arq
@@ -15,6 +17,9 @@ def garante(arq, secao, pre, casa=None, antes_de='</main>', fim='</body>'):
     if 'id="diarias"' not in s:
         i = s.index(antes_de)
         s = s[:i] + secao + '\n' + s[i:]
+    antigo = f'<script src="{pre}caixa/dados.js"></script><script src="{pre}caixa/diarias.js"></script>\n'
+    if antigo in s:
+        s = s.replace(antigo, scripts(pre))
     if 'caixa/diarias.js' not in s:
         i = s.rindex(fim)
         s = s[:i] + scripts(pre) + s[i:]

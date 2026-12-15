@@ -80,7 +80,7 @@ ${linhas}</table></div>
 <section id="diarias" data-casa="garden"></section>
 </main>
 <footer>Painel Garden · NOAH | Método GPS · atualizado em ${hoje}</footer>
-<script src="../caixa/dados.js"></script><script src="../caixa/diarias.js"></script>
+<script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
 </body></html>
 `;
 fs.mkdirSync(repo+'/garden',{recursive:true});

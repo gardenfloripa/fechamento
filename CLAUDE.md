@@ -4,7 +4,7 @@ Antes de CADA commit que mexa em qualquer painel (`index.html`, `garden/`, `cost
 
     python3 scripts/garantir_caixa.py
 
-Ele recoloca, se tiver sumido, o bloco "Diárias de extras" (`<section id="diarias">` + `caixa/dados.js` + `caixa/diarias.js`) e o link "Caixa e recibos" de cada casa. Ao reescrever um painel, mantenha esses trechos.
+Ele recoloca, se tiver sumido, o bloco "Diárias de extras" (`<section id="diarias">` + o carregador de `caixa/dados.js` e `caixa/diarias.js`, sempre com `?v=` para não pegar versão antiga) e o link "Caixa e recibos" de cada casa. Ao reescrever um painel, mantenha esses trechos.
 
 - Nunca colocar CPF, telefone ou salário em `caixa/dados.js` nem em nenhum arquivo do repositório (ele é público).
 - As páginas dos caixas (`caixa/<casa>-<código>/`) são geradas por `python3 scripts/gerar_caixa.py` a partir de `caixa/modelo/`. Cada caixa só recebe o link da sua casa.

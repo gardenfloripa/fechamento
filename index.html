@@ -1722,6 +1722,6 @@ const q = new URLSearchParams(location.search).get('modo');
 setMode(q ? q === 'tdah' : store.get('modo') === 'tdah');
 })();
 </script>
-<script src="caixa/dados.js"></script><script src="caixa/diarias.js"></script>
+<script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("caixa/dados.js",function(){L("caixa/diarias.js")})})()</script>
 </body>
 </html>
