@@ -28,5 +28,5 @@ window.CEIAS = {
      obs: []}
   ],
   // Vale para todas as ceias
-  regras: ['Reservas antecipadas pelo WhatsApp (48) 98872-7608', 'Confirmação com sinal de 50% via Pix; o restante é pago no dia', 'Lugares limitados', 'Toda reserva, sinal e observação (criança, cadeirante, aniversário) vai para o sistema de reservas']
+  regras: ['Reservas antecipadas pelo WhatsApp (48) 98463-6247', 'Confirmação com sinal de 50% via Pix; o restante é pago no dia', 'Lugares limitados', 'Toda reserva, sinal e observação (criança, cadeirante, aniversário) vai para o sistema de reservas']
 };
