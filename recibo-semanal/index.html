@@ -59,33 +59,24 @@ table.hol tr.sub td{border-bottom:.35mm solid #111;font-weight:600}
 .sigs div{border-top:.25mm solid #111;padding-top:1mm;text-align:center;font-size:7.6pt}
 .sigs div small{display:block;color:#777;font-size:6.8pt}
 .local{font-size:7.6pt;color:#333;margin-top:1.8mm}
-/* holerite */
-.hl{border:.3mm solid #111;margin-top:0;display:flex;flex-direction:column;flex:1;min-height:0}
-.hl .r{display:flex;border-bottom:.25mm solid #111}
-.hl .c{padding:1.2mm 2mm;border-right:.25mm solid #111}.hl .c:last-child{border-right:0}
-.hl .c small{display:block;white-space:nowrap;font-size:6.2pt;text-transform:uppercase;letter-spacing:.4px;color:#555}
-.hl .c b{font-size:8.6pt;font-weight:600}
-.hl .emp{display:flex;align-items:center;gap:4mm;flex:1}.hl .emp img{height:8mm;max-width:34mm;object-fit:contain}
-.hl .emp div{font-size:7.6pt;line-height:1.3}.hl .emp div b{font-size:8.6pt}
-.hl .tit{width:58mm;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.hl .tit b{font-size:10.5pt;letter-spacing:.3px}.hl .tit span{font-size:7.4pt}
-table.hv{width:100%;border-collapse:collapse;font-size:8.4pt}
-table.hv th{font-size:6.4pt;text-transform:uppercase;letter-spacing:.4px;font-weight:600;color:#333;padding:1.1mm 2mm;border-bottom:.25mm solid #111;border-right:.25mm solid #111;text-align:left}
-table.hv td{padding:1.05mm 2mm;border-right:.25mm solid #111;vertical-align:top}
-table.hv th:last-child,table.hv td:last-child{border-right:0}
-table.hv .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.hv .cod{width:10mm;text-align:center}
-table.hv tr.fill td{height:auto}
-.hl .grow{flex:1;display:flex;flex-direction:column;border-bottom:.25mm solid #111}
-.hl .grow table{flex:none}.hl .grow .vazio{flex:1;display:flex}.hl .grow .vazio div{border-right:.25mm solid #111}.hl .grow .vazio div:last-child{border-right:0}
-.hl .tot .c{text-align:right}.hl .tot .c b{font-size:9pt}
-.hl .tot .lq b{font-size:11.5pt}
-.hl .bases .c{flex:1;text-align:center}
-.hl .rodape{display:flex;border-bottom:0}
-.hl .rodape .dec{flex:1;font-size:7.2pt;color:#222;padding:1.6mm 2.4mm}
-.hl .rodape .ass{width:78mm;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6mm 2.4mm;border-left:.25mm solid #111}
-.hl .rodape .ass .ln{border-top:.25mm solid #111;text-align:center;font-size:7pt;padding-top:.8mm;margin-top:9mm}
-.hl .rodape .ass .dt{display:flex;justify-content:space-between;font-size:7pt}
+/* holerite: uma única tabela, todas as linhas verticais alinhadas */
+table.hl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.4pt;border:.3mm solid #111}
+table.hl td,table.hl th{border:.25mm solid #111;padding:1.2mm 2mm;vertical-align:top}
+table.hl small{display:block;white-space:nowrap;font-size:6.2pt;text-transform:uppercase;letter-spacing:.4px;color:#555;font-weight:400}
+table.hl b{font-weight:600}
+table.hl .emp{vertical-align:middle}.hl-emp{display:flex;align-items:center;gap:4mm}
+.hl-emp img{height:8mm;max-width:32mm;object-fit:contain}.hl-emp div{font-size:7.4pt;line-height:1.3}.hl-emp div b{font-size:8.4pt}
+table.hl .tit{text-align:center;vertical-align:middle}.hl .tit b{display:block;font-size:10.5pt;letter-spacing:.3px}.hl .tit span{font-size:7.2pt;display:block}
+table.hl th{font-size:6.4pt;text-transform:uppercase;letter-spacing:.4px;font-weight:600;color:#333;text-align:left;padding:1mm 2mm}
+table.hl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.hl .cod{text-align:center}
+table.hl tr.it td{border-top:0;border-bottom:0;padding:.9mm 2mm}
+table.hl tr.fill td{border-top:0;height:22mm}
+table.hl .lq b{font-size:11.5pt}
+.bases{display:flex;justify-content:space-between;gap:3mm}.bases span{display:block}
+table.hl .dec{font-size:7.1pt;color:#222;vertical-align:top}
+table.hl .ass{vertical-align:bottom}.hl-dt{display:flex;justify-content:space-between;font-size:7pt}
+.hl-ln{border-top:.25mm solid #111;text-align:center;font-size:7pt;padding-top:.8mm;margin-top:13mm}
 .via{display:flex;justify-content:space-between;font-size:6.6pt;color:#777;margin-top:1mm}
 table.pt{width:100%;border-collapse:collapse;margin-top:3mm;font-size:8.6pt}
 table.pt th{font-size:6.6pt;text-transform:uppercase;letter-spacing:.4px;color:#555;font-weight:600;padding:1.2mm 1.4mm;border:.2mm solid #999;text-align:center}
@@ -256,48 +247,32 @@ function render(){
   const vh = M ? k.hrs / (M/60) : 0;
   const linha = (cod, desc, ref, prov) => `<tr><td class="c">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${prov}</td><td class="n"></td></tr>`;
 
-  const cols = '<col style="width:10mm"><col><col style="width:28mm"><col style="width:30mm"><col style="width:28mm">';
-  const ln = (cod, desc, ref, v) => `<tr><td class="cod">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${v}</td><td class="n"></td></tr>`;
-  const hol = `<div class="meia top"><div class="hl">
-    <div class="r">
-      <div class="c emp"><img src="${LOGO[c.id]}" alt=""><div><b>${esc(c.razao)}</b><br>CNPJ ${esc(c.cnpj)}<br>${esc(c.end1)} · ${esc(c.end2)}</div></div>
-      <div class="c tit"><b>RECIBO DE PAGAMENTO</b><span>Extra semanal · ${br(st.ini).slice(0,5)} a ${br(fim)}</span></div>
-    </div>
-    <div class="r">
-      <div class="c" style="width:30mm"><small>Nº do recibo</small><b style="font-size:7.8pt;white-space:nowrap">${esc(num.slice(3))}</b></div>
-      <div class="c" style="flex:1"><small>Nome do trabalhador</small><b>${esc(st.nome || '')}</b></div>
-      <div class="c" style="width:36mm"><small>CPF</small><b>${st.cpf ? esc(cpfFmt(st.cpf)) : ''}</b></div>
-      <div class="c" style="width:36mm"><small>Função</small><b>${esc(st.funcao || '')}</b></div>
-    </div>
-    <div class="grow">
-      <table class="hv"><colgroup>${cols}</colgroup><tr><th class="cod">Cód.</th><th>Descrição</th><th class="n">Referência</th><th class="n">Vencimentos</th><th class="n">Descontos</th></tr>
-        ${ln('001', `Horas trabalhadas (${refDiarias})`, hTxt(M), fm(k.hrs))}
-        ${ln('002', 'Descanso semanal remunerado', '1/6', fm(k.dsr))}
-        ${ln('003', 'Férias proporcionais', '1/12', fm(k.fer))}
-        ${ln('004', '1/3 constitucional de férias', '1/3', fm(k.ter))}
-        ${ln('005', '13º salário proporcional', '1/12', fm(k.dec))}
-      </table>
-      <div class="vazio"><div style="width:10mm"></div><div style="flex:1"></div><div style="width:28mm"></div><div style="width:30mm"></div><div style="width:28mm"></div></div>
-    </div>
-    <div class="r tot">
-      <div class="c" style="flex:1;text-align:left;font-size:7.2pt;color:#333">${extenso(T)}</div>
-      <div class="c" style="width:30mm"><small>Total vencimentos</small><b>${fm(T)}</b></div>
-      <div class="c" style="width:28mm"><small>Total descontos</small><b>0,00</b></div>
-    </div>
-    <div class="r tot"><div class="c" style="flex:1"></div><div class="c lq" style="width:58mm"><small>Valor líquido ⇒</small><b>R$ ${fm(T)}</b></div></div>
-    <div class="r bases">
-      <div class="c"><small>Dias trabalhados</small><b>${on.length}</b></div>
-      <div class="c"><small>Horas</small><b>${hTxt(M)}</b></div>
-      <div class="c"><small>Valor da diária</small><b>${vals.length === 1 ? fm(vals[0]) : vals.length ? 'variado' : '—'}</b></div>
-      <div class="c"><small>Valor-hora</small><b>${vh ? fm(r2(vh)) : '—'}</b></div>
-      <div class="c"><small>Pagamento</small><b>${br(st.pag)}</b></div>
-      <div class="c"><small>Forma</small><b>Dinheiro</b></div>
-    </div>
-    <div class="r rodape">
-      <div class="dec">O valor das diárias já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, em dinheiro, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</div>
-      <div class="ass"><div class="dt"><span>${esc(c.cidade)}</span><span>${br(st.pag)}</span></div><div class="ln">Assinatura do trabalhador</div></div>
-    </div>
-  </div>
+  const it = (cod, desc, ref, v) => `<tr class="it"><td class="cod">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${v}</td><td class="n"></td></tr>`;
+  const hol = `<div class="meia top">
+  <table class="hl"><colgroup><col style="width:11mm"><col><col style="width:30mm"><col style="width:29mm"><col style="width:29mm"></colgroup>
+    <tr><td class="emp" colspan="3"><div class="hl-emp"><img src="${LOGO[c.id]}" alt=""><div><b>${esc(c.razao)}</b><br>CNPJ ${esc(c.cnpj)}<br>${esc(c.end1)} · ${esc(c.end2)}</div></div></td>
+        <td class="tit" colspan="2"><b>RECIBO DE PAGAMENTO</b><span>Extra semanal · ${br(st.ini).slice(0,5)} a ${br(fim)}</span><span>Nº ${esc(num.slice(3))}</span></td></tr>
+    <tr><td colspan="2"><small>Nome do trabalhador</small><b>${esc(st.nome || '')}</b>&nbsp;</td>
+        <td colspan="2"><small>CPF</small><b>${st.cpf ? esc(cpfFmt(st.cpf)) : ''}</b>&nbsp;</td>
+        <td><small>Função</small><b>${esc(st.funcao || '')}</b>&nbsp;</td></tr>
+    <tr><th class="cod" style="text-align:center">Cód.</th><th>Descrição</th><th class="n">Referência</th><th class="n">Vencimentos</th><th class="n">Descontos</th></tr>
+    ${it('001', `Horas trabalhadas (${refDiarias})`, hTxt(M), fm(k.hrs))}
+    ${it('002', 'Descanso semanal remunerado', '1/6', fm(k.dsr))}
+    ${it('003', 'Férias proporcionais', '1/12', fm(k.fer))}
+    ${it('004', '1/3 constitucional de férias', '1/3', fm(k.ter))}
+    ${it('005', '13º salário proporcional', '1/12', fm(k.dec))}
+    <tr class="fill"><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td colspan="3" style="vertical-align:middle;font-size:7.2pt;color:#333">${extenso(T)}</td>
+        <td class="n"><small>Total vencimentos</small><b>${fm(T)}</b></td><td class="n"><small>Total descontos</small><b>0,00</b></td></tr>
+    <tr><td colspan="2"><div class="bases">
+          <span><small>Dias</small><b>${on.length}</b></span><span><small>Horas</small><b>${hTxt(M)}</b></span>
+          <span><small>Valor da diária</small><b>${vals.length === 1 ? fm(vals[0]) : vals.length ? 'variado' : '—'}</b></span>
+          <span><small>Valor-hora</small><b>${vh ? fm(r2(vh)) : '—'}</b></span><span><small>Forma</small><b>Dinheiro</b></span></div></td>
+        <td><small>Pagamento</small><b>${br(st.pag)}</b></td>
+        <td class="n lq" colspan="2"><small>Valor líquido ⇒</small><b>R$ ${fm(T)}</b></td></tr>
+    <tr><td class="dec" colspan="2">O valor das diárias já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, em dinheiro, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</td>
+        <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${br(st.pag)}</span></div><div class="hl-ln">Assinatura do trabalhador</div></td></tr>
+  </table>
   <div class="via"><span>${esc(c.fantasia)} · responsável: ______________________________</span><span>Via da empresa</span></div>
   </div>`;
 
