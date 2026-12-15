@@ -9,6 +9,16 @@ CASAS = {
     'costillas': "{id:'costillas', nome:'Costillas Grill', url:'../../costillas/', logo:'../img/costillas.png', cor:'#141110'}",
     'masseria':  "{id:'masseria', nome:'Masseria', url:'../../masseria/', logo:'../img/masseria.png', cor:'#fffaf3'}",
 }
+# Reservas das ceias (Natal/Réveillon): cartão no Painel do Caixa com o PIN da casa. Masseria não participa.
+RESERVAS = {'costillas': ('2412', "Natal (24/12) e Réveillon (31/12)"), 'garden': ('3112', 'Réveillon pé na areia (31/12)')}
+def cartao_reservas(casa):
+    if casa not in RESERVAS: return ''
+    pin, ev = RESERVAS[casa]
+    return ('  <a class="cta res" href="../../reservas/" target="_blank" rel="noopener">\n'
+      '    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h3"/></svg></span>\n'
+      f'    <span><b>Reservas das ceias</b><small>{ev}</small><span class="pin">PIN {pin}</span></span>\n'
+      '    <span class="go">›</span>\n  </a>\n')
+
 raiz = pathlib.Path(__file__).resolve().parent.parent
 cx = raiz / 'caixa'
 painel = (cx / 'modelo' / 'painel.html').read_text(encoding='utf-8')
@@ -34,6 +44,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, "el('trocar').innerHTML = CASAS.map(c => `<a href=\"?casa=${c.id}\" class=\"${c.id===casaId?'on':''}\">${c.curto||c.nome}</a>`).join('');\n", '')
     p = troca(p, '  <div class="trocar" id="trocar"></div>\n', '')
     p = troca(p, "get('../')", "get('../../')")
+    p = troca(p, '  <!--RESERVAS-->\n', cartao_reservas(casa))
     (cx / pasta).mkdir(exist_ok=True)
     (cx / pasta / 'index.html').write_text(p, encoding='utf-8')
 
