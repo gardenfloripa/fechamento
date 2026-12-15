@@ -467,11 +467,17 @@ body:not(.tdah) #tdah{display:none}
 </section>
 
 <section class="sec" id="servico">
-  <h2><span class="n">8</span> Comissão de vendas · 5%</h2>
+  <h2><span class="n">8</span> Comissão e taxa de serviço</h2>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="big2 num" id="sv-tot"></div><div class="small muted">5% sobre as vendas do dia</div></div><div style="text-align:right"><b class="num" id="sv-mes" style="font-size:20px"></b><div class="small muted">no mês até agora</div></div></div>
     <div class="rt" id="sv-rt"></div>
     <p class="small muted" style="margin:12px 0 0" id="sv-note"></p>
+  </div>
+  <div class="card" style="margin-top:12px" id="ts-card">
+    <h3 style="margin:0 0 8px">Taxa de serviço · relatório do sistema</h3>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="big2 num" id="ts-dia"></div><div class="small muted" id="ts-dia-s"></div></div><div style="text-align:right"><b class="num" id="ts-mes"></b><div class="small muted" id="ts-mes-s"></div></div></div>
+    <div class="rt" id="ts-rt"></div>
+    <p class="small muted" style="margin:12px 0 0" id="ts-note"></p>
   </div>
 </section>
 
@@ -502,7 +508,7 @@ body:not(.tdah) #tdah{display:none}
 <section id="diarias" class="card" data-casa="garden"></section>
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto do fechamento de caixa"><div class="bar"><span><span id="vw-lbl">Foto enviada no WhatsApp</span></span><span style="display:flex;gap:8px"><button type="button" data-zoom>🔍 Ampliar</button><button type="button" data-close>✕ Fechar</button></span></div><div class="sc"><img alt="Foto da ficha de fechamento de caixa com comprovantes Stone e Azulzinha" src=""></div></div>
-<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone, Azulzinha e PagBank (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% (confirmada pelo extrato); Stone débito 0,89% e crédito 2,25% + antecipação 1,60% (app da Stone, Mastercard); PagBank estimada pela tabela "receba na hora" (débito 1,99%, crédito 4,99%, cai no mesmo dia) e Azulzinha crédito estimada em 3,15%, até conferir no extrato. Stone e Azulzinha caem no próximo dia útil. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 14/12/2026 às 22h29.</b></p>
+<p class="foot">Fontes: fichas de fechamento de caixa e comprovantes Stone, Azulzinha e PagBank (fotos enviadas no WhatsApp; a de cada dia abre no espelho do caixa), espelhos de ponto do Oppi, notas e recibos de compra (recibo sem nota no formato "Total Dinheiro ou Pix / Total Cartão" = Store Beer) e o grupo "Compras Garden". Saídas de ponto não batidas contam 8h estimadas até a correção. Taxas: Azulzinha débito 1,45% (confirmada pelo extrato); Stone débito 0,89% e crédito 2,25% + antecipação 1,60% (app da Stone, Mastercard); PagBank estimada pela tabela "receba na hora" (débito 1,99%, crédito 4,99%, cai no mesmo dia) e Azulzinha crédito estimada em 3,15%, até conferir no extrato. Stone e Azulzinha caem no próximo dia útil. Equipe = salário ÷ 30 por dia (+ 29% de encargos para os CLT Marcos e Graziela). Imposto = previsão do Simples a 4%. Custos fixos de energia (Celesc) e água (Casan) rateados por dia; aluguel, gás, internet e contador ainda não informados. Valores pagos da equipe e pendências marcadas ficam salvos no aparelho de quem marcou. <b id="versao">Versão publicada em 15/12/2026 às 12h58.</b></p>
 </div>
 
 <script>window.FOTOS={'2026-11-28':'fotos/2026-11-28.jpg','2026-11-29':'fotos/2026-11-29.jpg','2026-11-30':'fotos/2026-11-30.jpg','2026-12-01':'fotos/2026-12-01.jpg','2026-12-02':'fotos/2026-12-02.jpg','2026-12-03':'fotos/2026-12-03.jpg','2026-12-04':'fotos/2026-12-04.jpg','2026-12-05':'fotos/2026-12-05.jpg','2026-12-06':'fotos/2026-12-06.jpg','2026-12-07':'fotos/2026-12-07.jpg','2026-12-08':'fotos/2026-12-08.jpg','2026-12-09':'fotos/2026-12-09.jpg','2026-12-10':'fotos/2026-12-10.jpg','2026-12-11':'fotos/2026-12-11.jpg','2026-12-12':'fotos/2026-12-12.jpg'};</script>
@@ -892,6 +898,7 @@ const DAYS = [
     // NFC-e 000031671 de 14/12 11:43: 3 copos 550 ml Copozan (C50), R$ 39,90, pago em dinheiro.
     caixaGuardado:[], retirada:{por:'Lori', data:'14/12', fundo:500, antes:2706.00}, // Lori retirou o dinheiro guardado em 14/12; fica R$ 500 de fundo de caixa fixo
    
+    servico:{total:131.51, garcons:{'Vinicius':105.95, 'Agustín':20.76, 'Juan':4.80}}, // taxa de serviço do relatório do sistema (SGBr)
     recebimentos:[
       {maq:'PagBank', forma:'Débito', valor:260.80, trans:4, taxa:1.99, prazo:0},
       {maq:'PagBank', forma:'Crédito', valor:431.09, trans:4, taxa:4.99, prazo:0},
@@ -1076,6 +1083,12 @@ const salDia = r2(sum(D.equipe.map(p => p.sal / 30)));
 const encDia = r2(sum(D.equipe.filter(p => p.clt).map(p => p.sal / 30 * D.encargosCLT / 100)));
 const store0 = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}};
 const COM = comissaoDia(D), comTot = r2(sum(Object.values(COM)));
+const TS = (() => {
+  const mes = DAYS.slice(0, SEL + 1).filter(d => d.data.slice(0, 7) === D.data.slice(0, 7));
+  const com = mes.filter(d => d.servico), por = {};
+  com.forEach(d => Object.entries(d.servico.garcons || {}).forEach(([n, v]) => { por[n] = r2((por[n] || 0) + v); }));
+  return {dia: D.servico ? D.servico.total : null, diaPor: D.servico ? D.servico.garcons || {} : {}, mes: r2(sum(com.map(d => d.servico.total))), por, nCom: com.length, nMes: mes.length, desde: com.length ? com[0].data : null};
+})();
 D.equipe.forEach(p => {
   p.com = COM[p.nome] || 0;
   p.prev = r2(p.sal / 30 * (1 + (p.clt ? D.encargosCLT / 100 : 0)) + p.com);
@@ -1510,7 +1523,7 @@ document.addEventListener('change', e => {
     compras: () => [PC.fa.length ? PC.fa.length + ' itens em falta' : 'sem faltas', PC.fa.length ? 'bad' : 'ok'],
     regularizar: () => [sn.length ? money(r2(sum(sn.map(x => x.valor)))) + ' sem nota' : 'nada a regularizar', sn.length ? 'warn' : 'ok'],
     equipe: () => [(trab ? trab + ' no ponto' : 'ponto não enviado') + (minPonto ? ' · ' + money(r2(vendas / (minPonto / 60))) + '/h' : '') + (BATIDAS.length ? ' · ' + BATIDAS.length + ' saídas' : ''), BATIDAS.length ? 'warn' : ''],
-    servico: () => [comTot ? money(comTot) + ' no dia' : 'sem comissão', ''],
+    servico: () => [(comTot ? 'comissão ' + money(comTot) : 'sem comissão') + (TS.dia !== null ? ' · serviço ' + money(TS.dia) : '') + ' · serviço no mês ' + money(TS.mes), ''],
     cmv: () => ['CMV ' + pct(vendas ? cmv / vendas * 100 : 0) + ' · imposto ' + money(imposto), ''],
     clima: () => [D.clima[0].ic + ' ' + D.clima[0].cond, '']
   };
@@ -1586,6 +1599,18 @@ el('h-jor').innerHTML = `<tr><th>Pessoa</th>${JDIAS.map(x => `<th>${wdS(x.data)}
   const parts = Object.entries(COM).map(([n, v]) => ({p: D.equipe.find(x => x.nome === n), v})).sort((a, b) => b.v - a.v), pmax = Math.max(1, ...parts.map(x => x.v));
   el('sv-rt').innerHTML = parts.length ? parts.map(({p, v}) => `<div class="r"><span>${h(p.nome.split(' ')[0])}<span class="small muted" style="display:block">${p.min && D.ponto ? hm(p.min) : '8h padrão'}</span></span><div class="b"><i class="grow" style="width:${v / pmax * 100}%"></i></div><b class="num" style="text-align:right">${money(v)}</b></div>`).join('') : '<div class="small muted">Sem comissão neste dia (antes de ' + dm(COMISSAO.ini) + ').</div>';
   el('sv-note').innerHTML = `Equipe de vendas (${COMISSAO.nomes.map(n => n.split(' ')[0]).join(', ')}): ${D.data >= COMISSAO.ini ? 'salário base ' + money(baseVendas(D.data)) + ' + ' + COMISSAO.pct + '% das próprias vendas' : 'salário base + ' + COMISSAO.pct + '% das próprias vendas a partir de ' + dm(COMISSAO.ini)}. Base: R$ 2.146,00 em dezembro e R$ 2.295,00 a partir de janeiro. <b>Estimativa:</b> enquanto não chega o relatório de vendas por garçom do sistema, a comissão do dia é ${COMISSAO.pct}% da venda total, dividida pelas horas no ponto. A comissão entra no custo da equipe, no DRE e no resultado.`;
+}
+
+/* ===================== TAXA DE SERVIÇO (sistema) ===================== */
+{
+  const vD = vendas;
+  el('ts-dia').textContent = TS.dia !== null ? money(TS.dia) : '—';
+  el('ts-dia-s').textContent = TS.dia !== null ? 'no dia ' + dm(D.data) + (vD ? ' · ' + pct(TS.dia / vD * 100) + ' da venda' : '') : 'o relatório do sistema de ' + dm(D.data) + ' não veio com a taxa de serviço';
+  el('ts-mes').textContent = money(TS.mes);
+  el('ts-mes-s').textContent = 'acumulado do mês · ' + TS.nCom + ' de ' + TS.nMes + (TS.nMes === 1 ? ' dia' : ' dias') + ' com o relatório';
+  const base = TS.dia !== null ? TS.diaPor : TS.por, lst = Object.entries(TS.por).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...lst.map(x => x[1]));
+  el('ts-rt').innerHTML = lst.length ? lst.map(([n, v]) => `<div class="r"><span>${h(n)}<span class="small muted" style="display:block">${TS.diaPor[n] !== undefined ? 'hoje ' + money(TS.diaPor[n]) : 'hoje —'}</span></span><div class="b"><i class="grow" style="width:${v / mx * 100}%"></i></div><b class="num">${money(v)}</b></div>`).join('') : '<p class="small muted">Nenhum relatório com taxa de serviço lançado no mês.</p>';
+  el('ts-note').innerHTML = 'Valores do relatório de fechamento do sistema (SGBr), por garçom. O acumulado soma só os dias em que o relatório veio na foto' + (TS.desde ? ' (desde ' + dm(TS.desde) + ')' : '') + '. É informativo: não muda o resultado nem a comissão de 5%.';
 }
 
 /* ===================== CMV / IMPOSTO / FORMAS ===================== */

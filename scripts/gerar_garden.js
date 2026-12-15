@@ -29,6 +29,8 @@ const fl=Object.entries(forma).sort((a,b)=>b[1]-a[1]);
 const split=fl.map(([k,v])=>{const p=v/tot.m*100;const lab=k==='Débito'?'Déb.':k;return `<div style="width:${p.toFixed(1)}%;background:${FC[k]||'#b9ada1'}">${p>=8?lab+' '+Math.round(p)+'%':''}</div>`;}).join('\n');
 const maqTxt=r=>maqNomes.filter(k=>r.maq[k]).map(k=>`${k} ${fm(r.maq[k])}`).join('<br>')||'—';
 const ult=rows[rows.length-1];
+// Taxa de serviço (relatório do sistema): do último dia e acumulada no mês, só dos dias em que o relatório veio.
+const TSV=(()=>{const com=DAYS.filter(x=>x.servico);const ul=DAYS[DAYS.length-1];return {n:com.length,mes:com.reduce((a,x)=>a+x.servico.total,0),dia:ul.servico?ul.servico.total:null};})();
 // Regra da escala 5x2 (igual à do Painel Geral): alerta oficial (Inmet, Defesa Civil), tempestade/trovoada/granizo, chuva >= 70% ou vento >= 50 km/h => folga ou equipe mínima; pancadas/garoa, chuva >= 50% ou vento >= 35 km/h => equipe reduzida.
 const cAm=(DAYS[DAYS.length-1].clima||[])[1];
 let alerta='';
@@ -58,6 +60,7 @@ ${alerta}
 <div class="card hl"><span>Total geral</span><b>${fm(tot.total)}</b><small>máquinas + espécie</small></div>
 <div class="card "><span>Máquinas</span><b>${fm(tot.m)}</b><small>${maqNomes.join(' + ')}</small></div>
 <div class="card "><span>Espécie</span><b>${fm(tot.esp)}</b></div>
+${TSV.n?`<div class="card "><span>Taxa de serviço</span><b>${fm(TSV.mes)}</b><small>acumulado · ${TSV.n} de ${rows.length} dias com relatório${TSV.dia!==null?` · ${dd(ult.data)}: ${fm(TSV.dia)}`:""}</small></div>`:""}
 <div class="card "><span>Média por dia</span><b>${fm(media)}</b><small>${rows.length} dias · melhor ${dd(best.data)}</small></div>
 </div>
 <p class="note">O Garden não teve vendas a receber (vouchers ou grupos) no período.</p></section>
