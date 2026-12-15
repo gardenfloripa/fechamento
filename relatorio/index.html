@@ -17,7 +17,7 @@ pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 system-ui,-apple-sys
 button{width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;color:#fff;background:var(--c,#1d1a16);cursor:pointer;margin-bottom:12px}
 button.done{background:#1f7a4c}
 .auto{font-size:12px;color:var(--warn);margin:0 0 10px}
-a.back{display:inline-block;font-size:13px;color:var(--mut);margin:4px 0 20px}
+details summary{cursor:pointer;font-size:13.5px}a.back{display:inline-block;font-size:13px;color:var(--mut);margin:4px 0 20px}
 </style></head><body>
 <header><div class="hw"><div class="sig">NOAH | Método GPS · Relatório do dia</div><h1 id="tit">Relatório para o Lori</h1><p id="sub">Uma mensagem por casa · liberado quando os 5 caixas do dia estão lançados</p></div></header>
 <main>
@@ -63,7 +63,7 @@ function lerGarden(html){
   GDAYS.forEach(x=>{ const maq={}, forma={}; let esp=0;
     x.recebimentos.forEach(r=>{ if(r.maq==='Caixa') esp+=r.valor; else { maq[r.maq]=(maq[r.maq]||0)+r.valor; forma[r.forma]=(forma[r.forma]||0)+r.valor; } });
     const m = Object.values(maq).reduce((a,b)=>a+b,0);
-    out[x.data] = [{t:'Dia', op:x.operador, maq, forma, esp, rec:0, total:m+esp}]; });
+    out[x.data] = [{t:'Dia', op:x.operador, maq, forma, esp, rec:0, total:m+esp, vs:x.vendaSistema, trans:x.transCartao, cf:x.confirmar||[], np:x.naoPago||[]}]; });
   return out;
 }
 function lerTurnos(html){
@@ -116,6 +116,16 @@ function auto(D, iso){
   else if(nomes.length>1) nomes.forEach(k=>L.push(`• ${k}: ${fm(maq[k])}`));
   L.push('', `*Espécie: ${fm(ts.reduce((a,x)=>a+x.esp,0))}*`);
   const rec = ts.reduce((a,x)=>a+x.rec,0); if(rec>0) L.push('', `*A receber: ${fm(rec)}*`);
+  const cf = [];
+  if(casa==='garden'){
+    const x = ts[0];
+    if(x.vs!=null){ const df = +(x.vs - tot).toFixed(2);
+      cf.push(Math.abs(df)<0.5 ? `✅ Sistema bate com a ficha (${fm(x.vs)})` : `⚠️ Sistema marca ${fm(x.vs)}, ${fm(Math.abs(df))} ${df>0?'acima':'abaixo'} da ficha`); }
+    x.np.forEach(n=>cf.push(`⚠️ Não pago: ${n.o} (${fm(n.valor)})`));
+    x.cf.forEach(c=>cf.push(`⚠️ ${c.t}`));
+    if(!cf.length) cf.push('✅ Sem pendências registradas no painel');
+  } else cf.push('⚠️ Conferência da ficha não registrada (texto do fechamento não salvo)');
+  L.push('', '*Conferência*', ...cf);
   const acum = Object.entries(D[casa]).filter(([d])=>d.slice(0,7)===iso.slice(0,7) && d<=iso).reduce((a,[,v])=>a+v.reduce((b,x)=>b+x.total,0),0);
   L.push('', `*Acumulado de ${MES[+iso.slice(5,7)-1]}: ${fm(acum)}*`, '', 'Painel: '+C.link);
   return L.join('\n');
@@ -129,13 +139,15 @@ async function carregar(){
   const dia = datas.slice().reverse().find(d=>completo(D,d));
   let st = '';
   if(ult && ult!==dia){ const f = faltas(D, ult); st += `<div class="box aviso"><b>${dd(ult)} (${wd(ult)}) ainda não fechou</b>Aguardando: ${f.join(', ')}. O relatório de ${dd(ult)} libera quando os 5 caixas estiverem lançados.</div>`; }
+  const previa = (ult && ult!==dia) ? (window.RELATORIOS||{})[ult]?.[casa] : null;
+  if(previa) st += `<details class="box"><summary><b>Ver prévia de ${dd(ult)}</b> (já salva, enviar só quando o dia fechar)</summary><pre style="margin-top:10px">${previa.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></details>`;
   if(!dia){ el('status').innerHTML = st || '<div class="box aviso">Nenhum dia completo ainda.</div>'; return; }
   if(ult===dia) st = `<div class="box ok"><b>${dd(dia)} (${wd(dia)}) fechado</b>Os 5 caixas do dia estão lançados. Pode enviar.</div>`;
   el('status').innerHTML = st;
   el('tit').textContent = `${C.nome} · relatório de ${dd(dia)} (${wd(dia)})`;
   const salvo = (window.RELATORIOS||{})[dia]?.[casa];
   const texto = salvo || auto(D, dia);
-  if(!salvo){ el('auto').hidden = false; el('auto').textContent = 'Versão automática, montada com os números do painel (sem as conferências da ficha).'; }
+  if(!salvo){ el('auto').hidden = false; el('auto').textContent = 'Versão automática, montada com os números do painel: a conferência sai resumida. O texto completo aparece quando o fechamento é salvo.'; }
   el('txt').textContent = texto; el('txtbox').hidden = false;
   const b = el('copiar'); b.hidden = false;
   b.onclick = async () => {
