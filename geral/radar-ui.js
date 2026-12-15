@@ -37,7 +37,7 @@ window.desenharRadar = function(dados){
   const hoje = mais(ontem,1), ym = ontem.slice(0,7);
 
   // dinheiro: o que cai na conta hoje (por casa e adquirente) e espécie de ontem
-  const conta = {}, esp = {}, ontemTot = {}, mes = {};
+  const conta = {}, esp = {}, ontemTot = {}, mes = {}, semPass = {};
   CASAS.forEach(c=>{
     conta[c.id] = {}; esp[c.id] = 0; ontemTot[c.id] = 0; mes[c.id] = 0;
     Object.entries(dados[c.id]||{}).forEach(([d,ts])=>{
@@ -52,6 +52,7 @@ window.desenharRadar = function(dados){
       }));
     });
     (dados[c.id][ontem]||[]).forEach(x=>{ esp[c.id] += x.esp; ontemTot[c.id] += x.total; });
+    const sp = (dados[c.id]||{})[mais(ontem,-7)]; semPass[c.id] = sp ? sp.reduce((a,x)=>a+x.total,0) : null;
   });
   const sum = o => Object.values(o).reduce((a,b)=>a+b,0);
   const porAdq = {}; CASAS.forEach(c=>Object.entries(conta[c.id]).forEach(([k,v])=>{ if(v>0){ (porAdq[k] ||= {}); porAdq[k][c.id]=v; } }));
@@ -120,7 +121,9 @@ window.desenharRadar = function(dados){
   if(escala) topo.push('Escala de hoje: '+escala);
   else if(escalaA) topo.push('Escala de amanhã: '+escalaA);
   lembr.forEach(l=>topo.push(l.t));
-  if(topo.length){ sec(); A.push('🔴 *HOJE*'); topo.slice(0,3).forEach((t,i)=>A.push(`${i+1}. ${t}`)); }
+  sec(); A.push('🔴 *HOJE*');
+  if(topo.length){ topo.slice(0,3).forEach((t,i)=>A.push(`${i+1}. ${t}`)); if(topo.length>3) A.push(`+${topo.length-3} no painel`); }
+  else A.push('✅ Nada urgente hoje');
   if(tempoHoje || tempoAmanha){ sec(); A.push('🌤️ *TEMPO*');
     const al = x => `⚠️ Alerta ${x.nivel?x.nivel.toLowerCase()+' ':''}do ${x.fonte}: ${x.t.toLowerCase()}${x.d?', '+x.d.charAt(0).toLowerCase()+x.d.slice(1):''}`;
     if(tempoHoje){ A.push('• Hoje: '+tempoHoje); alH.forEach(x=>A.push(al(x))); }
@@ -130,7 +133,7 @@ window.desenharRadar = function(dados){
     sec(); A.push('📅 *PAGAMENTOS*');
     if(aPagarHoje>0) A.push(`💸 A pagar hoje: *R$ ${mil(aPagarHoje)}*`);
     pSem.forEach(p=>A.push(`• ${WDL[dt(p.venc).getDay()]} ${dd(p.venc)} · ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
-    semData.forEach(p=>A.push(`• ${p.quem}${p.o?' · '+p.o:''} · valor e data a confirmar`));
+    if(semData.length) A.push(`• Valor e data a confirmar: ${semData.map(p=>p.quem+(p.o?' ('+p.o+')':'')).join(', ')}`);
     negoc.forEach(p=>A.push(`🤝 Negociando: ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
   }
   if(cobrar.length){ sec(); A.push('⚠️ *COBRAR*'); cobrar.slice(0,5).forEach(t=>A.push('• '+t)); }
@@ -140,10 +143,15 @@ window.desenharRadar = function(dados){
   sec(); const B = A; A.push(`🏦 *Na conta hoje: R$ ${mil(contaTot)}*${temTaxa?'':' (bruto)'}`);
   adqs.forEach(a=>{ const cs = CASAS.filter(c=>a.o[c.id]);
     B.push(`   • ${a.k}: ${mil(a.t)} (${cs.length>1 ? cs.map(c=>c.em+' '+mil(a.o[c.id])).join(' · ') : cs[0].em})`); });
-  B.push(`💵 *Espécie de ontem: R$ ${mil(espTot)}*`, '   ' + CASAS.map(c=>`${c.em} ${mil(esp[c.id])}`).join('  '));
-  sec(); A.push(`📊 *CASAS · ontem | ${MESC}*`);
-  CASAS.forEach(c=>A.push(`${c.em} ${c.nome}: ${mil(ontemTot[c.id])} | ${mil(mes[c.id])}`));
-  A.push(`*Grupo: ${mil(sum(ontemTot))} | ${mil(sum(mes))}*`);
+  B.push(`💵 *Espécie de ${dd(ontem)}: R$ ${mil(espTot)}*`, '   ' + CASAS.map(c=>`${c.em} ${mil(esp[c.id])}`).join('  '));
+  const varia = (a,b) => (b==null || b<=0) ? '' : (()=>{ const p = Math.round((a/b-1)*100); return p>=0 ? ` ▲${p}%` : ` ▼${-p}%`; })();
+  const gSP = CASAS.every(c=>semPass[c.id]!=null) ? sum(semPass) : null;
+  sec(); A.push(`📊 *CASAS · ontem (${WDL[dt(ontem).getDay()].toLowerCase()} ${dd(ontem)}) | ${MESC}*`);
+  CASAS.forEach(c=>A.push(`${c.em} ${c.nome}: ${mil(ontemTot[c.id])}${varia(ontemTot[c.id], semPass[c.id])} | ${mil(mes[c.id])}`));
+  A.push(`*Grupo: ${mil(sum(ontemTot))}${varia(sum(ontemTot), gSP)} | ${mil(sum(mes))}*`);
+  const diasMes = new Date(+ym.slice(0,4), +ym.slice(5,7), 0).getDate(), corridos = +ontem.slice(8,10);
+  const proj = sum(mes) / corridos * diasMes;
+  A.push(`▲▼ = vs ${WDL[dt(ontem).getDay()].toLowerCase()} passado · ritmo: ${mil(sum(mes)/corridos)}/dia → ${MESC} fecha em ~${proj>=1e6 ? (proj/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi' : mil(proj)}`);
   A.push('', '📲 Detalhes: gardenfloripa.github.io/fechamento/geral/'); sec();
   // empacota as seções em mensagens curtas (sem "Ler mais" no WhatsApp), sem partir seção
   const LIM = 480, MSG = []; let cur = [];
