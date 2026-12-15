@@ -22,7 +22,7 @@ window.CAIXA = {
 
   // Conferência das diárias × caixa (a partir de 'inicio').
   diarias: {
-    inicio: '2026-12-15',
+    inicio: '2026-12-14',
     // Último dia com ficha de caixa lançada em cada painel: diárias até essa data já podem ser conferidas.
     fichas: {garden:'2026-12-14', costillas:'2026-12-13', masseria:'2026-12-13'},
     // Recibos emitidos, copiados do texto "DIÁRIAS EXTRAS" enviado com o fechamento (sem CPF).
