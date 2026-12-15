@@ -47,6 +47,8 @@ window.desenharRadar = function(dados){
     (dados[c.id][ontem]||[]).forEach(x=>{ esp[c.id] += x.esp; ontemTot[c.id] += x.total; });
   });
   const sum = o => Object.values(o).reduce((a,b)=>a+b,0);
+  const porAdq = {}; CASAS.forEach(c=>Object.entries(conta[c.id]).forEach(([k,v])=>{ if(v>0){ (porAdq[k] ||= {}); porAdq[k][c.id]=v; } }));
+  const adqs = Object.entries(porAdq).map(([k,o])=>({k,o,t:sum(o)})).sort((a,b)=>b.t-a.t);
   const contaCasa = Object.fromEntries(CASAS.map(c=>[c.id, sum(conta[c.id])]));
   const contaTot = sum(contaCasa), espTot = sum(esp);
   const temTaxa = Object.values(R.TAXAS||{}).some(t=>t>0);
@@ -81,9 +83,20 @@ window.desenharRadar = function(dados){
   CASAS.forEach(c=>{ let rec=0; Object.entries(dados[c.id]||{}).forEach(([d,ts])=>{ if(d.slice(0,7)===ym) ts.forEach(x=>rec+=x.rec); });
     if(rec>=1000) cobrar.push(`${c.nome}: ${fm(rec)} a receber de vouchers e grupos no mês`); });
 
-  // tempo (alerta para hoje, vindo do Garden)
-  const T = window.__TEMPO; let tempo = null;
-  if(T && T.data === ontem && T.amanha){
+  // tempo de hoje (do Garden): usa o registro do próprio dia se já existe, senão a previsão do dia anterior
+  const gHoje = (dados.garden||{})[hoje]?.[0], gOntem = (dados.garden||{})[ontem]?.[0];
+  const cH = gHoje?.clima?.[0] || gOntem?.clima?.[1] || null;
+  const alH = ((gOntem?.alertas||[]).concat(gHoje?.alertas||[])).filter((a,i,arr)=>(!a.dia || a.dia===hoje) && arr.findIndex(b=>b.t===a.t)===i);
+  let tempoHoje = null, escala = null;
+  if(cH){
+    const ch=+cH.chuva||0, v=+cH.vento||0, tx=(cH.cond||'').toLowerCase();
+    tempoHoje = `${cH.ic||''} ${cH.cond} · ${Math.round(cH.min)}–${Math.round(cH.max)} °C · ${ch}% de chuva${v?' · vento até '+v+' km/h':''}`;
+    const forte = alH.length || /trovoad|tempestade|granizo|forte/.test(tx) || ch>=70 || v>=50;
+    const media = !forte && (/chuva|pancada/.test(tx) || ch>=50 || v>=35);
+    if(forte) escala = 'avaliar folga ou equipe mínima (escala 5x2)'; else if(media) escala = 'equipe reduzida, resto de sobreaviso';
+  }
+  const T = null; let tempo = escala;
+  if(false){
     const a = T.alertas||[], c = T.amanha, ch=+c.chuva||0, v=+c.vento||0, tx=(c.cond||'').toLowerCase();
     const forte = a.length || /trovoad|tempestade|granizo|forte/.test(tx) || ch>=70 || v>=50;
     const media = !forte && (/chuva|pancada/.test(tx) || ch>=50 || v>=35);
@@ -95,14 +108,14 @@ window.desenharRadar = function(dados){
   const topo = [];
   atras.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''}${p.valor?' · '+fm(p.valor):''} · ATRASADO`));
   pHoje.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''}${p.valor?' · '+fm(p.valor):''} · vence hoje`));
-  if(tempo) topo.push('Escala de hoje: '+tempo.split('→')[1].trim());
+  if(escala) topo.push('Escala de hoje: '+escala);
   lembr.forEach(l=>topo.push(l.t));
   if(topo.length){ L.push('', '🔴 *HOJE*'); topo.slice(0,3).forEach((t,i)=>L.push(`${i+1}. ${t}`)); }
 
   L.push('', `💰 *DINHEIRO DE HOJE*`);
   L.push(`🏦 Na conta hoje: *R$ ${mil(contaTot)}*${temTaxa?'':' (bruto)'}`);
-  CASAS.forEach(c=>{ const parts = Object.entries(conta[c.id]).filter(([,v])=>v>0).map(([k,v])=>`${k} ${mil(v)}`);
-    if(parts.length) L.push(`   ${c.em} ${c.nome}: ${parts.join(' · ')}`); });
+  adqs.forEach(a=>{ const cs = CASAS.filter(c=>a.o[c.id]);
+    L.push(`   • ${a.k}: ${mil(a.t)} (${cs.length>1 ? cs.map(c=>c.em+' '+mil(a.o[c.id])).join(' · ') : cs[0].em})`); });
   L.push(`💵 Espécie de ontem: *R$ ${mil(espTot)}*`);
   L.push('   ' + CASAS.map(c=>`${c.em} ${mil(esp[c.id])}`).join('  '));
   if(aPagarHoje>0) L.push(`💸 A pagar hoje: *R$ ${mil(aPagarHoje)}*`);
@@ -118,13 +131,20 @@ window.desenharRadar = function(dados){
   CASAS.forEach(c=>L.push(`${c.em} ${c.nome}: ${mil(ontemTot[c.id])} | ${mil(mes[c.id])}`));
   L.push(`*Grupo: ${mil(sum(ontemTot))} | ${mil(sum(mes))}*`);
 
-  if(tempo) L.push('', '🌧️ *TEMPO HOJE*', tempo);
+  if(tempoHoje){ L.push('', '🌤️ *TEMPO HOJE*', tempoHoje);
+    alH.forEach(a=>L.push(`⚠️ Alerta ${a.nivel?a.nivel.toLowerCase()+' ':''}do ${a.fonte}: ${a.t.toLowerCase()}${a.d?', '+a.d.charAt(0).toLowerCase()+a.d.slice(1):''}`));
+    if(escala) L.push('👥 '+escala.charAt(0).toUpperCase()+escala.slice(1)); }
   if(cobrar.length){ L.push('', '⚠️ *COBRAR*'); cobrar.slice(0,5).forEach(t=>L.push('• '+t)); }
   if(resolv.length){ L.push('', '✅ *RESOLVIDO ONTEM*'); resolv.forEach(r=>L.push('• '+r.t)); }
   L.push('', '📲 Dashboard Geral (detalhes): gardenfloripa.github.io/fechamento/geral/');
   const texto = L.join('\n');
 
   // ===== visual =====
+  const maxAdq = Math.max(1, ...adqs.map(a=>a.t));
+  const linhaAdq = adqs.map(a=>`<div class="rc-l"><div class="rc-h"><span><i style="background:${ADQ_COR[a.k]||'#777'}"></i>${a.k} <em class="pz">D+${R.PRAZOS[a.k]??1}${(R.PRAZOS_A_CONFIRMAR||[]).includes(a.k)?' a confirmar':''}</em></span><b>${fm(a.t)}</b></div>
+      <div class="rc-t" style="width:${(a.t/maxAdq*100).toFixed(1)}%">${CASAS.filter(c=>a.o[c.id]).map(c=>`<i style="flex:${a.o[c.id]} 1 0;background:${c.hex}" title="${c.nome} ${fm(a.o[c.id])}"></i>`).join('')}</div>
+      <div class="rc-s">${CASAS.filter(c=>a.o[c.id]).map(c=>`<span><i style="background:${c.hex}"></i>${c.nome} ${fm(a.o[c.id])}</span>`).join('')}</div></div>`).join('');
+  const tempoHtml = tempoHoje ? `<div class="r-tempo${escala?' al':''}"><b>🌤️ Tempo hoje</b> ${esc(tempoHoje)}${alH.map(a=>`<div>⚠️ <b>${esc(a.fonte)}${a.nivel?' · '+esc(a.nivel):''}</b>: ${esc(a.t)}${a.d?' · '+esc(a.d):''}</div>`).join('')}${escala?`<div>👥 <b>${esc(escala.charAt(0).toUpperCase()+escala.slice(1))}</b></div>`:''}</div>` : '';
   const maxConta = Math.max(1, ...Object.values(contaCasa));
   const linhaConta = CASAS.map(c=>{
     const segs = Object.entries(conta[c.id]).filter(([,v])=>v>0);
@@ -150,8 +170,9 @@ window.desenharRadar = function(dados){
     <div class="k2"><span>💵 Espécie de ontem</span><b>${fm(espTot)}</b><small>dinheiro nos caixas</small></div>
     <div class="k3"><span>💸 A pagar hoje</span><b>${aPagarHoje>0?fm(aPagarHoje):'—'}</b><small>${atras.length?atras.length+' atrasado(s)':'vencendo hoje'}</small></div>
   </div>
+  ${tempoHtml}
   <div class="r-grid">
-    <div><h3>Na conta de cada casa hoje</h3>${linhaConta}</div>
+    <div><h3>Na conta hoje, por adquirente</h3>${linhaAdq}<div class="leg-c">${CASAS.map(c=>`<span><i style="background:${c.hex}"></i>${c.nome}</span>`).join('')}</div></div>
     <div><h3>Espécie de ontem por casa</h3><div class="re">${espBars}</div></div>
   </div>
   <div class="r-grid">

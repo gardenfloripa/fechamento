@@ -72,7 +72,9 @@ body.so-radar .hero,body.so-radar .share,body.so-radar #periodo,body.so-radar .r
 .re-b{flex:1;width:100%;max-width:70px;display:flex;align-items:flex-end}.re-b i{display:block;width:100%;border-radius:5px 5px 0 0}
 .re-c b{font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}.re-c span{color:var(--mut)}
 .r-pg{list-style:none;margin:0;padding:0}.r-pg li{border-left:4px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 11px;margin:6px 0;font-size:13px}
-.r-pg li b{display:block;font-size:13.5px}.r-pg .late{border-color:var(--bad)}.r-pg .today{border-color:var(--warn)}.r-pg .neg{border-color:#5f6b7a}.r-pg .nodate{border-color:#b9ada1;border-left-style:dashed}.r-pg .cob{border-color:var(--warn)}.r-pg .vazio{color:var(--mut)}
+.r-pg li b{display:block;font-size:13.5px}.r-pg .late{border-color:var(--bad)}.r-pg .today{border-color:var(--warn)}.r-pg .neg{border-color:#5f6b7a}.rc-h em.pz{font-style:normal;font-size:11px;background:var(--bg);border-radius:4px;padding:0 5px;color:var(--mut);margin-left:4px}.leg-c{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}.leg-c i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.r-tempo{background:#eef3f8;border-radius:12px;padding:11px 14px;font-size:14px;margin:4px 0 6px}.r-tempo.al{background:#fff4f2;border-left:5px solid var(--bad)}.r-tempo div{margin-top:4px;font-size:13.5px}
+.r-pg .nodate{border-color:#b9ada1;border-left-style:dashed}.r-pg .cob{border-color:var(--warn)}.r-pg .vazio{color:var(--mut)}
 .radar pre{white-space:pre-wrap;font:13px/1.5 system-ui,sans-serif;background:var(--bg);border-radius:10px;padding:12px;margin-top:8px}
 </style>
 </head><body>
@@ -148,7 +150,7 @@ function lerGarden(html){
     const maq={}; let esp=0;
     x.recebimentos.forEach(r=>{ if(r.maq==='Caixa') esp+=r.valor; else maq[r.maq]=(maq[r.maq]||0)+r.valor; });
     const m = Object.values(maq).reduce((a,b)=>a+b,0);
-    out[x.data] = [{t:'Dia', maq, esp, rec:0, outros:0, total:m+esp, op:x.operador, vs:x.vendaSistema, cf:(x.confirmar||[]).map(c=>c.t), itens:x.recebimentos.filter(r=>r.maq!=='Caixa').map(r=>({maq:r.maq, valor:r.valor, prazo:r.prazo}))}];
+    out[x.data] = [{t:'Dia', maq, esp, rec:0, outros:0, total:m+esp, op:x.operador, vs:x.vendaSistema, cf:(x.confirmar||[]).map(c=>c.t), clima:x.clima||null, alertas:x.alertas||[], itens:x.recebimentos.filter(r=>r.maq!=='Caixa').map(r=>({maq:r.maq, valor:r.valor, prazo:r.prazo}))}];
   });
   const u = DAYS[DAYS.length-1];
   TEMPO = {data:u.data, amanha:(u.clima||[])[1], alertas:u.alertas||[]}; window.__TEMPO = TEMPO;
