@@ -13,6 +13,7 @@ raiz = pathlib.Path(__file__).resolve().parent.parent
 cx = raiz / 'caixa'
 painel = (cx / 'modelo' / 'painel.html').read_text(encoding='utf-8')
 recibos = (cx / 'modelo' / 'recibos.html').read_text(encoding='utf-8')
+tutorial = (cx / 'modelo' / 'tutorial.html').read_text(encoding='utf-8')
 
 def troca(s, a, b, regex=False):
     n = len(re.findall(a, s, flags=re.S)) if regex else s.count(a)
@@ -55,3 +56,10 @@ for casa, pasta in LINKS.items():
     (cx / pasta / 'recibos').mkdir(exist_ok=True)
     (cx / pasta / 'recibos' / 'index.html').write_text(r, encoding='utf-8')
     print(casa, '->', f'caixa/{pasta}/')
+
+    # ----- tutorial (como-usar/) -----
+    t = tutorial
+    t = troca(t, 'src="../img/garden.png"', f'src="../../img/{casa}.png"')
+    t = troca(t, '<body class="garden">', f'<body class="{casa}">')
+    (cx / pasta / 'como-usar').mkdir(exist_ok=True)
+    (cx / pasta / 'como-usar' / 'index.html').write_text(t, encoding='utf-8')
