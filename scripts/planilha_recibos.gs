@@ -33,7 +33,8 @@ function doPost(e) {
     const r = {n: d.n, casa: d.casa, data: d.data, nome: d.nome, cpf: d.cpf || '', funcao: d.funcao, ini: d.ini, fim: d.fim,
       intervalo_min: d.intv, horas: Math.round(d.min / 6) / 10, valor: d.valor, pagamento: d.pag, criado: d.criado,
       cancelado: d.cancelado || '', recebido_em: new Date().toISOString()};
-    sh.appendRow(COLS.map(c => c === 'cpf' ? "'" + r.cpf : r[c]));
+    const TEXTO = ['cpf', 'data', 'ini', 'fim', 'criado', 'recebido_em'];   // gravados como texto, sem conversão automática
+    sh.appendRow(COLS.map(c => TEXTO.includes(c) && r[c] !== '' ? "'" + r[c] : r[c]));
     return json_({ok: true});
   } finally { lock.releaseLock(); }
 }
@@ -42,7 +43,7 @@ function doGet(e) {
   const desde = (e && e.parameter && e.parameter.desde) || '2000-01-01';
   const dados = aba_().getDataRange().getValues(), cab = dados.shift();
   const tz = 'America/Sao_Paulo';
-  const recibos = dados.map(r => Object.fromEntries(cab.map((c, i) => [c, r[i] instanceof Date ? Utilities.formatDate(r[i], tz, c === 'data' ? 'yyyy-MM-dd' : "HH:mm") : r[i]])))
+  const recibos = dados.map(r => Object.fromEntries(cab.map((c, i) => [c, Object.prototype.toString.call(r[i]) === '[object Date]' ? Utilities.formatDate(r[i], tz, c === 'data' ? 'yyyy-MM-dd' : "HH:mm") : r[i]])))
     .filter(r => r.n && String(r.data) >= desde)
     .map(r => ({n: r.n, casa: r.casa, data: String(r.data), nome: r.nome, funcao: r.funcao, ini: String(r.ini), fim: String(r.fim),
       horas: +r.horas, valor: +r.valor, pag: r.pagamento, cancelado: !!r.cancelado}));
