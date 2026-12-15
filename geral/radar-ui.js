@@ -14,6 +14,13 @@ const dd = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
 const mais = (iso,n) => { const d=dt(iso); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
+const WMO = c => c===0?['☀️','Sol']:c<=2?['🌤️','Sol entre nuvens']:c===3?['☁️','Nublado']:c<=48?['🌫️','Neblina']:c<=57?['🌦️','Garoa']:c<=65?['🌧️','Chuva']:c<=67?['🌧️','Chuva congelante']:c<=77?['🌨️','Neve']:c<=81?['🌦️','Pancadas de chuva']:c<=82?['🌧️','Pancadas fortes de chuva']:c<=86?['🌨️','Neve']:['⛈️','Trovoadas'];
+async function buscarPrevisao(de, ate){
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=-27.43&longitude=-48.46&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&timezone=America%2FSao_Paulo&start_date=${de}&end_date=${ate}`;
+  const r = await fetch(u); if(!r.ok) throw 'previsão'; const j = await r.json(), d = j.daily, out = {de};
+  d.time.forEach((t,i)=>{ const [ic,cond] = WMO(d.weather_code[i]); out[t] = {ic, cond, min:d.temperature_2m_min[i], max:d.temperature_2m_max[i], chuva:d.precipitation_probability_max[i]??0, vento:d.wind_gusts_10m_max[i]>=35?d.wind_gusts_10m_max[i]:0}; });
+  window.__PREV = out;
+}
 function itensDoDia(x){ // itens de máquina de um turno: {maq, valor, prazo}
   if(x.itens) return x.itens;
   return Object.entries(x.maq).map(([maq,valor])=>({maq, valor, prazo:null}));
@@ -84,25 +91,22 @@ window.desenharRadar = function(dados){
   CASAS.forEach(c=>{ let rec=0; Object.entries(dados[c.id]||{}).forEach(([d,ts])=>{ if(d.slice(0,7)===ym) ts.forEach(x=>rec+=x.rec); });
     if(rec>=1000) cobrar.push(`${c.nome}: ${fm(rec)} a receber de vouchers e grupos no mês`); });
 
-  // tempo de hoje (do Garden): usa o registro do próprio dia se já existe, senão a previsão do dia anterior
+  // tempo de hoje e amanhã: previsão ao vivo (Open-Meteo, Canasvieiras); se não carregar, usa os dados do Garden
+  const amanha = mais(hoje,1);
   const gHoje = (dados.garden||{})[hoje]?.[0], gOntem = (dados.garden||{})[ontem]?.[0];
-  const cH = gHoje?.clima?.[0] || gOntem?.clima?.[1] || null;
-  const alH = ((gOntem?.alertas||[]).concat(gHoje?.alertas||[])).filter((a,i,arr)=>(!a.dia || a.dia===hoje) && arr.findIndex(b=>b.t===a.t)===i);
-  let tempoHoje = null, escala = null;
-  if(cH){
-    const ch=+cH.chuva||0, v=+cH.vento||0, tx=(cH.cond||'').toLowerCase();
-    tempoHoje = `${cH.ic||''} ${cH.cond} · ${Math.round(cH.min)}–${Math.round(cH.max)} °C · ${ch}% de chuva${v?' · vento até '+v+' km/h':''}`;
-    const forte = alH.length || /trovoad|tempestade|granizo|forte/.test(tx) || ch>=70 || v>=50;
-    const media = !forte && (/chuva|pancada/.test(tx) || ch>=50 || v>=35);
-    if(forte) escala = 'avaliar folga ou equipe mínima (escala 5x2)'; else if(media) escala = 'equipe reduzida, resto de sobreaviso';
-  }
-  const T = null; let tempo = escala;
-  if(false){
-    const a = T.alertas||[], c = T.amanha, ch=+c.chuva||0, v=+c.vento||0, tx=(c.cond||'').toLowerCase();
-    const forte = a.length || /trovoad|tempestade|granizo|forte/.test(tx) || ch>=70 || v>=50;
-    const media = !forte && (/chuva|pancada/.test(tx) || ch>=50 || v>=35);
-    if(forte||media) tempo = `${c.ic||''} ${c.cond}, ${ch}% de chuva${v?', vento até '+v+' km/h':''}${a.length?' · alerta '+(a[0].nivel||'').toLowerCase()+' do '+a[0].fonte:''} → ${forte?'avaliar folga ou equipe mínima':'equipe reduzida'}`;
-  }
+  const P = window.__PREV && window.__PREV.de === hoje ? window.__PREV : null;
+  if(!P && !window.__PREV_PEDIDO){ window.__PREV_PEDIDO = true; buscarPrevisao(hoje, amanha).then(()=>window.desenharRadar(dados)).catch(()=>{}); }
+  const cH = P?.[hoje] || gHoje?.clima?.[0] || gOntem?.clima?.[1] || null;
+  const cA = P?.[amanha] || gHoje?.clima?.[1] || null;
+  const alertas = (gOntem?.alertas||[]).concat(gHoje?.alertas||[]).filter((a,i,arr)=>arr.findIndex(b=>b.t===a.t && b.dia===a.dia)===i);
+  const alH = alertas.filter(a=>!a.dia || a.dia===hoje), alA = alertas.filter(a=>a.dia===amanha);
+  const linhaT = c => `${c.ic||''} ${c.cond} · ${Math.round(c.min)}–${Math.round(c.max)} °C · ${+c.chuva||0}% de chuva${c.vento?' · vento até '+Math.round(c.vento)+' km/h':''}`;
+  const regra = (c, al) => { if(!c) return null; const ch=+c.chuva||0, v=+c.vento||0, tx=(c.cond||'').toLowerCase();
+    if(al.length || /trovoad|tempestade|granizo|forte/.test(tx) || ch>=70 || v>=50) return 'avaliar folga ou equipe mínima (escala 5x2)';
+    if(/chuva|pancada/.test(tx) || ch>=50 || v>=35) return 'equipe reduzida, resto de sobreaviso'; return null; };
+  const tempoHoje = cH ? linhaT(cH) : null, tempoAmanha = cA ? linhaT(cA) : null;
+  const escala = regra(cH, alH), escalaA = regra(cA, alA);
+
 
   // ===== texto WhatsApp =====
   const MESC = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+ym.slice(5)-1];
@@ -113,10 +117,14 @@ window.desenharRadar = function(dados){
   atras.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''}${p.valor?' · '+fm(p.valor):''} · ATRASADO`));
   pHoje.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''}${p.valor?' · '+fm(p.valor):''} · vence hoje`));
   if(escala) topo.push('Escala de hoje: '+escala);
+  else if(escalaA) topo.push('Escala de amanhã: '+escalaA);
   lembr.forEach(l=>topo.push(l.t));
   if(topo.length){ A.push('', '🔴 *HOJE*'); topo.slice(0,3).forEach((t,i)=>A.push(`${i+1}. ${t}`)); }
-  if(tempoHoje){ A.push('', '🌤️ *TEMPO HOJE*', tempoHoje);
-    alH.forEach(a=>A.push(`⚠️ Alerta ${a.nivel?a.nivel.toLowerCase()+' ':''}do ${a.fonte}: ${a.t.toLowerCase()}${a.d?', '+a.d.charAt(0).toLowerCase()+a.d.slice(1):''}`)); }
+  if(tempoHoje || tempoAmanha){ A.push('', '🌤️ *TEMPO*');
+    const al = x => `⚠️ Alerta ${x.nivel?x.nivel.toLowerCase()+' ':''}do ${x.fonte}: ${x.t.toLowerCase()}${x.d?', '+x.d.charAt(0).toLowerCase()+x.d.slice(1):''}`;
+    if(tempoHoje){ A.push('• Hoje: '+tempoHoje); alH.forEach(x=>A.push(al(x))); }
+    if(tempoAmanha){ A.push(`• Amanhã (${dd(amanha)}): `+tempoAmanha); alA.forEach(x=>A.push(al(x))); if(escalaA && !escala) A.push('👥 Amanhã: '+escalaA); else if(escalaA) A.push('👥 Amanhã também: '+escalaA); }
+  }
   if(pSem.length || negoc.length || semData.length || aPagarHoje>0){
     A.push('', '📅 *PAGAMENTOS*');
     if(aPagarHoje>0) A.push(`💸 A pagar hoje: *R$ ${mil(aPagarHoje)}*`);
@@ -143,7 +151,9 @@ window.desenharRadar = function(dados){
   const linhaAdq = adqs.map(a=>`<div class="rc-l"><div class="rc-h"><span><i style="background:${ADQ_COR[a.k]||'#777'}"></i>${a.k} <em class="pz">D+${R.PRAZOS[a.k]??1}${(R.PRAZOS_A_CONFIRMAR||[]).includes(a.k)?' a confirmar':''}</em></span><b>${fm(a.t)}</b></div>
       <div class="rc-t" style="width:${(a.t/maxAdq*100).toFixed(1)}%">${CASAS.filter(c=>a.o[c.id]).map(c=>`<i style="flex:${a.o[c.id]} 1 0;background:${c.hex}" title="${c.nome} ${fm(a.o[c.id])}"></i>`).join('')}</div>
       <div class="rc-s">${CASAS.filter(c=>a.o[c.id]).map(c=>`<span><i style="background:${c.hex}"></i>${c.nome} ${fm(a.o[c.id])}</span>`).join('')}</div></div>`).join('');
-  const tempoHtml = tempoHoje ? `<div class="r-tempo${escala?' al':''}"><b>🌤️ Tempo hoje</b> ${esc(tempoHoje)}${alH.map(a=>`<div>⚠️ <b>${esc(a.fonte)}${a.nivel?' · '+esc(a.nivel):''}</b>: ${esc(a.t)}${a.d?' · '+esc(a.d):''}</div>`).join('')}${escala?`<div>👥 <b>${esc(escala.charAt(0).toUpperCase()+escala.slice(1))}</b></div>`:''}</div>` : '';
+  const alHtml = l => l.map(a=>`<div>⚠️ <b>${esc(a.fonte)}${a.nivel?' · '+esc(a.nivel):''}</b>: ${esc(a.t)}${a.d?' · '+esc(a.d):''}</div>`).join('');
+  const blocoT = (rot, t, l, e) => t ? `<div class="rt${e?' al':''}"><b>${rot}</b> ${esc(t)}${alHtml(l)}${e?`<div>👥 <b>${esc(e.charAt(0).toUpperCase()+e.slice(1))}</b></div>`:''}</div>` : '';
+  const tempoHtml = (tempoHoje||tempoAmanha) ? `<div class="r-tempo">${blocoT('🌤️ Hoje', tempoHoje, alH, escala)}${blocoT('🌥️ Amanhã · '+dd(amanha), tempoAmanha, alA, escalaA)}</div>` : '';
   const maxConta = Math.max(1, ...Object.values(contaCasa));
   const linhaConta = CASAS.map(c=>{
     const segs = Object.entries(conta[c.id]).filter(([,v])=>v>0);
