@@ -12,3 +12,8 @@ Ele recoloca, se tiver sumido, o bloco "Diárias de extras" (`<section id="diari
 - Antes de enviar, faça `git pull --rebase` (outras sessões também publicam aqui).
 
 Mais detalhes no README.md.
+
+## Relatório do dia para o Lori (copia e cola)
+- Uma mensagem por casa. Página: `relatorio/?casa=garden|costillas|masseria`, com link em cada cartão do Painel Geral.
+- A página só libera o dia quando os 5 caixas estão lançados (almoço e jantar da Masseria e do Costillas + o caixa do Garden); o Robson envia cedo ao Lori.
+- A cada fechamento, salve o texto exato do relatório montado no chat em `relatorio/relatorios.js`, na data do fechamento e na chave da casa. Sem texto salvo, a página monta uma versão automática a partir do painel.
