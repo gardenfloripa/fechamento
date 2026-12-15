@@ -105,7 +105,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
   </section>
 
   <section class="card" id="sRec" hidden aria-label="Recados">
-    <p class="lbl">Recados da gerência</p>
+    <p class="lbl">Recados da Gestão</p>
     <ul class="rec" id="recados"></ul>
   </section>
 
@@ -160,7 +160,7 @@ let TAXA = 0, modo = 'conta';
 async function dolar(){
   const cb = C.cambio || {desconto:10}, desc = +cb.desconto || 0;
   try{
-    if(cb.fixo){ TAXA = +cb.fixo; el('taxaTxt').textContent = 'por dólar · valor da gerência'; }
+    if(cb.fixo){ TAXA = +cb.fixo; el('taxaTxt').textContent = 'por dólar · valor da Gestão'; }
     else {
       const q = (await (await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRLT')).json()).USDBRLT;
       const tur = +(q.bid || q.ask);   // turismo de compra: o que a casa de câmbio paga pelo dólar
@@ -170,12 +170,12 @@ async function dolar(){
     }
     el('taxa').textContent = fm(TAXA);
     el('cvTaxa').textContent = `US$ 1 = ${fm(TAXA)}`;
-  }catch(e){ TAXA = 0; el('taxa').textContent = '—'; el('taxaTxt').textContent = 'sem cotação agora · confirme com a gerência'; }
+  }catch(e){ TAXA = 0; el('taxa').textContent = '—'; el('taxaTxt').textContent = 'sem cotação agora · confirme com a Gestão'; }
   conv();
 }
 function conv(){
   const v = +el('cvIn').value || 0, R = el('cvRes');
-  if(!TAXA){ R.innerHTML = '<div class="r1">Sem cotação agora. Confirme o câmbio com a gerência antes de receber em dólar.</div>'; return; }
+  if(!TAXA){ R.innerHTML = '<div class="r1">Sem cotação agora. Confirme o câmbio com a Gestão antes de receber em dólar.</div>'; return; }
   if(modo === 'conta'){
     if(!v){ R.innerHTML = '<div class="r1">Digite o valor da conta em reais</div>'; return; }
     const usd = Math.ceil(v / TAXA * 100) / 100, notas = Math.ceil(v / TAXA - 1e-9), troco = Math.floor((notas * TAXA - v) * 100) / 100;
@@ -211,7 +211,7 @@ async function tempo(oficiaisTodos){
     if(nv){
       const titulo = of.length ? `${of[0].fonte}: alerta ${(of[0].nivel||'').toLowerCase()} de ${of[0].t.toLowerCase()} amanhã` : nv === 'forte' ? 'Amanhã: tempo ruim previsto' : 'Amanhã pode chover';
       const det = of.length && of[0].d ? of[0].d + '. ' : (b.vento >= 35 ? `Rajadas de até ${b.vento} km/h. ` : '');
-      el('aviso').innerHTML = `<div class="aviso ${nv}"><span class="i">${nv==='forte'?'⚠️':'🌧️'}</span><div><b>${esc(titulo)}</b><p>${esc(det)}O movimento pode cair: a gerência pode ${nv==='forte'?'reduzir a equipe ao mínimo ou dar folga':'reduzir a equipe'}. Fique atento à escala.</p></div></div>`;
+      el('aviso').innerHTML = `<div class="aviso ${nv}"><span class="i">${nv==='forte'?'⚠️':'🌧️'}</span><div><b>${esc(titulo)}</b><p>${esc(det)}O movimento pode cair: a Gestão pode ${nv==='forte'?'reduzir a equipe ao mínimo ou dar folga':'reduzir a equipe'}. Fique atento à escala.</p></div></div>`;
     }
   }catch(e){ el('wxHoje').innerHTML = '<div class="mini">Previsão indisponível agora.</div>'; }
 }
