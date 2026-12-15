@@ -44,3 +44,6 @@ A cada fechamento: copiar para `CAIXA.diarias.recibos` as linhas do texto "DIÁR
 ### Planilha dos recibos (automático)
 `scripts/planilha_recibos.gs` é o Apps Script de uma planilha Google (aba "Recibos"). Com a URL do app da Web em `CAIXA.planilha.url`, cada recibo emitido (e cada cancelamento) vai para a planilha na hora, com CPF; se o aparelho estiver sem internet, vai quando voltar. Os painéis leem a planilha ao abrir (sem CPF) e juntam com `CAIXA.diarias.recibos`. A chave em `CAIXA.planilha.chave` tem de ser igual à `CHAVE` do script.
 - Caixa: em 14/12 o Lori retirou o dinheiro guardado; fica **R$ 500 de fundo de caixa fixo**. A partir de 15/12, `caixaGuardado` recomeça só com o dinheiro dos dias seguintes.
+
+### Reservas das ceias (Natal e Réveillon 2026)
+`reservas/` é o sistema de reservas do Costilla's (Natal 24/12 e Réveillon 31/12) e do Garden (Réveillon 31/12). Grava na planilha Google "Reservas Ceias 2026" pelo Apps Script "API Reservas Ceias 2026" (URL em `API_URL` na página). Acesso por PIN: os PINs ficam só no script do Google, nunca neste repositório. Preços e eventos ficam na lista `EVENTOS` da página.
