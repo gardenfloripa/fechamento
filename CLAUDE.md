@@ -21,3 +21,6 @@ Mais detalhes no README.md.
 ## Radar do dia (Lori, WhatsApp)
 - Tela própria em `geral/?radar` (link "Radar do dia" no topo do Painel Geral; o dashboard normal não mostra o radar), código em `geral/radar-ui.js`, montado com o último dia com os 5 caixas: dinheiro na conta hoje por casa e adquirente (prazos e taxas em `geral/radar.js`), espécie de ontem, pagamentos, cobranças automáticas, tempo, casas e link do Dashboard Geral.
 - O texto se divide sozinho em mensagens de até ~480 caracteres (sem "Ler mais" no WhatsApp), sem partir seção; só a primeira tem o cabeçalho. Ordem: hoje, tempo, pagamentos, cobrar, informações, resolvidos, conta por adquirente e espécie, casas e link. Pagamentos, lembretes, informações e resolvidos ficam em `geral/radar.js`: atualize quando o Robson avisar ("paguei X", "entra o boleto Y dia 20"). Máximo 3 itens em "HOJE".
+
+## Tempo (Painel Geral e radar)
+- `geral/tempo.js`: sempre pela data real (fuso de São Paulo), previsão ao vivo do Open-Meteo para Canasvieiras (hoje + 3 dias, chuva no almoço 11–15h e no jantar 18–23h) e link do Windfinder. Se o Open-Meteo falhar, usa a previsão salva no último fechamento do Garden, só de hoje em diante. Alertas do Inmet/Defesa Civil vêm do fechamento do Garden (campo `alertas` com `dia`) e somem depois do dia em que valem.

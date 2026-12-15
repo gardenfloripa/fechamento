@@ -76,6 +76,15 @@ body.so-radar .hero,body.so-radar .share,body.so-radar #periodo,body.so-radar .r
 .r-tempo{display:grid;grid-template-columns:1fr;gap:8px;margin:4px 0 6px}@media(min-width:720px){.r-tempo{grid-template-columns:1fr 1fr}}.rt{background:#eef3f8;border-radius:12px;padding:11px 14px;font-size:14px}.rt.al{background:#fff4f2;border-left:5px solid var(--bad)}.rt div{margin-top:4px;font-size:13.5px}
 .r-pg .nodate{border-color:#b9ada1;border-left-style:dashed}.r-pg .cob{border-color:var(--warn)}.r-pg .vazio{color:var(--mut)}
 .radar pre{white-space:pre-wrap;font:13px/1.5 system-ui,sans-serif;background:var(--bg);border-radius:10px;padding:12px;margin-top:8px}
+
+.tempo-v{border-left:5px solid #2f6fb5}.tempo-v.media{border-left-color:var(--warn);background:#fffbf3}.tempo-v.forte{border-left-color:var(--bad);background:#fff6f4}
+.te-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.te-top h2{margin:0 0 8px}.te-top a{font-size:13px;font-weight:600;color:var(--ink)}
+.te-al{margin:4px 0;font-size:14px}.te-al .al{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--bad);border-radius:5px;padding:1px 7px;margin-right:7px}
+.te-esc{margin:6px 0;font-size:14px}
+.te-dias{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}@media(min-width:720px){.te-dias{grid-template-columns:repeat(4,1fr)}}
+.td{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}.td.media{border-color:#e9c98a;background:#fffaf0}.td.forte{border-color:#f0b3a9;background:#fff3f1}
+.td-h small{color:var(--mut)}.td-i{font-size:28px;line-height:1.2;margin-top:4px}.td-c{font-weight:600}.td-t{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.td-r{color:var(--mut)}
+.td-p{display:flex;gap:6px;margin-top:6px}.td-p span{background:var(--bg);border-radius:6px;padding:2px 6px;font-size:11.5px}
 </style>
 </head><body>
 <script>if(/[?&]radar/.test(location.search)) document.body.classList.add("so-radar");</script>
@@ -153,7 +162,7 @@ function lerGarden(html){
     out[x.data] = [{t:'Dia', maq, esp, rec:0, outros:0, total:m+esp, op:x.operador, vs:x.vendaSistema, cf:(x.confirmar||[]).map(c=>c.t), clima:x.clima||null, alertas:x.alertas||[], itens:x.recebimentos.filter(r=>r.maq!=='Caixa').map(r=>({maq:r.maq, valor:r.valor, prazo:r.prazo}))}];
   });
   const u = DAYS[DAYS.length-1];
-  TEMPO = {data:u.data, amanha:(u.clima||[])[1], alertas:u.alertas||[]}; window.__TEMPO = TEMPO;
+  TEMPO = {data:u.data, amanha:(u.clima||[])[1], clima:u.clima||[], alertas:u.alertas||[]}; window.__TEMPO = TEMPO;
   return out;
 }
 function lerTurnos(html){
@@ -322,6 +331,8 @@ function render(dados, fonte){
 }
 
 function desenharTempo(){
+  if(window.desenharTempoVivo){ window.desenharTempoVivo(TEMPO); return; }
+  window.__TEMPO_PENDENTE = TEMPO;
   const box = el('tempo'); if(!box) return;
   if(!TEMPO || !TEMPO.amanha){ box.hidden = true; return; }
   const c = TEMPO.amanha, nivel = regraTempo(c, TEMPO.alertas);
@@ -339,5 +350,5 @@ carregar().then(d=>render(d,'vivo')).catch(err=>{ console.warn('Leitura automát
 })();
 </script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
-<script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("radar.js",function(){L("radar-ui.js")})})()</script>
+<script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("tempo.js",function(){if(window.__TEMPO_PENDENTE!==undefined)window.desenharTempoVivo(window.__TEMPO_PENDENTE)});L("radar.js",function(){L("radar-ui.js")})})()</script>
 </body></html>

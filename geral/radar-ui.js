@@ -93,15 +93,17 @@ window.desenharRadar = function(dados){
     if(rec>=1000) cobrar.push(`${c.nome}: R$ ${mil(rec)} a receber (vouchers)`); });
 
   // tempo de hoje e amanhã: previsão ao vivo (Open-Meteo, Canasvieiras); se não carregar, usa os dados do Garden
-  const amanha = mais(hoje,1);
-  const gHoje = (dados.garden||{})[hoje]?.[0], gOntem = (dados.garden||{})[ontem]?.[0];
-  const P = window.__PREV && window.__PREV.de === hoje ? window.__PREV : null;
-  if(!P && !window.__PREV_PEDIDO){ window.__PREV_PEDIDO = true; buscarPrevisao(hoje, amanha).then(()=>window.desenharRadar(dados)).catch(()=>{}); }
-  const cH = P?.[hoje] || gHoje?.clima?.[0] || gOntem?.clima?.[1] || null;
-  const cA = P?.[amanha] || gHoje?.clima?.[1] || null;
-  const alertas = (gOntem?.alertas||[]).concat(gHoje?.alertas||[]).filter((a,i,arr)=>arr.findIndex(b=>b.t===a.t && b.dia===a.dia)===i);
-  const alH = alertas.filter(a=>!a.dia || a.dia===hoje), alA = alertas.filter(a=>a.dia===amanha);
-  const linhaT = c => `${c.ic||''} ${c.cond} · ${Math.round(c.min)}–${Math.round(c.max)} °C · ${+c.chuva||0}% de chuva${c.vento?' · vento até '+Math.round(c.vento)+' km/h':''}`;
+  // tempo sempre pela data real (fuso de São Paulo), com a previsão ao vivo de tempo.js
+  const hj = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date()), amanha = mais(hj,1);
+  const P = window.__PREV && window.__PREV.de === hj ? window.__PREV : null;
+  if(!P && window.previsaoCanas && !window.__PREV_PEDIDO){ window.__PREV_PEDIDO = true; window.previsaoCanas().then(()=>window.desenharRadar(dados)).catch(()=>{}); }
+  const gU = Object.entries(dados.garden||{}).sort((a,b)=>a[0].localeCompare(b[0])).pop();
+  const gData = gU?.[0], gUlt = gU?.[1]?.[0];
+  const salvoDia = iso => { if(!gUlt?.clima) return null; const n = Math.round((new Date(iso+'T12:00')-new Date(gData+'T12:00'))/864e5); return n>=0 ? gUlt.clima[n]||null : null; };
+  const cH = P?.[hj] || salvoDia(hj), cA = P?.[amanha] || salvoDia(amanha);
+  const alertas = (gUlt?.alertas||[]).filter(a=>!a.dia || a.dia>=hj);
+  const alH = alertas.filter(a=>(a.dia||hj)===hj), alA = alertas.filter(a=>a.dia===amanha);
+  const linhaT = c => `${c.ic||''} ${c.cond} · ${Math.round(c.min)}–${Math.round(c.max)} °C · ${+c.chuva||0}% de chuva${c.almoco!=null?` (almoço ${c.almoco}% · jantar ${c.jantar}%)`:''}${(+c.vento||0)>=35?' · rajadas de '+Math.round(c.vento)+' km/h':''}`;
   const regra = (c, al) => { if(!c) return null; const ch=+c.chuva||0, v=+c.vento||0, tx=(c.cond||'').toLowerCase();
     if(al.length || /trovoad|tempestade|granizo|forte/.test(tx) || ch>=70 || v>=50) return 'avaliar folga ou equipe mínima (escala 5x2)';
     if(/chuva|pancada/.test(tx) || ch>=50 || v>=35) return 'equipe reduzida, resto de sobreaviso'; return null; };
