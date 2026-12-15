@@ -15,7 +15,7 @@ window.CAIXA = {
 
   // Planilha Google que recebe cada recibo na hora (Apps Script em scripts/planilha_recibos.gs).
   // url vazia = recibos só no aparelho do caixa, conferidos pelo texto enviado com a ficha.
-  planilha: {url: '', chave: 'gfc-recibos-2026'},
+  planilha: {url: 'https://script.google.com/macros/s/AKfycbzX6fuTOEAfZUWXC1XNvau1s2VV-L5QjC11bmC84qJQlrWr7w2yndQZX2-_0AU_G9QXgw/exec', chave: 'gfc-recibos-2026'},
 
   // Operador de cada turno de Costillas e Masseria (o Garden já traz o operador no painel). Chave: 'AAAA-MM-DD|Turno'.
   operadores: {costillas:{}, masseria:{}},

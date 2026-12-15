@@ -1,15 +1,16 @@
 /**
  * Planilha dos recibos de diária (Garden · Costillas · Masseria)
- * Cole este código em Extensões > Apps Script de uma planilha Google nova e publique como app da Web.
+ * Projeto do Apps Script ligado à planilha "Recibos de diária - Garden Costillas Masseria" (ID abaixo), publicado como app da Web.
  * Cada recibo emitido no Painel do Caixa entra numa linha da aba "Recibos".
  * O CPF fica só na planilha: a leitura pública (doGet) devolve os recibos sem CPF.
  */
 const CHAVE = 'gfc-recibos-2026';   // a mesma que está em caixa/dados.js (planilha.chave)
 const ABA = 'Recibos';
+const PLANILHA_ID = '18PZzjvOYvl81aInhje5vqV7ja-0UZPgPut0z7teL404';
 const COLS = ['n','casa','data','nome','cpf','funcao','ini','fim','intervalo_min','horas','valor','pagamento','criado','cancelado','recebido_em'];
 
 function aba_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(PLANILHA_ID);
   let sh = ss.getSheetByName(ABA);
   if (!sh) { sh = ss.insertSheet(ABA); sh.appendRow(COLS); sh.setFrozenRows(1); sh.getRange(1, 1, 1, COLS.length).setFontWeight('bold'); }
   return sh;
@@ -40,7 +41,7 @@ function doPost(e) {
 function doGet(e) {
   const desde = (e && e.parameter && e.parameter.desde) || '2000-01-01';
   const dados = aba_().getDataRange().getValues(), cab = dados.shift();
-  const tz = Session.getScriptTimeZone();
+  const tz = 'America/Sao_Paulo';
   const recibos = dados.map(r => Object.fromEntries(cab.map((c, i) => [c, r[i] instanceof Date ? Utilities.formatDate(r[i], tz, c === 'data' ? 'yyyy-MM-dd' : "HH:mm") : r[i]])))
     .filter(r => r.n && String(r.data) >= desde)
     .map(r => ({n: r.n, casa: r.casa, data: String(r.data), nome: r.nome, funcao: r.funcao, ini: String(r.ini), fim: String(r.fim),
