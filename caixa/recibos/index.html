@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recibo de diária · Extras</title>
+<style id="pagecss"></style>
+<style>
+:root{--bg:#f5f1ec;--card:#fff;--ink:#1f1b17;--mut:#70675d;--line:#e7dfd5;--brand:#1f1b17;--acc:#8f2a1c;--ok:#1f7a52;--alta:#b42318;--media:#b7791f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:var(--ink);color:#fff;padding:16px 14px 12px}.hw{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:21px}header p{margin:3px 0 0;color:#d3c9bd;font-size:12.5px}
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tabs button{font:inherit;font-size:13.5px;color:#fff;background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:6px 13px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:16px}h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
+.lay{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:820px){.lay{grid-template-columns:1fr 330px}}
+label{display:block;font-size:12.5px;color:var(--mut);margin:9px 0 3px;font-weight:600}
+input,select{font:inherit;width:100%;padding:9px 10px;border:1px solid #cfc5b9;border-radius:9px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 0;min-width:64px;font:inherit;font-weight:700;padding:10px 6px;border:1.5px solid #cfc5b9;border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid #cfc5b9}.btn.small{padding:6px 10px;font-size:12.5px;font-weight:600}
+.btn.red{background:#fff;color:var(--alta);border:1.5px solid #e9b8b3}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.calc{margin-top:10px;background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13px}.calc div{display:flex;justify-content:space-between}
+.al{list-style:none;margin:8px 0 0;padding:0}.al li{border-left:4px solid var(--media);background:#fbf3e4;border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13px}
+.al li.alta{border-color:var(--alta);background:#fbe9e7}.al li.ok{border-color:var(--ok);background:#e7f4ee}
+.pv{background:#e9e4de;border-radius:12px;padding:12px;display:flex;justify-content:center;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:#eee;color:#555}
+.tag.c{background:#fbe9e7;color:var(--alta)}
+.hid{display:none}.empty{color:var(--mut);font-size:13px;margin:6px 0}
+textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-height:150px;padding:9px;border:1px solid #cfc5b9;border-radius:9px}
+.warn{background:#fbe9e7;border:1px solid #f0c3bd;color:#7a1d14;border-radius:10px;padding:8px 11px;font-size:13px;margin-bottom:10px}
+/* ---------- cupom ---------- */
+.cupom{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;width:80mm;padding:3mm 4mm 6mm;font-size:8.6pt;line-height:1.28}
+.cupom.w58{width:58mm;padding:2mm 2.5mm 5mm;font-size:7.6pt}
+.cupom .c{text-align:center}.cupom .b{font-weight:700}.cupom .t1{font-size:1.45em;font-weight:800;margin-top:1mm}
+.cupom .sm{font-size:.86em}.cupom .xs{font-size:.8em}
+.cupom .kv{display:flex;justify-content:space-between;gap:2mm}.cupom .kv span:last-child{text-align:right;white-space:nowrap}
+.cupom .hr{border-top:1px dashed #000;margin:1.8mm 0}.cupom .hrs{border-top:1.2px solid #000;margin:1.5mm 0}
+.cupom .tot{font-size:1.35em;font-weight:800}
+.cupom .sig{margin-top:11mm;border-top:1px solid #000;padding-top:.8mm;text-align:center;font-size:.88em}
+.cupom .via{border-top:1px dashed #000;margin:5mm 0 4mm;text-align:center;font-size:.8em}
+@media print{
+  body{background:#fff}header,main{display:none!important}
+  #printArea{display:block!important}
+  #printArea .cupom{padding-bottom:8mm}
+}
+#printArea{display:none}
+</style>
+</head><body>
+<header><div class="hw">
+<a href="../" id="voltar" style="color:#d3c9bd;font-size:13px;text-decoration:none">← Painel do Caixa</a>
+<h1>Recibo de diária · Extras</h1>
+<p id="sub">Garden · Costillas · Masseria — os recibos ficam salvos neste aparelho</p>
+<div class="tabs"><button data-t="novo" class="on">Novo recibo</button><button data-t="hist">Recibos e alertas</button><button data-t="caixa">Enviar ao caixa</button><button data-t="cad">Cadastro</button></div>
+</div></header>
+<main>
+
+<!-- NOVO -->
+<div id="t-novo" class="lay">
+<section>
+<h2>Novo recibo</h2>
+<div id="casaWarn"></div>
+<label>Casa</label>
+<div class="seg" id="casaSeg"></div>
+<label for="colab">Colaborador</label>
+<select id="colab"></select>
+<p class="hint" id="colabHint"></p>
+<div class="row">
+ <div><label for="funcao">Função</label><select id="funcao"></select></div>
+ <div><label for="data">Data do serviço</label><input type="date" id="data"></div>
+</div>
+<div class="row3">
+ <div><label for="ini">Entrada</label><input type="time" id="ini" value="09:00"></div>
+ <div><label for="fim">Saída</label><input type="time" id="fim" value="18:00"></div>
+ <div><label for="intv">Intervalo (min)</label><input type="number" id="intv" min="0" step="5" value="60"></div>
+</div>
+<label>Diária</label>
+<div class="seg" id="diariaSeg"></div>
+<label>Pagamento</label>
+<div class="seg" id="pagSeg"></div>
+<div class="calc" id="calc"></div>
+<ul class="al" id="alertas"></ul>
+<div class="acts">
+ <button class="btn" id="bSalvar">Salvar e imprimir</button>
+ <label style="display:flex;align-items:center;gap:6px;margin:0;font-weight:600;color:var(--ink)"><input type="checkbox" id="duasVias" style="width:auto"> 2 vias</label>
+ <select id="largura" style="width:auto"><option value="80">Papel 80 mm</option><option value="58">Papel 58 mm</option></select>
+</div>
+<p class="hint">Na impressão, escolha a impressora de cupom e escala 100% (tamanho real).</p>
+</section>
+<section><h2>Prévia <small>· como sai na impressora</small></h2><div class="pv"><div id="preview"></div></div></section>
+</div>
+
+<!-- HISTÓRICO -->
+<div id="t-hist" class="hid">
+<section>
+<h2>Alertas <small>· últimos 30 dias</small></h2>
+<ul class="al" id="alGeral"></ul>
+</section>
+<section>
+<h2>Recibos emitidos</h2>
+<div class="row"><div><label for="fCasa">Casa</label><select id="fCasa"></select></div><div><label for="fMes">Mês</label><input type="month" id="fMes"></div></div>
+<div class="scroll" style="margin-top:10px"><table id="tHist"></table></div>
+</section>
+</div>
+
+<!-- CAIXA -->
+<div id="t-caixa" class="hid">
+<section>
+<h2>Enviar as diárias junto com o fechamento</h2>
+<p class="hint" style="margin-top:0">Copie o texto e mande no WhatsApp junto com a foto da ficha do caixa. É assim que as diárias são conferidas com o caixa.</p>
+<div class="row"><div><label for="cCasa">Casa</label><select id="cCasa"></select></div><div><label for="cData">Data</label><input type="date" id="cData"></div></div>
+<label for="cTxt">Texto para o WhatsApp</label>
+<textarea id="cTxt" readonly></textarea>
+<div class="acts"><button class="btn" id="bCopiar">Copiar texto</button><a class="btn sec" id="bZap" target="_blank" rel="noopener" style="text-decoration:none">Abrir no WhatsApp</a></div>
+</section>
+</div>
+
+<!-- CADASTRO -->
+<div id="t-cad" class="hid">
+<section>
+<h2>Colaboradores</h2>
+<div class="row"><div><label for="nNome">Nome completo</label><input id="nNome" autocomplete="off"></div><div><label for="nCpf">CPF</label><input id="nCpf" inputmode="numeric" placeholder="000.000.000-00"></div></div>
+<div class="row"><div><label for="nFuncao">Função padrão</label><select id="nFuncao"></select></div><div><label for="nTel">Celular (opcional)</label><input id="nTel" inputmode="tel"></div></div>
+<div class="acts"><button class="btn" id="bAddColab">Salvar colaborador</button><button class="btn sec hid" id="bCancelEdit">Cancelar edição</button></div>
+<div class="scroll" style="margin-top:12px"><table id="tColab"></table></div>
+</section>
+<section>
+<h2>Funções</h2>
+<div class="row"><div><input id="nFunc" placeholder="Nova função"></div><div><button class="btn" id="bAddFunc">Adicionar função</button></div></div>
+<p class="hint" id="listaFunc"></p>
+</section>
+<section>
+<h2>Cópia de segurança</h2>
+<p class="hint" style="margin-top:0">O cadastro e os recibos ficam só neste aparelho e neste navegador. Para não perder ou para usar em outro aparelho, baixe a cópia e restaure no outro.</p>
+<div class="acts"><button class="btn sec" id="bBackup">Baixar cópia</button><label class="btn sec" style="margin:0;color:var(--ink)">Restaurar cópia<input type="file" id="fRest" accept=".json" class="hid"></label></div>
+</section>
+</div>
+
+</main>
+<div id="printArea"></div>
+<script src="casas.js"></script>
+<script>
+const CASAS = window.CASAS_RECIBO;
+const DIARIAS = [120,150,180,200];
+const PAGS = ['Pix','Dinheiro','Transferência'];
+const FUNC_PADRAO = ['Garçom','Cumim','Barman','Bartender','Caixa','Recepção/Hostess','Cozinheiro','Auxiliar de cozinha','Churrasqueiro','Pizzaiolo','Copeiro','Lavador de louça','Auxiliar de limpeza'];
+const K = {colab:'rd_colab', func:'rd_func', hist:'rd_hist', seq:'rd_seq', pref:'rd_pref'};
+const ld = (k,d) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } };
+const sv = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ alert('Não consegui salvar neste navegador.'); } };
+let colabs = ld(K.colab, []), funcs = ld(K.func, FUNC_PADRAO.slice()), hist = ld(K.hist, []), seq = ld(K.seq, {}), pref = ld(K.pref, {casa:'garden', larg:'80'});
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const r2 = v => Math.round(v*100)/100;
+const fm = v => v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const br = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4) : '';
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const hoje = () => new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+const casa = id => CASAS.find(c => c.id === id);
+const cpfFmt = s => { const d = String(s||'').replace(/\D/g,''); return d.length===11 ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4') : String(s||''); };
+const cpfOk = s => { const d = String(s||'').replace(/\D/g,''); if(d.length!==11 || /^(\d)\1+$/.test(d)) return false;
+  for(const t of [9,10]){ let s2=0; for(let i=0;i<t;i++) s2 += +d[i]*(t+1-i); const dv = (s2*10)%11%10; if(dv !== +d[t]) return false; } return true; };
+
+/* ---------- composição: diária = (horas + DSR) + férias 1/12 + 1/3 + 13º 1/12 ---------- */
+function compor(T, horas){
+  const R = T*36/43;
+  const fer = r2(R/12), ter = r2(R/36), dec = r2(R/12);
+  const rem = r2(T - fer - ter - dec);
+  const dsr = r2(rem/7), hrs = r2(rem - dsr);
+  return {hrs, dsr, rem, fer, ter, dec, total:T, vh: horas>0 ? hrs/horas : 0};
+}
+function minutos(ini, fim, intv){
+  const p = t => { const [h,m] = (t||'0:0').split(':').map(Number); return h*60+m; };
+  let d = p(fim) - p(ini); if(d <= 0) d += 1440;
+  return {bruto:d, trab:Math.max(0, d - (+intv||0))};
+}
+const hTxt = m => { const h = Math.floor(m/60), mm = m%60; return mm ? `${h}h${String(mm).padStart(2,'0')}` : `${h} h`; };
+const extenso = v => ({120:'cento e vinte reais',150:'cento e cinquenta reais',180:'cento e oitenta reais',200:'duzentos reais'}[v] || '');
+
+/* ---------- alertas ---------- */
+function alertasDe(r, lista){
+  const out = [], n = norm(r.nome), ativos = lista.filter(x => !x.cancelado && x.n !== r.n);
+  const mesmoDia = ativos.filter(x => norm(x.nome) === n && x.data === r.data);
+  if(mesmoDia.length) out.push({nv:'alta', t:`${r.nome} já tem recibo em ${br(r.data)} (${mesmoDia.map(x=>casa(x.casa).nome+' '+x.n).join(', ')}). Confira se não é pagamento em dobro.`});
+  const d0 = new Date(r.data+'T12:00'); d0.setDate(d0.getDate()-6); const ini7 = d0.toISOString().slice(0,10);
+  const sem = ativos.filter(x => norm(x.nome) === n && x.data >= ini7 && x.data <= r.data).length + 1;
+  if(sem >= 3) out.push({nv:'alta', t:`${r.nome}: ${sem} diárias em 7 dias. Extra frequente pode caracterizar vínculo de emprego — avaliar contratação.`});
+  if(r.min > 600) out.push({nv:'alta', t:`Jornada de ${hTxt(r.min)}: passa de 10 horas (8h + 2h extras).`});
+  else if(r.min > 480) out.push({nv:'media', t:`Jornada de ${hTxt(r.min)}: passa de 8 horas.`});
+  if(r.minBruto > 360 && r.intv < 60) out.push({nv:'media', t:`Turno de ${hTxt(r.minBruto)} com intervalo de ${r.intv} min. Acima de 6h o intervalo mínimo é de 1 hora.`});
+  if(!r.cpf) out.push({nv:'media', t:'Colaborador sem CPF no cadastro.'});
+  else if(!cpfOk(r.cpf)) out.push({nv:'media', t:'O CPF cadastrado parece ter algum número errado.'});
+  if(r.data > hoje()) out.push({nv:'media', t:'A data do serviço está no futuro.'});
+  return out;
+}
+
+/* ---------- cupom ---------- */
+function cupomHTML(r, larg){
+  const c = casa(r.casa), k = compor(r.valor, r.min/60);
+  const kv = (a,b,cls='') => `<div class="kv ${cls}"><span>${a}</span><span>${b}</span></div>`;
+  return `<div class="cupom ${larg==='58'?'w58':''}">
+  <div class="c b">${esc(c.razao)}</div>
+  <div class="c sm">CNPJ ${esc(c.cnpj)}</div>
+  <div class="c xs">${esc(c.end1)}<br>${esc(c.end2)}</div>
+  <div class="hr"></div>
+  <div class="c t1">RECIBO DE DIÁRIA</div>
+  <div class="c sm">Trabalho extra (freelancer) · Nº ${esc(r.n)}</div>
+  <div class="hr"></div>
+  ${kv('Trabalhador:', esc(r.nome))}
+  ${kv('CPF:', r.cpf ? esc(cpfFmt(r.cpf)) : '___.___.___-__')}
+  ${kv('Função:', esc(r.funcao))}
+  ${kv('Data do serviço:', br(r.data))}
+  ${kv('Horário:', `${r.ini} às ${r.fim}`)}
+  ${kv('Intervalo:', r.intv ? hTxt(+r.intv) : 'sem intervalo')}
+  ${kv('Horas trabalhadas:', hTxt(r.min))}
+  <div class="hr"></div>
+  <div class="b">COMPOSIÇÃO DA DIÁRIA</div>
+  ${kv(`Horas trab. (${hTxt(r.min)} x ${k.vh.toFixed(3).replace('.',',')})`, fm(k.hrs))}
+  ${kv('DSR (1/6)', fm(k.dsr))}
+  ${kv('<b>Subtotal remuneração</b>', '<b>'+fm(k.rem)+'</b>')}
+  ${kv('Férias proporc. (1/12)', fm(k.fer))}
+  ${kv('1/3 de férias', fm(k.ter))}
+  ${kv('13º proporc. (1/12)', fm(k.dec))}
+  <div class="hrs"></div>
+  ${kv('TOTAL PAGO R$', fm(k.total), 'tot')}
+  <div style="text-align:right" class="sm">(${extenso(r.valor)})</div>
+  <div class="xs" style="margin-top:1.5mm">O valor da diária já engloba a remuneração das horas trabalhadas e os encargos trabalhistas proporcionais (DSR, férias + 1/3 e 13º), conforme discriminado acima.</div>
+  <div class="hr"></div>
+  ${kv('Pagamento:', esc(r.pag))}
+  <div class="sm" style="margin-top:2mm">Declaro que recebi a quantia acima, referente à diária de trabalho extra prestada na data indicada, já incluídos os encargos discriminados neste recibo, dando plena quitação, nada mais tendo a reclamar referente a esta diária.</div>
+  <div style="margin-top:2mm">${esc(c.cidade)}, ${br(r.data)}</div>
+  <div class="sig">${esc(r.nome)} · Trabalhador</div>
+  <div class="sig">Responsável · ${esc(c.fantasia)}</div>
+  </div>`;
+}
+
+function imprimir(r){
+  const larg = $('largura').value, vias = $('duasVias').checked ? 2 : 1;
+  const pa = $('printArea');
+  pa.innerHTML = Array.from({length:vias}, (_,i) => cupomHTML(r, larg).replace('RECIBO DE DIÁRIA', vias>1 ? `RECIBO DE DIÁRIA</div><div class="c xs">${i? 'via da empresa':'via do trabalhador'}` : 'RECIBO DE DIÁRIA')).join('<div class="via">✂ corte aqui</div>');
+  pa.style.display = 'block'; pa.style.position = 'absolute'; pa.style.left = '-9999px';
+  const mm = Math.ceil(pa.offsetHeight / 3.7795) + 4;
+  pa.style.display = ''; pa.style.position = ''; pa.style.left = '';
+  $('pagecss').textContent = `@page{size:${larg}mm ${mm}mm;margin:0}`;
+  setTimeout(() => window.print(), 60);
+}
+
+/* ---------- formulário ---------- */
+const qCasa = new URLSearchParams(location.search).get('casa');
+if(CASAS.some(c=>c.id===qCasa)) pref.casa = qCasa;
+let sel = {casa: CASAS.some(c=>c.id===pref.casa) ? pref.casa : 'garden', valor:120, pag:'Pix'};
+function seg(el, itens, atual, cb, lab = x => x){
+  el.innerHTML = itens.map(x => `<button type="button" data-v="${esc(x)}" class="${String(x)===String(atual)?'on':''}">${esc(lab(x))}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if(!b) return; cb(b.dataset.v); };
+}
+function montarSegs(){
+  seg($('casaSeg'), CASAS.map(c=>c.id), sel.casa, v => { sel.casa = v; pref.casa = v; sv(K.pref, pref); $('voltar').href = '../?casa='+v; montarSegs(); atualizar(); }, id => casa(id).nome);
+  seg($('diariaSeg'), DIARIAS, sel.valor, v => { sel.valor = +v; montarSegs(); atualizar(); }, v => 'R$ '+v);
+  seg($('pagSeg'), PAGS, sel.pag, v => { sel.pag = v; montarSegs(); atualizar(); });
+}
+function opcoesColab(){
+  const ord = colabs.slice().sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));
+  $('colab').innerHTML = '<option value="">— escolha —</option>' + ord.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join('') + '<option value="__novo">+ Cadastrar novo colaborador</option>';
+  const fo = funcs.map(f => `<option>${esc(f)}</option>`).join('');
+  const atual = $('funcao').value;
+  $('funcao').innerHTML = fo; if(funcs.includes(atual)) $('funcao').value = atual;
+  $('nFuncao').innerHTML = fo;
+  $('listaFunc').innerHTML = funcs.map(f => `${esc(f)} <a href="#" data-del="${esc(f)}" title="remover" style="color:var(--alta);text-decoration:none">✕</a>`).join(' · ');
+}
+function rascunho(){
+  const c = colabs.find(x => x.id === $('colab').value);
+  const m = minutos($('ini').value, $('fim').value, $('intv').value);
+  return {n: proxNum(sel.casa, false), casa: sel.casa, colabId: c?.id || '', nome: c?.nome || '', cpf: c?.cpf || '',
+    funcao: $('funcao').value, data: $('data').value, ini: $('ini').value, fim: $('fim').value, intv: +$('intv').value || 0,
+    min: m.trab, minBruto: m.bruto, valor: sel.valor, pag: sel.pag};
+}
+function proxNum(cid, gravar){
+  const c = casa(cid), v = (seq[cid] || 0) + 1;
+  if(gravar){ seq[cid] = v; sv(K.seq, seq); }
+  return `${c.sigla}-${String(v).padStart(4,'0')}`;
+}
+function atualizar(){
+  const c = casa(sel.casa);
+  $('casaWarn').innerHTML = c.pendente ? `<div class="warn">Os dados da empresa de <b>${esc(c.nome)}</b> (razão social, CNPJ e endereço) ainda não foram cadastrados. O recibo sai com "a informar".</div>` : '';
+  const r = rascunho(), k = compor(r.valor, r.min/60);
+  $('colabHint').textContent = r.nome ? (r.cpf ? 'CPF ' + cpfFmt(r.cpf) : 'Sem CPF no cadastro') : '';
+  $('calc').innerHTML = `<div><span>Horas trabalhadas</span><b>${hTxt(r.min)}</b></div><div><span>Valor da hora (sem encargos)</span><b>R$ ${fm(r2(k.vh))}</b></div><div><span>Remuneração + DSR</span><b>R$ ${fm(k.rem)}</b></div><div><span>Férias + 1/3 + 13º</span><b>R$ ${fm(r2(k.fer+k.ter+k.dec))}</b></div>`;
+  const al = r.nome ? alertasDe(r, hist) : [];
+  $('alertas').innerHTML = al.map(a => `<li class="${a.nv}">${a.nv==='alta'?'⚠️ ':''}${esc(a.t)}</li>`).join('');
+  $('preview').innerHTML = cupomHTML({...r, nome: r.nome || 'Nome do colaborador'}, $('largura').value);
+}
+$('colab').onchange = () => {
+  if($('colab').value === '__novo'){ $('colab').value = ''; aba('cad'); $('nNome').focus(); return; }
+  const c = colabs.find(x => x.id === $('colab').value);
+  if(c){ if(c.funcao && funcs.includes(c.funcao)) $('funcao').value = c.funcao;
+    const ult = hist.filter(h => h.colabId === c.id && !h.cancelado).slice(-1)[0];
+    if(ult){ $('ini').value = ult.ini; $('fim').value = ult.fim; $('intv').value = ult.intv; } }
+  atualizar();
+};
+['funcao','data','ini','fim','intv'].forEach(id => $(id).addEventListener('input', atualizar));
+$('largura').onchange = () => { pref.larg = $('largura').value; sv(K.pref, pref); atualizar(); };
+$('bSalvar').onclick = () => {
+  const r = rascunho();
+  if(!r.nome) return alert('Escolha o colaborador.');
+  if(!r.data) return alert('Informe a data do serviço.');
+  if(!r.ini || !r.fim) return alert('Informe a entrada e a saída.');
+  const al = alertasDe(r, hist), altas = al.filter(a => a.nv === 'alta');
+  if(altas.length && !confirm('Atenção:\n\n' + altas.map(a => '• ' + a.t).join('\n') + '\n\nSalvar e imprimir mesmo assim?')) return;
+  r.n = proxNum(r.casa, true); r.criado = new Date().toISOString(); r.alertas = al.map(a => a.t);
+  hist.push(r); sv(K.hist, hist);
+  imprimir(r); renderHist();
+};
+
+/* ---------- histórico e alertas ---------- */
+function renderHist(){
+  $('fCasa').innerHTML = '<option value="">Todas</option>' + CASAS.map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
+  const fc = $('fCasa').dataset.v || '', fmz = $('fMes').value || hoje().slice(0,7);
+  $('fCasa').value = fc; $('fMes').value = fmz;
+  const L = hist.filter(h => (!fc || h.casa === fc) && h.data.startsWith(fmz)).sort((a,b) => (b.data+b.criado).localeCompare(a.data+a.criado));
+  const tot = L.filter(h => !h.cancelado).reduce((a,h) => a + h.valor, 0);
+  $('tHist').innerHTML = L.length ? `<tr><th>Data</th><th>Nº</th><th>Colaborador</th><th>Função · horário</th><th>Valor</th><th></th></tr>` + L.map(h => `<tr>
+    <td>${br(h.data).slice(0,5)}<br><span class="tag">${casa(h.casa).nome}</span></td><td>${esc(h.n)}${h.cancelado?'<br><span class="tag c">cancelado</span>':''}</td>
+    <td>${esc(h.nome)}</td><td>${esc(h.funcao)}<br>${h.ini}–${h.fim} (${hTxt(h.min)})</td><td class="n">R$ ${fm(h.valor)}<br><span class="tag">${esc(h.pag)}</span></td>
+    <td><button class="btn sec small" data-re="${esc(h.n)}">Reimprimir</button> ${h.cancelado?'':`<button class="btn red small" data-cx="${esc(h.n)}">Cancelar</button>`}</td></tr>`).join('')
+    + `<tr><td colspan="4"><b>Total do mês (${L.filter(h=>!h.cancelado).length} diárias)</b></td><td class="n"><b>R$ ${fm(tot)}</b></td><td></td></tr>`
+    : '<tr><td class="empty">Nenhum recibo neste mês.</td></tr>';
+  // alertas gerais dos últimos 30 dias
+  const d = new Date(hoje()+'T12:00'); d.setDate(d.getDate()-30); const lim = d.toISOString().slice(0,10);
+  const vis = new Set(), out = [];
+  hist.filter(h => !h.cancelado && h.data >= lim).sort((a,b) => a.data.localeCompare(b.data)).forEach(h => {
+    alertasDe(h, hist.filter(x => x.data <= h.data)).forEach(a => {
+      const key = a.t.includes('diárias em 7 dias') ? 'hab|'+norm(h.nome) : h.n + a.t;
+      if(vis.has(key)) return; vis.add(key);
+      out.push({nv:a.nv, t:`${br(h.data).slice(0,5)} · ${casa(h.casa).nome} · ${h.n}: ${a.t}`});
+    });
+  });
+  $('alGeral').innerHTML = out.length ? out.reverse().map(a => `<li class="${a.nv}">${esc(a.t)}</li>`).join('') : '<li class="ok">Nenhum alerta nos últimos 30 dias.</li>';
+}
+$('fCasa').onchange = () => { $('fCasa').dataset.v = $('fCasa').value; renderHist(); };
+$('fMes').onchange = renderHist;
+$('tHist').onclick = e => {
+  const re = e.target.dataset.re, cx = e.target.dataset.cx;
+  if(re){ imprimir(hist.find(h => h.n === re)); }
+  if(cx && confirm(`Cancelar o recibo ${cx}? Ele continua na lista, marcado como cancelado.`)){ hist.find(h => h.n === cx).cancelado = new Date().toISOString(); sv(K.hist, hist); renderHist(); }
+};
+
+/* ---------- texto para o caixa ---------- */
+const NUM = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+function renderCaixa(){
+  $('cCasa').innerHTML = CASAS.map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
+  $('cCasa').value = $('cCasa').dataset.v || sel.casa; if(!$('cData').value) $('cData').value = hoje();
+  const c = casa($('cCasa').value), dt = $('cData').value;
+  const L = hist.filter(h => h.casa === c.id && h.data === dt && !h.cancelado);
+  const tot = L.reduce((a,h) => a + h.valor, 0);
+  const txt = [`*DIÁRIAS EXTRAS · ${c.nome} · ${br(dt)}*`, '']
+    .concat(L.length ? L.map((h,i) => `${NUM[i] || (i+1)+'.'} ${h.nome} · ${h.funcao} · ${h.ini}–${h.fim} (${hTxt(h.min)}) · R$ ${fm(h.valor)} · ${h.pag} · Nº ${h.n}`) : ['Nenhuma diária paga neste dia.'])
+    .concat(L.length ? ['', `*Total: R$ ${fm(tot)} (${L.length} ${L.length>1?'diárias':'diária'})*`] : []).join('\n');
+  $('cTxt').value = txt;
+  $('bZap').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+}
+$('cCasa').onchange = () => { $('cCasa').dataset.v = $('cCasa').value; renderCaixa(); };
+$('cData').onchange = renderCaixa;
+$('bCopiar').onclick = async () => { try{ await navigator.clipboard.writeText($('cTxt').value); $('bCopiar').textContent = 'Copiado ✓'; }catch(e){ $('cTxt').select(); document.execCommand('copy'); $('bCopiar').textContent = 'Copiado ✓'; } setTimeout(() => $('bCopiar').textContent = 'Copiar texto', 1800); };
+
+/* ---------- cadastro ---------- */
+let editando = null;
+function renderCad(){
+  opcoesColab();
+  const ord = colabs.slice().sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));
+  $('tColab').innerHTML = ord.length ? '<tr><th>Nome</th><th>CPF</th><th>Função</th><th></th></tr>' + ord.map(c => `<tr><td>${esc(c.nome)}${c.tel?'<br><span class="tag">'+esc(c.tel)+'</span>':''}</td><td>${c.cpf?esc(cpfFmt(c.cpf)):'<span class="tag c">sem CPF</span>'}</td><td>${esc(c.funcao||'')}</td>
+    <td><button class="btn sec small" data-ed="${c.id}">Editar</button> <button class="btn red small" data-rm="${c.id}">Excluir</button></td></tr>`).join('') : '<tr><td class="empty">Nenhum colaborador cadastrado.</td></tr>';
+}
+$('bAddColab').onclick = () => {
+  const nome = $('nNome').value.trim().replace(/\s+/g,' '), cpf = $('nCpf').value.replace(/\D/g,'');
+  if(nome.split(' ').length < 2) return alert('Informe o nome completo.');
+  if(cpf && !cpfOk(cpf) && !confirm('Esse CPF parece ter algum número errado. Salvar mesmo assim?')) return;
+  const dup = colabs.find(c => c.id !== editando && (norm(c.nome) === norm(nome) || (cpf && c.cpf === cpf)));
+  if(dup) return alert(`Já existe no cadastro: ${dup.nome}.`);
+  const dados = {nome, cpf, funcao: $('nFuncao').value, tel: $('nTel').value.trim()};
+  let id = editando;
+  if(editando){ Object.assign(colabs.find(c => c.id === editando), dados); }
+  else { id = 'c' + Date.now().toString(36); colabs.push({id, ...dados}); }
+  sv(K.colab, colabs); editando = null; $('bCancelEdit').classList.add('hid'); $('bAddColab').textContent = 'Salvar colaborador';
+  ['nNome','nCpf','nTel'].forEach(i => $(i).value = '');
+  renderCad(); $('colab').value = id; $('colab').onchange(); aba('novo');
+};
+$('bCancelEdit').onclick = () => { editando = null; ['nNome','nCpf','nTel'].forEach(i => $(i).value = ''); $('bCancelEdit').classList.add('hid'); $('bAddColab').textContent = 'Salvar colaborador'; };
+$('tColab').onclick = e => {
+  const ed = e.target.dataset.ed, rm = e.target.dataset.rm;
+  if(ed){ const c = colabs.find(x => x.id === ed); editando = ed; $('nNome').value = c.nome; $('nCpf').value = cpfFmt(c.cpf); $('nFuncao').value = c.funcao; $('nTel').value = c.tel || '';
+    $('bCancelEdit').classList.remove('hid'); $('bAddColab').textContent = 'Salvar alterações'; $('nNome').focus(); }
+  if(rm){ const c = colabs.find(x => x.id === rm); if(confirm(`Excluir ${c.nome} do cadastro? Os recibos já emitidos continuam no histórico.`)){ colabs = colabs.filter(x => x.id !== rm); sv(K.colab, colabs); renderCad(); } }
+};
+$('nCpf').addEventListener('blur', () => { $('nCpf').value = cpfFmt($('nCpf').value.replace(/\D/g,'')); });
+$('bAddFunc').onclick = () => { const f = $('nFunc').value.trim(); if(!f) return; if(!funcs.some(x => norm(x) === norm(f))){ funcs.push(f); sv(K.func, funcs); } $('nFunc').value = ''; renderCad(); };
+$('listaFunc').onclick = e => { const f = e.target.dataset.del; if(!f) return; e.preventDefault(); if(confirm(`Remover a função "${f}"?`)){ funcs = funcs.filter(x => x !== f); sv(K.func, funcs); renderCad(); } };
+$('bBackup').onclick = () => {
+  const blob = new Blob([JSON.stringify({versao:1, gerado:new Date().toISOString(), colabs, funcs, hist, seq}, null, 1)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `recibos-copia-${hoje()}.json`; a.click();
+};
+$('fRest').onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{ const d = JSON.parse(await f.text());
+    if(!Array.isArray(d.colabs) || !Array.isArray(d.hist)) throw 0;
+    if(!confirm(`Restaurar ${d.colabs.length} colaboradores e ${d.hist.length} recibos? O que estiver neste aparelho será juntado com a cópia.`)) return;
+    d.colabs.forEach(c => { if(!colabs.some(x => x.id === c.id)) colabs.push(c); });
+    d.hist.forEach(h => { if(!hist.some(x => x.n === h.n && x.criado === h.criado)) hist.push(h); });
+    (d.funcs||[]).forEach(fn => { if(!funcs.includes(fn)) funcs.push(fn); });
+    Object.entries(d.seq||{}).forEach(([k,v]) => seq[k] = Math.max(seq[k]||0, v));
+    sv(K.colab, colabs); sv(K.hist, hist); sv(K.func, funcs); sv(K.seq, seq);
+    renderCad(); renderHist(); atualizar(); alert('Cópia restaurada.');
+  }catch(err){ alert('Arquivo de cópia inválido.'); }
+  e.target.value = '';
+};
+
+/* ---------- abas ---------- */
+function aba(t){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  ['novo','hist','caixa','cad'].forEach(x => $('t-'+x).classList.toggle('hid', x !== t));
+  if(t === 'hist') renderHist(); if(t === 'caixa') renderCaixa(); if(t === 'cad') renderCad();
+  window.scrollTo(0,0);
+}
+document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if(b) aba(b.dataset.t); };
+
+$('voltar').href = '../?casa='+sel.casa;
+$('data').value = hoje(); $('largura').value = pref.larg || '80';
+montarSegs(); opcoesColab(); atualizar();
+</script>
+</body></html>

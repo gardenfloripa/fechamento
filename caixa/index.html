@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel do Caixa</title>
+<style>
+:root{--bg:#f5f1ec;--card:#fff;--ink:#1f1b17;--mut:#70675d;--line:#e7dfd5;--alta:#b42318;--media:#b7791f;--ok:#1f7a52;--c:#0e6b52}
+body.costillas{--c:#c46a1c}body.masseria{--c:#9a3c5c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:var(--ink);color:#fff;padding:16px 14px 14px}.hw{max-width:860px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}header h1{margin:0;font-size:22px}#hora{color:#d3c9bd;font-size:13px}
+.casas{display:flex;gap:6px;margin-top:10px}.casas button{font:inherit;font-size:13.5px;color:#fff;background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:6px 14px;cursor:pointer}
+.casas button.on{background:var(--c);border-color:var(--c);font-weight:700}
+main{max-width:860px;margin:0 auto;padding:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:16px}h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--c);color:#fff;border:0}
+.cta p{margin:2px 0 0;font-size:13px;opacity:.9}.cta a{background:#fff;color:var(--ink);font-weight:800;text-decoration:none;border-radius:10px;padding:11px 14px;white-space:nowrap}
+.rec{list-style:none;margin:0;padding:0}.rec li{background:#fff7e0;border-left:4px solid #e0a800;border-radius:8px;padding:8px 11px;margin:6px 0;font-size:14px}
+.g2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}}
+.wx{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wd{background:var(--bg);border-radius:10px;padding:10px 12px}
+.wd span{font-size:12px;color:var(--mut)}.wd .ic{font-size:28px;line-height:1.1}.wd b{display:block;font-size:15px}.wd small{display:block;font-size:12.5px;color:var(--mut)}
+.alerta{border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13.5px}.alerta.forte{background:#fbe9e7;border:1px solid #f0c3bd}.alerta.media{background:#fbf3e4;border:1px solid #ecd6a8}
+.usd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.usd b{font-size:30px;font-variant-numeric:tabular-nums}.usd span{color:var(--mut);font-size:13px}
+.calc{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}.calc input{font:inherit;width:110px;padding:8px 9px;border:1px solid #cfc5b9;border-radius:9px}
+.turnos{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:620px){.turnos{grid-template-columns:1fr 1fr}}
+.tn{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}.tn>div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.tn .th{border-bottom:1px solid var(--line);margin-bottom:4px;padding-bottom:5px;font-weight:700}.tn .th span:last-child{color:var(--mut);font-weight:400}
+.tn .tt{border-top:1px solid var(--line);margin-top:4px;padding-top:5px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase}td.n,th.n{text-align:right}.scroll{overflow-x:auto}
+.conf{list-style:none;margin:0;padding:0}.conf li{border-left:4px solid var(--media);background:#fbf3e4;border-radius:8px;padding:8px 11px;margin:6px 0;font-size:13.5px}
+.mut{color:var(--mut);font-size:12.5px}.note{font-size:12px;color:var(--mut);margin:8px 0 0}
+footer{text-align:center;font-size:11.5px;color:var(--mut);padding:6px 16px 28px}
+</style>
+</head><body>
+<header><div class="hw">
+<div class="top"><h1>Painel do Caixa</h1><span id="hora"></span></div>
+<div class="casas" id="casas"></div>
+</div></header>
+<main>
+<section class="cta"><div><b style="font-size:16px">Recibo de diária de extra</b><p id="ctaTxt">Cadastre o extra uma vez e imprima o recibo na impressora de cupom.</p></div><a id="ctaLink" href="recibos/">Fazer recibo</a></section>
+<section id="sRec" hidden><h2>Recados da gerência</h2><ul class="rec" id="recados"></ul></section>
+<div class="g2">
+<section><h2>Tempo em Canasvieiras</h2><div class="wx" id="wx"><p class="mut">Carregando a previsão…</p></div><div id="wxAl"></div></section>
+<section><h2>Dólar do dia</h2><div id="usd"><p class="mut">Carregando a cotação…</p></div>
+<div class="calc">US$ <input id="usdIn" type="number" min="0" step="1" placeholder="valor"> = <b id="usdOut">R$ 0,00</b></div>
+<p class="note" id="usdNota"></p></section>
+</div>
+<section><h2 id="fTit">Último fechamento</h2><div id="fech"><p class="mut">Carregando…</p></div></section>
+<section><h2 id="oTit">Fechamentos por operador</h2><div id="oper"></div></section>
+<section id="sConf" hidden><h2>A conferir no último fechamento</h2><ul class="conf" id="conf"></ul></section>
+</main>
+<footer id="foot">Painel do Caixa · Garden · Costillas · Masseria</footer>
+<script src="dados.js"></script>
+<script>
+(() => {
+const C = window.CAIXA || {recados:[], operadores:{}};
+const CASAS = [{id:'garden', nome:'Garden', url:'../'}, {id:'costillas', nome:'Costillas', url:'../costillas/'}, {id:'masseria', nome:'Masseria', url:'../masseria/'}];
+const el = id => document.getElementById(id);
+const fm = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num = s => { s=(s||'').replace(/[^\d,.-]/g,''); if(!s) return 0; return parseFloat(s.replace(/\./g,'').replace(',','.'))||0; };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WD = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const dd = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
+const wd = iso => WD[new Date(iso+'T12:00').getDay()];
+const hoje = new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+const amanha = (() => { const d = new Date(hoje+'T12:00'); d.setDate(d.getDate()+1); return d.toISOString().slice(0,10); })();
+let casaId = new URLSearchParams(location.search).get('casa');
+try{ if(!CASAS.some(c => c.id === casaId)) casaId = localStorage.getItem('cx_casa'); }catch(e){}
+if(!CASAS.some(c => c.id === casaId)) casaId = 'garden';
+let GARDEN_DAYS = null;
+
+el('hora').textContent = new Date().toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'2-digit', timeZone:'America/Sao_Paulo'});
+el('casas').innerHTML = CASAS.map(c => `<button data-c="${c.id}">${c.nome}</button>`).join('');
+el('casas').onclick = e => { const b = e.target.closest('button'); if(b){ casaId = b.dataset.c; try{ localStorage.setItem('cx_casa', casaId); }catch(e){} history.replaceState(null,'','?casa='+casaId); render(); } };
+
+/* ---------- recados e recibos do dia ---------- */
+function renderTopo(){
+  document.body.className = casaId;
+  document.querySelectorAll('#casas button').forEach(b => b.classList.toggle('on', b.dataset.c === casaId));
+  el('ctaLink').href = 'recibos/?casa=' + casaId;
+  let hist = []; try{ hist = JSON.parse(localStorage.getItem('rd_hist')) || []; }catch(e){}
+  const hj = hist.filter(h => h.casa === casaId && h.data === hoje && !h.cancelado);
+  el('ctaTxt').textContent = hj.length ? `Hoje: ${hj.length} ${hj.length>1?'diárias':'diária'} · ${fm(hj.reduce((a,h)=>a+h.valor,0))} em recibos neste aparelho.` : 'Cadastre o extra uma vez e imprima o recibo na impressora de cupom.';
+  const rc = (C.recados||[]).filter(r => (r.casa === 'todos' || r.casa === casaId) && (!r.ate || r.ate >= hoje));
+  el('sRec').hidden = !rc.length; el('recados').innerHTML = rc.map(r => `<li>${esc(r.t)}</li>`).join('');
+}
+
+/* ---------- tempo (Open-Meteo) + regra da escala 5x2 ---------- */
+const WMO = c => c===0?['☀️','Céu limpo']:c<=2?['🌤️','Poucas nuvens']:c===3?['☁️','Nublado']:c<=48?['🌫️','Neblina']:c<=57?['🌦️','Garoa']:c<=67?['🌧️','Chuva']:c<=77?['🌨️','Neve']:c<=82?['🌦️','Pancadas de chuva']:['⛈️','Trovoadas'];
+function regra(cond, chuva, vento, oficiais){
+  const t = (cond||'').toLowerCase();
+  if(oficiais.length || /trovoad|tempestade|granizo|forte/.test(t) || chuva>=70 || vento>=50) return 'forte';
+  if(/chuva|pancada|garoa/.test(t) || chuva>=50 || vento>=35) return 'media';
+  return null;
+}
+async function tempo(){
+  try{
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=-27.43&longitude=-48.46&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&timezone=America%2FSao_Paulo&forecast_days=2';
+    const j = await (await fetch(u)).json(), d = j.daily;
+    const dias = d.time.map((t,i) => { const [ic,cond] = WMO(d.weather_code[i]); return {t, ic, cond, max:Math.round(d.temperature_2m_max[i]), min:Math.round(d.temperature_2m_min[i]), chuva:d.precipitation_probability_max[i]||0, vento:Math.round(d.wind_gusts_10m_max[i]||0)}; });
+    const oficiais = ((GARDEN_DAYS||[]).slice(-1)[0]?.alertas || []);
+    el('wx').innerHTML = dias.map((x,i) => `<div class="wd"><span>${i?'Amanhã':'Hoje'} · ${wd(x.t)}</span><div class="ic">${x.ic}</div><b>${x.cond}</b><small>${x.min}° a ${x.max}° · chuva ${x.chuva}%</small><small>rajadas até ${x.vento} km/h</small></div>`).join('');
+    const am = dias[1], ofAm = oficiais.filter(a => !a.dia || a.dia === am.t), nv = regra(am.cond, am.chuva, am.vento, ofAm);
+    el('wxAl').innerHTML = ofAm.map(a => `<div class="alerta forte">⚠️ <b>${esc(a.fonte)}${a.nivel?' · alerta '+esc(a.nivel.toLowerCase()):''}: ${esc(a.t)}</b>${a.d?' · '+esc(a.d):''}</div>`).join('')
+      + (nv ? `<div class="alerta ${nv}"><b>${nv==='forte'?'Amanhã pode ter movimento fraco.':'Amanhã pode chover.'}</b> A gerência pode ${nv==='forte'?'reduzir a equipe ao mínimo ou dar folga':'reduzir a equipe'} — fique atento à escala.</div>` : '');
+  }catch(e){ el('wx').innerHTML = '<p class="mut">Não consegui carregar a previsão agora.</p>'; }
+}
+
+/* ---------- dólar (AwesomeAPI) ---------- */
+let USD = 0;
+async function dolar(){
+  try{
+    const j = await (await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL')).json(), q = j.USDBRL;
+    USD = +q.bid;
+    const hr = new Date(q.create_date.replace(' ','T')).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    el('usd').innerHTML = `<div class="usd"><b>${fm(USD).replace('R$ ','R$ ')}</b><span>dólar comercial · ${hr}<br>mín. ${fm(+q.low)} · máx. ${fm(+q.high)}</span></div>`;
+  }catch(e){ el('usd').innerHTML = '<p class="mut">Não consegui carregar a cotação agora.</p>'; }
+  const cc = C.cambioCaixa;
+  el('usdNota').innerHTML = cc ? `<b>Câmbio aceito no caixa: ${fm(cc)}</b> (definido pela gerência). A conversão acima usa esse valor.` : 'Cotação de referência (comercial). O câmbio para receber em dólar no caixa é definido pela gerência.';
+  calc();
+}
+function calc(){ const t = C.cambioCaixa || USD; el('usdOut').textContent = fm((+el('usdIn').value||0) * t); }
+el('usdIn').oninput = calc;
+
+/* ---------- fechamentos ---------- */
+function lerGarden(html){
+  const i = html.indexOf('const DAYS = ['); if(i<0) throw 0;
+  let d=0,j=i+13; for(;j<html.length;j++){const c=html[j]; if(c=='[')d++; else if(c==']'){d--; if(!d)break;}}
+  const DAYS = new Function('return '+html.slice(i+13,j+1))();
+  GARDEN_DAYS = DAYS;
+  return DAYS.map(x => { const maq={}; let esp=0;
+    x.recebimentos.forEach(r => { if(r.maq==='Caixa') esp+=r.valor; else maq[r.maq]=(maq[r.maq]||0)+r.valor; });
+    const m = Object.values(maq).reduce((a,b)=>a+b,0);
+    return {data:x.data, t:'Dia', op:x.operador||'', maq, esp, rec:0, total:m+esp, conf:(x.confirmar||[]).map(c=>c.t)}; });
+}
+function lerTurnos(html, id){
+  const doc = new DOMParser().parseFromString(html,'text/html');
+  const ano = (doc.title.match(/20\d\d/)||['2026'])[0];
+  const tab = [...doc.querySelectorAll('section')].find(s => /Por turno/.test(s.querySelector('h2')?.textContent||''));
+  if(!tab) throw 0;
+  const out = []; let ult = null;
+  tab.querySelectorAll('tr').forEach(tr => {
+    if(tr.classList.contains('obs')){ if(ult){ const t = tr.textContent.trim(); if(/conferir/i.test(t)) ult.conf.push(t.replace(/^A conferir:\s*/i,'')); } return; }
+    const td = tr.querySelectorAll('td'); if(td.length < 6) return;
+    const m = td[0].textContent.match(/(\d\d)\/(\d\d)/); if(!m) return;
+    const iso = `${ano}-${m[2]}-${m[1]}`, t = td[1].textContent.trim(), maq = {};
+    td[2].innerHTML.split(/<br\s*\/?>/i).forEach(p => { const s = p.replace(/<[^>]+>/g,'').trim(), mm = s.match(/^(.+?)\s+R\$\s*([\d.,]+)/); if(mm) maq[mm[1].trim()] = (maq[mm[1].trim()]||0) + num(mm[2]); });
+    ult = {data:iso, t, op:((C.operadores||{})[id]||{})[iso+'|'+t] || '', maq, esp:num(td[3].textContent), rec:num(td[4].textContent), total:num(td[5].textContent), conf:[]};
+    out.push(ult);
+  });
+  return out;
+}
+const CACHE = {};
+async function carregar(id){
+  if(CACHE[id]) return CACHE[id];
+  const c = CASAS.find(x => x.id === id);
+  const html = await (await fetch(c.url + '?v=' + Date.now(), {cache:'no-store'})).text();
+  return CACHE[id] = id === 'garden' ? lerGarden(html) : lerTurnos(html, id);
+}
+async function renderFech(){
+  const id = casaId;
+  el('fech').innerHTML = '<p class="mut">Carregando…</p>'; el('oper').innerHTML = '';
+  try{
+    const L = (await carregar(id)).filter(x => x.data <= hoje);
+    if(id !== casaId) return;
+    const ultData = L.map(x => x.data).sort().pop();
+    if(!ultData){ el('fech').innerHTML = '<p class="mut">Nenhum fechamento lançado ainda.</p>'; return; }
+    const doDia = L.filter(x => x.data === ultData).sort((a,b) => a.t === 'Almoço' ? -1 : b.t === 'Almoço' ? 1 : 0);
+    el('fTit').innerHTML = `${ultData === hoje ? 'Fechamento de hoje' : ultData === (() => { const d = new Date(hoje+'T12:00'); d.setDate(d.getDate()-1); return d.toISOString().slice(0,10); })() ? 'Fechamento de ontem' : 'Último fechamento'} <small>· ${dd(ultData)} (${wd(ultData)})</small>`;
+    const totDia = doDia.reduce((a,x) => a + x.total, 0);
+    el('fech').innerHTML = `<div class="turnos">${doDia.map(x => `<div class="tn"><div class="th"><span>${x.t === 'Dia' ? 'Dia todo' : x.t}</span><span>${x.op ? '👤 '+esc(x.op) : 'operador não informado'}</span></div>
+      ${Object.entries(x.maq).map(([k,v]) => `<div><span>${esc(k)}</span><span>${fm(v)}</span></div>`).join('')}
+      <div><span>Espécie</span><span>${fm(x.esp)}</span></div>${x.rec ? `<div><span>A receber</span><span>${fm(x.rec)}</span></div>` : ''}
+      <div class="tt"><span>Total</span><span>${fm(x.total)}</span></div></div>`).join('')}</div>
+      ${doDia.length > 1 ? `<p class="note"><b>Total do dia: ${fm(totDia)}</b></p>` : ''}`;
+    const conf = doDia.flatMap(x => x.conf.map(c => (doDia.length > 1 ? x.t + ': ' : '') + c));
+    el('sConf').hidden = !conf.length; el('conf').innerHTML = conf.map(c => `<li>${esc(c)}</li>`).join('');
+    // por operador, mês do último fechamento
+    const ym = ultData.slice(0,7), M = L.filter(x => x.data.startsWith(ym)), G = {};
+    M.forEach(x => { const k = x.op || 'Não informado'; (G[k] ||= {n:0, tot:0, esp:0, ult:''}); G[k].n++; G[k].tot += x.total; G[k].esp += x.esp; if(x.data > G[k].ult) G[k].ult = x.data; });
+    const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    el('oTit').innerHTML = `Fechamentos por operador <small>· ${MESES[+ym.slice(5)-1]}</small>`;
+    const rows = Object.entries(G).sort((a,b) => b[1].tot - a[1].tot);
+    el('oper').innerHTML = `<div class="scroll"><table><tr><th>Operador</th><th class="n">Fechamentos</th><th class="n">Total</th><th class="n">Média</th><th class="n">Último</th></tr>
+      ${rows.map(([k,v]) => `<tr><td>${esc(k)}</td><td class="n">${v.n}</td><td class="n">${fm(v.tot)}</td><td class="n">${fm(v.tot/v.n)}</td><td class="n">${dd(v.ult)}</td></tr>`).join('')}</table></div>
+      ${rows.length === 1 && rows[0][0] === 'Não informado' ? '<p class="note">Escreva o nome do operador na ficha de fechamento para ele aparecer aqui.</p>' : ''}`;
+  }catch(e){ if(id === casaId) el('fech').innerHTML = '<p class="mut">Não consegui carregar o fechamento agora.</p>'; }
+}
+
+function render(){ renderTopo(); renderFech(); }
+history.replaceState(null,'','?casa='+casaId);
+render(); dolar();
+carregar('garden').catch(()=>{}).finally(tempo);
+if(C.atualizado) el('foot').textContent = `Painel do Caixa · Garden · Costillas · Masseria · dados de ${new Date(C.atualizado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
+})();
+</script>
+</body></html>

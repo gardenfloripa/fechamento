@@ -24,3 +24,13 @@ Vale para o relatório diário, o Garden simples e o Painel Geral. Olha a previs
 - Alerta oficial, tempestade, trovoada, granizo, chuva de 70% ou mais, ou vento de 50 km/h ou mais: avaliar folga coletiva ou equipe mínima.
 - Pancadas ou garoa, chuva de 50% a 69%, ou vento de 35 km/h ou mais: equipe reduzida, com o resto de sobreaviso.
 A folga conta como a folga semanal da escala 5x2.
+
+## Painel do Caixa e recibos de diária (`caixa/`)
+Link aberto para o pessoal do caixa, sem links para os painéis: https://gardenfloripa.github.io/fechamento/caixa/?casa=garden (ou `costillas`, `masseria`).
+- `caixa/index.html`: painel do caixa — recados, tempo (Open-Meteo, Canasvieiras) com a regra da escala 5x2, dólar do dia (AwesomeAPI), último fechamento por turno e operador, fechamentos por operador no mês e o que ficou a conferir. Lê os painéis ao vivo.
+- `caixa/recibos/`: emissão do recibo de diária de extra (R$ 120, 150, 180 ou 200), cupom 80/58 mm. Cadastro de colaboradores e funções e o histórico ficam no navegador do aparelho do caixa (com cópia de segurança em arquivo). CPF nunca vai para o repositório, que é público.
+- `caixa/recibos/casas.js`: razão social, CNPJ e endereço que saem no recibo (Costillas/Alves e Masseria ainda a informar).
+- `caixa/dados.js`: recados, câmbio do caixa, operadores de Costillas e Masseria por turno e a conferência das diárias.
+- `caixa/diarias.js`: bloco "Diárias de extras" (recibos × caixa, com alertas) no Garden completo, Garden simples, Costillas, Masseria e Geral.
+
+A cada fechamento: copiar para `CAIXA.diarias.recibos` as linhas do texto "DIÁRIAS EXTRAS" enviado com a ficha (sem CPF), lançar em `CAIXA.diarias.caixa` as diárias que aparecem na ficha (despesas ou lateral), atualizar `CAIXA.diarias.fichas` com a data da última ficha de cada casa e, se a ficha trouxer o nome do operador de Costillas ou Masseria, lançar em `CAIXA.operadores`.

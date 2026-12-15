@@ -79,6 +79,7 @@ footer{text-align:center;font-size:11.5px;color:var(--mut);padding:8px 16px 30px
 <section><h2>Como o dinheiro entrou</h2><div class="scroll" id="comp"></div>
 <h2 style="margin-top:20px">Pontos de atenção</h2><ul class="pend" id="pend"></ul></section>
 </div>
+<section id="diarias"></section>
 </main>
 <footer id="foot">Painel Geral · NOAH | Método GPS</footer>
 
@@ -308,4 +309,5 @@ function desenharTempo(){
 carregar().then(d=>render(d,'vivo')).catch(err=>{ console.warn('Leitura automática falhou:',err); if(SNAPSHOT) render(SNAPSHOT,'copia'); else el('periodo').textContent='Não foi possível ler os painéis agora.'; });
 })();
 </script>
+<script src="../caixa/dados.js"></script><script src="../caixa/diarias.js"></script>
 </body></html>

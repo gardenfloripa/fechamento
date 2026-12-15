@@ -49,7 +49,7 @@ const out=`<!DOCTYPE html>
 <title>Painel Garden · Dezembro 2026</title>
 <style>${css}</style>
 </head><body>
-<header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../costillas/">Costillas</a><a href="../masseria/">Masseria</a><a href="../">Painel completo do Garden</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Garden · Dezembro 2026</h1>
+<header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../costillas/">Costillas</a><a href="../masseria/">Masseria</a><a href="../">Painel completo do Garden</a><a href="../caixa/?casa=garden">Caixa e recibos</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Garden · Dezembro 2026</h1>
 <p>Faturamento por adquirente · fichas de ${ini} a ${fim}</p></div></header>
 <main>
 ${alerta}
@@ -77,8 +77,10 @@ ${split}</div>
 <tr><th>Data</th><th>Caixa</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
 ${linhas}</table></div>
 <p class="note">Total = máquinas + espécie, como nas fichas. O Garden abre em turno único (o dia todo). Despesas, equipe, CMV e conciliação ficam no <a href="../">painel completo</a>.</p></section>
+<section id="diarias" data-casa="garden"></section>
 </main>
 <footer>Painel Garden · NOAH | Método GPS · atualizado em ${hoje}</footer>
+<script src="../caixa/dados.js"></script><script src="../caixa/diarias.js"></script>
 </body></html>
 `;
 fs.mkdirSync(repo+'/garden',{recursive:true});

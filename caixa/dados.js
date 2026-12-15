@@ -1,0 +1,30 @@
+// Dados do Painel do Caixa e da conferência das diárias. Atualizado a cada fechamento.
+// Este arquivo é público: nunca colocar CPF, telefone ou salário aqui.
+window.CAIXA = {
+  atualizado: '2026-12-14T21:40',
+
+  // Recados da gerência para o caixa. casa: 'todos' | 'garden' | 'costillas' | 'masseria'; ate = último dia em que aparece.
+  recados: [
+    {casa:'todos', t:'Diárias de extras: a partir de 15/12, todo pagamento de extra precisa de recibo emitido aqui no painel e assinado.', ate:'2026-12-31'},
+    {casa:'todos', t:'No fechamento, mande o texto das diárias do dia (aba "Enviar ao caixa" dos recibos) junto com a foto da ficha.', ate:'2026-12-31'}
+  ],
+
+  // Câmbio usado no caixa para receber em dólar, definido pela gerência (null = ainda não definido).
+  cambioCaixa: null,
+
+  // Operador de cada turno de Costillas e Masseria (o Garden já traz o operador no painel). Chave: 'AAAA-MM-DD|Turno'.
+  operadores: {costillas:{}, masseria:{}},
+
+  // Conferência das diárias × caixa (a partir de 'inicio').
+  diarias: {
+    inicio: '2026-12-15',
+    // Último dia com ficha de caixa lançada em cada painel: diárias até essa data já podem ser conferidas.
+    fichas: {garden:'2026-12-14', costillas:'2026-12-13', masseria:'2026-12-13'},
+    // Recibos emitidos, copiados do texto "DIÁRIAS EXTRAS" enviado com o fechamento (sem CPF).
+    // {n:'GAR-0001', casa:'garden', data:'2026-12-15', nome:'', funcao:'', ini:'09:00', fim:'18:00', horas:8, valor:120, pag:'Pix'}
+    recibos: [],
+    // Diárias que aparecem na ficha do caixa (despesas ou anotações da lateral).
+    // {casa:'garden', data:'2026-12-15', nome:'', valor:120, pag:'Dinheiro', o:'anotação da ficha'}
+    caixa: []
+  }
+};
