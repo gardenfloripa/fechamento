@@ -1,7 +1,7 @@
 // Dados do Painel do Caixa e da conferência das diárias. Atualizado a cada fechamento.
 // Este arquivo é público: nunca colocar CPF, telefone ou salário aqui.
 window.CAIXA = {
-  atualizado: '2026-12-14T21:40',
+  atualizado: '2026-12-14T23:20',
 
   // Recados da gerência para o caixa. casa: 'todos' | 'garden' | 'costillas' | 'masseria'; ate = último dia em que aparece.
   recados: [
@@ -18,18 +18,28 @@ window.CAIXA = {
   planilha: {url: 'https://script.google.com/macros/s/AKfycbzX6fuTOEAfZUWXC1XNvau1s2VV-L5QjC11bmC84qJQlrWr7w2yndQZX2-_0AU_G9QXgw/exec', chave: 'gfc-recibos-2026'},
 
   // Operador de cada turno de Costillas e Masseria (o Garden já traz o operador no painel). Chave: 'AAAA-MM-DD|Turno'.
-  operadores: {costillas:{}, masseria:{}},
+  operadores: {costillas:{}, masseria:{'2026-12-14|Almoço':'Marta','2026-12-14|Jantar':'Amparo'}},
 
   // Conferência das diárias × caixa (a partir de 'inicio').
   diarias: {
     inicio: '2026-12-14',
     // Último dia com ficha de caixa lançada em cada painel: diárias até essa data já podem ser conferidas.
-    fichas: {garden:'2026-12-14', costillas:'2026-12-13', masseria:'2026-12-13'},
+    fichas: {garden:'2026-12-14', costillas:'2026-12-13', masseria:'2026-12-14'},
     // Recibos emitidos, copiados do texto "DIÁRIAS EXTRAS" enviado com o fechamento (sem CPF).
     // {n:'GAR-0001', casa:'garden', data:'2026-12-15', nome:'', funcao:'', ini:'09:00', fim:'18:00', horas:8, valor:120, pag:'Dinheiro'}
     recibos: [],
     // Diárias que aparecem na ficha do caixa (despesas ou anotações da lateral).
     // {casa:'garden', data:'2026-12-15', nome:'', valor:120, pag:'Dinheiro', o:'anotação da ficha'}
-    caixa: []
+    caixa: [
+      {casa:'masseria', data:'2026-12-14', nome:'Maximiliano', valor:150, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'masseria', data:'2026-12-14', nome:'Lucas', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'masseria', data:'2026-12-14', nome:'Margarida', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'masseria', data:'2026-12-14', nome:'Amparo', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'masseria', data:'2026-12-14', nome:'Maximiliano', valor:100, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'masseria', data:'2026-12-14', nome:'Daniel', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'masseria', data:'2026-12-14', nome:'Miriam', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'masseria', data:'2026-12-14', nome:'Meiri', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'masseria', data:'2026-12-14', nome:'George', valor:150, pag:'Dinheiro', o:'Extra · jantar (ficha)'}
+    ]
   }
 };
