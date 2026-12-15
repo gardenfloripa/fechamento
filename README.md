@@ -29,7 +29,7 @@ A folga conta como a folga semanal da escala 5x2.
 Link aberto para o pessoal do caixa, sem links para os painéis: https://gardenfloripa.github.io/fechamento/caixa/?casa=garden (ou `costillas`, `masseria`).
 - `caixa/index.html`: painel do caixa — recados, tempo (Open-Meteo, Canasvieiras) com a regra da escala 5x2, dólar do dia (AwesomeAPI), último fechamento por turno e operador, fechamentos por operador no mês e o que ficou a conferir. Lê os painéis ao vivo.
 - `caixa/recibos/`: emissão do recibo de diária de extra (R$ 120, 150, 180 ou 200), cupom 80/58 mm. Cadastro de colaboradores e funções e o histórico ficam no navegador do aparelho do caixa (com cópia de segurança em arquivo). CPF nunca vai para o repositório, que é público.
-- `caixa/recibos/casas.js`: razão social, CNPJ e endereço que saem no recibo (Costillas/Alves e Masseria ainda a informar).
+- `caixa/recibos/casas.js`: razão social, CNPJ e endereço que saem no recibo das três empresas (Garden Floripa; Alves Comércio de Alimentos, do Costillas; Masseria Restaurante).
 - `caixa/dados.js`: recados, câmbio do caixa, operadores de Costillas e Masseria por turno e a conferência das diárias.
 - `caixa/diarias.js`: bloco "Diárias de extras" (recibos × caixa, com alertas) no Garden completo, Garden simples, Costillas, Masseria e Geral.
 
