@@ -6,7 +6,7 @@ window.CAIXA = {
   // Recados da gerência para o caixa. casa: 'todos' | 'garden' | 'costillas' | 'masseria'; ate = último dia em que aparece.
   recados: [
     {casa:'todos', t:'Diárias de extras: a partir de 15/12, todo pagamento de extra precisa de recibo emitido aqui no painel e assinado.', ate:'2026-12-31'},
-    {casa:'todos', t:'No fechamento, lance as diárias pagas no relatório de caixa (à mão, como sempre) e faça a sangria no Comanda 10 para o caixa bater. Orientação da sangria em breve.', ate:'2026-12-31'},
+    {casa:'todos', t:'No fechamento, lance as diárias pagas no relatório de caixa (à mão, como sempre), com nome, valor e função, e faça a sangria no Comanda 10 para o caixa bater. Orientação da sangria em breve.', ate:'2026-12-31'},
     {casa:'todos', t:'Freelas fixos: a partir desta semana recebem a semana inteira (seg a dom) na segunda, com um recibo só (aba "Semana (fixos)"), conferido com o relatório do ponto. Primeiro pagamento: segunda, 21/12.', ate:'2027-01-10'}
   ],
 
