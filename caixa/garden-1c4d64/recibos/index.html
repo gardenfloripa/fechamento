@@ -161,6 +161,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <div id="printArea"></div>
 <script src="../../dados.js"></script>
 <script src="../../casas.js"></script>
+<script src="../../a4semanal.js"></script>
 <script>
 const CASAS = window.CASAS_RECIBO;
 const DIARIAS = [120,150,180,200];
@@ -275,7 +276,17 @@ function cupomHTML(r, larg){
   </div>`;
 }
 
+const IMG_BASE = '../../img/';
+function imprimirA4(r){
+  const ini = r.periodo[0], dias = Array.from({length:7}, (_,i) => { const iso = isoAdd(ini, i), d = r.dias.find(x => x.data === iso);
+    return d ? {on:true, ini:d.ini, fim:d.fim, intv:d.intv, valor:d.valor} : {on:false, ini:'', fim:'', intv:0, valor:0}; });
+  $('printArea').innerHTML = folhaSemanalA4({casa: casa(r.casa), logoBase: IMG_BASE, nome: r.nome, cpf: r.cpf, funcao: r.funcBase || r.funcao,
+    ini, pag: r.data, num: r.n, branco: false, dias});
+  $('pagecss').textContent = '@page{size:A4;margin:0} @media print{.folha{box-shadow:none!important}}';
+  setTimeout(() => window.print(), 300);
+}
 function imprimir(r){
+  if(ehSemanal(r)) return imprimirA4(r);
   const larg = $('largura').value, vias = $('duasVias').checked ? 2 : 1;
   const pa = $('printArea');
   const TIT = ehSemanal(r) ? 'RECIBO SEMANAL' : 'RECIBO DE DIÁRIA', gera = ehSemanal(r) ? cupomSemanal : cupomHTML;
@@ -593,7 +604,7 @@ function renderSemana(){
       <div class="calc"><div><span>${r.dias.length} ${r.dias.length===1?'dia':'dias'} · ${hTxt(r.min)}</span><b>R$ ${fm(r.valor)}</b></div></div>
       <ul class="al">${al.filter(a => r.dias.length || a.t !== 'Nenhum dia marcado.').map(a => `<li class="${a.nv}">${a.nv==='alta'?'⚠️ ':''}${esc(a.t)}</li>`).join('')}</ul>
       <label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:10px"><input type="checkbox" class="conf" style="width:20px;height:20px"> Conferi os dias e horários com o relatório do ponto</label>
-      <div class="acts"><button class="btn" data-gerar="${c.id}" ${r.dias.length?'':'disabled'}>Salvar e imprimir recibo da semana</button></div></section>`;
+      <div class="acts"><button class="btn" data-gerar="${c.id}" ${r.dias.length?'':'disabled'}>Salvar e imprimir recibo da semana (A4)</button></div></section>`;
   }).join('') + (totSem ? `<p class="hint">Já emitido nesta semana: R$ ${fm(totSem)}.</p>` : '');
 }
 $('sSem').onchange = () => { semIni = $('sSem').value; renderSemana(); };

@@ -70,6 +70,8 @@ for casa, pasta in LINKS.items():
     r = recibos
     r = troca(r, '<script src="../dados.js"></script>\n<script src="casas.js"></script>', '<script src="../../dados.js"></script>\n<script src="../../casas.js"></script>')
     r = troca(r, 'src="../img/garden.png"', f'src="../../img/{casa}.png"')
+    r = troca(r, '<script src="../a4semanal.js"></script>', '<script src="../../a4semanal.js"></script>')
+    r = troca(r, "const IMG_BASE = '../img/';", "const IMG_BASE = '../../img/';")
     r = troca(r, "$('rlogo').src = '../img/' + c.id + '.png';", "$('rlogo').src = '../../img/' + c.id + '.png';")
     r = troca(r, "const qCasa = new URLSearchParams(location.search).get('casa');\nif(CASAS.some(c=>c.id===qCasa)) pref.casa = qCasa;\n", '')
     r = troca(r, "let sel = {casa: CASAS.some(c=>c.id===pref.casa) ? pref.casa : 'garden',", f"let sel = {{casa: '{casa}',")
