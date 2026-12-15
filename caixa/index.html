@@ -41,7 +41,7 @@ footer{text-align:center;font-size:11.5px;color:var(--mut);padding:6px 16px 28px
 <section id="sRec" hidden><h2>Recados da gerência</h2><ul class="rec" id="recados"></ul></section>
 <div class="g2">
 <section><h2>Tempo em Canasvieiras</h2><div class="wx" id="wx"><p class="mut">Carregando a previsão…</p></div><div id="wxAl"></div></section>
-<section><h2>Dólar do dia</h2><div id="usd"><p class="mut">Carregando a cotação…</p></div>
+<section><h2>Dólar no caixa</h2><div id="usd"><p class="mut">Carregando a cotação…</p></div>
 <div class="calc">US$ <input id="usdIn" type="number" min="0" step="1" placeholder="valor"> = <b id="usdOut">R$ 0,00</b></div>
 <p class="note" id="usdNota"></p></section>
 </div>
@@ -107,19 +107,23 @@ async function tempo(){
 }
 
 /* ---------- dólar (AwesomeAPI) ---------- */
-let USD = 0;
+let TAXA = 0;
 async function dolar(){
+  const cb = C.cambio || {desconto:10}, desc = +cb.desconto || 0;
   try{
-    const j = await (await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL')).json(), q = j.USDBRL;
-    USD = +q.bid;
-    const hr = new Date(q.create_date.replace(' ','T')).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-    el('usd').innerHTML = `<div class="usd"><b>${fm(USD).replace('R$ ','R$ ')}</b><span>dólar comercial · ${hr}<br>mín. ${fm(+q.low)} · máx. ${fm(+q.high)}</span></div>`;
-  }catch(e){ el('usd').innerHTML = '<p class="mut">Não consegui carregar a cotação agora.</p>'; }
-  const cc = C.cambioCaixa;
-  el('usdNota').innerHTML = cc ? `<b>Câmbio aceito no caixa: ${fm(cc)}</b> (definido pela gerência). A conversão acima usa esse valor.` : 'Cotação de referência (comercial). O câmbio para receber em dólar no caixa é definido pela gerência.';
+    if(cb.fixo){ TAXA = +cb.fixo; el('usd').innerHTML = `<div class="usd"><b>${fm(TAXA)}</b><span>por US$ 1<br>valor fixado pela gerência</span></div>`; }
+    else {
+      const j = await (await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRLT')).json(), q = j.USDBRLT;
+      const tur = +(q.ask || q.bid);
+      TAXA = Math.floor(tur * (1 - desc/100) * 100) / 100;
+      const hr = new Date(q.create_date.replace(' ','T')).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      el('usd').innerHTML = `<div class="usd"><b>${fm(TAXA)}</b><span>por US$ 1 recebido no caixa<br>turismo ${fm(tur)} − ${desc}% · ${hr}</span></div>`;
+    }
+  }catch(e){ TAXA = 0; el('usd').innerHTML = '<p class="mut">Não consegui carregar a cotação agora. Confirme o câmbio com a gerência antes de receber em dólar.</p>'; }
+  el('usdNota').textContent = cb.fixo ? 'Use este valor para receber em dólar.' : `Regra da casa: dólar turismo do dia menos ${desc}%, arredondado para baixo. Use este valor para receber em dólar.`;
   calc();
 }
-function calc(){ const t = C.cambioCaixa || USD; el('usdOut').textContent = fm((+el('usdIn').value||0) * t); }
+function calc(){ el('usdOut').textContent = TAXA ? fm(Math.floor((+el('usdIn').value||0) * TAXA * 100) / 100) : '—'; }
 el('usdIn').oninput = calc;
 
 /* ---------- fechamentos ---------- */

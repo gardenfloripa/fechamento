@@ -203,7 +203,8 @@ function cupomHTML(r, larg){
   const c = casa(r.casa), k = compor(r.valor, r.min/60);
   const kv = (a,b,cls='') => `<div class="kv ${cls}"><span>${a}</span><span>${b}</span></div>`;
   return `<div class="cupom ${larg==='58'?'w58':''}">
-  <div class="c b">${esc(c.razao)}</div>
+  <div class="c t1" style="margin-top:0">${esc(c.fantasia)}</div>
+  <div class="c b sm">${esc(c.razao)}</div>
   <div class="c sm">CNPJ ${esc(c.cnpj)}</div>
   <div class="c xs">${esc(c.end1)}<br>${esc(c.end2)}</div>
   <div class="hr"></div>

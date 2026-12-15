@@ -9,8 +9,9 @@ window.CAIXA = {
     {casa:'todos', t:'No fechamento, mande o texto das diárias do dia (aba "Enviar ao caixa" dos recibos) junto com a foto da ficha.', ate:'2026-12-31'}
   ],
 
-  // Câmbio usado no caixa para receber em dólar, definido pela gerência (null = ainda não definido).
-  cambioCaixa: null,
+  // Câmbio para receber em dólar no caixa: dólar turismo do dia (venda) menos o desconto, arredondado para baixo.
+  // fixo: um valor em reais que substitui a regra (null = usa a regra).
+  cambio: {base:'turismo', desconto:10, fixo:null},
 
   // Operador de cada turno de Costillas e Masseria (o Garden já traz o operador no painel). Chave: 'AAAA-MM-DD|Turno'.
   operadores: {costillas:{}, masseria:{}},
