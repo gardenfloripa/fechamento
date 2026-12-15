@@ -19,5 +19,5 @@ Mais detalhes no README.md.
 - A cada fechamento, salve o texto exato do relatório montado no chat em `relatorio/relatorios.js`, na data do fechamento e na chave da casa. Sem texto salvo, a página monta uma versão automática a partir do painel.
 
 ## Radar do dia (Lori, WhatsApp)
-- Bloco no topo do Painel Geral (`geral/radar-ui.js`), montado com o último dia com os 5 caixas: dinheiro na conta hoje por casa e adquirente (prazos e taxas em `geral/radar.js`), espécie de ontem, pagamentos, cobranças automáticas, tempo, casas e link do Dashboard Geral.
+- Tela própria em `geral/?radar` (link "Radar do dia" no topo do Painel Geral; o dashboard normal não mostra o radar), código em `geral/radar-ui.js`, montado com o último dia com os 5 caixas: dinheiro na conta hoje por casa e adquirente (prazos e taxas em `geral/radar.js`), espécie de ontem, pagamentos, cobranças automáticas, tempo, casas e link do Dashboard Geral.
 - Pagamentos, lembretes e resolvidos ficam em `geral/radar.js`: atualize quando o Robson avisar ("paguei X", "entra o boleto Y dia 20"). Máximo 3 itens em "HOJE".

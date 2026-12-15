@@ -21,6 +21,7 @@ function itensDoDia(x){ // itens de máquina de um turno: {maq, valor, prazo}
 
 window.desenharRadar = function(dados){
   const box = document.getElementById('radar'); if(!box) return;
+  if(!document.body.classList.contains('so-radar')){ box.hidden = true; return; }
   const R = window.RADAR || {PRAZOS:{},TAXAS:{},PAGAMENTOS:[],LEMBRETES:[],RESOLVIDOS:[],PRAZOS_A_CONFIRMAR:[]};
   const datas = [...new Set(CASAS.flatMap(c=>Object.keys(dados[c.id]||{})))].sort();
   const completo = d => CASAS.every(c => ((dados[c.id]||{})[d]||[]).length >= c.turnos);
