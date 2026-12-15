@@ -26,10 +26,15 @@ Vale para o relatório diário, o Garden simples e o Painel Geral. Olha a previs
 A folga conta como a folga semanal da escala 5x2.
 
 ## Painel do Caixa e recibos de diária (`caixa/`)
-Link aberto para o pessoal do caixa, sem links para os painéis: https://gardenfloripa.github.io/fechamento/caixa/?casa=garden (ou `costillas`, `masseria`).
-- `caixa/index.html`: painel do caixa — recados, tempo (Open-Meteo, Canasvieiras) com a regra da escala 5x2, dólar no caixa (dólar turismo do dia da AwesomeAPI menos 10%, regra em `CAIXA.cambio`), fechamento de ontem por turno e operador e o que ficou a conferir. Lê os painéis ao vivo.
-- `caixa/recibos/`: emissão do recibo de diária de extra (R$ 120, 150, 180 ou 200), cupom 80/58 mm. Cadastro de colaboradores e funções e o histórico ficam no navegador do aparelho do caixa (com cópia de segurança em arquivo). CPF nunca vai para o repositório, que é público.
-- `caixa/recibos/casas.js`: razão social, CNPJ e endereço que saem no recibo das três empresas (Garden Floripa; Alves Comércio de Alimentos, do Costillas; Masseria Restaurante).
+Um link por casa, cada caixa recebe só o seu (a página não troca de casa nem mostra as outras):
+- Garden: https://gardenfloripa.github.io/fechamento/caixa/garden-1c4d64/
+- Costillas: https://gardenfloripa.github.io/fechamento/caixa/costillas-aea081/
+- Masseria: https://gardenfloripa.github.io/fechamento/caixa/masseria-79fe1d/
+
+As páginas são geradas a partir de `caixa/modelo/` (painel.html e recibos.html): depois de mudar um modelo, rode `python3 scripts/gerar_caixa.py`. `caixa/index.html` só avisa que o endereço mudou.
+- `caixa/modelo/painel.html`: painel do caixa — recados, tempo (Open-Meteo, Canasvieiras) com a regra da escala 5x2, dólar no caixa (dólar turismo do dia da AwesomeAPI menos 10%, regra em `CAIXA.cambio`), fechamento de ontem por turno e operador e o que ficou a conferir. Lê os painéis ao vivo.
+- `caixa/modelo/recibos.html`: emissão do recibo de diária de extra (R$ 120, 150, 180 ou 200), cupom 80/58 mm. Cadastro de colaboradores e funções e o histórico ficam no navegador do aparelho do caixa (com cópia de segurança em arquivo). CPF nunca vai para o repositório, que é público.
+- `caixa/casas.js`: razão social, CNPJ e endereço que saem no recibo das três empresas (Garden Floripa; Alves Comércio de Alimentos, do Costillas; Masseria Restaurante).
 - `caixa/dados.js`: recados, regra do câmbio do caixa, operadores de Costillas e Masseria por turno e a conferência das diárias.
 - `caixa/diarias.js`: bloco "Diárias de extras" (recibos × caixa, com alertas) no Garden completo, Garden simples, Costillas, Masseria e Geral.
 

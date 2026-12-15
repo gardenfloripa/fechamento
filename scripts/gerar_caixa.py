@@ -1,0 +1,57 @@
+"""Gera o Painel do Caixa e a tela de recibos de cada casa, cada um no seu link próprio.
+Cada caixa recebe só o link da sua casa: a página não tem como trocar de casa nem mostra dados das outras.
+Uso, na raiz do repositório: python3 scripts/gerar_caixa.py"""
+import pathlib, re
+
+LINKS = {'garden': 'garden-1c4d64', 'costillas': 'costillas-aea081', 'masseria': 'masseria-79fe1d'}
+CASAS = {
+    'garden':    "{id:'garden', nome:'Garden', url:'../../', logo:'../img/garden.png', cor:'#163f35'}",
+    'costillas': "{id:'costillas', nome:'Costillas Grill', url:'../../costillas/', logo:'../img/costillas.png', cor:'#141110'}",
+    'masseria':  "{id:'masseria', nome:'Masseria', url:'../../masseria/', logo:'../img/masseria.png', cor:'#fffaf3'}",
+}
+raiz = pathlib.Path(__file__).resolve().parent.parent
+cx = raiz / 'caixa'
+painel = (cx / 'modelo' / 'painel.html').read_text(encoding='utf-8')
+recibos = (cx / 'modelo' / 'recibos.html').read_text(encoding='utf-8')
+
+def troca(s, a, b, regex=False):
+    n = len(re.findall(a, s, flags=re.S)) if regex else s.count(a)
+    assert n >= 1, f'não achei: {a[:60]}'
+    return re.sub(a, b, s, flags=re.S) if regex else s.replace(a, b)
+
+for casa, pasta in LINKS.items():
+    # ----- painel -----
+    p = painel
+    p = troca(p, r"const CASAS = \[.*?\];", "const CASAS = [" + CASAS[casa] + "];", regex=True)
+    p = troca(p, r"let casaId = new URLSearchParams.*?history\.replaceState\(null,'','\?casa='\+casaId\);",
+              "const casaId = '" + casa + "';\nconst CASA = CASAS[0];", regex=True)
+    p = troca(p, '<script src="dados.js"></script>', '<script src="../dados.js"></script>')
+    p = troca(p, 'src="img/garden.png"', f'src="../img/{casa}.png"')
+    p = troca(p, '<body class="garden">', f'<body class="{casa}">')
+    p = troca(p, 'href="recibos/?casa=garden"', 'href="recibos/"')
+    p = troca(p, "el('cta').href = 'recibos/?casa=' + casaId;\n", '')
+    p = troca(p, "el('trocar').innerHTML = CASAS.map(c => `<a href=\"?casa=${c.id}\" class=\"${c.id===casaId?'on':''}\">${c.curto||c.nome}</a>`).join('');\n", '')
+    p = troca(p, '  <div class="trocar" id="trocar"></div>\n', '')
+    p = troca(p, "get('../')", "get('../../')")
+    (cx / pasta).mkdir(exist_ok=True)
+    (cx / pasta / 'index.html').write_text(p, encoding='utf-8')
+
+    # ----- recibos -----
+    r = recibos
+    r = troca(r, '<script src="../dados.js"></script>\n<script src="casas.js"></script>', '<script src="../../dados.js"></script>\n<script src="../../casas.js"></script>')
+    r = troca(r, 'src="../img/garden.png"', f'src="../../img/{casa}.png"')
+    r = troca(r, "$('rlogo').src = '../img/' + c.id + '.png';", "$('rlogo').src = '../../img/' + c.id + '.png';")
+    r = troca(r, "const qCasa = new URLSearchParams(location.search).get('casa');\nif(CASAS.some(c=>c.id===qCasa)) pref.casa = qCasa;\n", '')
+    r = troca(r, "let sel = {casa: CASAS.some(c=>c.id===pref.casa) ? pref.casa : 'garden',", f"let sel = {{casa: '{casa}',")
+    r = troca(r, '<label>Casa</label>\n<div class="seg" id="casaSeg"></div>', '<div class="seg hid" id="casaSeg"></div>')
+    r = troca(r, '<div><label for="fCasa">Casa</label><select id="fCasa"></select></div>', '<select id="fCasa" class="hid"></select>')
+    r = troca(r, '<div><label for="cCasa">Casa</label><select id="cCasa"></select></div>', '<select id="cCasa" class="hid"></select>')
+    r = troca(r, "const fc = $('fCasa').dataset.v || ''", "const fc = sel.casa")
+    r = troca(r, "$('cCasa').value = $('cCasa').dataset.v || sel.casa;", "$('cCasa').value = sel.casa;")
+    r = troca(r, "hist.filter(h => !h.cancelado && h.data >= lim)", "hist.filter(h => h.casa === sel.casa && !h.cancelado && h.data >= lim)")
+    r = troca(r, "'../?casa='+v", "'../'")
+    r = troca(r, "'../?casa='+sel.casa", "'../'")
+    r = troca(r, '<div class="row"><div><select id="fCasa" class="hid"></select><div><label for="fMes">', '<div class="row"><select id="fCasa" class="hid"></select><div><label for="fMes">') if '<div class="row"><div><select id="fCasa"' in r else r
+    (cx / pasta / 'recibos').mkdir(exist_ok=True)
+    (cx / pasta / 'recibos' / 'index.html').write_text(r, encoding='utf-8')
+    print(casa, '->', f'caixa/{pasta}/')

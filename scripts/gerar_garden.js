@@ -49,7 +49,7 @@ const out=`<!DOCTYPE html>
 <title>Painel Garden · Dezembro 2026</title>
 <style>${css}</style>
 </head><body>
-<header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../costillas/">Costillas</a><a href="../masseria/">Masseria</a><a href="../">Painel completo do Garden</a><a href="../caixa/?casa=garden">Caixa e recibos</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Garden · Dezembro 2026</h1>
+<header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../costillas/">Costillas</a><a href="../masseria/">Masseria</a><a href="../">Painel completo do Garden</a><a href="../caixa/garden-1c4d64/">Caixa e recibos</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Garden · Dezembro 2026</h1>
 <p>Faturamento por adquirente · fichas de ${ini} a ${fim}</p></div></header>
 <main>
 ${alerta}
