@@ -1,0 +1,168 @@
+/* Radar do dia no Painel Geral: bloco visual + texto copia e cola para o WhatsApp do Lori.
+   Usa o último dia com os 5 caixas lançados (almoço e jantar de Masseria e Costillas + Garden). */
+(function(){
+const CASAS = [
+  {id:'garden', nome:'Garden', em:'🟢', hex:'#0e8a68', turnos:1},
+  {id:'costillas', nome:'Costillas', em:'🟠', hex:'#e0892c', turnos:2},
+  {id:'masseria', nome:'Masseria', em:'🍷', hex:'#9a3c5c', turnos:2}];
+const ADQ_COR = {'Athos Pay':'#3b3a6b','Sicredi':'#3f7d3a','PagBank':'#c9a227','Stone':'#2f8f6f','Azulzinha':'#2f6fb5'};
+const WD = ['dom','seg','ter','qua','qui','sex','sáb'], WDL = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const fm = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mil = v => Math.abs(v) >= 1000 ? (v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' mil' : v.toLocaleString('pt-BR',{maximumFractionDigits:0});
+const dt = iso => new Date(iso+'T12:00');
+const dd = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
+const mais = (iso,n) => { const d=dt(iso); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function itensDoDia(x){ // itens de máquina de um turno: {maq, valor, prazo}
+  if(x.itens) return x.itens;
+  return Object.entries(x.maq).map(([maq,valor])=>({maq, valor, prazo:null}));
+}
+
+window.desenharRadar = function(dados){
+  const box = document.getElementById('radar'); if(!box) return;
+  const R = window.RADAR || {PRAZOS:{},TAXAS:{},PAGAMENTOS:[],LEMBRETES:[],RESOLVIDOS:[],PRAZOS_A_CONFIRMAR:[]};
+  const datas = [...new Set(CASAS.flatMap(c=>Object.keys(dados[c.id]||{})))].sort();
+  const completo = d => CASAS.every(c => ((dados[c.id]||{})[d]||[]).length >= c.turnos);
+  const ontem = datas.slice().reverse().find(completo);
+  if(!ontem){ box.hidden = true; return; }
+  const hoje = mais(ontem,1), ym = ontem.slice(0,7);
+
+  // dinheiro: o que cai na conta hoje (por casa e adquirente) e espécie de ontem
+  const conta = {}, esp = {}, ontemTot = {}, mes = {};
+  CASAS.forEach(c=>{
+    conta[c.id] = {}; esp[c.id] = 0; ontemTot[c.id] = 0; mes[c.id] = 0;
+    Object.entries(dados[c.id]||{}).forEach(([d,ts])=>{
+      if(d.slice(0,7)===ym && d<=ontem) mes[c.id] += ts.reduce((a,x)=>a+x.total,0);
+      ts.forEach(x=>itensDoDia(x).forEach(it=>{
+        const pz = it.prazo!=null ? it.prazo : (R.PRAZOS[it.maq] ?? 1);
+        const liquida = mais(d,pz);
+        if((d===ontem && liquida<=hoje) || (d<ontem && liquida===hoje)){
+          const liq = it.valor * (1 - (R.TAXAS[it.maq]||0)/100);
+          conta[c.id][it.maq] = (conta[c.id][it.maq]||0) + liq;
+        }
+      }));
+    });
+    (dados[c.id][ontem]||[]).forEach(x=>{ esp[c.id] += x.esp; ontemTot[c.id] += x.total; });
+  });
+  const sum = o => Object.values(o).reduce((a,b)=>a+b,0);
+  const contaCasa = Object.fromEntries(CASAS.map(c=>[c.id, sum(conta[c.id])]));
+  const contaTot = sum(contaCasa), espTot = sum(esp);
+  const temTaxa = Object.values(R.TAXAS||{}).some(t=>t>0);
+
+  // pagamentos
+  const fimSemana = mais(hoje,6);
+  const pg = (R.PAGAMENTOS||[]).filter(p=>p.status!=='pago');
+  const atras = pg.filter(p=>p.status!=='negociando' && p.venc && p.venc < hoje);
+  const pHoje = pg.filter(p=>p.status!=='negociando' && p.venc === hoje);
+  const pSem = pg.filter(p=>p.status!=='negociando' && p.venc > hoje && p.venc <= fimSemana).sort((a,b)=>a.venc.localeCompare(b.venc));
+  const negoc = pg.filter(p=>p.status==='negociando');
+  const aPagarHoje = sum(Object.fromEntries(atras.concat(pHoje).map((p,i)=>[i,p.valor||0])));
+  const lembr = (R.LEMBRETES||[]).filter(l=>!l.ate || l.ate >= hoje);
+  const resolv = (R.RESOLVIDOS||[]).filter(r=>r.em === ontem);
+
+  // cobrar (automático)
+  const cobrar = [];
+  const ult = datas[datas.length-1];
+  if(ult !== ontem){
+    const f = [];
+    CASAS.forEach(c=>{ const ts=(dados[c.id]||{})[ult]||[];
+      if(c.turnos===1){ if(!ts.length) f.push(c.nome); }
+      else ['Almoço','Jantar'].forEach(t=>{ if(!ts.some(x=>x.t.toLowerCase().startsWith(t.slice(0,3).toLowerCase()))) f.push(t.toLowerCase()+' '+c.nome); }); });
+    if(f.length) cobrar.push(`Fichas de ${dd(ult)} que faltam: ${f.join(', ')}`);
+  }
+  const g = (dados.garden||{})[ontem]?.[0];
+  if(g){
+    if(g.vs!=null && Math.abs(g.vs-g.total)>=0.5) cobrar.push(`Garden: sistema ${fm(g.vs)}, ${fm(Math.abs(g.vs-g.total))} ${g.vs>g.total?'acima':'abaixo'} da ficha${g.op?' ('+g.op+')':''}`);
+    (g.cf||[]).forEach(t=>cobrar.push('Garden: '+t));
+  }
+  CASAS.forEach(c=>{ let rec=0; Object.entries(dados[c.id]||{}).forEach(([d,ts])=>{ if(d.slice(0,7)===ym) ts.forEach(x=>rec+=x.rec); });
+    if(rec>=1000) cobrar.push(`${c.nome}: ${fm(rec)} a receber de vouchers e grupos no mês`); });
+
+  // tempo (alerta para hoje, vindo do Garden)
+  const T = window.__TEMPO; let tempo = null;
+  if(T && T.data === ontem && T.amanha){
+    const a = T.alertas||[], c = T.amanha, ch=+c.chuva||0, v=+c.vento||0, tx=(c.cond||'').toLowerCase();
+    const forte = a.length || /trovoad|tempestade|granizo|forte/.test(tx) || ch>=70 || v>=50;
+    const media = !forte && (/chuva|pancada/.test(tx) || ch>=50 || v>=35);
+    if(forte||media) tempo = `${c.ic||''} ${c.cond}, ${ch}% de chuva${v?', vento até '+v+' km/h':''}${a.length?' · alerta '+(a[0].nivel||'').toLowerCase()+' do '+a[0].fonte:''} → ${forte?'avaliar folga ou equipe mínima':'equipe reduzida'}`;
+  }
+
+  // ===== texto WhatsApp =====
+  const L = [`🧭 *RADAR · ${WDL[dt(hoje).getDay()]} ${dd(hoje)}*`];
+  const topo = [];
+  atras.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''} · ${p.valor?fm(p.valor):''} · ATRASADO`));
+  pHoje.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''} · ${p.valor?fm(p.valor):''} · vence hoje`));
+  if(tempo) topo.push('Escala de hoje: '+tempo.split('→')[1].trim());
+  lembr.forEach(l=>topo.push(l.t));
+  if(topo.length){ L.push('', '🔴 *HOJE*'); topo.slice(0,3).forEach((t,i)=>L.push(`${i+1}. ${t}`)); }
+
+  L.push('', `💰 *DINHEIRO DE HOJE*`);
+  L.push(`🏦 Na conta hoje: *R$ ${mil(contaTot)}*${temTaxa?'':' (bruto)'}`);
+  CASAS.forEach(c=>{ const parts = Object.entries(conta[c.id]).filter(([,v])=>v>0).map(([k,v])=>`${k} ${mil(v)}`);
+    if(parts.length) L.push(`   ${c.em} ${c.nome}: ${parts.join(' · ')}`); });
+  L.push(`💵 Espécie de ontem: *R$ ${mil(espTot)}*`);
+  L.push('   ' + CASAS.map(c=>`${c.em} ${mil(esp[c.id])}`).join('  '));
+  if(aPagarHoje>0) L.push(`💸 A pagar hoje: *R$ ${mil(aPagarHoje)}*`);
+
+  if(pSem.length || negoc.length){
+    L.push('', '📅 *PAGAMENTOS DA SEMANA*');
+    pSem.forEach(p=>L.push(`• ${WDL[dt(p.venc).getDay()]} ${dd(p.venc)} · ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
+    negoc.forEach(p=>L.push(`🤝 Negociando: ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
+  }
+
+  L.push('', `📊 *CASAS · ontem | ${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+ym.slice(5)-1]}*`);
+  CASAS.forEach(c=>L.push(`${c.em} ${c.nome}: ${mil(ontemTot[c.id])} | ${mil(mes[c.id])}`));
+  L.push(`*Grupo: ${mil(sum(ontemTot))} | ${mil(sum(mes))}*`);
+
+  if(tempo) L.push('', '🌧️ *TEMPO HOJE*', tempo);
+  if(cobrar.length){ L.push('', '⚠️ *COBRAR*'); cobrar.slice(0,5).forEach(t=>L.push('• '+t)); }
+  if(resolv.length){ L.push('', '✅ *RESOLVIDO ONTEM*'); resolv.forEach(r=>L.push('• '+r.t)); }
+  L.push('', '📲 Dashboard Geral (detalhes): gardenfloripa.github.io/fechamento/geral/');
+  const texto = L.join('\n');
+
+  // ===== visual =====
+  const maxConta = Math.max(1, ...Object.values(contaCasa));
+  const linhaConta = CASAS.map(c=>{
+    const segs = Object.entries(conta[c.id]).filter(([,v])=>v>0);
+    return `<div class="rc-l"><div class="rc-h"><span><i style="background:${c.hex}"></i>${c.nome}</span><b>${fm(contaCasa[c.id])}</b></div>
+      <div class="rc-t" style="width:${(contaCasa[c.id]/maxConta*100).toFixed(1)}%">${segs.map(([k,v])=>`<i style="flex:${v} 1 0;background:${ADQ_COR[k]||'#777'}" title="${k} ${fm(v)}"></i>`).join('')}</div>
+      <div class="rc-s">${segs.map(([k,v])=>`<span><i style="background:${ADQ_COR[k]||'#777'}"></i>${k} ${fm(v)} <em>D+${R.PRAZOS[k]??1}${(R.PRAZOS_A_CONFIRMAR||[]).includes(k)?' a confirmar':''}</em></span>`).join('')}</div></div>`;
+  }).join('');
+  const maxEsp = Math.max(1, ...Object.values(esp));
+  const espBars = CASAS.map(c=>`<div class="re-c"><div class="re-b"><i style="height:${Math.max(3,esp[c.id]/maxEsp*100)}%;background:${c.hex}"></i></div><b>${mil(esp[c.id])}</b><span>${c.nome}</span></div>`).join('');
+  const pgHtml = (atras.length+pHoje.length+pSem.length+negoc.length)
+    ? atras.map(p=>`<li class="late"><b>Atrasado · ${p.quem}</b>${esc(p.o||'')} · ${p.valor?fm(p.valor):''} · venceu ${dd(p.venc)}</li>`).join('')
+      + pHoje.map(p=>`<li class="today"><b>Hoje · ${p.quem}</b>${esc(p.o||'')} · ${p.valor?fm(p.valor):''}</li>`).join('')
+      + pSem.map(p=>`<li><b>${WDL[dt(p.venc).getDay()]} ${dd(p.venc)} · ${p.quem}</b>${esc(p.o||'')} · ${p.valor?fm(p.valor):''}</li>`).join('')
+      + negoc.map(p=>`<li class="neg"><b>Negociando · ${p.quem}</b>${esc(p.o||'')}${p.valor?' · '+fm(p.valor):''}</li>`).join('')
+    : '<li class="vazio">Nenhum pagamento cadastrado ainda.</li>';
+
+  box.innerHTML = `
+  <div class="r-top"><div><div class="r-sig">Radar do dia</div><h2>${WDL[dt(hoje).getDay()]} ${dd(hoje)} <small>· com base nos 5 caixas de ${dd(ontem)}</small></h2></div>
+  <button id="r-copy">Copiar radar</button></div>
+  <div class="r-kpi">
+    <div class="k1"><span>🏦 Na conta hoje</span><b>${fm(contaTot)}</b><small>${temTaxa?'já sem as taxas':'valor bruto · taxas a incluir'}</small></div>
+    <div class="k2"><span>💵 Espécie de ontem</span><b>${fm(espTot)}</b><small>dinheiro nos caixas</small></div>
+    <div class="k3"><span>💸 A pagar hoje</span><b>${aPagarHoje>0?fm(aPagarHoje):'—'}</b><small>${atras.length?atras.length+' atrasado(s)':'vencendo hoje'}</small></div>
+  </div>
+  <div class="r-grid">
+    <div><h3>Na conta de cada casa hoje</h3>${linhaConta}</div>
+    <div><h3>Espécie de ontem por casa</h3><div class="re">${espBars}</div></div>
+  </div>
+  <div class="r-grid">
+    <div><h3>Pagamentos</h3><ul class="r-pg">${pgHtml}</ul></div>
+    <div><h3>Cobrar</h3><ul class="r-pg">${cobrar.length?cobrar.map(t=>`<li class="cob">${esc(t)}</li>`).join(''):'<li class="vazio">Nada pendente.</li>'}</ul></div>
+  </div>
+  <details><summary>Ver o texto do WhatsApp</summary><pre>${esc(texto)}</pre></details>`;
+  box.hidden = false;
+  const b = document.getElementById('r-copy');
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(texto); }
+    catch(e){ const t=document.createElement('textarea'); t.value=texto; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    b.textContent = '✓ Copiado'; setTimeout(()=>b.textContent='Copiar radar', 2500);
+  };
+  window.__RADAR_TEXTO = texto;
+};
+})();
+if(window.__DADOS) window.desenharRadar(window.__DADOS);

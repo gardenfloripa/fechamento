@@ -17,3 +17,7 @@ Mais detalhes no README.md.
 - Uma mensagem por casa. Página: `relatorio/?casa=garden|costillas|masseria`, com link em cada cartão do Painel Geral.
 - A página só libera o dia quando os 5 caixas estão lançados (almoço e jantar da Masseria e do Costillas + o caixa do Garden); o Robson envia cedo ao Lori.
 - A cada fechamento, salve o texto exato do relatório montado no chat em `relatorio/relatorios.js`, na data do fechamento e na chave da casa. Sem texto salvo, a página monta uma versão automática a partir do painel.
+
+## Radar do dia (Lori, WhatsApp)
+- Bloco no topo do Painel Geral (`geral/radar-ui.js`), montado com o último dia com os 5 caixas: dinheiro na conta hoje por casa e adquirente (prazos e taxas em `geral/radar.js`), espécie de ontem, pagamentos, cobranças automáticas, tempo, casas e link do Dashboard Geral.
+- Pagamentos, lembretes e resolvidos ficam em `geral/radar.js`: atualize quando o Robson avisar ("paguei X", "entra o boleto Y dia 20"). Máximo 3 itens em "HOJE".
