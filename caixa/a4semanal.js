@@ -57,6 +57,7 @@ table.pt td{border:.25mm solid #777;padding:0 1.4mm;height:8.6mm;text-align:cent
 table.pt td.d{text-align:left;width:22mm}table.pt td.d span{color:#777;font-size:7.4pt;margin-left:1mm}
 table.pt td.ass{width:46mm}table.pt tr.folga td{color:#aaa}
 table.pt tr.tot td{font-weight:700;height:7mm}
+.folha table.pt.q td{height:4.6mm;font-size:7.8pt}.folha table.pt.q th{padding:.8mm 1.2mm}.folha table.pt.q td.d span{font-size:6.8pt}
 .obs{margin-top:2.4mm;font-size:7.4pt;color:#777;border-bottom:.2mm solid #999;padding-bottom:6mm}
 `;
 if(!document.getElementById('css-a4semanal')){ const st = document.createElement('style'); st.id = 'css-a4semanal'; st.textContent = CSS; document.head.appendChild(st); }
@@ -88,57 +89,69 @@ function compor(T){ const R = T*36/43, fer = r2(R/12), ter = r2(R/36), dec = r2(
 window.folhaSemanalA4 = function(o){
   const st = o, c = o.casa;
   const LOGO = {garden: o.logoBase+'garden-escuro.png', costillas: o.logoBase+'costillas.png', masseria: o.logoBase+'masseria.png'};
-  const dias = st.dias.map((d,i) => { const iso = somaDia(st.ini, i), bruto = (min(d.fim)-min(d.ini)+1440)%1440 || 1440, m = d.on ? Math.max(0, bruto - (+d.intv||0)) : 0;
+  const Q = st.tipo === 'quinzenal', N = st.dias.length;
+  const dias = st.dias.map((d,i) => { const iso = somaDia(st.ini, i), bruto = (min(d.fim)-min(d.ini)+1440)%1440 || 1440;
+    const intv = d.si && d.vi ? ((min(d.vi)-min(d.si)+1440)%1440) : (+d.intv||0), m = d.on ? Math.max(0, bruto - intv) : 0;
+    d = Object.assign({}, d, {intv});
     return Object.assign({}, d, {iso, wd: WD[new Date(iso+'T12:00').getDay()], m}); });
-  const on = dias.filter(d => d.on), T = on.reduce((a,d) => a + d.valor, 0), M = on.reduce((a,d) => a + d.m, 0), k = compor(T);
+  const on = dias.filter(d => d.on), T = st.liquido != null ? +st.liquido : on.reduce((a,d) => a + d.valor, 0), M = on.reduce((a,d) => a + d.m, 0), k = compor(T);
+  // jornada semanal (segunda a domingo): o que passar do limite (padrão 44 h) vira hora extra 50%, dentro do mesmo valor total
+  const LIM = (st.limiteSemanal != null ? +st.limiteSemanal : 44) * 60, semanas = {};
+  dias.forEach(d => { if(!d.on) return; const dt = new Date(d.iso+'T12:00'); dt.setDate(dt.getDate() - (dt.getDay()+6)%7); const kk = dt.toISOString().slice(0,10); semanas[kk] = (semanas[kk]||0) + d.m; });
+  const extrasSem = Object.entries(semanas).map(([s0, m]) => ({s0, m, e: Math.max(0, m - LIM)})).filter(x => x.e > 0);
+  const E = extrasSem.reduce((a,x) => a + x.e, 0), Nm = M - E;
+  const base = (Nm + 1.5*E) ? (k.hrs) / ((Nm + 1.5*E)/60) : 0;
+  const vHE = E ? r2(base * 1.5 * E/60) : 0, vHN = r2(k.hrs - vHE);
   const [ano, sem] = isoSemana(st.ini), num0 = `RS-${c.sigla}-${ano}${String(sem).padStart(2,'0')}-${(st.nome||'XX').split(' ').map(p=>p[0]).join('').slice(0,3).toUpperCase()}`, num = o.num ? 'RS-' + o.num : num0;
-  const fim = somaDia(st.ini, 6), vals = [...new Set(on.map(d => d.valor))];
-  const refDiarias = on.length ? (vals.length === 1 ? `${on.length} × R$ ${fm(vals[0])}` : `${on.length} diárias`) : '—';
-  const vh = M ? k.hrs / (M/60) : 0;
+  const fim = somaDia(st.ini, N - 1), vals = [...new Set(on.map(d => d.valor))];
+  const refDiarias = Q ? `${on.length} ${on.length===1?'dia':'dias'}` : on.length ? (vals.length === 1 ? `${on.length} × R$ ${fm(vals[0])}` : `${on.length} diárias`) : '—';
+  const vh = base;
   const linha = (cod, desc, ref, prov) => `<tr><td class="c">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${prov}</td><td class="n"></td></tr>`;
 
   const it = (cod, desc, ref, v) => `<tr class="it"><td class="cod">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${v}</td><td class="n"></td></tr>`;
   const hol = `<div class="meia top">
   <table class="hl"><colgroup><col style="width:11mm"><col><col style="width:30mm"><col style="width:29mm"><col style="width:29mm"></colgroup>
     <tr><td class="emp" colspan="3"><div class="hl-emp"><img src="${LOGO[c.id]}" alt=""><div><b>${esc(c.razao)}</b><br>CNPJ ${esc(c.cnpj)}<br>${esc(c.end1)}<br>${esc(c.end2)}</div></div></td>
-        <td class="tit" colspan="2"><b>RECIBO DE PAGAMENTO</b><span>Extra semanal · ${br(st.ini).slice(0,5)} a ${br(fim)}</span><span>Nº ${esc(num.slice(3))}</span></td></tr>
+        <td class="tit" colspan="2"><b>RECIBO DE PAGAMENTO</b><span>${Q ? 'Quinzena' : 'Extra semanal'} · ${br(st.ini).slice(0,5)} a ${br(fim)}</span><span>Nº ${esc(num.slice(3))}</span></td></tr>
     <tr><td colspan="2"><small>Nome do trabalhador</small><b>${esc(st.nome || '')}</b>&nbsp;</td>
         <td colspan="2"><small>CPF</small><b>${st.cpf ? esc(cpfFmt(st.cpf)) : ''}</b>&nbsp;</td>
         <td><small>Função</small><b>${esc(st.funcao || '')}</b>&nbsp;</td></tr>
     <tr><th class="cod" style="text-align:center">Cód.</th><th>Descrição</th><th class="n">Referência</th><th class="n">Vencimentos</th><th class="n">Descontos</th></tr>
-    ${it('001', `Horas trabalhadas (${refDiarias})`, hTxt(M), fm(k.hrs))}
-    ${it('002', 'Descanso semanal remunerado', '1/6', fm(k.dsr))}
-    ${it('003', 'Férias proporcionais', '1/12', fm(k.fer))}
-    ${it('004', '1/3 constitucional de férias', '1/3', fm(k.ter))}
-    ${it('005', '13º salário proporcional', '1/12', fm(k.dec))}
+    ${it('001', `Horas normais (${refDiarias})`, hTxt(Nm), fm(vHN))}
+    ${E ? it('002', 'Horas extras 50% (acima de ' + (LIM/60) + ' h na semana)', hTxt(E), fm(vHE)) : ''}
+    ${it('003', 'Descanso semanal remunerado', '1/6', fm(k.dsr))}
+    ${it('004', 'Férias proporcionais', '1/12', fm(k.fer))}
+    ${it('005', '1/3 constitucional de férias', '1/3', fm(k.ter))}
+    ${it('006', '13º salário proporcional', '1/12', fm(k.dec))}
     <tr class="fill"><td></td><td></td><td></td><td></td><td></td></tr>
     <tr><td colspan="3" style="vertical-align:middle;font-size:7.6pt;color:#222"><small>Valor por extenso</small>${(e => e.charAt(0).toUpperCase() + e.slice(1))(extenso(T))}</td>
         <td class="n"><small>Total vencimentos</small><b>${fm(T)}</b></td><td class="n"><small>Total descontos</small><b>0,00</b></td></tr>
     <tr><td colspan="2"><div class="bases">
           <span><small>Dias</small><b>${on.length}</b></span><span><small>Horas</small><b>${hTxt(M)}</b></span>
-          <span><small>Valor da diária</small><b>${vals.length === 1 ? fm(vals[0]) : vals.length ? 'variado' : '—'}</b></span>
-          <span><small>Valor-hora</small><b>${vh ? fm(r2(vh)) : '—'}</b></span><span><small>Forma</small><b>Dinheiro</b></span></div></td>
+          ${Q ? `<span><small>Folgas</small><b>${N - on.length}</b></span>` : `<span><small>Valor da diária</small><b>${vals.length === 1 ? fm(vals[0]) : vals.length ? 'variado' : '—'}</b></span>`}
+          <span><small>Valor-hora normal</small><b>${vh ? fm(r2(vh)) : '—'}</b></span><span><small>Forma</small><b>Dinheiro</b></span></div></td>
         <td><small>Pagamento</small><b>${br(st.pag)}</b></td>
         <td class="n lq" colspan="2"><small>Valor líquido ⇒</small><b>R$ ${fm(T)}</b></td></tr>
-    <tr><td class="dec" colspan="2">O valor das diárias já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, em dinheiro, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</td>
+    <tr><td class="dec" colspan="2">${Q ? 'O valor pago' : 'O valor das diárias'} já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, em dinheiro, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</td>
         <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${br(st.pag)}</span></div><div class="hl-sg"><div class="hl-ln">Trabalhador</div><div class="hl-ln">Responsável · ${esc(c.fantasia)}</div></div></td></tr>
   </table>
-  <div class="via"><span>Semana ${sem}/${ano}</span><span>Via da empresa</span></div>
+  <div class="via"><span>${Q ? `Quinzena ${+st.ini.slice(8,10) <= 15 ? 1 : 2} · ${st.ini.slice(5,7)}/${st.ini.slice(0,4)}` : `Semana ${sem}/${ano}`}</span><span>Via da empresa</span></div>
   </div>`;
 
-  const branco = st.branco;
+  const branco = st.branco, tem4 = dias.some(d => d.si && d.vi), pad = dias.some(d => d.on && d.padrao);
+  const intCel = d => tem4 ? `<td>${d.si || '—'}</td><td>${d.vi || '—'}</td>` : `<td>${d.intv ? d.intv + ' min' : '—'}</td>`;
   const linhasPonto = dias.map(d => {
     const dia = `<td class="d">${d.wd}<span>${dm(d.iso)}</span></td>`;
-    if(branco) return `<tr>${dia}<td></td><td></td><td></td><td></td><td class="ass"></td></tr>`;
-    if(!d.on) return `<tr class="folga">${dia}<td colspan="4">folga</td><td class="ass"></td></tr>`;
-    return `<tr>${dia}<td>${d.ini}</td><td>${d.intv ? d.intv + ' min' : '—'}</td><td>${d.fim}</td><td>${hTxt(d.m)}</td><td class="ass"></td></tr>`; }).join('');
+    if(branco) return `<tr>${dia}<td></td>${tem4 ? '<td></td><td></td>' : '<td></td>'}<td></td><td></td><td class="ass"></td></tr>`;
+    if(!d.on) return `<tr class="folga">${dia}<td colspan="${tem4 ? 5 : 4}">folga</td><td class="ass"></td></tr>`;
+    return `<tr>${dia}<td>${d.ini}${d.padrao ? '*' : ''}</td>${intCel(d)}<td>${d.fim}</td><td>${hTxt(d.m)}</td><td class="ass"></td></tr>`; }).join('');
   const ponto = `<div class="meia">
-    <div class="cab"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>FOLHA DE PONTO SEMANAL</b><span>${esc(st.nome || 'Trabalhador')} · ${esc(st.funcao || '')} · ${br(st.ini)} a ${br(fim)}</span><span>${esc(c.razao)} · CNPJ ${esc(c.cnpj)}</span></div></div>
-    <table class="pt"><tr><th>Dia</th><th>Entrada</th><th>Intervalo</th><th>Saída</th><th>Horas</th><th>Assinatura do trabalhador</th></tr>
+    <div class="cab"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>FOLHA DE PONTO ${Q ? 'QUINZENAL' : 'SEMANAL'}</b><span>${esc(st.nome || 'Trabalhador')} · ${esc(st.funcao || '')} · ${br(st.ini)} a ${br(fim)}</span><span>${esc(c.razao)} · CNPJ ${esc(c.cnpj)}</span></div></div>
+    <table class="pt${N > 8 ? ' q' : ''}"><tr><th>Dia</th><th>Entrada</th>${tem4 ? '<th>Saída intervalo</th><th>Volta intervalo</th>' : '<th>Intervalo</th>'}<th>Saída</th><th>Horas</th><th>Assinatura do trabalhador</th></tr>
       ${linhasPonto}
-      <tr class="tot"><td class="d">Total</td><td colspan="3" style="text-align:left">${branco ? '' : on.length + (on.length===1?' dia':' dias')}</td><td>${branco ? '' : hTxt(M)}</td><td></td></tr>
+      <tr class="tot"><td class="d">Total</td><td colspan="${tem4 ? 4 : 3}" style="text-align:left">${branco ? '' : on.length + (on.length===1?' dia':' dias')}</td><td>${branco ? '' : hTxt(M)}</td><td></td></tr>
     </table>
-    <div class="obs">Observações:</div>
+    <div class="obs">Observações:${E ? ' Horas extras: ' + extrasSem.map(x => { const f = somaDia(x.s0, 6); return `semana ${dm(x.s0 < st.ini ? st.ini : x.s0)} a ${dm(f > fim ? fim : f)}: ${hTxt(x.m)} trabalhadas, ${hTxt(x.e)} extras`; }).join('; ') + '.' : ''}${pad ? ' * horário sem marcação no ponto, lançado pela jornada padrão.' : ''}${st.obs ? ' ' + esc(st.obs) : ''}</div>
     <div class="sigs"><div>${esc(st.nome || 'Trabalhador')}<small>Confirmo os dias e horários</small></div><div>Gerente · ${esc(c.fantasia)}<small>Conferido por</small></div></div>
   </div>`;
 
