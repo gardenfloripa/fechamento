@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservas das ceias</title>
+<meta name="claude:search" content="Sistema de reservas das ceias de Natal e Réveillon de dois restaurantes, com acesso por PIN para cada casa e para o administrador. O caixa lança reservas com quantidade de pessoas, valor do sinal pago e observações; a lista mostra ocupação, sinais recebidos e saldo; um relatório do dia sai pronto para imprimir e conferir o mapa de mesas. Visual claro de painel operacional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#100e0b);--card:light-dark(#ffffff,#1a1713);--ink:light-dark(#1d1a16,#f3ece0);--mute:light-dark(#6b6358,#b3a894);--line:light-dark(#e4ddd1,#332c22);--acc:#b45309;--co:#c2410c;--gr:#1f7a52;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#2a1a0c,#0d0a07 70%);color:#f6ead2}
+.lbox{width:min(400px,100%);text-align:center}
+.lbox h1{font-family:"Cormorant Garamond",serif;font-size:44px;color:#f3d28c}
+.lbox p{color:#c9b896;margin:8px 0 22px}
+.pin{width:100%;min-height:58px;font-size:28px;letter-spacing:.4em;text-align:center;border-radius:12px;border:1.5px solid #8a6524;background:#0d0a07;color:#fff}
+.lbtn{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(180deg,#f3d28c,#c99a45);color:#1a1307;font-weight:800;font-size:16px;cursor:pointer}
+.lerr{min-height:22px;margin-top:10px;color:#ffb4a2;font-size:14px}
+.demo{margin-top:18px;font-size:13px;color:#a8977a}
+</style>
+<section id="login">
+<form class="lbox" id="lf">
+<h1>Reservas das ceias</h1>
+<p>Natal e Réveillon · Costilla's Grill e Garden Floripa</p>
+<label for="pin" style="position:absolute;left:-9999px">PIN de acesso</label>
+<input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="PIN">
+<button class="lbtn" type="submit">Entrar</button>
+<div class="lerr" id="lerr"></div>
+<div class="demo" id="demo"></div>
+</form>
+</section>
+
+<style>
+#app header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.brand{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700}
+.who{font-size:13px;color:var(--mute)}
+.sp{flex:1}
+.sync{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.dot.off{background:var(--bad)}.dot.busy{background:var(--warn)}
+.b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.b.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b.co{background:var(--co);border-color:var(--co);color:#fff}
+.b.gr{background:var(--gr);border-color:var(--gr);color:#fff}
+.tabs{display:flex;gap:6px;padding:0 0 10px;overflow-x:auto}
+.tab{flex:none;min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;cursor:pointer;text-align:left;line-height:1.2}
+.tab b{display:block;font-size:14px}.tab span{font-size:12px;color:var(--mute)}
+.tab[aria-selected=true]{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 10%,transparent)}
+</style>
+<div id="app" hidden>
+<header>
+<div class="wrap">
+<div class="top">
+<div><div class="brand">Reservas das ceias</div><div class="who" id="who"></div></div>
+<div class="sp"></div>
+<div class="sync" id="sync"><span class="dot"></span><span>—</span></div>
+<button class="b" type="button" id="bRef">Atualizar</button>
+<button class="b" type="button" id="bCfg" hidden>Lugares e mesas</button>
+<button class="b" type="button" id="bOut">Sair</button>
+</div>
+<div class="tabs" id="tabs" role="tablist"></div>
+</div>
+</header>
+
+<style>
+.evh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0 14px}
+.evh h1{font-family:"Cormorant Garamond",serif;font-size:36px}
+.evh p{margin:4px 0 0;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:26px;font-weight:800;line-height:1.15;margin-top:2px}
+.kpi span{font-size:12px;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--acc))}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+.tools input,.tools select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.tools input{flex:1 1 220px}
+table.list{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--line) 35%,transparent)}
+.list td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.list tr.r{cursor:pointer}.list tr.r:hover td{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.list .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nm b{display:block}.nm span{font-size:12px;color:var(--mute)}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.s-confirmada{background:#dcfce7;color:#14532d}.s-pre{background:#fef3c7;color:#78350f}.s-cancelada{background:#fee2e2;color:#7f1d1d}.s-chegou{background:#dbeafe;color:#1e3a8a}
+.obs{font-size:13px;color:var(--ink);max-width:280px}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px}
+.cancel td{opacity:.55}
+@media(max-width:760px){table.list,.list tbody,.list tr,.list td{display:block}.list thead{display:none}.list tr{border-bottom:1px solid var(--line);padding:10px 12px}.list td{border:0;padding:2px 0}.list .n{text-align:left}.list td[data-l]::before{content:attr(data-l)": ";color:var(--mute);font-size:12px}}
+</style>
+<main class="wrap" style="padding-bottom:60px">
+<div class="evh">
+<div><h1 id="evN"></h1><p id="evD"></p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="b" type="button" id="bRep">Relatório do dia</button>
+<button class="b pri" type="button" id="bNew">+ Nova reserva</button>
+</div>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="tools">
+<input id="q" type="search" placeholder="Buscar por nome, telefone, mesa ou observação" aria-label="Buscar">
+<select id="fs" aria-label="Filtrar status"><option value="">Todos os status</option><option value="confirmada">Confirmadas</option><option value="pre">Pré-reservas (sem sinal)</option><option value="chegou">Chegaram</option><option value="cancelada">Canceladas</option></select>
+</div>
+<div id="list"></div>
+</main>
+</div>
+
+<style>
+dialog{border:0;padding:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(680px,calc(100% - 24px));max-height:calc(100vh - 24px);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#0008}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.dh h2{font-size:19px}
+.db{padding:18px 20px;display:grid;gap:14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fl label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:5px}
+.fl input,.fl select,.fl textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.fl textarea{min-height:90px;resize:vertical}
+.fl .hint{font-size:12px;color:var(--mute);margin-top:4px}
+.calc{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--acc) 9%,transparent);font-weight:600}
+.df{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card)}
+.df .del{margin-right:auto;color:var(--bad)}
+.ferr{color:var(--bad);font-size:14px;min-height:1em}
+.stamp{font-size:12px;color:var(--mute)}
+@media(max-width:560px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dlg" aria-labelledby="dT">
+<form id="rf" method="dialog" novalidate>
+<div class="dh"><h2 id="dT">Nova reserva</h2><button class="b" type="button" id="dX" aria-label="Fechar">✕</button></div>
+<div class="db">
+<div class="g2">
+<div class="fl"><label for="f-nome">Nome do responsável *</label><input id="f-nome" autocomplete="off"></div>
+<div class="fl"><label for="f-tel">WhatsApp</label><input id="f-tel" type="tel" inputmode="tel" placeholder="(48) 9 0000-0000"></div>
+</div>
+<div class="g3" id="qty"></div>
+<div class="calc"><span id="cPes"></span><span>Total previsto: <b id="cTot"></b></span></div>
+<div class="g3">
+<div class="fl"><label for="f-total">Total cobrado (R$)</label><input id="f-total" type="number" inputmode="decimal" step="0.01" min="0"><div class="hint">Calculado sozinho; altere se houver desconto.</div></div>
+<div class="fl"><label for="f-sinal">Sinal pago (R$)</label><input id="f-sinal" type="number" inputmode="decimal" step="0.01" min="0"><div class="hint" id="hSin"></div></div>
+<div class="fl"><label for="f-forma">Forma do sinal</label><select id="f-forma"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option></select></div>
+</div>
+<div class="g3">
+<div class="fl"><label for="f-dsin">Data do sinal</label><input id="f-dsin" type="date"></div>
+<div class="fl"><label for="f-status">Status</label><select id="f-status"><option value="pre">Pré-reserva (sem sinal)</option><option value="confirmada">Confirmada</option><option value="chegou">Chegou</option><option value="cancelada">Cancelada</option></select></div>
+<div class="fl"><label for="f-mesa">Mesa nº</label><input id="f-mesa" placeholder="ex.: 12 ou 12 e 13"></div>
+</div>
+<div class="fl"><label for="f-obs">Observações</label><textarea id="f-obs" placeholder="Crianças, cadeirante, restrição alimentar, aniversário, cadeirinha, preferência de lugar…"></textarea></div>
+<div class="g2">
+<div class="fl"><label for="f-orig">Como chegou a reserva</label><select id="f-orig"><option>WhatsApp</option><option>Balcão / caixa</option><option>Telefone</option><option>Instagram</option><option>Site</option></select></div>
+<div class="fl"><label for="f-by">Lançado por</label><input id="f-by" placeholder="Seu nome"></div>
+</div>
+<div class="stamp" id="stamp"></div>
+<div class="ferr" id="ferr"></div>
+</div>
+<div class="df">
+<button class="b del" type="button" id="dDel" hidden>Apagar</button>
+<button class="b" type="button" id="dCan">Cancelar</button>
+<button class="b pri" type="submit" id="dOk">Salvar reserva</button>
+</div>
+</form>
+</dialog>
+
+<dialog id="cfg" aria-labelledby="cT">
+<div class="dh"><h2 id="cT">Lugares e mesas por evento</h2><button class="b" type="button" id="cX" aria-label="Fechar">✕</button></div>
+<div class="db" id="cfgB"></div>
+<div class="df"><button class="b" type="button" id="cCan">Fechar</button><button class="b pri" type="button" id="cOk">Salvar</button></div>
+</dialog>
+
+<style>
+#rep{position:fixed;inset:0;z-index:20;background:#fff;color:#111;overflow:auto;font-size:13px}
+.rbar{position:sticky;top:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#f3f0ea;border-bottom:1px solid #ddd}
+.rpage{max-width:1050px;margin:0 auto;padding:24px}
+.rpage h1{font-family:"Cormorant Garamond",serif;font-size:30px}
+.rmeta{color:#555;margin:4px 0 14px}
+.rk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.rk div{border:1px solid #ccc;border-radius:8px;padding:8px}
+.rk small{display:block;color:#555;font-size:11px}.rk b{font-size:18px}
+.rpage h2{font-size:15px;margin:18px 0 6px}
+table.rt{width:100%;border-collapse:collapse}
+.rt th,.rt td{border:1px solid #bbb;padding:6px 7px;text-align:left;vertical-align:top}
+.rt th{background:#eee;font-size:11px}
+.rt .n{text-align:right;white-space:nowrap}
+.rt .ck{width:26px;text-align:center}
+.box{display:inline-block;width:14px;height:14px;border:1.5px solid #333;border-radius:3px}
+.rnote{margin-top:14px;color:#555;font-size:12px}
+.pmsg{font-size:13px;color:#7c2d12}
+@media print{body>*:not(#rep){display:none!important}#rep{position:static;overflow:visible}.rbar{display:none}.rpage{padding:0;max-width:none}@page{size:A4 landscape;margin:12mm}tr{break-inside:avoid}}
+@media(max-width:700px){.rk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="rep" hidden>
+<div class="rbar">
+<button class="b pri" type="button" id="rPrint">Imprimir / salvar PDF</button>
+<button class="b" type="button" id="rWa">Copiar resumo para WhatsApp</button>
+<button class="b" type="button" id="rClose">Voltar</button>
+<span class="pmsg" id="pmsg"></span>
+</div>
+<div class="rpage" id="rpage"></div>
+</section>
+
+<script>
+{
+/* ================= CONFIGURAÇÃO =================
+   API_URL: cole aqui a URL /exec do Apps Script.
+   Vazio = modo de teste (dados só neste aparelho). */
+const API_URL='https://script.google.com/macros/s/AKfycbwS_RyK8UlV0K7N7Q2pUcdNdDEhGwEAGiCaQYYLX2J0_sFufuABP8RaEHVoy64WarjI/exec';
+const EVENTOS=[
+ {id:'costillas-natal',casa:'costillas',casaNome:"Costilla's Grill",nome:'Ceia de Natal',quando:'Quinta, 24/12/2026 · 19h30 às 23h',cor:'#c2410c',tipo:'pessoa',
+  cats:[['adultos','A partir de 11 anos',150],['criancas','Crianças até 10 anos',80]]},
+ {id:'costillas-reveillon',casa:'costillas',casaNome:"Costilla's Grill",nome:'Ceia de Réveillon',quando:'Quinta, 31/12/2026 · 19h30 às 23h',cor:'#c2410c',tipo:'pessoa',
+  cats:[['adultos','A partir de 11 anos',200],['criancas','De 5 a 10 anos',100],['cortesia','Até 4 anos (cortesia)',0]]},
+ {id:'garden-reveillon',casa:'garden',casaNome:'Garden Floripa',nome:'Réveillon pé na areia',quando:'Quinta, 31/12/2026 · 19h30 às 23h · Canasvieiras',cor:'#1f7a52',tipo:'mesa',
+  cats:[['mesas','Mesas para 4 (com espumante)',1000],['adultos','Avulso a partir de 11 anos',250],['criancas','Avulso de 6 a 10 anos',100],['cortesia','Até 5 anos (cortesia)',0]]}
+];
+const DEMO_PINS={'0000':'admin','1111':'costillas','2222':'garden'};
+/* ================================================ */
+
+const $=id=>document.getElementById(id);
+const brl=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=v=>Number(String(v??'').replace(',','.'))||0;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={pre:'Pré-reserva',confirmada:'Confirmada',chegou:'Chegou',cancelada:'Cancelada'};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const hoje=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+
+let S={pin:'',role:'',rows:[],cfg:[],ev:'',edit:null,last:null};
+
+/* ---------- API (planilha) ou modo de teste ---------- */
+async function api(action,p={}){
+ if(!API_URL)return demo(action,p);
+ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,pin:S.pin,...p})});
+ const j=await r.json();if(!j.ok)throw new Error(j.err||'Erro');return j;
+}
+function demo(action,p){
+ const role=DEMO_PINS[p.pin||S.pin];if(!role)return Promise.reject(new Error('PIN inválido'));
+ const pode=ev=>role==='admin'||String(ev).split('-')[0]===role;
+ let db=ls.get('res-demo',{rows:[],cfg:[]});
+ if(action==='login')return Promise.resolve({ok:true,role});
+ if(action==='list')return Promise.resolve({ok:true,role,rows:db.rows.filter(x=>pode(x.evento)),cfg:db.cfg.filter(x=>pode(x.evento))});
+ if(action==='save'){const r={...p.row};if(!pode(r.evento))return Promise.reject(new Error('Sem acesso'));const now=new Date().toISOString();r.casa=r.evento.split('-')[0];r.atualizado_em=now;
+  const i=db.rows.findIndex(x=>x.id===r.id);if(i<0){r.id=r.id||Math.random().toString(36).slice(2,10);r.criado_em=now;db.rows.push(r)}else{r.criado_em=db.rows[i].criado_em;db.rows[i]=r}ls.set('res-demo',db);return Promise.resolve({ok:true,row:r})}
+ if(action==='remove'){if(role!=='admin')return Promise.reject(new Error('Só o administrador pode apagar'));db.rows=db.rows.filter(x=>x.id!==p.id);ls.set('res-demo',db);return Promise.resolve({ok:true})}
+ if(action==='config'){if(role!=='admin')return Promise.reject(new Error('Só o administrador'));db.cfg=db.cfg.filter(x=>x.evento!==p.evento);db.cfg.push({evento:p.evento,lugares:num(p.lugares),mesas:num(p.mesas)});ls.set('res-demo',db);return Promise.resolve({ok:true})}
+ return Promise.reject(new Error('Ação desconhecida'));
+}
+function sync(state,txt){const s=$('sync');s.firstElementChild.className='dot'+(state==='ok'?'':state==='busy'?' busy':' off');s.lastElementChild.textContent=txt}
+
+/* ---------- login ---------- */
+$('demo').textContent=API_URL?'':'Modo de teste: os dados ficam só neste aparelho até ligar a planilha. PINs de teste: 0000 (admin), 1111 (Costilla\'s), 2222 (Garden).';
+$('lf').addEventListener('submit',async e=>{e.preventDefault();const pin=$('pin').value.trim();if(!pin)return;$('lerr').textContent='Entrando…';
+ try{const j=await api('login',{pin});S.pin=pin;S.role=j.role;try{sessionStorage.setItem('res-pin',pin)}catch(_){};start()}catch(err){$('lerr').textContent=err.message==='PIN inválido'?'PIN inválido.':'Sem conexão com a planilha. Tente de novo.'}});
+$('bOut').addEventListener('click',()=>{try{sessionStorage.removeItem('res-pin')}catch(_){};location.reload()});
+
+function evs(){return EVENTOS.filter(e=>S.role==='admin'||e.casa===S.role)}
+function start(){
+ $('login').hidden=true;$('app').hidden=false;
+ $('who').textContent=S.role==='admin'?'Administrador · todas as casas':(S.role==='garden'?'Caixa Garden Floripa':"Caixa Costilla's Grill");
+ $('bCfg').hidden=S.role!=='admin';
+ const saved=ls.get('res-ev','');S.ev=evs().some(e=>e.id===saved)?saved:evs()[0].id;
+ $('f-by').value=ls.get('res-by','');
+ tabs();load();setInterval(()=>{if(!$('dlg').open&&$('rep').hidden&&!document.hidden)load(true)},30000);
+}
+function tabs(){
+ $('tabs').innerHTML=evs().map(e=>`<button class="tab" role="tab" type="button" data-ev="${e.id}" style="--c:${e.cor}" aria-selected="${e.id===S.ev}"><b>${esc(e.casaNome)} · ${esc(e.nome)}</b><span>${esc(e.quando.split(' · ')[0])}</span></button>`).join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;S.ev=b.dataset.ev;ls.set('res-ev',S.ev);tabs();render()});
+async function load(quiet){
+ sync('busy','Atualizando…');
+ try{const j=await api('list');S.rows=j.rows||[];S.cfg=j.cfg||[];S.last=new Date();sync('ok',`Atualizado às ${S.last.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${API_URL?'':' · modo de teste'}`);render()}
+ catch(err){sync('off','Sem conexão — tente Atualizar');if(!quiet)console.warn(err)}
+}
+$('bRef').addEventListener('click',()=>load());
+
+/* ---------- cálculo ---------- */
+const E=()=>EVENTOS.find(e=>e.id===S.ev);
+function pessoas(r,e){return (e.tipo==='mesa'?num(r.mesas)*4:0)+num(r.adultos)+num(r.criancas)+num(r.cortesia)}
+function calc(r,e){return e.cats.reduce((s,[k,,p])=>s+num(r[k])*p,0)}
+function cfgOf(id){return S.cfg.find(c=>c.evento===id)||{lugares:0,mesas:0}}
+
+/* ---------- lista ---------- */
+function render(){
+ const e=E();$('evN').textContent=`${e.casaNome} · ${e.nome}`;$('evD').textContent=e.quando;
+ document.documentElement.style.setProperty('--acc',e.cor);
+ const all=S.rows.filter(r=>r.evento===e.id),act=all.filter(r=>r.status!=='cancelada');
+ const pes=act.reduce((s,r)=>s+pessoas(r,e),0),mes=act.reduce((s,r)=>s+num(r.mesas),0);
+ const tot=act.reduce((s,r)=>s+num(r.total),0),sin=act.reduce((s,r)=>s+num(r.sinal),0);
+ const pre=act.filter(r=>r.status==='pre').length,c=cfgOf(e.id);
+ const cap=c.lugares?[pes,c.lugares,'lugares']:(e.tipo==='mesa'?[mes,c.mesas,'mesas']:[pes,0,'lugares']);
+ const pct=cap[1]?Math.min(100,Math.round(cap[0]/cap[1]*100)):0;
+ const K=[
+  ['Reservas ativas',act.length,`${pre} sem sinal · ${all.length-act.length} canceladas`],
+  ['Pessoas',pes,e.tipo==='mesa'?`${mes} mesas · ${act.reduce((s,r)=>s+num(r.adultos)+num(r.criancas)+num(r.cortesia),0)} avulsos`:`${act.reduce((s,r)=>s+num(r.adultos),0)} a partir de 11 anos`],
+  ['Ocupação',cap[1]?`${pct}%`:'—',cap[1]?`${cap[0]} de ${cap[1]} ${cap[2]} · ${Math.max(0,cap[1]-cap[0])} livres`:'Capacidade não informada',cap[1]?pct:null],
+  ['Total previsto',brl(tot),'reservas ativas'],
+  ['Sinais recebidos',brl(sin),`${tot?Math.round(sin/tot*100):0}% do total`],
+  ['A receber no dia',brl(tot-sin),'saldo das reservas']];
+ $('kpis').innerHTML=K.map(([a,b,c,p])=>`<div class="kpi"><small>${a}</small><b>${esc(b)}</b><span>${esc(c)}</span>${p!=null?`<div class="bar" style="--c:${pct>90?'#b91c1c':e.cor}"><i style="width:${p}%"></i></div>`:''}</div>`).join('');
+ const q=$('q').value.trim().toLowerCase(),fs=$('fs').value;
+ const rows=all.filter(r=>(!fs||r.status===fs)&&(!q||[r.nome,r.telefone,r.mesa_num,r.obs].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>(a.status==='cancelada')-(b.status==='cancelada')||String(a.nome).localeCompare(String(b.nome),'pt-BR'));
+ if(!rows.length){$('list').innerHTML=`<div class="empty">${all.length?'Nenhuma reserva com esse filtro.':'Nenhuma reserva ainda. Clique em “+ Nova reserva”.'}</div>`;return}
+ const qd=r=>e.cats.filter(([k])=>num(r[k])).map(([k,l])=>`${num(r[k])} ${l.toLowerCase().replace(/ \(.*\)/,'')}`).join(' · ')||'—';
+ $('list').innerHTML=`<div class="scroll"><table class="list"><thead><tr><th>Nome</th><th>Pessoas</th><th>Mesa</th><th class="n">Total</th><th class="n">Sinal</th><th class="n">Saldo</th><th>Status</th><th>Observações</th></tr></thead><tbody>${rows.map(r=>`<tr class="r${r.status==='cancelada'?' cancel':''}" data-id="${esc(r.id)}" tabindex="0"><td class="nm"><b>${esc(r.nome)}</b><span>${esc(r.telefone||'')}</span></td><td data-l="Pessoas">${esc(qd(r))}</td><td data-l="Mesa">${esc(r.mesa_num||'—')}</td><td class="n" data-l="Total">${brl(r.total)}</td><td class="n" data-l="Sinal">${brl(r.sinal)}</td><td class="n" data-l="Saldo"><b>${brl(num(r.total)-num(r.sinal))}</b></td><td><span class="chip s-${esc(r.status)}">${ST[r.status]||esc(r.status)}</span></td><td class="obs" data-l="Obs.">${esc(r.obs||'')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+$('q').addEventListener('input',render);$('fs').addEventListener('change',render);
+$('list').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openRes(S.rows.find(r=>String(r.id)===tr.dataset.id))});
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)openRes(S.rows.find(r=>String(r.id)===tr.dataset.id))}});
+
+/* ---------- formulário ---------- */
+let autoTot=true;
+function openRes(r){
+ const e=E();S.edit=r||null;autoTot=!r;
+ $('dT').textContent=r?'Editar reserva':`Nova reserva · ${e.casaNome}`;
+ $('qty').innerHTML=e.cats.map(([k,l,p])=>`<div class="fl"><label for="q-${k}">${esc(l)}${p?` · ${brl(p)}`:''}</label><input id="q-${k}" data-k="${k}" type="number" inputmode="numeric" min="0" step="1" value="${r?num(r[k]):(e.tipo==='mesa'?(k==='mesas'?1:0):(k==='adultos'?2:0))}"></div>`).join('');
+ $('f-nome').value=r?.nome||'';$('f-tel').value=r?.telefone||'';
+ $('f-sinal').value=r?num(r.sinal):'';$('f-forma').value=r?.forma_sinal||'Pix';$('f-dsin').value=r?.data_sinal?String(r.data_sinal).slice(0,10):'';
+ $('f-status').value=r?.status||'pre';$('f-mesa').value=r?.mesa_num||'';$('f-obs').value=r?.obs||'';$('f-orig').value=r?.origem||'WhatsApp';
+ if(r?.lancado_por)$('f-by').value=r.lancado_por;
+ $('stamp').textContent=r?`Criada em ${fmt(r.criado_em)} · última alteração ${fmt(r.atualizado_em)}`:'';
+ $('dDel').hidden=!(r&&S.role==='admin');$('ferr').textContent='';
+ if(r)$('f-total').value=num(r.total);
+ upd();$('dlg').showModal();if(!r)$('f-nome').focus();
+}
+function fmt(s){if(!s)return '—';const d=new Date(s);return isNaN(d)?String(s):d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function form(){const e=E(),r={};e.cats.forEach(([k])=>r[k]=num($('q-'+k).value));return r}
+function upd(){
+ const e=E(),r=form(),t=calc(r,e);
+ if(autoTot)$('f-total').value=t;
+ $('cPes').textContent=e.tipo==='mesa'?`${r.mesas} mesa(s) · ${pessoas(r,e)} pessoas`:`${pessoas(r,e)} pessoas`;
+ $('cTot').textContent=brl(t);
+ const tot=num($('f-total').value);$('hSin').textContent=tot?`50% = ${brl(tot/2)} · saldo no dia ${brl(tot-num($('f-sinal').value))}`:'';
+}
+$('qty').addEventListener('input',upd);
+$('f-total').addEventListener('input',()=>{autoTot=false;upd()});
+$('f-sinal').addEventListener('input',()=>{if(num($('f-sinal').value)>0&&$('f-status').value==='pre')$('f-status').value='confirmada';if(!$('f-dsin').value&&num($('f-sinal').value)>0)$('f-dsin').value=hoje();upd()});
+$('bNew').addEventListener('click',()=>openRes());
+[$('dX'),$('dCan')].forEach(b=>b.addEventListener('click',()=>$('dlg').close()));
+$('rf').addEventListener('submit',async ev=>{
+ ev.preventDefault();const e=E();
+ const nome=$('f-nome').value.trim();if(!nome){$('ferr').textContent='Informe o nome do responsável.';$('f-nome').focus();return}
+ const q=form();if(!pessoas(q,e)){$('ferr').textContent='Informe ao menos uma pessoa.';return}
+ const by=$('f-by').value.trim();ls.set('res-by',by);
+ const row={...(S.edit||{}),evento:e.id,nome,telefone:$('f-tel').value.trim(),adultos:'',criancas:'',cortesia:'',mesas:'',pessoas:'',...q,
+  total:num($('f-total').value),sinal:num($('f-sinal').value),forma_sinal:$('f-forma').value,data_sinal:$('f-dsin').value,
+  status:$('f-status').value,mesa_num:$('f-mesa').value.trim(),obs:$('f-obs').value.trim(),origem:$('f-orig').value,lancado_por:by};
+ row.pessoas=pessoas(row,e);
+ $('dOk').disabled=true;$('ferr').textContent='Salvando…';
+ try{const j=await api('save',{row});const i=S.rows.findIndex(x=>String(x.id)===String(j.row.id));if(i<0)S.rows.push(j.row);else S.rows[i]=j.row;$('dlg').close();render();load(true)}
+ catch(err){$('ferr').textContent='Não salvou: '+err.message}
+ finally{$('dOk').disabled=false}
+});
+let delArm=false;
+$('dDel').addEventListener('click',async()=>{
+ if(!delArm){delArm=true;$('dDel').textContent='Clique de novo para apagar de vez';setTimeout(()=>{delArm=false;$('dDel').textContent='Apagar'},4000);return}
+ try{await api('remove',{id:S.edit.id});S.rows=S.rows.filter(x=>x.id!==S.edit.id);$('dlg').close();render()}catch(err){$('ferr').textContent=err.message}
+});
+
+/* ---------- capacidade ---------- */
+$('bCfg').addEventListener('click',()=>{
+ $('cfgB').innerHTML=EVENTOS.map(e=>{const c=cfgOf(e.id);return `<div><b>${esc(e.casaNome)} · ${esc(e.nome)}</b><div class="g2" style="margin-top:8px"><div class="fl"><label for="cl-${e.id}">Lugares</label><input id="cl-${e.id}" type="number" min="0" value="${c.lugares||''}"></div><div class="fl"><label for="cm-${e.id}">Mesas</label><input id="cm-${e.id}" type="number" min="0" value="${c.mesas||''}"></div></div></div>`}).join('');
+ $('cfg').showModal();
+});
+[$('cX'),$('cCan')].forEach(b=>b.addEventListener('click',()=>$('cfg').close()));
+$('cOk').addEventListener('click',async()=>{
+ $('cOk').disabled=true;
+ try{for(const e of EVENTOS)await api('config',{evento:e.id,lugares:num($('cl-'+e.id).value),mesas:num($('cm-'+e.id).value)});$('cfg').close();load()}
+ catch(err){alertMsg(err.message)}finally{$('cOk').disabled=false}
+});
+function alertMsg(m){sync('off',m)}
+
+/* ---------- relatório ---------- */
+function report(){
+ const e=E(),act=S.rows.filter(r=>r.evento===e.id&&r.status!=='cancelada');
+ const key=r=>{const m=parseInt(r.mesa_num,10);return isNaN(m)?1e6:m};
+ const rows=act.slice().sort((a,b)=>key(a)-key(b)||String(a.nome).localeCompare(String(b.nome),'pt-BR'));
+ const pes=act.reduce((s,r)=>s+pessoas(r,e),0),tot=act.reduce((s,r)=>s+num(r.total),0),sin=act.reduce((s,r)=>s+num(r.sinal),0);
+ const semMesa=act.filter(r=>!String(r.mesa_num||'').trim()).length,semSinal=act.filter(r=>!num(r.sinal)).length,c=cfgOf(e.id);
+ const cols=[...e.cats.map(([,l])=>l.replace(/ \(.*\)/,'')),...(e.tipo==='mesa'?['Pessoas']:[])];
+ const vals=r=>[...e.cats.map(([k])=>num(r[k])||''),...(e.tipo==='mesa'?[pessoas(r,e)]:[])];
+ const obs=rows.filter(r=>String(r.obs||'').trim());
+ $('rpage').innerHTML=`<h1>${esc(e.casaNome)} · ${esc(e.nome)}</h1>
+ <div class="rmeta">${esc(e.quando)} · Relatório gerado em ${new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+ <div class="rk"><div><small>Reservas</small><b>${act.length}</b></div><div><small>Pessoas</small><b>${pes}</b></div><div><small>${e.tipo==='mesa'?'Mesas':'Lugares'}</small><b>${e.tipo==='mesa'?act.reduce((s,r)=>s+num(r.mesas),0)+(c.mesas?' / '+c.mesas:''):pes+(c.lugares?' / '+c.lugares:'')}</b></div><div><small>Total</small><b>${brl(tot)}</b></div><div><small>Sinais pagos</small><b>${brl(sin)}</b></div><div><small>A receber no dia</small><b>${brl(tot-sin)}</b></div></div>
+ ${semMesa||semSinal?`<div style="padding:8px 10px;border:1.5px solid #b45309;border-radius:8px;margin-bottom:10px"><b>Atenção:</b> ${semMesa?`${semMesa} reserva(s) sem mesa definida`:''}${semMesa&&semSinal?' · ':''}${semSinal?`${semSinal} sem sinal pago`:''}</div>`:''}
+ <h2>Lista de reservas (por mesa)</h2>
+ <table class="rt"><thead><tr><th class="ck">✓</th><th>Mesa</th><th>Nome</th><th>WhatsApp</th>${cols.map(c=>`<th class="n">${esc(c)}</th>`).join('')}<th class="n">Total</th><th class="n">Sinal</th><th class="n">Saldo</th><th>Status</th><th>Observações</th></tr></thead>
+ <tbody>${rows.map(r=>`<tr><td class="ck"><span class="box"></span></td><td><b>${esc(r.mesa_num||'—')}</b></td><td><b>${esc(r.nome)}</b></td><td>${esc(r.telefone||'')}</td>${vals(r).map(v=>`<td class="n">${esc(v)}</td>`).join('')}<td class="n">${brl(r.total)}</td><td class="n">${brl(r.sinal)}${r.forma_sinal&&num(r.sinal)?`<br><small>${esc(r.forma_sinal)}</small>`:''}</td><td class="n"><b>${brl(num(r.total)-num(r.sinal))}</b></td><td>${ST[r.status]||esc(r.status)}</td><td>${esc(r.obs||'')}</td></tr>`).join('')||`<tr><td colspan="${9+cols.length}">Nenhuma reserva.</td></tr>`}</tbody></table>
+ ${obs.length?`<h2>Atenção especial (observações)</h2><table class="rt"><thead><tr><th>Mesa</th><th>Nome</th><th>Observação</th></tr></thead><tbody>${obs.map(r=>`<tr><td>${esc(r.mesa_num||'—')}</td><td>${esc(r.nome)}</td><td>${esc(r.obs)}</td></tr>`).join('')}</tbody></table>`:''}
+ <p class="rnote">Conferência: marque ✓ na chegada, cobre o saldo e registre quem recebeu. Reservas canceladas não aparecem.</p>`;
+ S.wa=[`*${e.casaNome} · ${e.nome}*`,e.quando,'',`Reservas: ${act.length} · Pessoas: ${pes}`,`Total: ${brl(tot)} · Sinais: ${brl(sin)} · A receber: ${brl(tot-sin)}`,semMesa?`⚠️ ${semMesa} sem mesa definida`:'',semSinal?`⚠️ ${semSinal} sem sinal`:'','',...rows.map(r=>`• Mesa ${r.mesa_num||'—'} · ${r.nome} · ${pessoas(r,e)} pes. · saldo ${brl(num(r.total)-num(r.sinal))}${r.obs?` · ${r.obs}`:''}`)].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
+ $('pmsg').textContent='';$('rep').hidden=false;window.scrollTo(0,0);
+}
+$('bRep').addEventListener('click',report);
+$('rClose').addEventListener('click',()=>{$('rep').hidden=true});
+$('rPrint').addEventListener('click',()=>{try{window.print()}catch(_){}setTimeout(()=>{$('pmsg').textContent='Se a janela de impressão não abriu, use Ctrl+P (ou Compartilhar › Imprimir no celular).'},800)});
+$('rWa').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.wa);$('pmsg').textContent='Resumo copiado. Cole no WhatsApp.'}catch(_){$('pmsg').textContent='Não deu para copiar neste navegador.'}});
+
+/* sessão lembrada até fechar o navegador */
+try{const p=sessionStorage.getItem('res-pin');if(p){$('pin').value=p;$('lf').requestSubmit()}}catch(_){}
+}
+</script>
+</body>
+</html>
