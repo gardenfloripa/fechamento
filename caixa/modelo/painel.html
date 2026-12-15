@@ -173,10 +173,10 @@ async function dolar(){
     if(cb.fixo){ TAXA = +cb.fixo; el('taxaTxt').textContent = 'por dólar · valor da gerência'; }
     else {
       const q = (await (await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRLT')).json()).USDBRLT;
-      const tur = +(q.ask || q.bid);
+      const tur = +(q.bid || q.ask);   // turismo de compra: o que a casa de câmbio paga pelo dólar
       TAXA = Math.floor(tur * (1 - desc/100) * 100) / 100;
       const hr = new Date(q.create_date.replace(' ','T')).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-      el('taxaTxt').textContent = `por dólar · turismo ${fm(tur)} − ${desc}% · ${hr}`;
+      el('taxaTxt').textContent = `por dólar · turismo compra ${fm(tur)} − ${desc}% · ${hr}`;
     }
     el('taxa').textContent = fm(TAXA);
     el('cvTaxa').textContent = `US$ 1 = ${fm(TAXA)}`;

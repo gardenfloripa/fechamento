@@ -32,7 +32,7 @@ Um link por casa, cada caixa recebe só o seu (a página não troca de casa nem 
 - Masseria: https://gardenfloripa.github.io/fechamento/caixa/masseria-79fe1d/
 
 As páginas são geradas a partir de `caixa/modelo/` (painel.html e recibos.html): depois de mudar um modelo, rode `python3 scripts/gerar_caixa.py`. `caixa/index.html` só avisa que o endereço mudou.
-- `caixa/modelo/painel.html`: painel do caixa — recados, tempo (Open-Meteo, Canasvieiras) com a regra da escala 5x2, dólar no caixa (dólar turismo do dia da AwesomeAPI menos 10%, regra em `CAIXA.cambio`), fechamento de ontem por turno e operador e o que ficou a conferir. Lê os painéis ao vivo.
+- `caixa/modelo/painel.html`: painel do caixa — recados, tempo (Open-Meteo, Canasvieiras) com a regra da escala 5x2, dólar no caixa (dólar turismo de compra do dia, da AwesomeAPI, menos 10%, regra em `CAIXA.cambio`), fechamento de ontem por turno e operador e o que ficou a conferir. Lê os painéis ao vivo.
 - `caixa/modelo/recibos.html`: emissão do recibo de diária de extra (R$ 120, 150, 180 ou 200), cupom 80/58 mm. Cadastro de colaboradores e funções e o histórico ficam no navegador do aparelho do caixa (com cópia de segurança em arquivo). CPF nunca vai para o repositório, que é público.
 - `caixa/casas.js`: razão social, CNPJ e endereço que saem no recibo das três empresas (Garden Floripa; Alves Comércio de Alimentos, do Costillas; Masseria Restaurante).
 - `caixa/dados.js`: recados, regra do câmbio do caixa, operadores de Costillas e Masseria por turno e a conferência das diárias.

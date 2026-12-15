@@ -9,7 +9,7 @@ window.CAIXA = {
     {casa:'todos', t:'No fechamento, mande o texto das diárias do dia (aba "Enviar ao caixa" dos recibos) junto com a foto da ficha.', ate:'2026-12-31'}
   ],
 
-  // Câmbio para receber em dólar no caixa: dólar turismo do dia (venda) menos o desconto, arredondado para baixo.
+  // Câmbio para receber em dólar no caixa: dólar turismo do dia (compra) menos o desconto, arredondado para baixo.
   // fixo: um valor em reais que substitui a regra (null = usa a regra).
   cambio: {base:'turismo', desconto:10, fixo:null},
 
