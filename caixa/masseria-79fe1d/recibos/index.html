@@ -35,6 +35,7 @@ th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase}td.n
 .scroll{overflow-x:auto}.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:#eee;color:#555}
 .tag.c{background:#fbe9e7;color:var(--alta)}
 .hid{display:none}.empty{color:var(--mut);font-size:13px;margin:6px 0}
+table.sem input{padding:6px;font-size:14px}table.sem tr.off td{color:#aaa}
 textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-height:150px;padding:9px;border:1px solid #cfc5b9;border-radius:9px}
 .warn{background:#fbe9e7;border:1px solid #f0c3bd;color:#7a1d14;border-radius:10px;padding:8px 11px;font-size:13px;margin-bottom:10px}
 /* ---------- cupom ---------- */
@@ -59,7 +60,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <div class="htop"><div><a href="../" id="voltar" style="color:#d3c9bd;font-size:13px;text-decoration:none">← Painel do Caixa</a>
 <h1>Recibo de diária</h1></div><img id="rlogo" src="../../img/masseria.png" alt=""></div>
 <p id="sub">Extras · pagamento em dinheiro · os recibos ficam salvos neste aparelho · <a href="../como-usar/" style="color:inherit;font-weight:700">❓ Como usar</a></p>
-<div class="tabs"><button data-t="novo" class="on">Novo recibo</button><button data-t="hist">Recibos e alertas</button><button data-t="caixa">Enviar ao caixa</button><button data-t="cad">Cadastro</button></div>
+<div class="tabs"><button data-t="novo" class="on">Novo recibo</button><button data-t="hist">Recibos e alertas</button><button data-t="sem">Semana (fixos)</button><button data-t="caixa">Enviar ao caixa</button><button data-t="cad">Cadastro</button></div>
 </div></header>
 <main>
 
@@ -109,6 +110,15 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 </section>
 </div>
 
+<!-- SEMANA (freelas fixos) -->
+<div id="t-sem" class="hid">
+<section>
+<h2>Freelas fixos · pagamento semanal <small>· semana de segunda a domingo, paga na segunda, em dinheiro</small></h2>
+<label for="sSem">Semana</label><select id="sSem"></select>
+<p class="hint">Marque os dias trabalhados conferindo com o <b>relatório do ponto</b> da semana. Cada freela recebe um recibo só, com todos os dias.</p>
+</section>
+<div id="sLista"></div>
+</div>
 <!-- CAIXA -->
 <div id="t-caixa" class="hid">
 <section>
@@ -127,6 +137,11 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <h2>Colaboradores</h2>
 <div class="row"><div><label for="nNome">Nome completo</label><input id="nNome" autocomplete="off"></div><div><label for="nCpf">CPF</label><input id="nCpf" inputmode="numeric" placeholder="000.000.000-00"></div></div>
 <div class="row"><div><label for="nFuncao">Função padrão</label><select id="nFuncao"></select></div><div><label for="nTel">Celular (opcional)</label><input id="nTel" inputmode="tel"></div></div>
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:12px"><input type="checkbox" id="nFixo" style="width:20px;height:20px"> Freela fixo (pago por semana)</label>
+<div id="nFixoBox" class="hid">
+<div class="row"><div><label for="nDiaria">Diária</label><select id="nDiaria"><option value="120">R$ 120</option><option value="150">R$ 150</option><option value="180">R$ 180</option><option value="200">R$ 200</option></select></div><div></div></div>
+<div class="row3"><div><label for="nIni">Entrada padrão</label><input type="time" id="nIni" value="09:00"></div><div><label for="nFim">Saída padrão</label><input type="time" id="nFim" value="17:00"></div><div><label for="nIntv">Intervalo min</label><input type="number" id="nIntv" min="0" step="5" value="60"></div></div>
+</div>
 <div class="acts"><button class="btn" id="bAddColab">Salvar colaborador</button><button class="btn sec hid" id="bCancelEdit">Cancelar edição</button></div>
 <div class="scroll" style="margin-top:12px"><table id="tColab"></table></div>
 </section>
@@ -181,16 +196,35 @@ function minutos(ini, fim, intv){
   return {bruto:d, trab:Math.max(0, d - (+intv||0))};
 }
 const hTxt = m => { const h = Math.floor(m/60), mm = m%60; return mm ? `${h}h${String(mm).padStart(2,'0')}` : `${h} h`; };
-const extenso = v => ({120:'cento e vinte reais',150:'cento e cinquenta reais',180:'cento e oitenta reais',200:'duzentos reais'}[v] || '');
+function extenso(v){
+  const U = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+  const D = ['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+  const C = ['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+  const ate999 = n => { if(n === 100) return 'cem'; const c = Math.floor(n/100), r = n%100, p = [];
+    if(c) p.push(C[c]); if(r){ if(r < 20) p.push(U[r]); else { const d = Math.floor(r/10), u = r%10; p.push(D[d] + (u ? ' e ' + U[u] : '')); } } return p.join(' e '); };
+  const n = Math.floor(v), cents = Math.round((v - n)*100);
+  let t = '';
+  if(n === 0) t = 'zero';
+  else { const mil = Math.floor(n/1000), r = n%1000;
+    t = (mil ? (mil === 1 ? 'mil' : ate999(mil) + ' mil') : '') + (mil && r ? ((r < 100 || r%100 === 0) ? ' e ' : ' ') : '') + (r ? ate999(r) : ''); }
+  t += n === 1 ? ' real' : ' reais';
+  if(cents) t += ' e ' + ate999(cents) + (cents === 1 ? ' centavo' : ' centavos');
+  return t;
+}
 
 /* ---------- alertas ---------- */
 function alertasDe(r, lista){
+  if(ehSemanal(r)) return alertasSemana(r, lista);
   const out = [], n = norm(r.nome), ativos = lista.filter(x => !x.cancelado && x.n !== r.n);
-  const mesmoDia = ativos.filter(x => norm(x.nome) === n && x.data === r.data);
+  const sem = ativos.find(x => ehSemanal(x) && norm(x.nome) === n && x.dias.some(d => d.data === r.data));
+  if(sem) out.push({nv:'alta', t:`${r.nome} já tem ${br(r.data).slice(0,5)} pago no recibo semanal ${sem.n}. Não pague de novo.`});
+  const cf = colabs.find(x => x.id === r.colabId);
+  if(cf && cf.fixo) out.push({nv:'media', t:`${r.nome} é freela fixo: os dias dele são pagos no recibo da semana (aba "Semana"), na segunda.`});
+  const mesmoDia = ativos.filter(x => !ehSemanal(x) && norm(x.nome) === n && x.data === r.data);
   if(mesmoDia.length) out.push({nv:'alta', t:`${r.nome} já tem recibo em ${br(r.data)} (${mesmoDia.map(x=>casa(x.casa).nome+' '+x.n).join(', ')}). Confira se não é pagamento em dobro.`});
   const d0 = new Date(r.data+'T12:00'); d0.setDate(d0.getDate()-6); const ini7 = d0.toISOString().slice(0,10);
-  const sem = ativos.filter(x => norm(x.nome) === n && x.data >= ini7 && x.data <= r.data).length + 1;
-  if(sem >= 3) out.push({nv:'alta', t:`${r.nome}: ${sem} diárias em 7 dias. Extra frequente pode caracterizar vínculo de emprego — avaliar contratação.`});
+  const qt7 = ativos.filter(x => !ehSemanal(x) && norm(x.nome) === n && x.data >= ini7 && x.data <= r.data).length + 1;
+  if(!(cf && cf.fixo) && qt7 >= 3) out.push({nv:'alta', t:`${r.nome}: ${qt7} diárias em 7 dias. Extra frequente pode caracterizar vínculo de emprego — avaliar contratação.`});
   if(r.min > 600) out.push({nv:'alta', t:`Jornada de ${hTxt(r.min)}: passa de 10 horas (8h + 2h extras).`});
   else if(r.min > 480) out.push({nv:'media', t:`Jornada de ${hTxt(r.min)}: passa de 8 horas.`});
   if(r.minBruto > 360 && r.intv < 60) out.push({nv:'media', t:`Turno de ${hTxt(r.minBruto)} com intervalo de ${r.intv} min. Acima de 6h o intervalo mínimo é de 1 hora.`});
@@ -244,7 +278,8 @@ function cupomHTML(r, larg){
 function imprimir(r){
   const larg = $('largura').value, vias = $('duasVias').checked ? 2 : 1;
   const pa = $('printArea');
-  pa.innerHTML = Array.from({length:vias}, (_,i) => cupomHTML(r, larg).replace('RECIBO DE DIÁRIA', vias>1 ? `RECIBO DE DIÁRIA</div><div class="c xs">${i? 'via da empresa':'via do trabalhador'}` : 'RECIBO DE DIÁRIA')).join('<div class="via">✂ corte aqui</div>');
+  const TIT = ehSemanal(r) ? 'RECIBO SEMANAL' : 'RECIBO DE DIÁRIA', gera = ehSemanal(r) ? cupomSemanal : cupomHTML;
+  pa.innerHTML = Array.from({length:vias}, (_,i) => gera(r, larg).replace(TIT, vias>1 ? `${TIT}</div><div class="c xs">${i? 'via da empresa':'via do trabalhador'}` : TIT)).join('<div class="via">✂ corte aqui</div>');
   pa.style.display = 'block'; pa.style.position = 'absolute'; pa.style.left = '-9999px';
   const mm = Math.ceil(pa.offsetHeight / 3.7795) + 4;
   pa.style.display = ''; pa.style.position = ''; pa.style.left = '';
@@ -298,8 +333,9 @@ $('colab').onchange = () => {
   if($('colab').value === '__novo'){ $('colab').value = ''; aba('cad'); $('nNome').focus(); return; }
   const c = colabs.find(x => x.id === $('colab').value);
   if(c){ if(c.funcao && funcs.includes(c.funcao)) $('funcao').value = c.funcao;
-    const ult = hist.filter(h => h.colabId === c.id && !h.cancelado).slice(-1)[0];
-    if(ult){ $('ini').value = ult.ini; $('fim').value = ult.fim; $('intv').value = ult.intv; } }
+    const ult = hist.filter(h => h.colabId === c.id && !h.cancelado && !ehSemanal(h)).slice(-1)[0];
+    if(ult){ $('ini').value = ult.ini; $('fim').value = ult.fim; $('intv').value = ult.intv; }
+    else if(c.ini){ $('ini').value = c.ini; $('fim').value = c.fim; $('intv').value = c.intv ?? 60; } }
   atualizar();
 };
 ['funcao','data','ini','fim','intv'].forEach(id => $(id).addEventListener('input', atualizar));
@@ -344,7 +380,7 @@ function renderHist(){
   const L = hist.filter(h => (!fc || h.casa === fc) && h.data.startsWith(fmz)).sort((a,b) => (b.data+b.criado).localeCompare(a.data+a.criado));
   const tot = L.filter(h => !h.cancelado).reduce((a,h) => a + h.valor, 0);
   $('tHist').innerHTML = L.length ? `<tr><th>Data</th><th>Nº</th><th>Colaborador</th><th>Função · horário</th><th>Valor</th><th></th></tr>` + L.map(h => `<tr>
-    <td>${br(h.data).slice(0,5)}<br><span class="tag">${casa(h.casa).nome}</span></td><td>${esc(h.n)}${h.cancelado?'<br><span class="tag c">cancelado</span>':''}</td>
+    <td>${br(h.data).slice(0,5)}<br><span class="tag">${casa(h.casa).nome}</span></td><td>${esc(h.n)}${ehSemanal(h)?'<br><span class="tag">semanal</span>':''}${h.cancelado?'<br><span class="tag c">cancelado</span>':''}</td>
     <td>${esc(h.nome)}${PL.url ? `<br><span class="tag ${h.enviado?'':'c'}">${h.enviado?'na planilha ✓':'aguardando envio'}</span>` : ''}</td><td>${esc(h.funcao)}<br>${h.ini}–${h.fim} (${hTxt(h.min)})</td><td class="n">R$ ${fm(h.valor)}<br><span class="tag">${esc(h.pag)}</span></td>
     <td><button class="btn sec small" data-re="${esc(h.n)}">Reimprimir</button> ${h.cancelado?'':`<button class="btn red small" data-cx="${esc(h.n)}">Cancelar</button>`}</td></tr>`).join('')
     + `<tr><td colspan="4"><b>Total do mês (${L.filter(h=>!h.cancelado).length} ${L.filter(h=>!h.cancelado).length===1?'diária':'diárias'})</b></td><td class="n"><b>R$ ${fm(tot)}</b></td><td></td></tr>`
@@ -392,7 +428,7 @@ let editando = null;
 function renderCad(){
   opcoesColab();
   const ord = colabs.slice().sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));
-  $('tColab').innerHTML = ord.length ? '<tr><th>Nome</th><th>CPF</th><th>Função</th><th></th></tr>' + ord.map(c => `<tr><td>${esc(c.nome)}${c.tel?'<br><span class="tag">'+esc(c.tel)+'</span>':''}</td><td>${c.cpf?esc(cpfFmt(c.cpf)):'<span class="tag c">sem CPF</span>'}</td><td>${esc(c.funcao||'')}</td>
+  $('tColab').innerHTML = ord.length ? '<tr><th>Nome</th><th>CPF</th><th>Função</th><th></th></tr>' + ord.map(c => `<tr><td>${esc(c.nome)}${c.tel?'<br><span class="tag">'+esc(c.tel)+'</span>':''}</td><td>${c.cpf?esc(cpfFmt(c.cpf)):'<span class="tag c">sem CPF</span>'}</td><td>${esc(c.funcao||'')}${c.fixo?`<br><span class="tag">fixo · R$ ${c.diaria}/dia · ${c.ini||''}–${c.fim||''}</span>`:''}</td>
     <td><button class="btn sec small" data-ed="${c.id}">Editar</button> <button class="btn red small" data-rm="${c.id}">Excluir</button></td></tr>`).join('') : '<tr><td class="empty">Nenhum colaborador cadastrado.</td></tr>';
 }
 $('bAddColab').onclick = () => {
@@ -401,21 +437,24 @@ $('bAddColab').onclick = () => {
   if(cpf && !cpfOk(cpf) && !confirm('Esse CPF parece ter algum número errado. Salvar mesmo assim?')) return;
   const dup = colabs.find(c => c.id !== editando && (norm(c.nome) === norm(nome) || (cpf && c.cpf === cpf)));
   if(dup) return alert(`Já existe no cadastro: ${dup.nome}.`);
-  const dados = {nome, cpf, funcao: $('nFuncao').value, tel: $('nTel').value.trim()};
+  const fixo = $('nFixo').checked;
+  const dados = {nome, cpf, funcao: $('nFuncao').value, tel: $('nTel').value.trim(), fixo, diaria: fixo ? +$('nDiaria').value : null, ini: $('nIni').value, fim: $('nFim').value, intv: +$('nIntv').value || 0};
   let id = editando;
   if(editando){ Object.assign(colabs.find(c => c.id === editando), dados); }
   else { id = 'c' + Date.now().toString(36); colabs.push({id, ...dados}); }
   sv(K.colab, colabs); editando = null; $('bCancelEdit').classList.add('hid'); $('bAddColab').textContent = 'Salvar colaborador';
   ['nNome','nCpf','nTel'].forEach(i => $(i).value = '');
-  renderCad(); $('colab').value = id; $('colab').onchange(); aba('novo');
+  const eraFixo = fixo; $('nFixo').checked = false; $('nFixoBox').classList.add('hid');
+  renderCad(); if(eraFixo){ aba('sem'); return; } $('colab').value = id; $('colab').onchange(); aba('novo');
 };
 $('bCancelEdit').onclick = () => { editando = null; ['nNome','nCpf','nTel'].forEach(i => $(i).value = ''); $('bCancelEdit').classList.add('hid'); $('bAddColab').textContent = 'Salvar colaborador'; };
 $('tColab').onclick = e => {
   const ed = e.target.dataset.ed, rm = e.target.dataset.rm;
-  if(ed){ const c = colabs.find(x => x.id === ed); editando = ed; $('nNome').value = c.nome; $('nCpf').value = cpfFmt(c.cpf); $('nFuncao').value = c.funcao; $('nTel').value = c.tel || '';
+  if(ed){ const c = colabs.find(x => x.id === ed); editando = ed; $('nNome').value = c.nome; $('nCpf').value = cpfFmt(c.cpf); $('nFuncao').value = c.funcao; $('nTel').value = c.tel || ''; $('nFixo').checked = !!c.fixo; $('nFixoBox').classList.toggle('hid', !c.fixo); $('nDiaria').value = String(c.diaria || 150); $('nIni').value = c.ini || '09:00'; $('nFim').value = c.fim || '17:00'; $('nIntv').value = c.intv ?? 60;
     $('bCancelEdit').classList.remove('hid'); $('bAddColab').textContent = 'Salvar alterações'; $('nNome').focus(); }
   if(rm){ const c = colabs.find(x => x.id === rm); if(confirm(`Excluir ${c.nome} do cadastro? Os recibos já emitidos continuam no histórico.`)){ colabs = colabs.filter(x => x.id !== rm); sv(K.colab, colabs); renderCad(); } }
 };
+$('nFixo').onchange = () => $('nFixoBox').classList.toggle('hid', !$('nFixo').checked);
 $('nCpf').addEventListener('blur', () => { $('nCpf').value = cpfFmt($('nCpf').value.replace(/\D/g,'')); });
 $('bAddFunc').onclick = () => { const f = $('nFunc').value.trim(); if(!f) return; if(!funcs.some(x => norm(x) === norm(f))){ funcs.push(f); sv(K.func, funcs); } $('nFunc').value = ''; renderCad(); };
 $('listaFunc').onclick = e => { const f = e.target.dataset.del; if(!f) return; e.preventDefault(); if(confirm(`Remover a função "${f}"?`)){ funcs = funcs.filter(x => x !== f); sv(K.func, funcs); renderCad(); } };
@@ -438,11 +477,152 @@ $('fRest').onchange = async e => {
   e.target.value = '';
 };
 
+/* ---------- freela fixo: recibo semanal (seg a dom, pago na segunda, em dinheiro) ---------- */
+const DSEM = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const isoAdd = (iso, n) => { const d = new Date(iso+'T12:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const segDe = iso => { const d = new Date(iso+'T12:00'); return isoAdd(iso, -((d.getDay()+6)%7)); };
+const ehSemanal = h => h && h.tipo === 'semanal';
+function proxNumSem(cid, gravar){
+  const c = casa(cid), k = cid + '_S', v = (seq[k] || 0) + 1;
+  if(gravar){ seq[k] = v; sv(K.seq, seq); }
+  return `${c.sigla}-S${String(v).padStart(3,'0')}`;
+}
+let semIni = null, semEd = {};   // semEd[colabId][dia] = {on, ini, fim, intv}
+function semanasOpc(){
+  const s0 = segDe(hoje()), out = [];
+  for(let i = 0; i < 6; i++){ const s = isoAdd(s0, -7*i); out.push(s); }
+  return out;
+}
+function fixos(){ return colabs.filter(c => c.fixo).sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR')); }
+function semExistente(cid, ini){ return hist.find(h => ehSemanal(h) && !h.cancelado && h.colabId === cid && h.periodo && h.periodo[0] === ini && h.casa === sel.casa); }
+function semDias(c){
+  semEd[c.id] = semEd[c.id] || {};
+  return DSEM.map((nm, i) => {
+    const dia = isoAdd(semIni, i), e = semEd[c.id][dia] || {on:false, ini:c.ini||'09:00', fim:c.fim||'17:00', intv: c.intv ?? 60};
+    semEd[c.id][dia] = e; return {dia, nm, ...e};
+  });
+}
+function semRegistro(c){
+  const dias = semDias(c).filter(d => d.on).map(d => { const m = minutos(d.ini, d.fim, d.intv); return {data:d.dia, ini:d.ini, fim:d.fim, intv:+d.intv||0, min:m.trab, minBruto:m.bruto, valor:+c.diaria}; });
+  const min = dias.reduce((a,d) => a + d.min, 0), valor = dias.reduce((a,d) => a + d.valor, 0);
+  return {tipo:'semanal', n: proxNumSem(sel.casa, false), casa: sel.casa, colabId: c.id, nome: c.nome, cpf: c.cpf || '',
+    funcao: `${c.funcao || ''} · semanal (${dias.length} ${dias.length===1?'dia':'dias'})`, funcBase: c.funcao || '',
+    periodo:[semIni, isoAdd(semIni, 6)], dias, data: hoje(), ini: br(semIni).slice(0,5), fim: br(isoAdd(semIni,6)).slice(0,5),
+    intv: 0, min, minBruto: min, valor, diaria: +c.diaria, pag:'Dinheiro'};
+}
+function alertasSemana(r, lista){
+  const out = [], n = norm(r.nome);
+  if(!r.dias.length) return [{nv:'alta', t:'Nenhum dia marcado.'}];
+  const avulsos = lista.filter(x => !x.cancelado && !ehSemanal(x) && norm(x.nome) === n && r.dias.some(d => d.data === x.data));
+  if(avulsos.length) out.push({nv:'alta', t:`${r.nome} já recebeu recibo avulso em ${avulsos.map(x => br(x.data).slice(0,5)+' ('+x.n+')').join(', ')}. Desmarque esse dia para não pagar em dobro.`});
+  const outra = lista.find(x => !x.cancelado && ehSemanal(x) && x.n !== r.n && norm(x.nome) === n && x.dias.some(d => r.dias.some(e => e.data === d.data)));
+  if(outra) out.push({nv:'alta', t:`Já existe recibo semanal ${outra.n} com dias desta semana.`});
+  r.dias.filter(d => d.min > 600).forEach(d => out.push({nv:'alta', t:`${br(d.data).slice(0,5)}: jornada de ${hTxt(d.min)}, passa de 10 horas.`}));
+  r.dias.filter(d => d.minBruto > 360 && d.intv < 60).forEach(d => out.push({nv:'media', t:`${br(d.data).slice(0,5)}: turno de ${hTxt(d.minBruto)} com intervalo de ${d.intv} min (mínimo 1 hora acima de 6h).`}));
+  if(r.dias.length >= 7) out.push({nv:'alta', t:'Trabalhou os 7 dias: sem folga semanal.'});
+  else if(r.dias.length === 6) out.push({nv:'media', t:'6 dias na semana: só uma folga.'});
+  if(r.periodo[1] >= hoje()) out.push({nv:'media', t:'A semana ainda não terminou. O pagamento é na segunda seguinte.'});
+  if(!r.cpf) out.push({nv:'media', t:'Colaborador sem CPF no cadastro.'});
+  else if(!cpfOk(r.cpf)) out.push({nv:'media', t:'O CPF cadastrado parece ter algum número errado.'});
+  return out;
+}
+function cupomSemanal(r, larg){
+  const c = casa(r.casa), k = compor(r.valor, r.min/60);
+  const kv = (a,b,cls='') => `<div class="kv ${cls}"><span>${a}</span><span>${b}</span></div>`;
+  return `<div class="cupom ${larg==='58'?'w58':''}">
+  <div class="c t1" style="margin-top:0">${esc(c.fantasia)}</div>
+  <div class="c b sm">${esc(c.razao)}</div>
+  <div class="c sm">CNPJ ${esc(c.cnpj)}</div>
+  <div class="c xs">${esc(c.end1)}<br>${esc(c.end2)}</div>
+  <div class="hr"></div>
+  <div class="c t1">RECIBO SEMANAL</div>
+  <div class="c sm">Diárias de trabalho extra (freelancer) · Nº ${esc(r.n)}</div>
+  <div class="hr"></div>
+  ${kv('Trabalhador:', esc(r.nome))}
+  ${kv('CPF:', r.cpf ? esc(cpfFmt(r.cpf)) : '___.___.___-__')}
+  ${kv('Função:', esc(r.funcBase))}
+  ${kv('Período:', `${br(r.periodo[0])} a ${br(r.periodo[1])}`)}
+  ${kv('Diária:', 'R$ '+fm(r.diaria))}
+  <div class="hr"></div>
+  <div class="b">DIAS TRABALHADOS</div>
+  ${r.dias.map(d => kv(`${DSEM[(new Date(d.data+'T12:00').getDay()+6)%7]} ${br(d.data).slice(0,5)} · ${d.ini}–${d.fim} (${hTxt(d.min)})`, fm(d.valor))).join('')}
+  ${kv(`<b>${r.dias.length} ${r.dias.length===1?'dia':'dias'} · ${hTxt(r.min)}</b>`, '<b>'+fm(r.valor)+'</b>')}
+  <div class="hr"></div>
+  <div class="b">COMPOSIÇÃO DO TOTAL</div>
+  ${kv(`Horas trab. (${hTxt(r.min)} x ${k.vh.toFixed(3).replace('.',',')})`, fm(k.hrs))}
+  ${kv('DSR (1/6)', fm(k.dsr))}
+  ${kv('<b>Subtotal remuneração</b>', '<b>'+fm(k.rem)+'</b>')}
+  ${kv('Férias proporc. (1/12)', fm(k.fer))}
+  ${kv('1/3 de férias', fm(k.ter))}
+  ${kv('13º proporc. (1/12)', fm(k.dec))}
+  <div class="hrs"></div>
+  ${kv('TOTAL PAGO R$', fm(k.total), 'tot')}
+  <div style="text-align:right" class="sm">(${extenso(r.valor)})</div>
+  <div class="xs" style="margin-top:1.5mm">O valor engloba a remuneração das horas trabalhadas e os encargos trabalhistas proporcionais (DSR, férias + 1/3 e 13º), conforme discriminado acima.</div>
+  <div class="hr"></div>
+  ${kv('Pagamento:', 'Dinheiro')}
+  <div class="sm" style="margin-top:2mm">Declaro que recebi a quantia acima, referente às diárias de trabalho extra prestadas nos dias indicados, já incluídos os encargos discriminados neste recibo, dando plena quitação, nada mais tendo a reclamar referente a este período.</div>
+  <div style="margin-top:2mm">${esc(c.cidade)}, ${br(r.data)}</div>
+  <div class="sig">${esc(r.nome)} · Trabalhador</div>
+  <div class="sig">Responsável · ${esc(c.fantasia)}</div>
+  </div>`;
+}
+function renderSemana(){
+  const ops = semanasOpc();
+  if(!semIni) semIni = ops[1];
+  $('sSem').innerHTML = ops.map((s,i) => `<option value="${s}">${br(s).slice(0,5)} a ${br(isoAdd(s,6)).slice(0,5)}${i===0?' (esta semana)':i===1?' (semana passada)':''}</option>`).join('');
+  $('sSem').value = semIni;
+  const F = fixos();
+  if(!F.length){ $('sLista').innerHTML = '<section><p class="empty">Nenhum freela fixo cadastrado. Na aba <b>Cadastro</b>, edite o colaborador e marque <b>Freela fixo (pago por semana)</b>.</p></section>'; return; }
+  let totSem = 0;
+  $('sLista').innerHTML = F.map(c => {
+    const ja = semExistente(c.id, semIni);
+    if(ja){ totSem += ja.valor; return `<section><h2>${esc(c.nome)} <small>· ${esc(c.funcao||'')}</small></h2>
+      <ul class="al"><li class="ok">Recibo ${esc(ja.n)} emitido em ${br(ja.data)} · ${ja.dias.length} dias · <b>R$ ${fm(ja.valor)}</b></li></ul>
+      <div class="acts"><button class="btn sec small" data-re="${esc(ja.n)}">Reimprimir</button></div></section>`; }
+    if(!c.diaria) return `<section><h2>${esc(c.nome)}</h2><p class="warn">Falta o valor da diária no cadastro.</p></section>`;
+    const r = semRegistro(c), al = alertasSemana(r, hist);
+    return `<section data-c="${c.id}"><h2>${esc(c.nome)} <small>· ${esc(c.funcao||'')} · R$ ${c.diaria}/dia</small></h2>
+      <div class="scroll"><table class="sem"><tr><th>Dia</th><th>Trabalhou</th><th>Entrada</th><th>Saída</th><th>Interv.</th><th>Horas</th></tr>
+      ${semDias(c).map(d => { const m = minutos(d.ini, d.fim, d.intv); return `<tr class="${d.on?'':'off'}"><td><b>${d.nm}</b> ${br(d.dia).slice(0,5)}</td>
+        <td><input type="checkbox" data-k="on" data-d="${d.dia}" ${d.on?'checked':''} style="width:22px;height:22px"></td>
+        <td><input type="time" data-k="ini" data-d="${d.dia}" value="${d.ini}" ${d.on?'':'disabled'}></td>
+        <td><input type="time" data-k="fim" data-d="${d.dia}" value="${d.fim}" ${d.on?'':'disabled'}></td>
+        <td><input type="number" data-k="intv" data-d="${d.dia}" value="${d.intv}" min="0" step="5" style="width:70px" ${d.on?'':'disabled'}></td>
+        <td class="n">${d.on?hTxt(m.trab):'—'}</td></tr>`; }).join('')}</table></div>
+      <div class="calc"><div><span>${r.dias.length} ${r.dias.length===1?'dia':'dias'} · ${hTxt(r.min)}</span><b>R$ ${fm(r.valor)}</b></div></div>
+      <ul class="al">${al.filter(a => r.dias.length || a.t !== 'Nenhum dia marcado.').map(a => `<li class="${a.nv}">${a.nv==='alta'?'⚠️ ':''}${esc(a.t)}</li>`).join('')}</ul>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:10px"><input type="checkbox" class="conf" style="width:20px;height:20px"> Conferi os dias e horários com o relatório do ponto</label>
+      <div class="acts"><button class="btn" data-gerar="${c.id}" ${r.dias.length?'':'disabled'}>Salvar e imprimir recibo da semana</button></div></section>`;
+  }).join('') + (totSem ? `<p class="hint">Já emitido nesta semana: R$ ${fm(totSem)}.</p>` : '');
+}
+$('sSem').onchange = () => { semIni = $('sSem').value; renderSemana(); };
+$('sLista').addEventListener('change', e => {
+  const t = e.target, sec = t.closest('section[data-c]'); if(!sec || !t.dataset.k) return;
+  const e2 = semEd[sec.dataset.c][t.dataset.d];
+  e2[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
+  renderSemana();
+});
+$('sLista').addEventListener('click', e => {
+  const re = e.target.dataset.re; if(re){ imprimir(hist.find(h => h.n === re)); return; }
+  const id = e.target.dataset.gerar; if(!id) return;
+  const sec = e.target.closest('section'), c = colabs.find(x => x.id === id);
+  if(!sec.querySelector('.conf').checked) return alert('Antes de pagar, confira os dias com o relatório do ponto e marque a caixinha.');
+  const r = semRegistro(c);
+  if(!r.dias.length) return alert('Marque os dias trabalhados.');
+  const al = alertasSemana(r, hist), altas = al.filter(a => a.nv === 'alta');
+  if(altas.length && !confirm('Atenção:\n\n' + altas.map(a => '• ' + a.t).join('\n') + '\n\nSalvar e imprimir mesmo assim?')) return;
+  if(!confirm(`Recibo semanal de ${c.nome}: ${r.dias.length} dias, R$ ${fm(r.valor)} em dinheiro. Confirmar?`)) return;
+  r.n = proxNumSem(r.casa, true); r.criado = new Date().toISOString(); r.alertas = al.map(a => a.t);
+  hist.push(r); sv(K.hist, hist); delete semEd[c.id];
+  imprimir(r); renderSemana(); setTimeout(sincronizar, 800);
+});
+
 /* ---------- abas ---------- */
 function aba(t){
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  ['novo','hist','caixa','cad'].forEach(x => $('t-'+x).classList.toggle('hid', x !== t));
-  if(t === 'hist') renderHist(); if(t === 'caixa') renderCaixa(); if(t === 'cad') renderCad();
+  ['novo','hist','sem','caixa','cad'].forEach(x => $('t-'+x).classList.toggle('hid', x !== t));
+  if(t === 'hist') renderHist(); if(t === 'caixa') renderCaixa(); if(t === 'cad') renderCad(); if(t === 'sem') renderSemana();
   window.scrollTo(0,0);
 }
 document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if(b) aba(b.dataset.t); };

@@ -57,11 +57,13 @@
     linhas.push({n:'—', casa:c.casa, data:c.data, nome:c.nome||'(sem nome)', funcao:'', ini:'', fim:'', horas:null, valor:c.valor, pag:c.pag||'', s:{k:'alta', t:'sem recibo'}}); });
   // jornada e frequência (o grupo todo conta para a frequência, porque é o mesmo grupo econômico)
   const todos = (D.recibos||[]).filter(x => x.data >= D.inicio);
-  recs.forEach(r => { if(r.horas > 10) alertas.push({nv:'alta', g:'jornada', casa:r.casa, data:r.data, nome:`${r.nome} (${String(r.horas).replace('.',',')} h)`, v:0, t:''}); });
+  const semanal = r => /-S\d/.test(String(r.n||''));
+  recs.forEach(r => { if(!semanal(r) && r.horas > 10) alertas.push({nv:'alta', g:'jornada', casa:r.casa, data:r.data, nome:`${r.nome} (${String(r.horas).replace('.',',')} h)`, v:0, t:''}); });
   const vistos = new Set();
   recs.forEach(r => {
     const d0 = new Date(r.data+'T12:00'); d0.setDate(d0.getDate()-6); const ini = d0.toISOString().slice(0,10);
-    const qt = todos.filter(x => norm(x.nome) === norm(r.nome) && x.data >= ini && x.data <= r.data).length;
+    if(semanal(r)) return;
+    const qt = todos.filter(x => !semanal(x) && norm(x.nome) === norm(r.nome) && x.data >= ini && x.data <= r.data).length;
     if(qt >= 3 && !vistos.has(norm(r.nome))){ vistos.add(norm(r.nome)); alertas.push({nv:'media', g:'freq', nome:`${r.nome} (${qt})`, v:0, t:''}); }
   });
   const tot = recs.reduce((a,r) => a + r.valor, 0), conf = linhas.filter(l => l.s.k === 'ok').length;

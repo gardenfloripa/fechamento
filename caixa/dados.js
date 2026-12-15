@@ -1,12 +1,13 @@
 // Dados do Painel do Caixa e da conferência das diárias. Atualizado a cada fechamento.
 // Este arquivo é público: nunca colocar CPF, telefone ou salário aqui.
 window.CAIXA = {
-  atualizado: '2026-12-14T23:20',
+  atualizado: '2026-12-15T10:40',
 
   // Recados da gerência para o caixa. casa: 'todos' | 'garden' | 'costillas' | 'masseria'; ate = último dia em que aparece.
   recados: [
     {casa:'todos', t:'Diárias de extras: a partir de 15/12, todo pagamento de extra precisa de recibo emitido aqui no painel e assinado.', ate:'2026-12-31'},
-    {casa:'todos', t:'No fechamento, mande o texto das diárias do dia (aba "Enviar ao caixa" dos recibos) junto com a foto da ficha.', ate:'2026-12-31'}
+    {casa:'todos', t:'No fechamento, mande o texto das diárias do dia (aba "Enviar ao caixa" dos recibos) junto com a foto da ficha.', ate:'2026-12-31'},
+    {casa:'todos', t:'Freelas fixos: a partir desta semana recebem a semana inteira (seg a dom) na segunda, com um recibo só (aba "Semana (fixos)"), conferido com o relatório do ponto. Primeiro pagamento: segunda, 21/12.', ate:'2027-01-10'}
   ],
 
   // Câmbio para receber em dólar no caixa: dólar turismo do dia (compra) menos o desconto, arredondado para baixo.
