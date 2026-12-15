@@ -22,7 +22,9 @@ def cartao_reservas(casa):
 def bloco_ceias(casa):
     if casa not in RESERVAS: return ''
     return ('  <section class="card ceia" aria-label="Ceias de Natal e Réveillon">\n'
-      '    <p class="lbl">Ceias de fim de ano <span id="ceiaAt"></span></p>\n    <div id="ceias"></div>\n  </section>\n'
+      '    <p class="lbl">Ceias de fim de ano <span id="ceiaAt"></span></p>\n    <div id="ceias"></div>\n'
+      '    <a class="lnd" href="https://gardenfloripa.github.io/fechamento/ceias/" target="_blank" rel="noopener"><span>Página das ceias para o cliente<small>Envie este link: cardápio, valores e reserva pelo WhatsApp</small><b>gardenfloripa.github.io/fechamento/ceias</b></span><span class="go">›</span></a>\n'
+      '  </section>\n'
       '  <script src="../ceias.js?v={V}"></script>\n' +
       '  <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.' + casa + '||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]})};'
       'document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";'
