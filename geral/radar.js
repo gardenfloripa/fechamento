@@ -10,6 +10,12 @@ window.RADAR = {
   TAXAS: {'Athos Pay':0, 'Sicredi':0, 'PagBank':0, 'Stone':0, 'Azulzinha':0},
   PAGAMENTOS: [
     /* exemplo: {quem:'Tomaz', o:'FGTS', casa:'Garden', valor:1234.56, venc:'2026-12-20', status:'aberto'} */
+    /* atrasado:true = já está atrasado mesmo sem data. Sem venc = aparece como "valor e data a confirmar". */
+    {quem:'Kelfor', o:'', status:'aberto'},
+    {quem:'Tomaz', o:'FGTS', status:'aberto'},
+    {quem:'Maiane', o:'13º', status:'aberto'},
+    {quem:'Carlos Mainero', o:'atrasados', status:'aberto', atrasado:true},
+    {quem:'Mayer', o:'', status:'negociando'}
   ],
   LEMBRETES: [
     /* exemplo: {t:'Decidir a escala de Natal', ate:'2026-12-20'} */

@@ -54,7 +54,8 @@ window.desenharRadar = function(dados){
   // pagamentos
   const fimSemana = mais(hoje,6);
   const pg = (R.PAGAMENTOS||[]).filter(p=>p.status!=='pago');
-  const atras = pg.filter(p=>p.status!=='negociando' && p.venc && p.venc < hoje);
+  const atras = pg.filter(p=>p.status!=='negociando' && ((p.venc && p.venc < hoje) || p.atrasado));
+  const semData = pg.filter(p=>p.status!=='negociando' && !p.venc && !p.atrasado);
   const pHoje = pg.filter(p=>p.status!=='negociando' && p.venc === hoje);
   const pSem = pg.filter(p=>p.status!=='negociando' && p.venc > hoje && p.venc <= fimSemana).sort((a,b)=>a.venc.localeCompare(b.venc));
   const negoc = pg.filter(p=>p.status==='negociando');
@@ -92,8 +93,8 @@ window.desenharRadar = function(dados){
   // ===== texto WhatsApp =====
   const L = [`🧭 *RADAR · ${WDL[dt(hoje).getDay()]} ${dd(hoje)}*`];
   const topo = [];
-  atras.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''} · ${p.valor?fm(p.valor):''} · ATRASADO`));
-  pHoje.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''} · ${p.valor?fm(p.valor):''} · vence hoje`));
+  atras.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''}${p.valor?' · '+fm(p.valor):''} · ATRASADO`));
+  pHoje.forEach(p=>topo.push(`Pagar ${p.quem}${p.o?' ('+p.o+')':''}${p.valor?' · '+fm(p.valor):''} · vence hoje`));
   if(tempo) topo.push('Escala de hoje: '+tempo.split('→')[1].trim());
   lembr.forEach(l=>topo.push(l.t));
   if(topo.length){ L.push('', '🔴 *HOJE*'); topo.slice(0,3).forEach((t,i)=>L.push(`${i+1}. ${t}`)); }
@@ -106,9 +107,10 @@ window.desenharRadar = function(dados){
   L.push('   ' + CASAS.map(c=>`${c.em} ${mil(esp[c.id])}`).join('  '));
   if(aPagarHoje>0) L.push(`💸 A pagar hoje: *R$ ${mil(aPagarHoje)}*`);
 
-  if(pSem.length || negoc.length){
-    L.push('', '📅 *PAGAMENTOS DA SEMANA*');
+  if(pSem.length || negoc.length || semData.length || atras.length>3){
+    L.push('', '📅 *PAGAMENTOS*');
     pSem.forEach(p=>L.push(`• ${WDL[dt(p.venc).getDay()]} ${dd(p.venc)} · ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
+    semData.forEach(p=>L.push(`• ${p.quem}${p.o?' · '+p.o:''} · valor e data a confirmar`));
     negoc.forEach(p=>L.push(`🤝 Negociando: ${p.quem}${p.o?' · '+p.o:''}${p.valor?' · '+fm(p.valor):''}`));
   }
 
@@ -132,10 +134,11 @@ window.desenharRadar = function(dados){
   }).join('');
   const maxEsp = Math.max(1, ...Object.values(esp));
   const espBars = CASAS.map(c=>`<div class="re-c"><div class="re-b"><i style="height:${Math.max(3,esp[c.id]/maxEsp*100)}%;background:${c.hex}"></i></div><b>${mil(esp[c.id])}</b><span>${c.nome}</span></div>`).join('');
-  const pgHtml = (atras.length+pHoje.length+pSem.length+negoc.length)
-    ? atras.map(p=>`<li class="late"><b>Atrasado · ${p.quem}</b>${esc(p.o||'')} · ${p.valor?fm(p.valor):''} · venceu ${dd(p.venc)}</li>`).join('')
+  const pgHtml = (atras.length+pHoje.length+pSem.length+negoc.length+semData.length)
+    ? atras.map(p=>`<li class="late"><b>Atrasado · ${p.quem}</b>${esc(p.o||'')}${p.valor?' · '+fm(p.valor):' · valor a confirmar'}${p.venc?' · venceu '+dd(p.venc):''}</li>`).join('')
       + pHoje.map(p=>`<li class="today"><b>Hoje · ${p.quem}</b>${esc(p.o||'')} · ${p.valor?fm(p.valor):''}</li>`).join('')
       + pSem.map(p=>`<li><b>${WDL[dt(p.venc).getDay()]} ${dd(p.venc)} · ${p.quem}</b>${esc(p.o||'')} · ${p.valor?fm(p.valor):''}</li>`).join('')
+      + semData.map(p=>`<li class="nodate"><b>${p.quem}</b>${esc(p.o||'')}${p.o?' · ':''}valor e data a confirmar</li>`).join('')
       + negoc.map(p=>`<li class="neg"><b>Negociando · ${p.quem}</b>${esc(p.o||'')}${p.valor?' · '+fm(p.valor):''}</li>`).join('')
     : '<li class="vazio">Nenhum pagamento cadastrado ainda.</li>';
 
