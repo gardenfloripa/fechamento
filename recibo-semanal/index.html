@@ -32,54 +32,40 @@ table.dias tr.off td:not(:first-child){opacity:.35}
 .msg.err{background:#fdecea;color:#b42318}
 main.prev{padding:24px;overflow:auto;display:flex;justify-content:center}
 .zoom{transform-origin:top center}
-/* ---------- folha A4 ---------- */
-.folha{width:210mm;height:297mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.18);padding:9mm 11mm;display:flex;flex-direction:column;color:#16130f;
-  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:8.6pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* ---------- folha A4 (econômica: sem fundos, só linhas finas) ---------- */
+.folha{width:210mm;height:297mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.18);padding:11mm 13mm;display:flex;flex-direction:column;color:#111;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:8.8pt;line-height:1.35}
 .meia{flex:1;display:flex;flex-direction:column;min-height:0}
 .meia>*{flex-shrink:0}
-.meia.top{flex:none;height:142mm}
-.corte{height:9mm;display:flex;align-items:center;gap:3mm;color:#9a9188;font-size:7pt;letter-spacing:.4px;text-transform:uppercase}
-.corte::before,.corte::after{content:"";flex:1;border-top:1px dashed #b8afa4}
-.band{display:flex;align-items:center;justify-content:space-between;gap:6mm;background:var(--b,#163f35);color:var(--bi,#fff);border-radius:2.5mm;padding:2.6mm 5mm;position:relative;overflow:hidden}
-.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.2mm;background:var(--bs,none)}
-.band img{height:10mm;max-width:52mm;object-fit:contain}
-.band .tt{text-align:right}.band .tt b{display:block;font-size:11.5pt;letter-spacing:.3px}
-.band .tt span{font-size:7.6pt;opacity:.85}
-.f-costillas .band{--b:#141110;--bs:linear-gradient(90deg,#f2b705,#e3641c)}
-.f-masseria .band{--b:#fbf6ee;--bi:#16130f;--bs:linear-gradient(90deg,#1f7a3f 0 33.3%,#e9e2d6 33.3% 66.6%,#b3202a 66.6%)}
-.f-masseria .band img{height:12mm}
-.grid{display:grid;gap:1.6mm;margin-top:2.4mm}
-.g2{grid-template-columns:1.45fr 1fr}.g5{grid-template-columns:2.2fr 1.2fr 1.2fr .8fr .8fr}
-.box{border:.25mm solid #cfc7bc;border-radius:1.6mm;padding:1.5mm 2.4mm}
-.box small{display:block;font-size:6.4pt;text-transform:uppercase;letter-spacing:.5px;color:#7a7268;margin-bottom:.4mm}
-.box b{font-size:9pt}.box .l2{font-size:7.6pt;color:#3b362f}
-table.hol{width:100%;border-collapse:collapse;margin-top:2.4mm;font-size:8.4pt}
-table.hol th{background:#f1ede6;font-size:6.6pt;text-transform:uppercase;letter-spacing:.5px;color:#5c554c;text-align:left;padding:1.4mm 2mm;border-top:.25mm solid #cfc7bc;border-bottom:.25mm solid #cfc7bc}
-table.hol td{padding:1.05mm 2mm;border-bottom:.2mm solid #ebe5dc}
+.meia.top{flex:none;height:136mm}
+.corte{height:10mm;display:flex;align-items:center;gap:3mm;color:#999;font-size:7pt;letter-spacing:.4px}
+.corte::before,.corte::after{content:"";flex:1;border-top:.25mm dashed #aaa}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:6mm;padding-bottom:2.4mm;border-bottom:.5mm solid #111}
+.cab img{height:9mm;max-width:46mm;object-fit:contain}
+.cab .tt{text-align:right}.cab .tt b{display:block;font-size:11pt;letter-spacing:.3px}.cab .tt span{font-size:7.6pt;color:#555}
+.info{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;margin-top:2.6mm}
+.info div{display:flex;justify-content:space-between;gap:4mm;padding:1mm 0;border-bottom:.2mm solid #ddd;font-size:8.4pt}
+.info div span{color:#666}.info div b{text-align:right;font-weight:600}
+table.hol{width:100%;border-collapse:collapse;margin-top:3.4mm;font-size:8.6pt}
+table.hol th{font-size:6.8pt;text-transform:uppercase;letter-spacing:.5px;color:#555;text-align:left;font-weight:600;padding:0 0 1.2mm;border-bottom:.35mm solid #111}
+table.hol td{padding:1.3mm 0;border-bottom:.2mm solid #ddd}
 table.hol .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.hol .c{color:#7a7268;width:9mm}
-.tots{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:1.6mm;margin-top:2.2mm}
-.tots .box{text-align:right}.tots .liq{background:var(--b,#163f35);border-color:var(--b,#163f35);color:var(--bi,#fff)}
-.tots .liq small{color:inherit;opacity:.8}.tots .liq b{font-size:12.5pt}
-.f-masseria .tots .liq{background:#1f7a3f;border-color:#1f7a3f;color:#fff}
-.ext{margin-top:1.8mm;font-size:7.8pt}
-.decl{margin-top:1.4mm;font-size:7.4pt;color:#3b362f}
-.sigs{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:auto;padding-top:9mm}
-.sigs div{border-top:.3mm solid #16130f;padding-top:1mm;text-align:center;font-size:7.4pt}
-.sigs div small{display:block;color:#7a7268;font-size:6.6pt}
-.local{display:flex;justify-content:space-between;font-size:7.4pt;color:#3b362f;margin-top:1.6mm}
-/* ponto */
-.ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.5mm solid var(--b,#163f35);padding-bottom:1.6mm}
-.f-masseria .ph{border-color:#1f7a3f}
-.ph b{font-size:11pt;letter-spacing:.2px}.ph span{font-size:7.6pt;color:#3b362f;text-align:right}
-table.pt{width:100%;border-collapse:collapse;margin-top:2.4mm;font-size:8.4pt}
-table.pt th{background:#f1ede6;font-size:6.4pt;text-transform:uppercase;letter-spacing:.4px;color:#5c554c;padding:1.4mm 1.6mm;border:.25mm solid #cfc7bc;text-align:center}
-table.pt td{border:.25mm solid #cfc7bc;padding:0 1.6mm;height:8.2mm;text-align:center;font-variant-numeric:tabular-nums}
-table.pt td.d{text-align:left;font-weight:700;width:17mm}table.pt td.d span{display:block;font-weight:400;color:#7a7268;font-size:7pt}
-table.pt td.ass{width:44mm}table.pt tr.folga td{color:#9a9188;background:#faf8f5}
-table.pt tr.tot td{background:#f1ede6;font-weight:700;height:7mm}
-.obs{margin-top:2mm;border:.25mm solid #cfc7bc;border-radius:1.6mm;padding:1.4mm 2.4mm;height:10mm;font-size:6.6pt;color:#7a7268;text-transform:uppercase;letter-spacing:.4px}
-.rod{margin-top:1.6mm;font-size:6.4pt;color:#9a9188;display:flex;justify-content:space-between}
+table.hol tr.sub td{border-bottom:.35mm solid #111;font-weight:600}
+.liq{display:flex;justify-content:flex-end;align-items:baseline;gap:6mm;margin-top:2.2mm}
+.liq span{font-size:8pt;text-transform:uppercase;letter-spacing:.5px;color:#555}.liq b{font-size:13pt}
+.ext{margin-top:1mm;font-size:8pt;text-align:right;color:#333}
+.decl{margin-top:2.6mm;font-size:7.6pt;color:#333}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:auto;padding-top:10mm}
+.sigs div{border-top:.25mm solid #111;padding-top:1mm;text-align:center;font-size:7.6pt}
+.sigs div small{display:block;color:#777;font-size:6.8pt}
+.local{font-size:7.6pt;color:#333;margin-top:1.8mm}
+table.pt{width:100%;border-collapse:collapse;margin-top:3mm;font-size:8.6pt}
+table.pt th{font-size:6.6pt;text-transform:uppercase;letter-spacing:.4px;color:#555;font-weight:600;padding:1.2mm 1.4mm;border:.2mm solid #999;text-align:center}
+table.pt td{border:.2mm solid #999;padding:0 1.4mm;height:8.6mm;text-align:center;font-variant-numeric:tabular-nums}
+table.pt td.d{text-align:left;width:22mm}table.pt td.d span{color:#777;font-size:7.4pt;margin-left:1mm}
+table.pt td.ass{width:46mm}table.pt tr.folga td{color:#aaa}
+table.pt tr.tot td{font-weight:700;height:7mm}
+.obs{margin-top:2.4mm;font-size:7.4pt;color:#777;border-bottom:.2mm solid #999;padding-bottom:6mm}
 @media print{
   @page{size:A4;margin:0}
   body{background:#fff}
@@ -126,7 +112,7 @@ table.pt tr.tot td{background:#f1ede6;font-weight:700;height:7mm}
   </fieldset>
 
   <button class="btn" id="bPrint" type="button">Imprimir A4</button>
-  <p class="hint">Na impressão: papel A4, margens "Nenhuma", escala 100% e "gráficos de fundo" ligado.</p>
+  <p class="hint">Na impressão: papel A4, margens "Nenhuma" e escala 100%. Pode imprimir em preto e branco.</p>
 </aside>
 <main class="prev"><div class="zoom" id="zoom"><div id="folha"></div></div></main>
 </div>
@@ -134,7 +120,7 @@ table.pt tr.tot td{background:#f1ede6;font-weight:700;height:7mm}
 <script>
 (() => {
 const CASAS = window.CASAS_RECIBO;
-const LOGO = {garden:'../caixa/img/garden.png', costillas:'../caixa/img/costillas.png', masseria:'../caixa/img/masseria.png'};
+const LOGO = {garden:'../caixa/img/garden-escuro.png', costillas:'../caixa/img/costillas.png', masseria:'../caixa/img/masseria.png'};
 const DIARIAS = [120,150,180,200];
 const WD = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const $ = id => document.getElementById(id);
@@ -243,54 +229,44 @@ function render(){
   const linha = (cod, desc, ref, prov) => `<tr><td class="c">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${prov}</td><td class="n"></td></tr>`;
 
   const hol = `<div class="meia top">
-    <div class="band"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>RECIBO DE PAGAMENTO SEMANAL</b><span>Trabalho extra (freelancer) · Nº ${esc(num)}</span></div></div>
-    <div class="grid g2">
-      <div class="box"><small>Empregador</small><b>${esc(c.razao)}</b><div class="l2">CNPJ ${esc(c.cnpj)} · ${esc(c.end1)}, ${esc(c.end2)}</div></div>
-      <div class="box"><small>Período de referência</small><b>${br(st.ini)} a ${br(fim)}</b><div class="l2">Semana ${sem}/${ano} · pago em ${br(st.pag)} · dinheiro</div></div>
+    <div class="cab"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>RECIBO DE PAGAMENTO SEMANAL</b><span>Trabalho extra · Nº ${esc(num)}</span></div></div>
+    <div class="info">
+      <div><span>Empregador</span><b>${esc(c.razao)}</b></div><div><span>CNPJ</span><b>${esc(c.cnpj)}</b></div>
+      <div><span>Trabalhador</span><b>${esc(st.nome || '______________________')}</b></div><div><span>CPF</span><b>${st.cpf ? esc(cpfFmt(st.cpf)) : '___.___.___-__'}</b></div>
+      <div><span>Função</span><b>${esc(st.funcao || '—')}</b></div><div><span>Período</span><b>${br(st.ini)} a ${br(fim)}</b></div>
+      <div><span>Diárias · horas</span><b>${on.length} · ${hTxt(M)}</b></div><div><span>Pagamento</span><b>${br(st.pag)} · dinheiro</b></div>
     </div>
-    <div class="grid g5">
-      <div class="box"><small>Trabalhador</small><b>${esc(st.nome || '________________________')}</b></div>
-      <div class="box"><small>CPF</small><b>${st.cpf ? esc(cpfFmt(st.cpf)) : '___.___.___-__'}</b></div>
-      <div class="box"><small>Função</small><b>${esc(st.funcao || '—')}</b></div>
-      <div class="box"><small>Diárias</small><b>${on.length}</b></div>
-      <div class="box"><small>Horas</small><b>${hTxt(M)}</b></div>
-    </div>
-    <table class="hol"><tr><th></th><th>Descrição</th><th class="n">Referência</th><th class="n">Proventos (R$)</th><th class="n">Descontos (R$)</th></tr>
-      ${linha('001', `Horas trabalhadas · ${refDiarias}`, `${hTxt(M)} × ${vh ? vh.toFixed(3).replace('.',',') : '0,000'}`, fm(k.hrs))}
-      ${linha('002', 'Descanso semanal remunerado (DSR)', '1/6', fm(k.dsr))}
-      ${linha('003', 'Férias proporcionais', '1/12', fm(k.fer))}
-      ${linha('004', '1/3 constitucional sobre férias', '1/3', fm(k.ter))}
-      ${linha('005', '13º salário proporcional', '1/12', fm(k.dec))}
+    <table class="hol"><tr><th>Descrição</th><th class="n">Referência</th><th class="n">Valor (R$)</th></tr>
+      <tr><td>Horas trabalhadas · ${refDiarias}</td><td class="n">${hTxt(M)} × ${vh ? vh.toFixed(3).replace('.',',') : '0,000'}</td><td class="n">${fm(k.hrs)}</td></tr>
+      <tr><td>Descanso semanal remunerado (DSR)</td><td class="n">1/6</td><td class="n">${fm(k.dsr)}</td></tr>
+      <tr><td>Férias proporcionais</td><td class="n">1/12</td><td class="n">${fm(k.fer)}</td></tr>
+      <tr><td>1/3 constitucional sobre férias</td><td class="n">1/3</td><td class="n">${fm(k.ter)}</td></tr>
+      <tr class="sub"><td>13º salário proporcional</td><td class="n">1/12</td><td class="n">${fm(k.dec)}</td></tr>
     </table>
-    <div class="tots">
-      <div class="box"><small>Total de proventos</small><b>${fm(T)}</b></div>
-      <div class="box"><small>Total de descontos</small><b>0,00</b></div>
-      <div class="box liq"><small>Líquido a receber</small><b>R$ ${fm(T)}</b></div>
-    </div>
-    <div class="ext"><b>Valor por extenso:</b> ${extenso(T)}.</div>
-    <div class="decl">O valor das diárias já engloba a remuneração das horas trabalhadas e os encargos trabalhistas proporcionais (DSR, férias + 1/3 e 13º), conforme discriminado acima. Declaro que recebi a quantia líquida acima, em dinheiro, referente aos dias trabalhados no período, conforme a folha de ponto abaixo, dando plena quitação, nada mais tendo a reclamar referente a este período.</div>
-    <div class="local"><span>${esc(c.cidade)}, ${br(st.pag)}</span><span>Via da empresa</span></div>
-    <div class="sigs"><div>${esc(st.nome || 'Trabalhador')}<small>Assinatura do trabalhador</small></div><div>Responsável · ${esc(c.fantasia)}<small>Assinatura e carimbo</small></div></div>
+    <div class="liq"><span>Total a receber · sem descontos</span><b>R$ ${fm(T)}</b></div>
+    <div class="ext">(${extenso(T)})</div>
+    <div class="decl">O valor das diárias já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º). Declaro que recebi o valor acima, em dinheiro, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</div>
+    <div class="local">${esc(c.cidade)}, ${br(st.pag)}</div>
+    <div class="sigs"><div>${esc(st.nome || 'Trabalhador')}<small>Trabalhador</small></div><div>${esc(c.fantasia)}<small>Responsável</small></div></div>
   </div>`;
 
   const branco = st.branco;
   const linhasPonto = dias.map(d => {
-    if(branco) return `<tr><td class="d">${d.wd}<span>${dm(d.iso)}</span></td><td></td><td></td><td></td><td></td><td></td><td class="ass"></td></tr>`;
-    if(!d.on) return `<tr class="folga"><td class="d">${d.wd}<span>${dm(d.iso)}</span></td><td colspan="5">folga / não trabalhou</td><td class="ass"></td></tr>`;
-    return `<tr><td class="d">${d.wd}<span>${dm(d.iso)}</span></td><td>${d.ini}</td><td>${d.intv ? d.intv + ' min' : '—'}</td><td>${d.fim}</td><td>${hTxt(d.m)}</td><td>R$ ${fm(d.valor)}</td><td class="ass"></td></tr>`; }).join('');
+    const dia = `<td class="d">${d.wd}<span>${dm(d.iso)}</span></td>`;
+    if(branco) return `<tr>${dia}<td></td><td></td><td></td><td></td><td class="ass"></td></tr>`;
+    if(!d.on) return `<tr class="folga">${dia}<td colspan="4">folga</td><td class="ass"></td></tr>`;
+    return `<tr>${dia}<td>${d.ini}</td><td>${d.intv ? d.intv + ' min' : '—'}</td><td>${d.fim}</td><td>${hTxt(d.m)}</td><td class="ass"></td></tr>`; }).join('');
   const ponto = `<div class="meia">
-    <div class="ph"><div><b>FOLHA DE PONTO SEMANAL</b><div style="font-size:7.6pt;color:#3b362f;margin-top:.6mm">${esc(c.fantasia)} · ${esc(c.razao)} · CNPJ ${esc(c.cnpj)}</div></div>
-      <span>${esc(st.nome || 'Trabalhador')} · ${esc(st.funcao || '')}<br>${br(st.ini)} a ${br(fim)} · Nº ${esc(num)}</span></div>
-    <table class="pt"><tr><th>Dia</th><th>Entrada</th><th>Intervalo</th><th>Saída</th><th>Horas</th><th>Diária</th><th>Assinatura do trabalhador</th></tr>
+    <div class="cab"><img src="${LOGO[c.id]}" alt="${esc(c.fantasia)}"><div class="tt"><b>FOLHA DE PONTO SEMANAL</b><span>${esc(st.nome || 'Trabalhador')} · ${esc(st.funcao || '')} · ${br(st.ini)} a ${br(fim)}</span></div></div>
+    <table class="pt"><tr><th>Dia</th><th>Entrada</th><th>Intervalo</th><th>Saída</th><th>Horas</th><th>Assinatura do trabalhador</th></tr>
       ${linhasPonto}
-      <tr class="tot"><td class="d">Total</td><td colspan="3" style="text-align:left">${branco ? '' : on.length + (on.length===1?' dia trabalhado':' dias trabalhados')}</td><td>${branco ? '' : hTxt(M)}</td><td>${branco ? '' : 'R$ ' + fm(T)}</td><td></td></tr>
+      <tr class="tot"><td class="d">Total</td><td colspan="3" style="text-align:left">${branco ? '' : on.length + (on.length===1?' dia':' dias')}</td><td>${branco ? '' : hTxt(M)}</td><td></td></tr>
     </table>
-    <div class="obs">Observações</div>
-    <div class="sigs"><div>${esc(st.nome || 'Trabalhador')}<small>Confirmo os dias e horários acima</small></div><div>Gerente · ${esc(c.fantasia)}<small>Conferido por</small></div></div>
-    <div class="rod"><span>NOAH | Método GPS · controle de extras</span><span>Jornada acima de 10 h ou o mesmo extra 3+ dias por semana: avaliar contratação</span></div>
+    <div class="obs">Observações:</div>
+    <div class="sigs"><div>${esc(st.nome || 'Trabalhador')}<small>Confirmo os dias e horários</small></div><div>Gerente · ${esc(c.fantasia)}<small>Conferido por</small></div></div>
   </div>`;
 
-  $('folha').innerHTML = `<div class="folha f-${c.id}">${hol}<div class="corte">✂ destacar · recibo em cima, ponto embaixo</div>${ponto}</div>`;
+  $('folha').innerHTML = `<div class="folha f-${c.id}">${hol}<div class="corte">✂</div>${ponto}</div>`;
   ajustar();
 }
 function ajustar(){
