@@ -46,7 +46,6 @@ footer{text-align:center;font-size:11.5px;color:var(--mut);padding:6px 16px 28px
 <p class="note" id="usdNota"></p></section>
 </div>
 <section><h2 id="fTit">Último fechamento</h2><div id="fech"><p class="mut">Carregando…</p></div></section>
-<section><h2 id="oTit">Fechamentos por operador</h2><div id="oper"></div></section>
 <section id="sConf" hidden><h2>A conferir no último fechamento</h2><ul class="conf" id="conf"></ul></section>
 </main>
 <footer id="foot">Painel do Caixa · Garden · Costillas · Masseria</footer>
@@ -163,31 +162,23 @@ async function carregar(id){
 }
 async function renderFech(){
   const id = casaId;
-  el('fech').innerHTML = '<p class="mut">Carregando…</p>'; el('oper').innerHTML = '';
+  el('fech').innerHTML = '<p class="mut">Carregando…</p>';
   try{
-    const L = (await carregar(id)).filter(x => x.data <= hoje);
+    const L = (await carregar(id)).filter(x => x.data < hoje);
     if(id !== casaId) return;
-    const ultData = L.map(x => x.data).sort().pop();
+    const ontem = (() => { const d = new Date(hoje+'T12:00'); d.setDate(d.getDate()-1); return d.toISOString().slice(0,10); })();
+    const ultData = L.some(x => x.data === ontem) ? ontem : L.map(x => x.data).sort().pop();
     if(!ultData){ el('fech').innerHTML = '<p class="mut">Nenhum fechamento lançado ainda.</p>'; return; }
     const doDia = L.filter(x => x.data === ultData).sort((a,b) => a.t === 'Almoço' ? -1 : b.t === 'Almoço' ? 1 : 0);
-    el('fTit').innerHTML = `${ultData === hoje ? 'Fechamento de hoje' : ultData === (() => { const d = new Date(hoje+'T12:00'); d.setDate(d.getDate()-1); return d.toISOString().slice(0,10); })() ? 'Fechamento de ontem' : 'Último fechamento'} <small>· ${dd(ultData)} (${wd(ultData)})</small>`;
+    el('fTit').innerHTML = `Fechamento de ontem <small>· ${dd(ontem)} (${wd(ontem)})</small>`;
     const totDia = doDia.reduce((a,x) => a + x.total, 0);
-    el('fech').innerHTML = `<div class="turnos">${doDia.map(x => `<div class="tn"><div class="th"><span>${x.t === 'Dia' ? 'Dia todo' : x.t}</span><span>${x.op ? '👤 '+esc(x.op) : 'operador não informado'}</span></div>
+    el('fech').innerHTML = (ultData !== ontem ? `<p class="mut" style="margin:0 0 8px">O fechamento de ontem ainda não foi lançado. Abaixo, o último lançado: ${dd(ultData)} (${wd(ultData)}).</p>` : '') + `<div class="turnos">${doDia.map(x => `<div class="tn"><div class="th"><span>${x.t === 'Dia' ? 'Dia todo' : x.t}</span><span>${x.op ? '👤 '+esc(x.op) : 'operador não informado'}</span></div>
       ${Object.entries(x.maq).map(([k,v]) => `<div><span>${esc(k)}</span><span>${fm(v)}</span></div>`).join('')}
       <div><span>Espécie</span><span>${fm(x.esp)}</span></div>${x.rec ? `<div><span>A receber</span><span>${fm(x.rec)}</span></div>` : ''}
       <div class="tt"><span>Total</span><span>${fm(x.total)}</span></div></div>`).join('')}</div>
       ${doDia.length > 1 ? `<p class="note"><b>Total do dia: ${fm(totDia)}</b></p>` : ''}`;
     const conf = doDia.flatMap(x => x.conf.map(c => (doDia.length > 1 ? x.t + ': ' : '') + c));
     el('sConf').hidden = !conf.length; el('conf').innerHTML = conf.map(c => `<li>${esc(c)}</li>`).join('');
-    // por operador, mês do último fechamento
-    const ym = ultData.slice(0,7), M = L.filter(x => x.data.startsWith(ym)), G = {};
-    M.forEach(x => { const k = x.op || 'Não informado'; (G[k] ||= {n:0, tot:0, esp:0, ult:''}); G[k].n++; G[k].tot += x.total; G[k].esp += x.esp; if(x.data > G[k].ult) G[k].ult = x.data; });
-    const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-    el('oTit').innerHTML = `Fechamentos por operador <small>· ${MESES[+ym.slice(5)-1]}</small>`;
-    const rows = Object.entries(G).sort((a,b) => b[1].tot - a[1].tot);
-    el('oper').innerHTML = `<div class="scroll"><table><tr><th>Operador</th><th class="n">Fechamentos</th><th class="n">Total</th><th class="n">Média</th><th class="n">Último</th></tr>
-      ${rows.map(([k,v]) => `<tr><td>${esc(k)}</td><td class="n">${v.n}</td><td class="n">${fm(v.tot)}</td><td class="n">${fm(v.tot/v.n)}</td><td class="n">${dd(v.ult)}</td></tr>`).join('')}</table></div>
-      ${rows.length === 1 && rows[0][0] === 'Não informado' ? '<p class="note">Escreva o nome do operador na ficha de fechamento para ele aparecer aqui.</p>' : ''}`;
   }catch(e){ if(id === casaId) el('fech').innerHTML = '<p class="mut">Não consegui carregar o fechamento agora.</p>'; }
 }
 
