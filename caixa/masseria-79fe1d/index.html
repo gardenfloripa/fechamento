@@ -89,15 +89,11 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
   </a>
   <a class="ajuda" href="como-usar/">❓ Primeira vez? <b>Veja o passo a passo do recibo</b></a>
 
-  <div class="duo">
+  <div class="duo" style="grid-template-columns:1fr">
     <section class="card" aria-label="Dólar no caixa">
       <p class="lbl">Dólar no caixa</p>
       <div class="big" id="taxa">—</div>
       <div class="mini" id="taxaTxt">carregando…</div>
-    </section>
-    <section class="card" aria-label="Tempo">
-      <p class="lbl">Tempo hoje</p>
-      <div id="wxHoje"><div class="sk"></div><div class="sk" style="width:60%"></div></div>
     </section>
   </div>
 
@@ -271,7 +267,7 @@ async function fechamento(){
 }
 
 dolar();
-fechamento().then(tempo);
+fechamento();
 if(C.atualizado) el('foot').textContent = `Painel do Caixa · atualizado em ${new Date(C.atualizado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
 })();
 </script>

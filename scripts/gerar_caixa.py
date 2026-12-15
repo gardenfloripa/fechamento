@@ -45,6 +45,10 @@ for casa, pasta in LINKS.items():
     p = troca(p, '  <div class="trocar" id="trocar"></div>\n', '')
     p = troca(p, "get('../')", "get('../../')")
     p = troca(p, '  <!--RESERVAS-->\n', cartao_reservas(casa))
+    if casa != 'garden':   # previsão do tempo só no caixa do Garden
+        p = troca(p, r'\n    <section class="card" aria-label="Tempo">.*?</section>', '', regex=True)
+        p = troca(p, '<div class="duo">', '<div class="duo" style="grid-template-columns:1fr">')
+        p = troca(p, 'fechamento().then(tempo);', 'fechamento();')
     (cx / pasta).mkdir(exist_ok=True)
     (cx / pasta / 'index.html').write_text(p, encoding='utf-8')
 
