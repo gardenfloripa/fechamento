@@ -63,6 +63,58 @@ Segunda passada (07/12): R$ 1.966,80
 
 *Acumulado de dezembro: R$ 35.566,33*
 
-Painel: gardenfloripa.github.io/fechamento/garden/`
+Painel: gardenfloripa.github.io/fechamento/garden/`,
+    masseria: `*Masseria · Segunda 14/12*
+
+*Total do dia: R$ 21.946,10*
+
+*Almoço (Marta): R$ 13.929,60*
+• Máquinas: R$ 12.319,60
+• Espécie: R$ 1.510,00
+• A receber: 2 vouchers Nice Trip = R$ 100,00
+• Amaze: 53 vouchers
+
+*Jantar (Amparo): R$ 8.016,50*
+• Máquinas: R$ 6.486,50 (débito R$ 629,70 · crédito R$ 2.887,80 · PIX R$ 2.969,00)
+• Espécie: R$ 1.530,00 (gaveta R$ 920,00 + extras R$ 610,00: Maximiliano, Daniel, Miriam, Meiri e George)
+• Amaze: 148 vouchers
+
+*Conferência*
+✅ Totais batem com os comprovantes dos dois terminais
+⚠️ No jantar, alguns centavos foram arredondados na ficha (crédito R$ 69,00 era R$ 69,90; PIX R$ 139,00 era R$ 139,90; PIX R$ 2.829,00 era R$ 2.829,10). Os subtotais estão certos.
+
+*Diárias de extras:* R$ 1.120,00 pagas no caixa (9 diárias). A partir de amanhã (15/12), toda diária precisa de recibo no painel do caixa.
+
+*Acumulado de dezembro: R$ 249.822,65*
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
+  },
+  '2026-12-15': {
+    masseria: `*Masseria · Terça 15/12*
+
+*Total do dia: R$ 11.262,90*
+Terça passada (08/12): R$ 16.868,30
+
+*Almoço (Marta): R$ 4.648,50*
+• Máquinas: R$ 3.709,60 (débito R$ 814,60 · crédito R$ 1.410,00 · PIX R$ 1.485,00)
+• Espécie: R$ 338,90 (gaveta R$ 60,00 + extras R$ 220,00: Margarida e Max + papelaria R$ 58,90)
+• A receber: 12 vouchers Futebol = R$ 600,00 (a R$ 50 por pessoa, confirmar)
+• Amaze: 20 vouchers
+
+*Jantar (Amparo): R$ 6.614,40*
+• Máquinas: R$ 3.964,40 (débito R$ 960,00 · crédito R$ 1.744,40 · PIX R$ 1.260,00)
+• Espécie: R$ 2.650,00 (gaveta R$ 550,00 + extras R$ 510,00: Miriam, Daniel, Maximiliano e Meiri + US$ 300 convertidos a R$ 5,30 = R$ 1.590,00)
+• Amaze: 118 passageiros e 18 staff
+
+*Conferência*
+✅ Máquinas batem com os comprovantes dos dois terminais
+⚠️ Almoço: a ficha pôs os R$ 2.224,60 do terminal de cartão na linha do PIX; pelo comprovante são R$ 814,60 de débito e R$ 1.410,00 de crédito
+⚠️ Jantar: grupo de 21 pessoas a US$ 11 (US$ 231). Recebidos US$ 300, troco de US$ 69 pago em reais (R$ 365,70)
+
+*Diárias de extras:* R$ 730,00 pagas no caixa (6 diárias). Desde hoje, cada diária precisa de recibo emitido no painel do caixa.
+
+*Acumulado de dezembro: R$ 261.085,55*
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
   }
 };
