@@ -20,7 +20,7 @@ window.RADAR = {
     {quem:'DARF INSS', o:'Garden · 13º', casa:'Garden', valor:1989.45, venc:'2026-12-18', status:'aberto'},
     {quem:'Truly Nolen', o:'Garden · 2 boletos · PIX sem juros: 48991122180', casa:'Garden', valor:694.20, status:'aberto', atrasado:true},
     {quem:'Equipe Garden', o:'pagamentos da equipe + adiantamento Marcos (R$ 12.450,00)', casa:'Garden', status:'aberto'},
-    {quem:'13º salário', o:'Garden (CLT)', casa:'Garden', venc:'2026-12-20', status:'aberto'},
+    {quem:'13º salário', o:'Garden · 3 ativos (líquido)', casa:'Garden', valor:7296.72, venc:'2026-12-20', status:'aberto'},
     {quem:'Fernanda Ledesma', o:'Garden', casa:'Garden', status:'aberto'},
     {quem:'Adesivos', o:'Masseria (R$ 590,00) · PIX CNPJ 47516344000111', casa:'Masseria', status:'aberto'}
   ],
