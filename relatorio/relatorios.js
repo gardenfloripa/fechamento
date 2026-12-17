@@ -116,6 +116,33 @@ Painel: gardenfloripa.github.io/fechamento/garden/`,
 Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
   '2026-12-16': {
+    costillas: `*Costillas · Dia 16/12 (qua)*
+Operadores: Daniel Siqueira (almoço) e Genésio (jantar)
+
+*Total do dia: R$ 13.005,06*
+Quarta passada (09/12): R$ 13.907,63
+
+*Almoço: R$ 8.465,06*
+• Athos Pay: R$ 7.632,06 (débito R$ 2.248,85 · crédito R$ 3.393,40 · PIX R$ 1.989,81)
+• Espécie: R$ 833,00 (dinheiro R$ 150 · extras R$ 630 · Dom Mimos R$ 48 · papelaria R$ 5)
+
+*Jantar: R$ 4.540,00*
+• Sicredi: R$ 3.147,00 (débito R$ 160,00 · crédito R$ 1.672,00 · PIX R$ 1.315,00)
+• Espécie: R$ 743,00 (extras R$ 720 · padaria R$ 23)
+• A receber: R$ 650,00 (13 vouchers Costillas × R$ 50)
+
+*Amaze:* 126 vouchers e 55 alunos pagantes no almoço, 32 no jantar
+*Futsal:* 117 vouchers no almoço (valor a definir)
+
+*Conferência*
+✅ Venda e total geral batem com a soma nos dois turnos
+✅ Despesas da lateral batem com a ficha nos dois turnos
+⚠️ Almoço: bloco "Sendo…" e total geral em branco
+⚠️ Comprovantes da Athos Pay e do Sicredi não enviados
+
+*Acumulado de dezembro: R$ 233.850,72*
+
+Painel: gardenfloripa.github.io/fechamento/costillas/`,
     garden: `*Garden · Dia 16/12 (qua)*
 Operador: Vinicius
 
