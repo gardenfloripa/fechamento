@@ -24,3 +24,7 @@ Mais detalhes no README.md.
 
 ## Tempo (Painel Geral e radar)
 - `geral/tempo.js`: sempre pela data real (fuso de São Paulo), previsão ao vivo do Open-Meteo para Canasvieiras (hoje + 3 dias, chuva no almoço 11–15h e no jantar 18–23h) e link do Windfinder. Se o Open-Meteo falhar, usa a previsão salva no último fechamento do Garden, só de hoje em diante. Alertas do Inmet/Defesa Civil vêm do fechamento do Garden (campo `alertas` com `dia`) e somem depois do dia em que valem.
+
+## Painel Geral gerencial (dez/2026)
+- Ordem: Destaques do mês (faixa) → Mês vigente (pizzas por casa, forma de pagamento e adquirente; totalização por forma; a receber por origem) → cartões das casas → faturamento por dia → Semanas (segunda a domingo, a atual aberta) → pontos de atenção → diárias. Sem bloco de tempo no dashboard (o tempo fica só no radar).
+- Forma de pagamento: Garden pelos recebimentos do dia; Costillas e Masseria pela nota "Máquinas: crédito R$ … · PIX R$ … · débito R$ … · voucher-refeição R$ …" do painel de cada casa — mantenha essa nota nesse formato. A receber por origem sai das linhas "A receber: Origem N = R$ v" da tabela Por turno.
