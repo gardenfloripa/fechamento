@@ -948,7 +948,42 @@ const DAYS = [
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
-    clima:[{ic:'🌦️', cond:'Garoa e chuva fraca', min:22.2, max:26.2, chuva:46}, {ic:'🌦️', cond:'Nublado com chuva fraca', min:21.3, max:24.9, chuva:70}]}
+    clima:[{ic:'🌦️', cond:'Garoa e chuva fraca', min:22.2, max:26.2, chuva:46}, {ic:'🌦️', cond:'Nublado com chuva fraca', min:21.3, max:24.9, chuva:70}]},
+  {data:'2026-12-16', turno:'o dia todo', operador:'Vinicius', vendaSistema:null, ponto:false, despesasEnviadas:false,
+    // Ficha (cabeçalho impresso COSTILLAS, comprovantes do Garden), conferida por Vinicius. Venda do dia escrita R$ 2.313,88 = só cartões (PagBank 1.393,32 + Azulzinha 486,56 + Stone 434,00).
+    // PagBank (13:24 a 18:00, 10 transações): crédito 749,84 (Elo 147,28 + Visa 602,56, 3) · débito Visa 216,72 (2) · PIX 426,76 (5). Azulzinha crédito Visa 486,56 (2). Stone (5): débito 26,40 · PIX 407,60.
+    // Espécie: dinheiro R$ 432,00 (como em 15/12, tratado como venda em dinheiro, que ficou fora da "venda do dia") · despesas R$ 185,00 · fundo fixo de R$ 500 à parte.
+    // Cortesia: mesa 115 (16:28), peixe ao molho de camarão + água com gás + 2 sucos, R$ 246,00 + 12% = R$ 275,52, "Cortesia = 275,52 PAGO" (riscado no resumo).
+    // Recibo do Chaveiro Joca Chaves (Canasvieiras): cópias de chave (quarto), 16/12, valor ilegível na foto (R$ 4?,00).
+    // NFC-e 000031913 Das Meninas Embalagens (16/12 10:01): pano de prato 5 × 3,75 · copo 550 ml Copozan 3 × 15,00 · rodo p/ vidro Sanches 35 cm 69,90 · rastelo plástico 27,90 = R$ 161,55, pago em PIX.
+    caixaGuardado:[{data:'16/12', v:247.00}],
+    recebimentos:[
+      {maq:'PagBank', forma:'Débito', valor:216.72, trans:2, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:749.84, trans:3, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:426.76, trans:5, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Crédito', valor:486.56, trans:2, taxa:3.15, prazo:1},
+      {maq:'Stone', forma:'Débito', valor:26.40, trans:null, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:407.60, trans:null, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:432.00, trans:null, taxa:0, prazo:null}],
+    transCartao:17,
+    confirmar:[
+      {t:'Dinheiro de 16/12 fora da venda do dia', d:'A ficha traz R$ 432,00 em dinheiro e R$ 185,00 de despesas, mas a venda do dia escrita (R$ 2.313,88) soma só os cartões. Lancei os R$ 432 como venda em dinheiro (como em 15/12), com total de R$ 2.745,88. Confirmar com o Vinicius e com o total do sistema.'},
+      {t:'Despesas de R$ 185 em 16/12', d:'Detalhar o que foi pago com o dinheiro do caixa. Junto da ficha vieram o recibo do Chaveiro Joca Chaves (cópias de chave, valor ilegível) e a nota da Das Meninas (R$ 161,55, paga em PIX). Confirmar se a Das Meninas saiu do caixa ou da conta.'}],
+    despesas:[
+      {forn:'Despesa do caixa', o:'Despesas pagas com dinheiro do caixa (ficha: R$ 185,00), inclui cópias de chave no Chaveiro Joca Chaves · detalhar', valor:185.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'},
+      {forn:'Das Meninas Embalagens (NFC-e 000031913)', o:'Pano de prato (5), copos 550 ml Copozan (3), rodo p/ vidro 35 cm, rastelo plástico', valor:161.55, pago:'PIX', cmv:false, nota:true, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Nublado com chuva fraca', min:21.3, max:24.9, chuva:70}, {ic:'☁️', cond:'Muitas nuvens', min:20, max:26, chuva:'—'}]}
 ];
 
 /* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================
