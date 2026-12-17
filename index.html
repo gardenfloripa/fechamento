@@ -954,9 +954,9 @@ const DAYS = [
     // PagBank (13:24 a 18:00, 10 transações): crédito 749,84 (Elo 147,28 + Visa 602,56, 3) · débito Visa 216,72 (2) · PIX 426,76 (5). Azulzinha crédito Visa 486,56 (2). Stone (5): débito 26,40 · PIX 407,60.
     // Espécie: dinheiro R$ 432,00 (como em 15/12, tratado como venda em dinheiro, que ficou fora da "venda do dia") · despesas R$ 185,00 · fundo fixo de R$ 500 à parte.
     // Cortesia: mesa 115 (16:28), peixe ao molho de camarão + água com gás + 2 sucos, R$ 246,00 + 12% = R$ 275,52, "Cortesia = 275,52 PAGO" (riscado no resumo).
-    // Recibo do Chaveiro Joca Chaves (Canasvieiras): cópias de chave (quarto), 16/12, valor ilegível na foto (R$ 4?,00).
+    // Recibo do Chaveiro Joca Chaves (Canasvieiras): cópias de chave (quarto), 16/12, R$ 24,00 (confirmado). Despesas da ficha R$ 185 = chaveiro R$ 24 + Das Meninas R$ 161,55 (R$ 0,55 de arredondamento).
     // NFC-e 000031913 Das Meninas Embalagens (16/12 10:01): pano de prato 5 × 3,75 · copo 550 ml Copozan 3 × 15,00 · rodo p/ vidro Sanches 35 cm 69,90 · rastelo plástico 27,90 = R$ 161,55, pago em PIX.
-    caixaGuardado:[{data:'16/12', v:247.00}],
+    caixaGuardado:[{data:'16/12', v:246.45}],
     recebimentos:[
       {maq:'PagBank', forma:'Débito', valor:216.72, trans:2, taxa:1.99, prazo:0},
       {maq:'PagBank', forma:'Crédito', valor:749.84, trans:3, taxa:4.99, prazo:0},
@@ -967,11 +967,10 @@ const DAYS = [
       {maq:'Caixa', forma:'Dinheiro', valor:432.00, trans:null, taxa:0, prazo:null}],
     transCartao:17,
     confirmar:[
-      {t:'Dinheiro de 16/12 fora da venda do dia', d:'A ficha traz R$ 432,00 em dinheiro e R$ 185,00 de despesas, mas a venda do dia escrita (R$ 2.313,88) soma só os cartões. Lancei os R$ 432 como venda em dinheiro (como em 15/12), com total de R$ 2.745,88. Confirmar com o Vinicius e com o total do sistema.'},
-      {t:'Despesas de R$ 185 em 16/12', d:'Detalhar o que foi pago com o dinheiro do caixa. Junto da ficha vieram o recibo do Chaveiro Joca Chaves (cópias de chave, valor ilegível) e a nota da Das Meninas (R$ 161,55, paga em PIX). Confirmar se a Das Meninas saiu do caixa ou da conta.'}],
+      {t:'Dinheiro de 16/12 fora da venda do dia', d:'A ficha traz R$ 432,00 em dinheiro e R$ 185,00 de despesas, mas a venda do dia escrita (R$ 2.313,88) soma só os cartões. Lancei os R$ 432 como venda em dinheiro (como em 15/12), com total de R$ 2.745,88. Confirmar com o Vinicius e com o total do sistema.'}],
     despesas:[
-      {forn:'Despesa do caixa', o:'Despesas pagas com dinheiro do caixa (ficha: R$ 185,00), inclui cópias de chave no Chaveiro Joca Chaves · detalhar', valor:185.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'},
-      {forn:'Das Meninas Embalagens (NFC-e 000031913)', o:'Pano de prato (5), copos 550 ml Copozan (3), rodo p/ vidro 35 cm, rastelo plástico', valor:161.55, pago:'PIX', cmv:false, nota:true, compradora:'Garden'}],
+      {forn:'Chaveiro Joca Chaves (recibo)', o:'Cópias de chave do quarto, pagas com dinheiro do caixa', valor:24.00, pago:'Dinheiro', cmv:false, nota:false, compradora:'Garden'},
+      {forn:'Das Meninas Embalagens (NFC-e 000031913)', o:'Pano de prato (5), copos 550 ml Copozan (3), rodo p/ vidro 35 cm, rastelo plástico · entra nas despesas do caixa (NFC-e marca PIX)', valor:161.55, pago:'Dinheiro', cmv:false, nota:true, compradora:'Garden'}],
     equipe:[
       {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
       {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},

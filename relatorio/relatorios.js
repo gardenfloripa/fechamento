@@ -30,7 +30,33 @@ Terça passada (08/12): R$ 21.799,81
 
 *Acumulado de dezembro: R$ 220.845,66*
 
-Painel: gardenfloripa.github.io/fechamento/costillas/`
+Painel: gardenfloripa.github.io/fechamento/costillas/`,
+    masseria: `*Masseria · Terça 15/12*
+
+*Total do dia: R$ 11.262,90*
+Terça passada (08/12): R$ 16.868,30
+
+*Almoço (Marta): R$ 4.648,50*
+• Máquinas: R$ 3.709,60 (débito R$ 814,60 · crédito R$ 1.410,00 · PIX R$ 1.485,00)
+• Espécie: R$ 338,90 (gaveta R$ 60,00 + extras R$ 220,00: Margarida e Max + papelaria R$ 58,90)
+• A receber: 12 vouchers Futebol = R$ 600,00 (a R$ 50 por pessoa, confirmar)
+• Amaze: 20 vouchers
+
+*Jantar (Amparo): R$ 6.614,40*
+• Máquinas: R$ 3.964,40 (débito R$ 960,00 · crédito R$ 1.744,40 · PIX R$ 1.260,00)
+• Espécie: R$ 2.650,00 (gaveta R$ 550,00 + extras R$ 510,00: Miriam, Daniel, Maximiliano e Meiri + US$ 300 convertidos a R$ 5,30 = R$ 1.590,00)
+• Amaze: 118 passageiros e 18 staff
+
+*Conferência*
+✅ Máquinas batem com os comprovantes dos dois terminais
+⚠️ Almoço: a ficha pôs os R$ 2.224,60 do terminal de cartão na linha do PIX; pelo comprovante são R$ 814,60 de débito e R$ 1.410,00 de crédito
+⚠️ Jantar: grupo de 21 pessoas a US$ 11 (US$ 231). Recebidos US$ 300, troco de US$ 69 pago em reais (R$ 365,70)
+
+*Diárias de extras:* R$ 730,00 pagas no caixa (6 diárias). Desde hoje, cada diária precisa de recibo emitido no painel do caixa.
+
+*Acumulado de dezembro: R$ 261.085,55*
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
   '2026-12-14': {
     garden: `*Garden · Dia 14/12 (seg)*
@@ -89,35 +115,45 @@ Painel: gardenfloripa.github.io/fechamento/garden/`,
 
 Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
-  '2026-12-15': {
-    masseria: `*Masseria · Terça 15/12*
+  '2026-12-16': {
+    garden: `*Garden · Dia 16/12 (qua)*
+Operador: Vinicius
 
-*Total do dia: R$ 11.262,90*
-Terça passada (08/12): R$ 16.868,30
+*Total do dia: R$ 2.745,88*
+Quarta passada (09/12): R$ 595,00
 
-*Almoço (Marta): R$ 4.648,50*
-• Máquinas: R$ 3.709,60 (débito R$ 814,60 · crédito R$ 1.410,00 · PIX R$ 1.485,00)
-• Espécie: R$ 338,90 (gaveta R$ 60,00 + extras R$ 220,00: Margarida e Max + papelaria R$ 58,90)
-• A receber: 12 vouchers Futebol = R$ 600,00 (a R$ 50 por pessoa, confirmar)
-• Amaze: 20 vouchers
+*Tempo*
+• Hoje: 🌦️ Nublado com chuva fraca · 21–25 °C · 70% de chance de chuva
+• Quarta passada (09/12): 🌧️ Chuva · 21–23 °C · 55% de chance de chuva
+• Amanhã (17/12): ☁️ Muitas nuvens · 20–26 °C · sem alerta
 
-*Jantar (Amparo): R$ 6.614,40*
-• Máquinas: R$ 3.964,40 (débito R$ 960,00 · crédito R$ 1.744,40 · PIX R$ 1.260,00)
-• Espécie: R$ 2.650,00 (gaveta R$ 550,00 + extras R$ 510,00: Miriam, Daniel, Maximiliano e Meiri + US$ 300 convertidos a R$ 5,30 = R$ 1.590,00)
-• Amaze: 118 passageiros e 18 staff
+*Máquinas (PagBank): R$ 1.393,32*
+• Débito: R$ 216,72
+• Crédito: R$ 749,84
+• PIX: R$ 426,76
+
+*Máquinas (Azulzinha): R$ 486,56*
+• Crédito: R$ 486,56
+
+*Máquinas (Stone): R$ 434,00*
+• Débito: R$ 26,40
+• PIX: R$ 407,60
+
+*Espécie: R$ 432,00*
+• Dinheiro da venda: R$ 432,00
+• Despesas do caixa: R$ 185,00 (limpeza e copos R$ 161,55 · chaveiro R$ 24,00)
+• Fundo de caixa: R$ 500,00
+
+*Cortesia:* mesa 115, R$ 275,52
 
 *Conferência*
-✅ Máquinas batem com os comprovantes dos dois terminais
-⚠️ Almoço: a ficha pôs os R$ 2.224,60 do terminal de cartão na linha do PIX; pelo comprovante são R$ 814,60 de débito e R$ 1.410,00 de crédito
-⚠️ Jantar: grupo de 21 pessoas a US$ 11 (US$ 231). Recebidos US$ 300, troco de US$ 69 pago em reais (R$ 365,70)
+✅ Comprovantes do PagBank, Azulzinha e Stone batem com a ficha
+✅ Despesas de R$ 185,00 batem com as notas (Das Meninas + chaveiro)
+⚠️ A venda do dia escrita (R$ 2.313,88) não somou os R$ 432,00 em dinheiro
 
-*Diárias de extras:* R$ 730,00 pagas no caixa (6 diárias). Desde hoje, cada diária precisa de recibo emitido no painel do caixa.
+*Acumulado de dezembro: R$ 41.777,99*
 
-*Acumulado de dezembro: R$ 261.085,55*
-
-Painel: gardenfloripa.github.io/fechamento/masseria/`
-  },
-  '2026-12-16': {
+Painel: gardenfloripa.github.io/fechamento/garden/`,
     masseria: `*Masseria · Quarta 16/12*
 
 *Total do dia: R$ 16.614,40*
