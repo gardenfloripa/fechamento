@@ -101,6 +101,12 @@ table.tf td .dot,table.tf th .dot{margin-right:5px}
 .sem>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 0;cursor:pointer;list-style:none}.sem>summary::-webkit-details-marker{display:none}
 .sem>summary::before{content:'▸';color:var(--mut)}.sem[open]>summary::before{content:'▾'}
 .sem-p{color:var(--mut);font-size:13px}.sem-t{margin-left:auto;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}.sem-v{font-size:12.5px;font-weight:700}.sem-v small{font-weight:400;color:var(--mut)}.sem-v.up{color:#1f7a4c}.sem-v.dn{color:var(--bad)}
+
+.dn-l u{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.vc{display:flex;flex-direction:column;gap:6px}.vc-r{display:grid;grid-template-columns:minmax(0,1.6fr) 60px minmax(60px,1fr) 110px 44px;gap:8px;align-items:center;font-size:13px}
+.vc-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vc-q{color:var(--mut);font-size:12px;text-align:right}.vc-b{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}.vc-b i{display:block;height:100%;background:#8a7f72;border-radius:5px}
+.vc-r b{text-align:right;font-variant-numeric:tabular-nums}.vc-r em{font-style:normal;color:var(--mut);font-size:12px;text-align:right}.vc-r.al .vc-n{color:var(--warn);font-weight:600}.vc-r.al .vc-b i{background:var(--warn)}
+@media(max-width:560px){.vc-r{grid-template-columns:minmax(0,1fr) 92px 40px}.vc-q,.vc-b{display:none}}
 </style>
 </head><body>
 <script>if(/[?&]radar/.test(location.search)) document.body.classList.add("so-radar");</script>
@@ -122,7 +128,7 @@ table.tf td .dot,table.tf th .dot{margin-right:5px}
 <section id="mesviz"></section>
 <div class="casas" id="casas"></div>
 
-<section><h2>Faturamento por dia <small id="dia-sub"></small></h2>
+<section><h2>Evolução do faturamento por dia <small id="dia-sub"></small></h2>
 <div class="leg" id="leg"></div>
 <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
 <details><summary>Ver em tabela</summary><div class="scroll" id="tabela"></div></details>
@@ -264,7 +270,6 @@ function render(dados, fonte){
   el('casas').innerHTML = CASAS.map(c=>{
     const s=S[c.id], p=G? s.tot/G*100:0;
     const parts = MIX.map(m=>({...m,v:s[m.k]})).filter(m=>m.v>0);
-    if(s.outros>0) parts.push({n:'Campo LORI',c:'#efe9e0',v:s.outros});
     const vals = dias.map(d=>s.dia[d]??null), mx = Math.max(1,...Object.values(s.dia));
     const w=300,h=46,bw=w/dias.length;
     const bars = vals.map((v,i)=> v==null ? `<rect x="${i*bw+bw*.2}" y="${h-2}" width="${bw*.6}" height="2" fill="#d9cfc1"/>` :
@@ -285,37 +290,38 @@ function render(dados, fonte){
       <a href="${c.link||c.url}">Abrir painel ${c.nome} →</a><a class="rel" href="../relatorio/?casa=${c.id}">Relatório do dia (copiar) →</a></div>`;
   }).join('');
 
-  // gráfico diário empilhado
-  el('dia-sub').textContent = `· ${dd(dias[0])} a ${dd(ult)}, empilhado por casa`;
-  el('leg').innerHTML = CASAS.map(c=>`<span><i style="background:${c.cor}"></i>${c.nome}</span>`).join('');
-  const W=Math.max(320,Math.round(el('chart').clientWidth||980)),H=W<600?250:300,L=48,R=8,T=12,B=34, pw=W-L-R, ph=H-T-B;
+  // gráfico de evolução: faturamento por dia, por casa e do grupo
+  el('dia-sub').textContent = `· ${dd(dias[0])} a ${dd(ult)} · ○ = dia com ficha faltando`;
+  el('leg').innerHTML = `<span><i style="background:var(--ink)"></i>Grupo (soma)</span>` + CASAS.map(c=>`<span><i style="background:${c.cor}"></i>${c.nome}</span>`).join('');
+  const W=Math.max(320,Math.round(el('chart').clientWidth||980)),H=W<600?260:320,L=48,R=14,T=16,B=34, pw=W-L-R, ph=H-T-B;
   const vmax = Math.max(...Object.values(gdia)); const step = vmax>40000?10000:5000; const top = Math.ceil(vmax/step)*step;
-  const y = v => T+ph-(v/top*ph), slot = pw/dias.length, bwid = Math.min(46, slot*.62);
+  const y = v => T+ph-(v/top*ph), slot = pw/dias.length, xc = i => L+slot*i+slot/2;
+  const parcial = d => !CASAS.every(c=>((dados[c.id]||{})[d]||[]).length >= c.turnos);
   let g = '';
   for(let v=0; v<=top; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v? (v/1000)+' mil':'0'}</text>`; }
-  dias.forEach((d,i)=>{
-    const x = L+i*slot+(slot-bwid)/2; let acc=0; const segs=[];
-    CASAS.forEach(c=>{ const v=S[c.id].dia[d]||0; if(v>0) segs.push({c,v,a:acc}); acc+=v; });
-    segs.forEach((s,k)=>{
-      const y1=y(s.a+s.v), y0=y(s.a), gap = k? 2:0, hgt = Math.max(1,y0-y1-gap), isTop = k===segs.length-1;
-      g+= isTop ? `<path d="M${x},${y0-gap} V${y1+4} q0,-4 4,-4 H${x+bwid-4} q4,0 4,4 V${y0-gap} Z" fill="${s.c.hex}"/>`
-                : `<rect x="${x}" y="${y1}" width="${bwid}" height="${hgt}" fill="${s.c.hex}"/>`;
-    });
-    if(d===best) g+=`<text x="${x+bwid/2}" y="${y(acc)-6}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${fk(acc)}</text>`;
-    g+=`<text x="${x+bwid/2}" y="${H-B+15}" text-anchor="middle">${d.slice(8)}</text><text x="${x+bwid/2}" y="${H-B+28}" text-anchor="middle" style="font-size:9.5px">${wd(d)}</text>`;
-    g+=`<rect class="hit" data-d="${d}" x="${L+i*slot}" y="${T}" width="${slot}" height="${ph+B}" fill="transparent"/>`;
-  });
+  dias.forEach((d,i)=>{ if(W>=600 || i%2===0) g+=`<text x="${xc(i)}" y="${H-B+15}" text-anchor="middle">${d.slice(8)}</text><text x="${xc(i)}" y="${H-B+28}" text-anchor="middle" style="font-size:9.5px">${wd(d)}</text>`; });
+  const serie = (val, cor, w) => { const pts = dias.map((d,i)=>{ const v = val(d); return v>0 ? [xc(i), y(v), d] : null; });
+    let path = '', on = false; pts.forEach(p=>{ if(p){ path += (on?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1); on = true; } else on = false; });
+    return `<path d="${path}" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>` +
+      pts.filter(Boolean).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${w>2?4:3}" fill="${parcial(p[2])?'var(--card)':cor}" stroke="${parcial(p[2])?cor:'var(--card)'}" stroke-width="${parcial(p[2])?2:1.5}"/>`).join(''); };
+  CASAS.slice().reverse().forEach(c=>{ g += serie(d=>S[c.id].dia[d]||0, c.hex, 2); });
+  g += serie(d=>gdia[d], 'var(--ink)', 2.6);
+  if(best){ const i = dias.indexOf(best); g+=`<text x="${xc(i)}" y="${y(gdia[best])-10}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${fk(gdia[best])}</text>`; }
+  g += `<line id="cross" x1="0" x2="0" y1="${T}" y2="${T+ph}" stroke="var(--mut)" stroke-dasharray="3 3" opacity="0"/>`;
+  dias.forEach((d,i)=>{ g+=`<rect class="hit" data-d="${d}" data-i="${i}" x="${L+i*slot}" y="${T}" width="${slot}" height="${ph+B}" fill="transparent"/>`; });
   const ch = el('chart'), tip = el('tip');
-  ch.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Faturamento diário do grupo por casa">${g}</svg>`);
+  ch.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução do faturamento por dia, por casa e do grupo">${g}</svg>`);
+  const cross = ch.querySelector('#cross');
   const show = (e) => {
-    const r = e.target.closest('.hit'); if(!r){ tip.style.opacity=0; return; }
-    const d = r.dataset.d;
-    tip.innerHTML = `<b>${dd(d)} · ${wd(d)}</b>` + CASAS.map(c=>`<div><span><i style="background:${c.cor}"></i>${c.nome}</span><span>${S[c.id].dia[d]!=null?fm(S[c.id].dia[d]):'sem ficha'}</span></div>`).join('') + `<div class="t"><span>Grupo</span><span>${fm(gdia[d])}</span></div>`;
+    const r = e.target.closest('.hit'); if(!r){ tip.style.opacity=0; cross.setAttribute('opacity',0); return; }
+    const d = r.dataset.d, i = +r.dataset.i;
+    cross.setAttribute('x1', xc(i)); cross.setAttribute('x2', xc(i)); cross.setAttribute('opacity', .6);
+    tip.innerHTML = `<b>${dd(d)} · ${wd(d)}${parcial(d)?' · parcial':''}</b>` + CASAS.map(c=>`<div><span><i style="background:${c.cor}"></i>${c.nome}</span><span>${S[c.id].dia[d]!=null?fm(S[c.id].dia[d]):'sem ficha'}</span></div>`).join('') + `<div class="t"><span>Grupo</span><span>${fm(gdia[d])}</span></div>`;
     const cb = ch.getBoundingClientRect(), rb = r.getBoundingClientRect();
-    let left = rb.left-cb.left+rb.width/2-90; left = Math.max(0, Math.min(left, cb.width-190));
+    let left = rb.left-cb.left+rb.width/2+12; if(left+190 > cb.width) left = rb.left-cb.left+rb.width/2-202; left = Math.max(0,left);
     tip.style.left = left+'px'; tip.style.top = '8px'; tip.style.opacity=1;
   };
-  ch.addEventListener('mousemove', show); ch.addEventListener('click', show); ch.addEventListener('mouseleave', ()=>tip.style.opacity=0);
+  ch.addEventListener('mousemove', show); ch.addEventListener('click', show); ch.addEventListener('mouseleave', ()=>{ tip.style.opacity=0; cross.setAttribute('opacity',0); });
 
   // tabela
   el('tabela').innerHTML = `<table><tr><th>Dia</th>${CASAS.map(c=>`<th>${c.nome}</th>`).join('')}<th>Grupo</th></tr>` +
@@ -340,18 +346,18 @@ function render(dados, fonte){
       const L = (s1-s0)>Math.PI?1:0, p=(rr,a)=>`${(cx+rr*Math.cos(a)).toFixed(2)},${(cy+rr*Math.sin(a)).toFixed(2)}`;
       return `<path d="M${p(R,s0)} A${R},${R} 0 ${L} 1 ${p(R,s1)} L${p(r,s1)} A${r},${r} 0 ${L} 0 ${p(r,s0)} Z" fill="${x.c}"><title>${x.n} · ${fm(x.v)} · ${pct(x.v,T)}</title></path>`; }).join('');
     return `<div class="dn"><svg viewBox="0 0 160 160" role="img" aria-label="${centro}">${arcs}<text x="80" y="77" text-anchor="middle" class="dn-c">${centro}</text><text x="80" y="94" text-anchor="middle" class="dn-s">${sub||''}</text></svg>
-      <ul class="dn-l">${segs.map(x=>`<li><i style="background:${x.c}"></i><span>${x.n}</span><b>${fm(x.v)}</b><em>${pct(x.v,T)}</em></li>`).join('')}</ul></div>`;
+      <ul class="dn-l">${segs.map(x=>`<li><i style="background:${x.c}"></i><span>${x.dot?`<u style="background:${x.dot}"></u>`:''}${x.n}</span><b>${fm(x.v)}</b><em>${pct(x.v,T)}</em></li>`).join('')}</ul></div>`;
   }
   const curto = v => v>=1e6 ? (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi' : v>=1000 ? (v/1000).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil' : v.toLocaleString('pt-BR',{maximumFractionDigits:0});
 
   // agrega um conjunto de dias: por casa, adquirente, composição, a receber por origem, turnos
   function agrega(lista){
-    const A = {tot:0, casa:{}, adq:{}, esp:0, rec:0, outros:0, maq:0, orig:{}, turnos:[], dia:{}, formaG:{}, cartaoG:0, transG:0};
+    const A = {tot:0, casa:{}, adq:{}, adqCasa:{}, outrosCasa:{}, esp:0, rec:0, outros:0, maq:0, orig:{}, turnos:[], dia:{}, formaG:{}, cartaoG:0, transG:0};
     CASAS.forEach(c=>A.casa[c.id]=0);
     lista.forEach(d=>CASAS.forEach(c=>((dados[c.id]||{})[d]||[]).forEach(x=>{
-      A.tot+=x.total; A.casa[c.id]+=x.total; A.esp+=x.esp; A.rec+=x.rec; A.outros+=x.outros||0;
+      A.tot+=x.total; A.casa[c.id]+=x.total; A.esp+=x.esp; A.rec+=x.rec; A.outros+=x.outros||0; A.outrosCasa[c.id]=(A.outrosCasa[c.id]||0)+(x.outros||0);
       A.dia[d]=(A.dia[d]||0)+x.total;
-      Object.entries(x.maq).forEach(([k,v])=>{ A.adq[k]=(A.adq[k]||0)+v; A.maq+=v; });
+      Object.entries(x.maq).forEach(([k,v])=>{ A.adq[k]=(A.adq[k]||0)+v; A.maq+=v; ((A.adqCasa[c.id] ||= {})[k] = (A.adqCasa[c.id][k]||0)+v); });
       (x.orig||[]).forEach(o=>{ const k=o.o.replace(/\s+\d+$/,''); (A.orig[k] ||= {v:0,q:0,casas:{}}); A.orig[k].v+=o.v; A.orig[k].q+=o.q; A.orig[k].casas[c.id]=(A.orig[k].casas[c.id]||0)+o.v; });
       A.turnos.push({c, d, t:x.t, v:x.total});
       if(c.id==='garden'){ Object.entries(x.forma||{}).forEach(([k,v])=>A.formaG[k]=(A.formaG[k]||0)+v); if(x.trans){ A.cartaoG+=sumv(x.maq); A.transG+=x.trans; } }
@@ -362,6 +368,8 @@ function render(dados, fonte){
   const diasC = dias.filter(completoDia);
 
   // ---- destaques do mês ----
+  const casaDias = []; CASAS.forEach(c=>Object.entries(S[c.id].dia).forEach(([d,v])=>{ if(((dados[c.id]||{})[d]||[]).length >= c.turnos) casaDias.push({c,d,v}); }));
+  const maxCD = casaDias.reduce((a,x)=>!a||x.v>a.v?x:a,null), minCD = casaDias.filter(x=>x.v>0).reduce((a,x)=>!a||x.v<a.v?x:a,null);
   const maxD = diasC.reduce((a,d)=>!a||gdia[d]>gdia[a]?d:a,null), minD = diasC.reduce((a,d)=>!a||gdia[d]<gdia[a]?d:a,null);
   const tC = M.turnos.filter(t=>completoDia(t.d) || t.d<ult);
   const maxT = tC.reduce((a,t)=>!a||t.v>a.v?t:a,null), minT = tC.filter(t=>t.v>0).reduce((a,t)=>!a||t.v<a.v?t:a,null);
@@ -377,8 +385,8 @@ function render(dados, fonte){
     ['Faturamento do mês', fm(G), `${diasCom.length} dias · venda + a receber`],
     ['Projeção do mês', 'R$ '+curto(proj), `no ritmo de ${fk(medDia)}/dia`],
     ['Média por dia', fm(medDia), `${diasC.length} dias completos`],
-    ['Maior venda (dia)', maxD?fm(gdia[maxD]):'—', maxD?`${dd(maxD)} · ${wd(maxD)}`:''],
-    ['Menor venda (dia)', minD?fm(gdia[minD]):'—', minD?`${dd(minD)} · ${wd(minD)}`:''],
+    ['Maior venda (dia)', maxCD?fm(maxCD.v):'—', maxCD?`${maxCD.c.nome} · ${dd(maxCD.d)} ${wd(maxCD.d)}`:''],
+    ['Menor venda (dia)', minCD?fm(minCD.v):'—', minCD?`${minCD.c.nome} · ${dd(minCD.d)} ${wd(minCD.d)}`:''],
     ['Maior turno', maxT?fm(maxT.v):'—', maxT?turnoTxt(maxT):''],
     ['Melhor dia da semana', bestWd?WDL[bestWd.w]:'—', bestWd?`média ${fk(bestWd.m)} · pior: ${WDL[worstWd.w].toLowerCase()} ${fk(worstWd.m)}`:''],
     ['Ticket médio · Garden', ticketG?fm(ticketG):'—', ticketG?`por pagamento no cartão/PIX · ${M.transG} pagamentos`:'sem contagem de pagamentos'],
@@ -386,33 +394,44 @@ function render(dados, fonte){
     ['Espécie', fm(M.esp), `${pct(M.esp,G)} do faturamento`]
   ];
   el('destaques').innerHTML = `<h2>Destaques do mês <small>· ${dd(dias[0])} a ${dd(ult)}</small></h2><div class="dest-f">${DEST.map(h=>`<div class="hl"><span>${h[0]}</span><b>${h[1]}</b><small>${h[2]}</small></div>`).join('')}</div>
-    <p class="note">Ticket médio só do Garden por enquanto: as fichas do Costillas e da Masseria não trazem o número de clientes ou de pagamentos. Maior e menor venda contam só dias com todos os caixas lançados.</p>`;
+    <p class="note">Ticket médio só do Garden por enquanto: as fichas do Costillas e da Masseria não trazem o número de clientes ou de pagamentos. Maior e menor venda: o dia de um restaurante, contando só dias com todos os caixas daquela casa lançados.</p>`;
 
   // ---- pizzas do mês ----
   const formaCasa = {};
   CASAS.forEach(c=>{ const f = c.id==='garden' ? Object.assign({}, M.formaG) : Object.assign({}, FORMA_MES[c.id]||{});
     const maqC = sumv(S[c.id].adq), sf = sumv(f); if(maqC - sf > 1) f['Sem detalhe'] = maqC - sf;
-    f['Espécie'] = S[c.id].esp; f['A receber'] = S[c.id].rec; if(S[c.id].outros>0) f['Campo LORI'] = S[c.id].outros; formaCasa[c.id] = f; });
-  const ORDEM_F = ['Crédito','PIX','Débito','Voucher-refeição','Sem detalhe','Espécie','A receber','Campo LORI'];
-  const formaG = {}; ORDEM_F.forEach(k=>{ const v = CASAS.reduce((a,c)=>a+(formaCasa[c.id][k]||0),0); if(v>0.005) formaG[k]=v; });
+    f['Espécie'] = S[c.id].esp; f['A receber'] = S[c.id].rec; formaCasa[c.id] = f; });
+  const formaG = {}; ['Crédito','PIX','Débito','Voucher-refeição','Sem detalhe','Espécie','A receber'].forEach(k=>{ const v = CASAS.reduce((a,c)=>a+(formaCasa[c.id][k]||0),0); if(v>0.005) formaG[k]=v; });
+  const ORDEM_F = Object.keys(formaG).sort((a,b)=>formaG[b]-formaG[a]);
+  const totSemLori = c => S[c.id].tot - (S[c.id].outros||0), GL = CASAS.reduce((a,c)=>a+totSemLori(c),0), loriT = G - GL;
   const corF = k => FORMA_COR[k]||NEUTRO[k]||'#777';
-  const adqSegs = Object.entries(M.adq).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({n:k,v,c:ADQ_COR[k]||'#777'}))
-    .concat([{n:'Espécie',v:M.esp,c:NEUTRO['Espécie']},{n:'A receber',v:M.rec,c:NEUTRO['A receber']},{n:'Campo LORI',v:M.outros,c:NEUTRO['Campo LORI']}]);
+  const segsAdq = A => { const l = []; CASAS.forEach(c=>Object.entries(A.adqCasa[c.id]||{}).forEach(([k,v])=>{ if(v>0.005) l.push({adq:k, casa:c, v}); }));
+    const tAdq = {}; l.forEach(x=>tAdq[x.adq]=(tAdq[x.adq]||0)+x.v);
+    l.sort((a,b)=> tAdq[b.adq]-tAdq[a.adq] || a.adq.localeCompare(b.adq) || b.v-a.v);
+    return l.map(x=>({n:`${x.adq} · ${x.casa.nome}`, v:x.v, c:ADQ_COR[x.adq]||'#777', dot:x.casa.hex}))
+      .concat([{n:'Espécie',v:A.esp,c:NEUTRO['Espécie']},{n:'A receber',v:A.rec,c:NEUTRO['A receber']}].sort((a,b)=>b.v-a.v)); };
+  const adqSegs = segsAdq(M);
   const origens = Object.entries(M.orig).sort((a,b)=>b[1].v-a[1].v);
   const omax = origens.length ? origens[0][1].v : 1;
   el('mesviz').innerHTML = `<h2>Mês vigente <small>· acumulado de ${dd(dias[0])} a ${dd(ult)}</small></h2>
     <div class="dn-g">
-      <div><h3>Por casa</h3>${donut(CASAS.map(c=>({n:c.nome,v:S[c.id].tot,c:c.hex})), 'R$ '+curto(G), 'grupo')}</div>
-      <div><h3>Forma de pagamento</h3>${donut(ORDEM_F.filter(k=>formaG[k]).map(k=>({n:k,v:formaG[k],c:corF(k)})), 'R$ '+curto(G), 'grupo')}</div>
-      <div><h3>Por adquirente</h3>${donut(adqSegs, 'R$ '+curto(G), 'grupo')}</div>
+      <div><h3>Por casa</h3>${donut(CASAS.map(c=>({n:c.nome,v:totSemLori(c),c:c.hex})).sort((a,b)=>b.v-a.v), 'R$ '+curto(GL), 'grupo')}</div>
+      <div><h3>Forma de pagamento</h3>${donut(ORDEM_F.map(k=>({n:k,v:formaG[k],c:corF(k)})), 'R$ '+curto(GL), 'grupo')}</div>
+      <div><h3>Por adquirente e operação</h3>${donut(adqSegs, 'R$ '+curto(GL), 'grupo')}</div>
     </div>
     <h3 style="margin-top:18px">Totalização por forma de pagamento</h3>
     <div class="scroll"><table class="tf"><tr><th></th>${CASAS.map(c=>`<th><span class="dot" style="background:${c.hex}"></span>${c.nome}</th>`).join('')}<th>Grupo</th><th>%</th></tr>
-      ${ORDEM_F.filter(k=>formaG[k]).map(k=>`<tr><td><span class="dot" style="background:${corF(k)}"></span>${k}</td>${CASAS.map(c=>`<td>${formaCasa[c.id][k]?fm(formaCasa[c.id][k]):'—'}</td>`).join('')}<td><b>${fm(formaG[k])}</b></td><td>${pct(formaG[k],G)}</td></tr>`).join('')}
-      <tr class="sum"><td>Total</td>${CASAS.map(c=>`<td>${fm(S[c.id].tot)}</td>`).join('')}<td>${fm(G)}</td><td>100%</td></tr></table></div>
+      ${ORDEM_F.filter(k=>formaG[k]).map(k=>`<tr><td><span class="dot" style="background:${corF(k)}"></span>${k}</td>${CASAS.map(c=>`<td>${formaCasa[c.id][k]?fm(formaCasa[c.id][k]):'—'}</td>`).join('')}<td><b>${fm(formaG[k])}</b></td><td>${pct(formaG[k],GL)}</td></tr>`).join('')}
+      <tr class="sum"><td>Total</td>${CASAS.map(c=>`<td>${fm(totSemLori(c))}</td>`).join('')}<td>${fm(GL)}</td><td>100%</td></tr></table></div>
+    <p class="note">Adquirentes separados pela operação que lançou a venda na ficha (não pelo CNPJ da maquininha: a PagBank da Masseria está em nome do Lori e a Azulzinha está somada ao Garden). ${loriT>0?`Campo LORI (${fm(loriT)}) fora das pizzas e da tabela.`:''}</p>
     ${CASAS.some(c=>formaCasa[c.id]['Sem detalhe']) ? `<p class="note">"Sem detalhe" = valor em máquina que o painel da casa ainda não separou por forma de pagamento.</p>` : ''}
-    <h3 style="margin-top:18px">A receber por origem <small>· ${fm(recT)}</small></h3>
-    ${origens.length ? origens.map(([k,o])=>`<div class="hb"><div class="bl"><span>${k}${o.q?` <em>${o.q} un./pax</em>`:''}</span><b>${fm(o.v)}</b></div><div class="tr" style="width:${(o.v/omax*100).toFixed(1)}%">${CASAS.filter(c=>o.casas[c.id]).map(c=>`<i style="flex:${o.casas[c.id]} 1 0;background:${c.hex}" title="${c.nome} ${fm(o.casas[c.id])}"></i>`).join('')}</div></div>`).join('') : '<p class="note">Nada a receber no mês.</p>'}`;
+    <h3 style="margin-top:18px">A receber · vouchers e grupos <small>· ${fm(recT)} no mês</small></h3>
+    ${(()=>{ const sem = /sem origem|não anotada|^voucher \(/i; let semV=0, semQ=0; const l = [];
+      origens.forEach(([k,o])=>{ if(sem.test(k)){ semV+=o.v; semQ+=o.q; } else l.push({k, v:o.v, q:o.q}); });
+      const topo = l.slice(0,4), resto = l.slice(4), rV = resto.reduce((a,x)=>a+x.v,0), rQ = resto.reduce((a,x)=>a+x.q,0);
+      const rows = topo.concat(rV?[{k:`Demais (${resto.map(x=>x.k).join(', ')})`, v:rV, q:rQ}]:[]).concat(semV?[{k:'Sem origem anotada', v:semV, q:semQ, alerta:true}]:[]);
+      const tot = rows.reduce((a,x)=>a+x.v,0)||1;
+      return rows.length ? `<div class="vc">${rows.map(x=>`<div class="vc-r${x.alerta?' al':''}"><span class="vc-n">${x.k}</span><span class="vc-q">${x.q?x.q+' un.':''}</span><span class="vc-b"><i style="width:${(x.v/rows[0].v*100).toFixed(1)}%"></i></span><b>${fm(x.v)}</b><em>${pct(x.v,tot)}</em></div>`).join('')}</div>` : '<p class="note">Nada a receber no mês.</p>'; })()}`;
 
   // ---- semanas (segunda a domingo, dentro do mês) ----
   const semanas = []; let cur = null;
@@ -424,21 +443,22 @@ function render(dados, fonte){
     const lista = w.dias.filter(d=>d<=ult), A = agrega(lista), dc = lista.filter(completoDia);
     const med = dc.length ? dc.reduce((a,d)=>a+A.dia[d],0)/dc.length : null;
     const comp = anterior && anterior.med && med ? ((med/anterior.med-1)*100) : null;
-    const mx = dc.reduce((a,d)=>!a||A.dia[d]>A.dia[a]?d:a,null), mn = dc.reduce((a,d)=>!a||A.dia[d]<A.dia[a]?d:a,null);
+    const cdW = []; CASAS.forEach(c=>lista.forEach(d=>{ const ts=(dados[c.id]||{})[d]||[]; if(ts.length>=c.turnos) cdW.push({c,d,v:ts.reduce((a,x)=>a+x.total,0)}); }));
+    const mx = cdW.reduce((a,x)=>!a||x.v>a.v?x:a,null), mn = cdW.filter(x=>x.v>0).reduce((a,x)=>!a||x.v<a.v?x:a,null);
     const tW = A.turnos.filter(t=>completoDia(t.d)), mxT = tW.reduce((a,t)=>!a||t.v>a.v?t:a,null);
     const aberta = w.dias[w.dias.length-1] > ult;
     const html = `<details class="sem"${i===comDados.length-1?' open':''}><summary><b>Semana ${i+1}</b> <span class="sem-p">${dd(w.dias[0])} a ${dd(w.dias[w.dias.length-1])}${aberta?' · em andamento':''}</span><span class="sem-t">${fm(A.tot)}</span>${comp!=null?`<span class="sem-v ${comp>=0?'up':'dn'}">${comp>=0?'▲':'▼'} ${Math.abs(comp).toFixed(0)}% <small>média/dia vs semana ${i}</small></span>`:''}</summary>
       <div class="dest-f sm">
         <div class="hl"><span>Média por dia</span><b>${med?fm(med):'—'}</b><small>${dc.length} dias completos</small></div>
-        <div class="hl"><span>Maior venda (dia)</span><b>${mx?fm(A.dia[mx]):'—'}</b><small>${mx?dd(mx)+' · '+wd(mx):''}</small></div>
-        <div class="hl"><span>Menor venda (dia)</span><b>${mn?fm(A.dia[mn]):'—'}</b><small>${mn?dd(mn)+' · '+wd(mn):''}</small></div>
+        <div class="hl"><span>Maior venda (dia)</span><b>${mx?fm(mx.v):'—'}</b><small>${mx?`${mx.c.nome} · ${dd(mx.d)} ${wd(mx.d)}`:''}</small></div>
+        <div class="hl"><span>Menor venda (dia)</span><b>${mn?fm(mn.v):'—'}</b><small>${mn?`${mn.c.nome} · ${dd(mn.d)} ${wd(mn.d)}`:''}</small></div>
         <div class="hl"><span>Maior turno</span><b>${mxT?fm(mxT.v):'—'}</b><small>${mxT?turnoTxt(mxT):''}</small></div>
         <div class="hl"><span>A receber</span><b>${fm(A.rec)}</b><small>${pct(A.rec,A.tot)} da semana</small></div>
         <div class="hl"><span>Espécie</span><b>${fm(A.esp)}</b><small>${pct(A.esp,A.tot)} da semana</small></div>
       </div>
       <div class="dn-g two-d">
-        <div><h3>Por casa</h3>${donut(CASAS.map(c=>({n:c.nome,v:A.casa[c.id],c:c.hex})), 'R$ '+curto(A.tot), 'semana')}</div>
-        <div><h3>Por adquirente</h3>${donut(Object.entries(A.adq).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({n:k,v,c:ADQ_COR[k]||'#777'})).concat([{n:'Espécie',v:A.esp,c:NEUTRO['Espécie']},{n:'A receber',v:A.rec,c:NEUTRO['A receber']},{n:'Campo LORI',v:A.outros,c:NEUTRO['Campo LORI']}]), 'R$ '+curto(A.tot), 'semana')}</div>
+        <div><h3>Por casa</h3>${donut(CASAS.map(c=>({n:c.nome,v:A.casa[c.id]-(A.outrosCasa[c.id]||0),c:c.hex})).sort((a,b)=>b.v-a.v), 'R$ '+curto(A.tot-A.outros), 'semana')}</div>
+        <div><h3>Por adquirente e operação</h3>${donut(segsAdq(A), 'R$ '+curto(A.tot-A.outros), 'semana')}</div>
       </div>
       <div class="scroll"><table class="tf"><tr><th>Dia</th>${CASAS.map(c=>`<th><span class="dot" style="background:${c.hex}"></span>${c.nome}</th>`).join('')}<th>Grupo</th></tr>
         ${lista.map(d=>`<tr><td>${dd(d)} <em>${wd(d)}</em></td>${CASAS.map(c=>{ const ts=(dados[c.id]||{})[d]||[]; return ts.length?`<td>${fm(ts.reduce((a,x)=>a+x.total,0))}${ts.length<c.turnos?' <em>parcial</em>':''}</td>`:'<td class="miss">—</td>'; }).join('')}<td><b>${fm(A.dia[d]||0)}</b></td></tr>`).join('')}
