@@ -129,11 +129,11 @@ window.folhaSemanalA4 = function(o){
     <tr><td colspan="2"><div class="bases">
           <span><small>Dias</small><b>${on.length}</b></span><span><small>Horas</small><b>${hTxt(M)}</b></span>
           ${Q ? `<span><small>Folgas</small><b>${N - on.length}</b></span>` : `<span><small>Valor da diária</small><b>${vals.length === 1 ? fm(vals[0]) : vals.length ? 'variado' : '—'}</b></span>`}
-          <span><small>Valor-hora normal</small><b>${vh ? fm(r2(vh)) : '—'}</b></span><span><small>Forma</small><b>Dinheiro</b></span></div></td>
-        <td><small>Pagamento</small><b>${br(st.pag)}</b></td>
+          <span><small>Valor-hora normal</small><b>${vh ? fm(r2(vh)) : '—'}</b></span><span><small>Forma</small><b>${esc(st.forma || 'Dinheiro')}</b></span></div></td>
+        <td><small>Pagamento</small><b>${st.pag ? br(st.pag) : '____/____/______'}</b></td>
         <td class="n lq" colspan="2"><small>Valor líquido ⇒</small><b>R$ ${fm(T)}</b></td></tr>
-    <tr><td class="dec" colspan="2">${Q ? 'O valor pago' : 'O valor das diárias'} já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, em dinheiro, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</td>
-        <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${br(st.pag)}</span></div><div class="hl-sg"><div class="hl-ln">Colaborador</div><div class="hl-ln">Responsável · ${esc(c.fantasia)}</div></div></td></tr>
+    <tr><td class="dec" colspan="2">${Q ? 'O valor pago' : 'O valor das diárias'} já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, ${st.forma && st.forma !== 'Dinheiro' ? 'via ' + esc(st.forma) : 'em dinheiro'}, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</td>
+        <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${st.pag ? br(st.pag) : '____/____/______'}</span></div><div class="hl-sg"><div class="hl-ln">Colaborador</div><div class="hl-ln">Responsável · ${esc(c.fantasia)}</div></div></td></tr>
   </table>
   <div class="via"><span>${Q ? `Quinzena ${+st.ini.slice(8,10) <= 15 ? 1 : 2} · ${st.ini.slice(5,7)}/${st.ini.slice(0,4)}` : `Semana ${sem}/${ano}`}</span><span>Via da empresa</span></div>
   </div>`;
