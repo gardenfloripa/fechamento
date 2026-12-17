@@ -116,5 +116,35 @@ Terça passada (08/12): R$ 16.868,30
 *Acumulado de dezembro: R$ 261.085,55*
 
 Painel: gardenfloripa.github.io/fechamento/masseria/`
+  },
+  '2026-12-16': {
+    masseria: `*Masseria · Quarta 16/12*
+
+*Total do dia: R$ 16.614,40*
+Quarta passada (09/12): R$ 18.022,90
+
+*Almoço (Marta): R$ 8.765,00*
+• Máquinas: R$ 6.795,00 (débito R$ 2.900,00 · crédito R$ 1.735,00 · PIX R$ 2.160,00)
+• Espécie: R$ 1.170,00 (gaveta R$ 900,00 + extras R$ 270,00: Jorge e Lucas)
+• A receber: 14 vouchers Futebol + 2 Nice Trip = R$ 800,00
+• Amaze: 50 vouchers
+
+*Jantar (Kellen): R$ 7.849,40*
+• Máquinas: R$ 5.489,40 (débito R$ 774,90 · crédito R$ 2.459,70 · PIX R$ 2.254,80)
+• Espécie: R$ 1.110,00 (gaveta R$ 750,00 + extras R$ 360,00: Meire, Miriam e Daniel)
+• A receber: 20 vouchers Costillas + 5 Nice Trip = R$ 1.250,00
+• Amaze: 120 alunos e 23 staff
+
+*Conferência*
+✅ Máquinas batem com os comprovantes dos dois terminais
+⚠️ Jantar: a ficha subtraiu as despesas da venda (escreveu R$ 6.239,40). Pelo padrão, a venda é R$ 6.599,40
+⚠️ Jantar: o comprovante do terminal 15746 saiu sem o detalhe por forma; lançado como PIX
+
+*Diárias de extras:* R$ 630,00 pagas no caixa (5 diárias), conferir com os recibos do painel do caixa.
+
+*Acumulado de dezembro: R$ 277.699,95*
+A receber no mês: R$ 6.024,80 + 1.343 vouchers Amaze (valor a definir)
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
   }
 };
