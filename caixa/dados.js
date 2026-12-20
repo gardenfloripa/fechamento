@@ -6,7 +6,9 @@ window.CAIXA = {
   // Recados da gerência para o caixa. casa: 'todos' | 'garden' | 'costillas' | 'masseria'; ate = último dia em que aparece.
   recados: [
     {casa:'todos', t:'A partir de segunda-feira, 21/12, é imprescindível emitir o recibo de toda diária de extra aqui no sistema, no modelo novo — não vale mais recibo manual em papel.', ate:'2026-12-31', destaque:true},
-    {casa:'todos', t:'No fechamento, lance as diárias pagas no relatório de caixa (à mão, como sempre), com nome, valor e função, e faça a sangria no Comanda 10 para o caixa bater. Orientação da sangria em breve.', ate:'2026-12-31'},
+    {casa:'todos', t:'No fechamento, lance as diárias pagas no relatório de caixa (à mão, como sempre), com nome, valor e função.', ate:'2026-12-31'},
+    {casa:'costillas', t:'O Costillas vai começar a usar o PDV Comanda 10, que precisa estar ativo antes do Natal.', ate:'2026-12-24', destaque:true},
+    {casa:'masseria', t:'A Masseria vai começar a usar o PDV Comanda 10, que precisa estar ativo antes do Natal.', ate:'2026-12-24', destaque:true},
     {casa:'todos', t:'A partir de amanhã (21/12), os freelas fixos passam a ser pagos por semana (um recibo só, aba "Semana (fixos)"). Marque certinho o horário de entrada e saída de cada um para lançar no recibo. Primeiro pagamento: segunda-feira, 28/12.', ate:'2027-01-10', destaque:true}
   ],
 
