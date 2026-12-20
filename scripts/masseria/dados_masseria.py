@@ -1,0 +1,135 @@
+# Dados e cálculos do painel da Masseria (um T(...) por turno). Gere com: python3 scripts/gerar_masseria.py
+import datetime
+from collections import defaultdict
+VALOR={'Food Voucher':50,'Voucher Futsal':50,'Voucher Costillas':50,'Nice Trip':50,'Voucher (origem não anotada)':50}
+def T(data,t,op,deb,cred,pix,din,desp,equipe=(),outras=(),troco=0,rec=(),lori=0,amaze=None,pag=None,usd=0,notas='',itens_ok=True,desp_ficha=None):
+    return dict(data=data,t=t,op=op,deb=deb,cred=cred,pix=pix,din=din,desp=desp,troco=troco,equipe=list(equipe),outras=list(outras),rec=list(rec),lori=lori,amaze=amaze or {},pag=pag,usd=usd,notas=notas)
+TS=[
+T('2026-12-01','Almoço','Amparo',324.40,1726.80,2471.40,1314,80,[('Margarida',80)],troco=16,notas='Reforço ao troco R$ 16,00 somado na espécie, como na ficha'),
+T('2026-12-01','Jantar','Kellen',990.00,4394.80,3764.90,400,480,[('Daniel',120),('Daniel',120),('Meire',120),('Miriam',120)],rec=[('Nice Trip',2)],usd=190,notas='Ficha nova: a ficha já valorou os 128 Amaze (108 alunos e 20 staff) a R$ 55 · Daniel 240 = extras de 30/11 e 01/12 · <b>US$ 190 anotados fora das somas</b>'),
+T('2026-12-02','Almoço','Fernanda',960.90,1145.00,1900.00,347,332,[('Lucas (?)',120),('Margarida (?)',80),('Fernanda',120)],[('Sem identificação',12)],notas='Turno escrito "Noite" na ficha; lançado como almoço (a Kellen fechou a noite) · Nomes dos extras da cozinha pouco legíveis · Itens de despesa somam R$ 320,00; ficha diz R$ 332,00'),
+T('2026-12-02','Jantar','Kellen',492.00,3909.90,2989.60,570,603.75,[('Daniel',120),('Meire',120),('Max',150)],[('Direto do Campo (hortifrúti)',173.75),('Xerox',40)],rec=[('Voucher Costillas',2),('Nice Trip',3)]),
+T('2026-12-03','Almoço','Amparo',389.40,2125.90,2370.30,338,320,[('Lucas',120),('Miriam',120),('Margarida',80)],notas='PIX também no terminal de cartão (R$ 898,20)'),
+T('2026-12-03','Jantar','Kellen',527.80,3299.60,3679.10,717,540,[],[('Despesas sem detalhe',540)],rec=[('Voucher Costillas',5),('Nice Trip',3)],notas='A folha traz só o total de despesas (R$ 540), sem nomes nem itens'),
+T('2026-12-04','Almoço','Amparo',1197.80,1452.20,2062.70,1020,360,[('Lucas',120),('Miriam',120),('Margarida',80)],[('Papelaria (folhas de caixa)',40)],notas='Crédito escrito R$ 1.452,00; comprovante R$ 1.452,20'),
+T('2026-12-04','Jantar','Kellen',3385.60,4454.70,3729.90,1600,390,[('Meire',120),('Max',150),('Daniel',120)],rec=[('Voucher Costillas',7),('Nice Trip',3)]),
+T('2026-12-06','Almoço','Amparo',2063.50,2686.10,2562.10,762,549,[('Fernanda',120),('Lucas',120),('Maxi',100),('Welton',120),('Margarida',80)],[('Papelaria',9)],rec=[('Voucher (origem não anotada)',4)],amaze={'alm':5}),
+T('2026-12-06','Jantar','Kellen',1134.70,3119.40,7038.60,1500,390,[('Max',150),('Meire',120),('Eduarda',120)],rec=[('Voucher Costillas',7)],amaze={'alunos':8},notas='Débito de R$ 85,00 no terminal do PIX'),
+T('2026-12-07','Almoço','Amparo',289.60,224.80,305.00,565,560,[('Lucas',120),('Maximiliano',100),('Margarida',120),('Welton',120)],[('Das Meninas',101.80)],rec=[('Voucher (origem não anotada)',4)],lori=124.80,amaze={'alm':34},
+  pag=dict(deb=129.80,cred=604.20,pix=723.90),notas='<b>Moderninha PagBank em nome de LORI ALVES</b>: R$ 1.457,90 · <b>Campo LORI: R$ 124,80</b> · Margarida corrigida de 80 para 120 · Itens de despesa somam R$ 561,80; ficha diz R$ 560,00'),
+T('2026-12-08','Jantar','Kellen',499.90,2829.70,3799.70,1850,453,[('Daniel',120),('Max',150),('Meire',120)],[('Prado Supermercado',63)],troco=231.50,amaze={'alunos':78,'staff':18},usd=150,
+  notas='Reforço R$ 231,50 somado na espécie · <b>US$ 150 anotados fora das somas</b> · Lateral: “entregue R$ 1.850,00 p/ Generci”'),
+T('2026-12-09','Almoço','Amparo',1924.70,2629.40,1879.40,500,240,[('Lucas',120),('Miriam (noite)',120)],amaze={'alm':21}),
+T('2026-12-09','Jantar','Kellen',919.80,3279.60,4390.00,1300,660,[('Max',150),('Meire',120),('Iracema',120),('Daniel',120),('Samuel (?)',120)],[('Das Meninas',30)],rec=[('Voucher Costillas',4),('Nice Trip',2)],amaze={'alunos':77,'staff':23},notas='Despesas corrigidas na ficha de 630 para 660'),
+T('2026-12-10','Almoço','Amparo',3338.30,2123.20,3365.80,1400,370,[('Lucas',120),('Miriam',120),('Margarida',80)],[('Papelaria',50)],amaze={'alm':54},notas='PIX de R$ 100,00 no terminal de cartão'),
+T('2026-12-10','Jantar','Kellen',1659.80,3359.50,3404.60,500,610,[('Max',150),('Elaine (?)',120),('Jéssica',100),('Daniel',120),('Iracema',120)],amaze={'alunos':72,'staff':17}),
+T('2026-12-11','Jantar','Kellen',959.80,1699.40,2624.40,617,740,[('Max',150),('Luís',150),('Meire',120),('Iracema',120),('Daniel',120),('Margarida',80)],amaze={'alunos':1,'staff':30}),
+T('2026-12-12','Almoço','Marta',1148.90,1044.70,1684.40,650,300,[('Margarida',80),('Lucas',120),('Max',100)],amaze={'alm':22}),
+T('2026-12-12','Jantar','Kellen',679.70,3279.10,2754.40,1200,602,[('Daniel',120),('Max',150),('Meire',120),('Iracema',120),('Margarida',80)],[('Ferragem',12)],amaze={'alunos':2,'staff':21},
+  notas='Débito de R$ 679,70 (terminal 16348) confirmado: entrou no caixa, mas a ficha não somou (escreveu cartões R$ 6.033,50; comprovantes R$ 6.713,20)'),
+T('2026-12-13','Almoço','Amparo',5869.40,3474.70,3269.20,600,360,[('Lucas',120),('Margarida',120),('Welton',120)],troco=10,amaze={'alm':26},
+  notas='Débito de R$ 100,00 e PIX de R$ 150,00 trocados de terminal; somas conferem com os comprovantes · Total geral escrito R$ 13.583,10; a soma dá R$ 13.583,30'),
+T('2026-12-13','Jantar','Kellen',2094.40,1989.80,3634.60,1300,510,[('Meire',120),('Max',150),('Iracema',120),('Eduarda',120)],rec=[('Voucher Costillas',4)],amaze={'alunos':2,'staff':9},
+  notas='Retirada de R$ 400,00 em dinheiro anotada para Generci (bilhete junto com o caixa); confirmar se saiu dos R$ 1.300,00 da gaveta'),
+]
+
+# ---- fichas lançadas pela outra conversa (totais do painel publicado; split por forma ajustado no agregado)
+EXTRA=[('2026-12-05','Almoço','Kellen',6294.40,0,2280,[],{}),
+ ('2026-12-05','Jantar','Amparo',9646.30,0,2610,[('Voucher (origem não anotada)',5)],{'alm':61}),
+ ('2026-12-07','Jantar','Kellen',3920.00,5260.00,1310,[('Voucher Costillas',2)],{'alunos':65,'staff':66}),
+ ('2026-12-08','Almoço','Amparo',5554.50,0,1350,[('Voucher Costillas',6)],{'alunos':46,'staff':16}),
+ ('2026-12-11','Almoço','Marta',6492.60,0,890,[],{'alm':19})]
+for d,t,op,ath,pb,esp_,rec,am in EXTRA:
+    x=T(d,t,op,0,0,ath,esp_,0,rec=rec,amaze=am,pag=(dict(deb=0,cred=0,pix=pb) if pb else None)); x['extra']=True; TS.append(x)
+TS.append(T('2026-12-14','Almoço','Marta',705.00+4285.00,270.00+3829.80,2859.80+370.00,1000,510,[('Maximiliano',150),('Lucas',120),('Margarida',120),('Amparo',120)],rec=[('Nice Trip',2)],amaze={'alm':53}))
+TS.append(T('2026-12-14','Jantar','Amparo',629.70,2817.90+69.90,139.90+2829.10,920,610,[('Maximiliano',100),('Daniel',120),('Miriam',120),('Meiri',120),('George',150)],amaze={'alm':148}))
+TS.append(T('2026-12-15','Almoço','Marta',814.60,1410.00,1485.00,60,278.90,[('Margarida',120),('Max',100)],[('Artes Papelaria',58.90)],rec=[('Voucher Futsal',12)],amaze={'alm':20},
+  notas='A ficha escreveu os R$ 2.224,60 do terminal 16348 como PIX; pelo comprovante são débito R$ 814,60 e crédito R$ 1.410,00 · Voucher Futsal a R$ 50 por pessoa, confirmar o valor'))
+TS.append(T('2026-12-15','Jantar','Amparo',760.00+200.00,1674.40+70.00,1260.00,550+1590,510,[('Miriam',120),('Daniel',120),('Maximiliano',150),('Meiri',120)],amaze={'alunos':118,'staff':18},
+  notas='Dólar: grupo de 21 pessoas a US$ 11 = US$ 231; recebidos US$ 300, que entraram na espécie a R$ 5,30 (R$ 1.590,00); troco de US$ 69 pago em reais (R$ 365,70), já fora da gaveta'))
+TS.append(T('2026-12-16','Almoço','Marta',350.00+2550.00,200.00+1535.00,2060.00+100.00,900,270,[('Jorge',150),('Lucas',120)],rec=[('Nice Trip',2),('Voucher Futsal',14)],amaze={'alm':50}))
+TS.append(T('2026-12-16','Jantar','Kellen',774.90,2459.70,2254.80,750,360,[('Meire',120),('Miriam',120),('Daniel',120)],rec=[('Voucher Costillas',20),('Nice Trip',5)],amaze={'alunos':120,'staff':23},
+  notas='Terminal 15746 (R$ 2.254,80) lançado como PIX: o comprovante saiu sem o detalhe por forma; vouchers anotados na lateral da ficha'))
+TS.append(T('2026-12-17','Almoço','Marta',2144.90,2555.00,1269.90,600,220,[('Lucas',120),('Max',100)],rec=[('Voucher Costillas',2)],amaze={'alm':49}))
+TS.append(T('2026-12-17','Jantar','Kellen',0,1469.70,3379.39,0,581.88,[('Max',150),('Meire',120),('Felipe',120),('Margarida',120)],[('Chaves',36),('Prado Supermercado',35.88)],rec=[('Food Voucher',4),('Voucher Costillas',2)],amaze={'alunos':133,'staff':15},
+  notas='Dinheiro contado zerado: a espécie são só as despesas pagas no caixa (R$ 581,88); a ficha tirou as despesas da venda (escreveu R$ 4.849,09) · Terminal 16348 (R$ 1.469,70) lançado como crédito, comprovante sem o detalhe · Faltou pagar 2 extras (Bandeja e Daniel), pagos em 18/12'))
+TS.append(T('2026-12-18','Jantar','Kellen',1980.00,1800.00,3259.80,462,729.21,[('Max',150),('Bandeja',150),('Daniel',240),('Felipe',120)],[('Prado Supermercado',69.21)],rec=[('Amaze',128),('Voucher Costillas',9),('Food Voucher',8),('Nice Trip',5)],
+  notas='Daniel R$ 240 inclui a diária de 17/12 que ficou sem pagar'))
+TS.append(T('2026-12-19','Almoço','Marta',2129.30,1680.00+230.00,2010.00,815,200,[('Lucas',120),('Margarida',80)],rec=[('Voucher Futsal',57)],amaze={'alm':32}))
+TS.append(T('2026-12-19','Jantar','Kellen',1080.00,1120.00,3320.00,0,510,[('Daniel',120),('Ricardo',150),('Felipe',120),('Maurício',120)],rec=[('Amaze',131),('Voucher Costillas',2),('Nice Trip',3)],
+  notas='Dinheiro contado zerado: a espécie são só as despesas pagas no caixa (R$ 510,00) · Ficha: não havia dinheiro para pagar o Max (R$ 150,00), fica para 20/12 · Terminal 16348: débito R$ 1.080,00 e crédito R$ 1.120,00 pelo comprovante (a ficha escreveu tudo como crédito)'))
+TS.append(T('2026-12-18','Almoço','Marta',1270.00,1220.00,1370.00,400,360,[('Lucas',120),('Margarida',120),('Miriam',120)],troco=40,rec=[('Voucher Futsal',36)],amaze={'alm':26}))
+PAGE_SPLIT=dict(pix=80022.30,cred=67041.80,deb=40340.40)   # split do painel publicado até 13/12
+SEM=['seg','ter','qua','qui','sex','sáb','dom']
+def m(v): return 'R$ '+f'{v:,.2f}'.replace(',','X').replace('.',',').replace('X','.')
+def m0(v): return 'R$ '+f'{v:,.0f}'.replace(',','.')
+def pc(v): return f'{v:.0f}%'
+def dm(d): return d[8:10]+'/'+d[5:7]
+def sem(d): return SEM[datetime.date.fromisoformat(d).weekday()]
+# ---- regra de 20/12 (CLAUDE.md): todo voucher a R$ 55 desde 01/12, inclusive Amaze (vouchers, alunos com voucher e staff);
+#      alunos anotados como "pagantes" pagam na hora e ficam fora (07/12 jantar e 08/12 almoço, a confirmar)
+PAGANTES=None  # alunos do Amaze: voucher ou pagantes? a confirmar com o Robson (CLAUDE.md)
+for x in TS:
+    x['rec']=[(r[0],r[1],55) for r in x['rec']]
+    am=dict(x['amaze']); keep={}
+    pg_k='alunos'
+    n=0
+    for k,v in am.items():
+        if k==pg_k: keep[k]=v
+        else: n+=v
+    if n: x['rec'].append(('Amaze',n,55))
+    x['amaze']=keep
+for x in TS:
+    pg=x['pag'] or {}
+    x['athos']=x['deb']+x['cred']+x['pix']; x['pagbank']=sum(pg.values())
+    x['maq']=x['athos']+x['pagbank']; x['esp']=x['din']+x['desp']+x['troco']
+    x['venda']=x['maq']+x['esp']; x['rec']=[r if len(r)==3 else (r[0],r[1],VALOR[r[0]]) for r in x['rec']]
+    x['areceber']=sum(q*p for o,q,p in x['rec'])
+    x['total']=x['venda']+x['areceber']+x['lori']
+    x['itens']=sum(v for _,v in x['equipe'])+sum(v for _,v in x['outras'])
+dias=sorted({x['data'] for x in TS}); DIA={d:[x for x in TS if x['data']==d] for d in dias}
+comp=[d for d in dias if len(DIA[d])==2]
+S=lambda k,L=TS: sum(x[k] for x in L)
+tot=S('total'); venda=S('venda'); arec=S('areceber'); lori=S('lori')
+alm=[x for x in TS if x['t']=='Almoço']; jan=[x for x in TS if x['t']=='Jantar']
+ta,tj=S('total',alm),S('total',jan)
+dtot={d:S('total',DIA[d]) for d in dias}; melhor=max(dtot,key=dtot.get)
+last=dias[-1]; L=DIA[last]
+# adquirentes
+athos=S('athos'); pagb=S('pagbank'); esp=S('esp')
+rk=sorted([('Athos Pay (Confrapag)',athos),('Espécie',esp),('A receber (vouchers)',arec),('PagBank',pagb),('Campo LORI da ficha',lori)],key=lambda x:-x[1])
+deb=S('deb')+sum((x['pag'] or {}).get('deb',0) for x in TS); cred=S('cred')+sum((x['pag'] or {}).get('cred',0) for x in TS); pix=S('pix')+sum((x['pag'] or {}).get('pix',0) for x in TS)
+maq=S('maq')
+_ate13=[x for x in TS if x['data']<='2026-12-13']
+_c=dict(deb=sum(x['deb'] for x in _ate13)+sum((x['pag'] or {}).get('deb',0) for x in _ate13),cred=sum(x['cred'] for x in _ate13)+sum((x['pag'] or {}).get('cred',0) for x in _ate13),pix=sum(x['pix'] for x in _ate13)+sum((x['pag'] or {}).get('pix',0) for x in _ate13))
+_r={k:PAGE_SPLIT[k]-_c[k] for k in _c}; _rt=sum(_r.values())
+deb+=_r['deb']; cred+=_r['cred']; pix+=_r['pix']
+# a receber
+recs=[]; orig=defaultdict(lambda:[0,0])
+for x in TS:
+    for o,q,p in x['rec']: recs.append((x['data'],x['t'],o,q,q*p)); orig[o][0]+=q; orig[o][1]+=q*p
+# despesas
+eq=defaultdict(float); cat=defaultdict(float); compras=defaultdict(float)
+COMP={'Direto do Campo (hortifrúti)','Prado Supermercado'}
+for x in TS:
+    for n,v in x['equipe']: eq[n.replace(' (noite)','').replace(' (?)','')]+=v; cat['Equipe (extras e diárias)']+=v
+    for n,v in x['outras']:
+        if n in COMP: cat['Compras e insumos']+=v; compras[n]+=v
+        elif n=='Despesas sem detalhe': cat['Sem detalhe na ficha (03/12 jantar)']+=v
+        else: cat['Outros (papelaria, xerox, Das Meninas)']+=v
+desp=S('desp'); itens=S('itens')
+am_alm=sum(x['amaze'].get('alm',0) for x in TS); am_al=sum(x['amaze'].get('alunos',0) for x in TS); am_st=sum(x['amaze'].get('staff',0) for x in TS)
+troco=S('troco'); usd=S('usd')
+def bar(lbl,v,mx,em='',top=False):
+    return f'<div class="bar{" top" if top else ""}"><div class="bl"><span>{lbl}{f" <em>{em}</em>" if em else ""}</span><b>{m(v)}</b></div><div class="track"><i style="width:{v/mx*100:.1f}%"></i></div></div>'
+def turno_card(x):
+    mq=f'Athos {m(x["athos"])}'+(f' · PagBank {m(x["pagbank"])}' if x['pagbank'] else '')
+    return f'<div class="turno"><div class="th"><b>{x["t"]}</b><span>{x["op"]}</span></div><div><span>Total</span><b>{m(x["total"])}</b></div><div><span>Máquinas</span><span>{mq}</span></div><div><span>Espécie</span><span>{m(x["esp"])}</span></div><div><span>A receber</span><span>{m(x["areceber"]+x["lori"])}</span></div></div>'
+falta=[]
+for d in dias:
+    ts=[x['t'] for x in DIA[d]]
+    for t in ('Almoço','Jantar'):
+        if t not in ts: falta.append(f'{t.lower()} {dm(d)}')
+HOJE='2026-12-20'
+falta=[f for f in falta if f!='jantar '+dm(HOJE)]
+nt=len(TS)

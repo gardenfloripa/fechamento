@@ -368,8 +368,13 @@ Sexta passada (11/12): R$ 1.953,80
 Painel: gardenfloripa.github.io/fechamento/garden/`,
     masseria: `*Masseria · Sexta 18/12*
 
-*Total do dia: R$ 16.481,01*
-Sexta passada (11/12): R$ 14.023,20
+*Total do dia: R$ 24.551,01*
+Sexta passada (11/12): R$ 16.718,20
+
+*Almoço (Marta): R$ 8.070,00*
+• Máquinas: R$ 3.860,00 (débito R$ 1.270,00 · crédito R$ 1.220,00 · PIX R$ 1.370,00)
+• Espécie: R$ 800,00 (gaveta R$ 400,00 + extras R$ 360,00: Lucas, Margarida, Miriam + reforço de troco R$ 40,00)
+• A receber: 36 Voucher Futsal + 26 Amaze × R$ 55 = R$ 3.410,00
 
 *Jantar (Kellen): R$ 16.481,01*
 • Máquinas: R$ 7.039,80 (débito R$ 1.980,00 · crédito R$ 1.800,00 · PIX R$ 3.259,80)
@@ -377,14 +382,14 @@ Sexta passada (11/12): R$ 14.023,20
 • A receber: 128 Amaze + 9 Voucher Costillas + 8 Food Voucher + 5 Nice Trip = R$ 8.250,00
 
 *Conferência*
-✅ Máquinas batem com os comprovantes
-⚠️ Falta a ficha do almoço de 18/12
-✅ Ficha nova somou certo: dinheiro contado R$ 462,00 + despesas R$ 729,21 = R$ 1.191,21
+✅ Máquinas batem com os comprovantes nos dois turnos
+✅ Almoço: venda da ficha R$ 4.660,00 confere (máquinas + espécie)
+✅ Jantar: ficha nova somou certo, dinheiro contado R$ 462,00 + despesas R$ 729,21 = R$ 1.191,21
 Daniel R$ 240 inclui a diária de 17/12
 
-*Diárias de extras:* R$ 660,00 pagas no caixa, conferir com os recibos do painel do caixa.
+*Diárias de extras:* R$ 1.020,00 pagas no caixa (almoço R$ 360,00 · jantar R$ 660,00), conferir com os recibos do painel do caixa.
 
-*Acumulado de dezembro: R$ 306.801,73*
+*Acumulado de dezembro: R$ 385.961,03* (vouchers a R$ 55 desde 01/12)
 
 Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
