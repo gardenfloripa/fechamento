@@ -11,6 +11,9 @@ CASAS = {
 }
 # Reservas das ceias (Natal/Réveillon): cartão no Painel do Caixa com o PIN da casa. Masseria não participa.
 RESERVAS = {'costillas': ('2412', "Natal (24/12) e Réveillon (31/12)"), 'garden': ('3112', 'Réveillon pé na areia (31/12)')}
+def link_ficha(casa):
+    return f'  <a class="ajuda" href="../fichas/{casa}.pdf" download>📄 <b>Baixar ficha de fechamento</b> (em branco, para imprimir)</a>\n'
+
 def cartao_reservas(casa):
     if casa not in RESERVAS: return ''
     pin, ev = RESERVAS[casa]
@@ -57,6 +60,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, "el('trocar').innerHTML = CASAS.map(c => `<a href=\"?casa=${c.id}\" class=\"${c.id===casaId?'on':''}\">${c.curto||c.nome}</a>`).join('');\n", '')
     p = troca(p, '  <div class="trocar" id="trocar"></div>\n', '')
     p = troca(p, "get('../')", "get('../../')")
+    p = troca(p, '  <!--FICHA-->\n', link_ficha(casa))
     p = troca(p, '  <!--RESERVAS-->\n', cartao_reservas(casa))
     p = troca(p, '  <!--CEIAS-->\n', bloco_ceias(casa).replace('{V}', V))
     if casa != 'garden':   # previsão do tempo só no caixa do Garden
