@@ -69,6 +69,9 @@
   const tot = recs.reduce((a,r) => a + r.valor, 0), conf = linhas.filter(l => l.s.k === 'ok').length;
   const semRec = cx.filter((c,k) => !usados.has(k)).reduce((a,c) => a + c.valor, 0);
   linhas.sort((a,b) => b.data.localeCompare(a.data));
+  // publica o resultado da conferência para o Painel Geral (Olhar hoje)
+  window.__DIARIAS = {semRec, n: cx.filter((c,k) => !usados.has(k)).length, fonte, inicio: D.inicio};
+  try{ document.dispatchEvent(new CustomEvent('diarias-prontas')); }catch(e){}
   // ---- alertas agrupados: uma linha por casa + dia + tipo ----
   const nomes = l => { const n = l.map(x=>x.nome); return n.length <= 4 ? n.join(', ') : n.slice(0,4).join(', ') + ` e mais ${n.length-4}`; };
   const soma = l => l.reduce((a,x)=>a+(x.v||0),0);

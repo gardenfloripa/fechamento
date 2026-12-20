@@ -482,8 +482,6 @@ function render(dados, fonte){
   const extras = {}; let extrasIni = null;
   if(CX){ extrasIni = CX.inicio; CASAS.forEach(c=>{ const pago = (CX.caixa||[]).filter(x=>x.casa===c.id && x.data>=CX.inicio && x.data<=ult).reduce((a,x)=>a+x.valor,0);
     const venda = Object.entries(S[c.id].dia).filter(([d])=>d>=CX.inicio).reduce((a,[,v])=>a+v,0); extras[c.id] = {pago, venda, p: venda ? pago/venda*100 : 0}; }); }
-  const semRecibo = CX ? (CX.caixa||[]).filter(x=>x.data>=CX.inicio).length - (CX.recibos||[]).filter(x=>x.data>=CX.inicio).length : 0;
-  const semReciboV = CX ? (CX.caixa||[]).filter(x=>x.data>=CX.inicio).reduce((a,x)=>a+x.valor,0) - (CX.recibos||[]).filter(x=>x.data>=CX.inicio).reduce((a,x)=>a+x.valor,0) : 0;
   CASAS.forEach(c=>{ const e = extras[c.id], box = el('ex-'+c.id); if(box && e && e.pago>0) box.innerHTML = `<span>Extras pagos no caixa desde ${dd(extrasIni)}</span><b>${fm(e.pago)}</b><em class="${e.p>=8?'vdn':''}">${e.p.toFixed(1).replace('.',',')}% da venda do período</em>`; else if(box && e) box.innerHTML = `<span>Extras pagos no caixa desde ${dd(extrasIni)}</span><b>—</b>`; });
   // ---- (20/10) alertas de queda: ontem muito abaixo da média daquele dia da semana ----
   const quedas = [];
@@ -517,7 +515,9 @@ function render(dados, fonte){
   quedas.forEach(q=>olhar.unshift(`<b>${q.c.nome}</b> ontem: ${fk(q.v)}, <b>${Math.abs(q.p).toFixed(0)}% abaixo</b> da média de ${WDL[new Date(ontemC+'T12:00').getDay()].toLowerCase()} (${fk(q.m)})`));
   if(ult < ontemReal){ const x=new Date(ult+'T12:00'); x.setDate(x.getDate()+1); const de=x.toISOString().slice(0,10); olhar.unshift(`<b>Fechamentos atrasados</b>: ${de===ontemReal?dd(de):dd(de)+' a '+dd(ontemReal)} ainda não lançados no painel`); }
   if(semOrig>0) olhar.push(`<b>${fm(semOrig)}</b> em vouchers <b>sem origem anotada</b>: de quem cobrar?`);
-  if(semReciboV>0) olhar.push(`<b>${fm(semReciboV)}</b> em diárias pagas <b>sem recibo</b> desde ${dd(CX.inicio)}`);
+  // diárias sem recibo: usa a conferência do bloco de diárias (recibos lidos da planilha Google)
+  const dxTxt = () => { const X = window.__DIARIAS; return (X && X.fonte !== 'falhou' && X.semRec > 0) ? `<b>${fm(X.semRec)}</b> em diárias pagas no caixa <b>sem recibo</b> (${X.n}) desde ${dd(X.inicio)}` : ''; };
+  if(dxTxt()) olhar.push(dxTxt()); else olhar.push('<span id="olhar-dx"></span>');
   CASAS.forEach(c=>{ if(extras[c.id] && extras[c.id].p>=8) olhar.push(`<b>${c.nome}</b>: extras = <b>${extras[c.id].p.toFixed(0)}%</b> da venda desde ${dd(extrasIni)}`); });
   const medalha = ['🥇','🥈','🥉'];
   el('resumo').innerHTML = `<div class="rz-top"><h2>⚡ Em 10 segundos</h2><div class="modo"><button data-m="lori">⚡ Só o essencial</button><button data-m="completo">📊 Painel completo</button></div></div><div class="rz">
@@ -534,6 +534,8 @@ function render(dados, fonte){
       <small class="rz-n">+ ${fk(espOntem)} em espécie nos caixas</small></div>
     <div class="rz-c al"><span>⚠️ Olhar hoje</span>${olhar.length?`<ul class="rz-o">${olhar.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul>`:'<b class="vup">Tudo em dia ✓</b>'}</div>
   </div>`;
+  const atualizaDx = () => { const sp = document.getElementById('olhar-dx'); if(!sp) return; const t = dxTxt(); const li = sp.closest('li'); if(t){ sp.outerHTML = t; } else if(window.__DIARIAS && li){ const ul = li.parentElement; li.remove(); if(ul && !ul.children.length) ul.outerHTML = '<b class="vup">Tudo em dia ✓</b>'; } };
+  document.addEventListener('diarias-prontas', atualizaDx); atualizaDx();
   // modo "só o essencial" (padrão) × painel completo
   const aplicaModo = m => { document.body.classList.toggle('modo-lori', m==='lori'); document.querySelectorAll('.modo button').forEach(b=>b.classList.toggle('on', b.dataset.m===m)); try{ localStorage.setItem('modoPainel', m); }catch(e){} };
   let modo = 'lori'; try{ modo = localStorage.getItem('modoPainel') || 'lori'; }catch(e){}
