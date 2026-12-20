@@ -7,7 +7,7 @@ window.CAIXA = {
   recados: [
     {casa:'todos', t:'Diárias de extras: a partir de 15/12, todo pagamento de extra precisa de recibo emitido aqui no painel e assinado.', ate:'2026-12-31'},
     {casa:'todos', t:'No fechamento, lance as diárias pagas no relatório de caixa (à mão, como sempre), com nome, valor e função, e faça a sangria no Comanda 10 para o caixa bater. Orientação da sangria em breve.', ate:'2026-12-31'},
-    {casa:'todos', t:'Freelas fixos: a partir desta semana recebem a semana inteira (seg a dom) na segunda, com um recibo só (aba "Semana (fixos)"), conferido com o relatório do ponto. Primeiro pagamento: segunda, 28/12.', ate:'2027-01-10'}
+    {casa:'todos', t:'A partir de amanhã (21/12), os freelas fixos passam a ser pagos por semana (um recibo só, aba "Semana (fixos)"). Marque certinho o horário de entrada e saída de cada um para lançar no recibo. Primeiro pagamento: segunda-feira, 28/12.', ate:'2027-01-10', destaque:true}
   ],
 
   // Câmbio para receber em dólar no caixa: dólar turismo do dia (compra) menos o desconto, arredondado para baixo.

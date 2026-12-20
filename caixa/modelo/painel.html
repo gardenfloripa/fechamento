@@ -83,6 +83,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
 <header class="hd"><img id="logo" src="img/garden.png" alt="Garden"><div class="sub" id="sub">Painel do Caixa</div></header>
 <main>
   <div id="aviso"></div>
+  <div id="recadoDestaque"></div>
 
   <a class="cta" id="cta" href="recibos/?casa=garden">
     <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></span>
@@ -165,7 +166,10 @@ const hj = hist.filter(x => x.casa === casaId && x.data === hoje && !x.cancelado
 if(hj.length) el('ctaTxt').textContent = `Hoje: ${hj.length} ${hj.length>1?'recibos':'recibo'} · ${fm(hj.reduce((a,x)=>a+x.valor,0))}`;
 
 /* recados */
-const rc = (C.recados||[]).filter(r => (r.casa === 'todos' || r.casa === casaId) && (!r.ate || r.ate >= hoje));
+const rcAll = (C.recados||[]).filter(r => (r.casa === 'todos' || r.casa === casaId) && (!r.ate || r.ate >= hoje));
+const rcD = rcAll.filter(r => r.destaque);
+el('recadoDestaque').innerHTML = rcD.map(r => `<div class="aviso media"><span class="i">📌</span><div><b>Aviso importante</b><p>${esc(r.t)}</p></div></div>`).join('');
+const rc = rcAll.filter(r => !r.destaque);
 el('sRec').hidden = !rc.length; el('recados').innerHTML = rc.map(r => `<li>${esc(r.t)}</li>`).join('');
 
 /* dólar: turismo do dia menos o desconto, arredondado para baixo */
