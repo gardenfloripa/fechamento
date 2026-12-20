@@ -984,6 +984,64 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'🌦️', cond:'Nublado com chuva fraca', min:21.3, max:24.9, chuva:70}, {ic:'☁️', cond:'Muitas nuvens', min:20, max:26, chuva:'—'}]},
+  {data:'2026-12-17', turno:'o dia todo', operador:'Fernanda', vendaSistema:null, ponto:false, despesasEnviadas:false,
+    // Ficha nova do Garden (sem comprovantes na foto). Na ficha, "Athospay (Caixa)" = Azulzinha (máquina do caixa) e "Sicredi (Stone)" = Stone.
+    // Azulzinha: crédito 1.652,42 · PIX 112,00. Stone: débito 516,32 · PIX 664,80. PagBank: débito 452,24 · crédito 670,72 · PIX 83,00. Soma das máquinas R$ 4.151,50.
+    // A ficha somou PIX 859,80 (ok), mas escreveu cartões R$ 3.851,50 e total R$ 3.895,50: R$ 300 a menos que a soma das linhas.
+    // Espécie: dinheiro R$ 44 (sobra) + despesas R$ 120 (compra Das Meninas) = R$ 164 de venda em dinheiro (regra de 20/12).
+    caixaGuardado:[{data:'17/12', v:44.00}],
+    recebimentos:[
+      {maq:'Azulzinha', forma:'Crédito', valor:1652.42, trans:null, taxa:3.15, prazo:1},
+      {maq:'Azulzinha', forma:'PIX', valor:112.00, trans:null, taxa:0, prazo:0},
+      {maq:'Stone', forma:'Débito', valor:516.32, trans:null, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:664.80, trans:null, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:452.24, trans:null, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:670.72, trans:null, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:83.00, trans:null, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:164.00, trans:null, taxa:0, prazo:null}],
+    confirmar:[{t:'Soma da ficha de 17/12 com R$ 300 a menos', d:'As linhas das máquinas somam R$ 4.151,50, mas a ficha escreveu cartões R$ 3.851,50 (total R$ 3.895,50). Lancei pelas linhas; conferir com os comprovantes (não vieram na foto) e o total do sistema.'}],
+    despesas:[
+      {forn:'Das Meninas Embalagens', o:'Compra paga com dinheiro do caixa (ficha: "Compra Das Meninas")', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'☁️', cond:'Muitas nuvens', min:21, max:29, chuva:'—'}, {ic:'🌦️', cond:'Muitas nuvens e chuva isolada à tarde', min:21, max:29, chuva:'—'}]},
+  {data:'2026-12-18', turno:'o dia todo', operador:'Fernanda', vendaSistema:null, ponto:false, despesasEnviadas:false,
+    // Ficha nova do Garden (turno anotado "Almoço"; sem comprovantes na foto). Fundo de caixa do dia R$ 479. "Outra maquininha: Caixa" = Azulzinha.
+    // PagBank: débito 40,00 · crédito 145,00 · PIX 60,00 (245,00). Stone: débito 345,92 · PIX 237,44 (583,36). Azulzinha: crédito 471,22. Cartões R$ 1.299,58.
+    // Dinheiro: contado R$ 300 + despesas R$ 276 (gelo) + reposição do fundo R$ 118 = R$ 694 vendido (fórmula D+E+F da ficha). Venda do dia escrita R$ 1.993,56 (a soma dá R$ 1.993,58).
+    caixaGuardado:[{data:'18/12', v:300.00}],
+    recebimentos:[
+      {maq:'PagBank', forma:'Débito', valor:40.00, trans:null, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:145.00, trans:null, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:60.00, trans:null, taxa:0, prazo:0},
+      {maq:'Stone', forma:'Débito', valor:345.92, trans:null, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:237.44, trans:null, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Crédito', valor:471.22, trans:null, taxa:3.15, prazo:1},
+      {maq:'Caixa', forma:'Dinheiro', valor:694.00, trans:null, taxa:0, prazo:null}],
+    confirmar:[{t:'Reposição de fundo de R$ 118 em 18/12', d:'A ficha soma ao dinheiro vendido R$ 118 de "estorno/reposição do fundo" (fundo do dia R$ 479). Confirmar de onde veio a falta do fundo; o "Resumo do dia" da ficha também traz cartões R$ 1.002,12, diferente da soma das máquinas (R$ 1.299,58).'}],
+    despesas:[
+      {forn:'Gelo', o:'Compra de gelo paga com dinheiro do caixa', valor:276.00, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Muitas nuvens e chuva isolada à tarde', min:21, max:29, chuva:'—'}, {ic:'⛈️', cond:'Nublado com pancadas e trovoadas', min:23, max:27, chuva:'—'}]},
   {data:'2026-12-19', turno:'o dia todo', operador:'—', vendaSistema:4916.60, ponto:false, despesasEnviadas:false,
     // Só os relatórios (sem a ficha escrita). Sistema SGBr, caixa 09:37 a 20:13: dinheiro 57,04 · débito 728,48 · crédito 1.665,20 · PIX 2.465,88 · total 4.916,60 (produtos 4.439,00 + outras taxas 477,60). Suprimento inicial R$ 480; dinheiro em caixa no fim R$ 537,04.
     // PagBank (12:25 a 19:14, 18 transações): crédito Master 1.178,24 (3) · débito 230,00 (Maestro 10 + Elo 220, 3) · PIX 710,72 (12). Azulzinha crédito 485,96 (Master 460,96 + Visa 25,00, 4).
@@ -1000,7 +1058,7 @@ const DAYS = [
       {maq:'Stone', forma:'PIX', valor:1755.16, trans:null, taxa:0, prazo:0},
       {maq:'Caixa', forma:'Dinheiro', valor:57.04, trans:null, taxa:0, prazo:null}],
     transCartao:22,
-    confirmar:[{t:'Ficha escrita de 19/12', d:'Chegaram só os relatórios (sistema, PagBank, Azulzinha e Stone cortada). Falta a ficha com operador, dinheiro que sobrou e despesas pagas do caixa. Pela regra, a venda em dinheiro é sobra + despesas; hoje está pelo sistema, R$ 57,04. Faltam também as fichas de 17 e 18/12.'}],
+    confirmar:[{t:'Ficha escrita de 19/12', d:'Chegaram só os relatórios (sistema, PagBank, Azulzinha e Stone cortada). Falta a ficha com operador, dinheiro que sobrou e despesas pagas do caixa. Pela regra, a venda em dinheiro é sobra + despesas; hoje está pelo sistema, R$ 57,04.'}],
     despesas:[],
     equipe:[
       {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
