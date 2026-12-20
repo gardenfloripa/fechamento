@@ -144,18 +144,19 @@ for r in T:
 # Vale para Voucher Costillas, Nice Trip, voucher sem origem, Amaze (vouchers/staff; alunos pagantes pagam na hora) e futsal.
 # Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos) mantêm o valor da ficha.
 VOUCHER=55
+AMAZE=45  # 20/12: Amaze a R$ 45 (demais vouchers a R$ 55)
 VOUCHERS={"Voucher Costillas","Nice Trip","Voucher (origem não anotada)","Amaze","Voucher Futsal"}
 FUTSAL={("2026-12-14","Almoço"):36,("2026-12-14","Jantar"):150,("2026-12-15","Almoço"):125,("2026-12-16","Almoço"):117,("2026-12-17","Almoço"):112}
 for r in T:
     rec=[(("Voucher (origem não anotada)" if o.startswith("Voucher (2") else o),q,v) for o,q,v in r["rec"]]
-    rec=[(o,q,round(q*VOUCHER,2)) if o in VOUCHERS and q else (o,q,v) for o,q,v in rec]
+    rec=[(o,q,round(q*(AMAZE if o=="Amaze" else VOUCHER),2)) if o in VOUCHERS and q else (o,q,v) for o,q,v in rec]
     nomes={o for o,_,_ in rec}
-    if r["amaze"][0] and "Amaze" not in nomes: rec.append(("Amaze",r["amaze"][0],round(r["amaze"][0]*VOUCHER,2)))
+    if r["amaze"][0] and "Amaze" not in nomes: rec.append(("Amaze",r["amaze"][0],round(r["amaze"][0]*AMAZE,2)))
     f=FUTSAL.get((r["d"],r["t"]))
     if f and "Voucher Futsal" not in nomes: rec.append(("Voucher Futsal",f,round(f*VOUCHER,2)))
     r["rec"]=rec
     r["pend"]=round(sum(x[2] for x in rec),2)
-    r["total"]=round(r["venda"]+r["pend"]+r["lori"],2)
+    r["total"]=round(r["venda"],2)  # 20/12: receita = só o que entrou; a receber e campo LORI à parte
 
 def brl(v,c=True):
     s=f"{v:,.2f}" if c else f"{v:,.0f}"
@@ -277,7 +278,7 @@ conf_html="".join(f'<li class="{n}"><span class="tag">{n}</span><b>{t}</b><p>{d}
 sicredi=adq.get("Sicredi",0); pag=adq.get("PagBank",0)
 best=rk[0]; best_t=sum(r["total"] for r in best[1].values())
 resumo=[
- f"<b>{brl(tot,False)}</b> de total geral em 15 turnos de dezembro. Venda de {brl(venda,False)} mais {brl(pend,False)} a receber de vouchers e grupos.",
+ f"<b>{brl(tot,False)}</b> de receita (o que entrou) em {len(T)} turnos de dezembro. Fora da receita, ainda há {brl(pend,False)} a receber de vouchers e grupos.",
  (f"O almoço rende mais por turno: {brl(alm/n_alm,False)}, contra {brl(jan/n_jan,False)} no jantar" if alm/n_alm>jan/n_jan else f"O jantar rende mais por turno: {brl(jan/n_jan,False)}, contra {brl(alm/n_alm,False)} no almoço")+f". O melhor dia foi {dm(best[0])} ({sem(best[0])}), com {brl(best_t,False)}.",
  f"Primeiro, confirmar os <b>US$ 1.785</b> do jantar de 06/12, que estão fora das contas. Depois, descobrir a origem dos <b>R$ 3.500</b> a receber de 07/12.",
 ]
@@ -340,7 +341,7 @@ STYLE
 
 <section><h2>Acumulado do mês <small>· 01 a {dm(ult)}</small></h2>
 <div class="grid">
-{card("Total geral",brl(tot),"venda + a receber","hl")}
+{card("Receita (o que entrou)",brl(tot),"máquinas + espécie · a receber à parte","hl")}
 {card("Máquinas",brl(sicredi+pag),"Sicredi + PagBank")}
 {card("Espécie",brl(S("esp_tot")))}
 {card("A receber",brl(pend),"vouchers e grupos")}
@@ -370,7 +371,7 @@ STYLE
 <section><h2>Por turno</h2><div class="scroll"><table>
 <tr><th>Data</th><th>Turno</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
 {linhas}</table></div>
-<p class="note">Total = máquinas + espécie + a receber (+ campo LORI de {brl(lori)} no almoço de 05/12), como nas fichas.</p></section>
+<p class="note">Total = só o que entrou: máquinas + espécie. A receber (vouchers e grupos; Amaze a R$ 45, demais a R$ 55) e o campo LORI de {brl(lori)} (05/12) ficam fora da receita até entrarem.</p></section>
 </main>
 <footer>Painel Costillas · NOAH | Método GPS · atualizado em 12/12/2026</footer>
 </body></html>""".replace("STYLE",STYLE)

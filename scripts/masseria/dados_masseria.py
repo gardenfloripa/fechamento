@@ -68,16 +68,17 @@ def dm(d): return d[8:10]+'/'+d[5:7]
 def sem(d): return SEM[datetime.date.fromisoformat(d).weekday()]
 # ---- regra de 20/12 (CLAUDE.md): todo voucher a R$ 55 desde 01/12, inclusive Amaze (vouchers, alunos com voucher e staff);
 #      alunos anotados como "pagantes" pagam na hora e ficam fora (07/12 jantar e 08/12 almoço, a confirmar)
+AMAZE=45  # 20/12: Robson definiu Amaze a R$ 45 (demais vouchers seguem R$ 55)
 PAGANTES=None  # 20/12: Robson confirmou que os alunos do Amaze no jantar são voucher (R$ 55)
 for x in TS:
-    x['rec']=[(r[0],r[1],55) for r in x['rec']]
+    x['rec']=[(r[0],r[1],AMAZE if r[0]=='Amaze' else 55) for r in x['rec']]
     am=dict(x['amaze']); keep={}
     pg_k=None
     n=0
     for k,v in am.items():
         if k==pg_k: keep[k]=v
         else: n+=v
-    if n: x['rec'].append(('Amaze',n,55))
+    if n: x['rec'].append(('Amaze',n,AMAZE))
     x['amaze']=keep
 for x in TS:
     pg=x['pag'] or {}
@@ -85,7 +86,7 @@ for x in TS:
     x['maq']=x['athos']+x['pagbank']; x['esp']=x['din']+x['desp']+x['troco']
     x['venda']=x['maq']+x['esp']; x['rec']=[r if len(r)==3 else (r[0],r[1],VALOR[r[0]]) for r in x['rec']]
     x['areceber']=sum(q*p for o,q,p in x['rec'])
-    x['total']=x['venda']+x['areceber']+x['lori']
+    x['total']=x['venda']  # 20/12: receita = só o que entrou (máquinas + espécie); a receber e campo LORI ficam à parte
     x['itens']=sum(v for _,v in x['equipe'])+sum(v for _,v in x['outras'])
 dias=sorted({x['data'] for x in TS}); DIA={d:[x for x in TS if x['data']==d] for d in dias}
 comp=[d for d in dias if len(DIA[d])==2]

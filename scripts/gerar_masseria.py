@@ -15,7 +15,7 @@ AMAZE_PRECO=None   # preço por voucher Amaze: preencher quando confirmado
 amz=[(x['data'],x['t'],sum(x['amaze'].values()),x['amaze']) for x in TS if x['amaze']]
 amz_q=sum(q for *_,q,_ in amz)
 amz_html=f'''<div class="bar"><div class="bl"><span>Amaze <em>{amz_q} vouchers</em></span><b>{m(amz_q*AMAZE_PRECO) if AMAZE_PRECO else "valor a definir"}</b></div><div class="track"><i style="width:{(amz_q*AMAZE_PRECO/mxr*100 if AMAZE_PRECO else 100):.1f}%;{"" if AMAZE_PRECO else "background:repeating-linear-gradient(45deg,#dc9aa6 0 6px,#f5e4e6 6px 12px)"}"></i></div></div>
-<p class="note">Amaze: {sum(a.get("alm",0) for *_,a in amz)} vouchers, {sum(a.get("alunos",0) for *_,a in amz)} alunos e {sum(a.get("staff",0) for *_,a in amz)} staff. Vouchers Amaze do almoço e staff entram no a receber a R$ 55. Os alunos do jantar ficam fora até confirmar se são voucher (R$ 55) ou pagantes (pagam na hora).</p>'''
+<p class="note">Amaze: {sum(a.get("alm",0) for *_,a in amz)} vouchers, {sum(a.get("alunos",0) for *_,a in amz)} alunos e {sum(a.get("staff",0) for *_,a in amz)} staff. Vouchers Amaze entram no a receber a R$ 45. Os alunos do jantar ficam fora até confirmar se são voucher (R$ 55) ou pagantes (pagam na hora).</p>'''
 if not amz_q: amz_html=''
 def lab(a): return ', '.join(f'{v} {"voucher" if k=="alm" else {"alunos":"aluno"}.get(k,k)}{"" if v==1 or k=="staff" else "s"}' for k,v in a.items())
 tab+=''.join(f'<tr><td>{dm(d)} <em>{"alm." if t=="Almoço" else "jan."}</em></td><td>Amaze <em>{lab(a)}</em></td><td>{q}</td><td>{m(q*AMAZE_PRECO) if AMAZE_PRECO else "a definir"}</td></tr>' for d,t,q,a in sorted(amz,key=lambda z:(z[0],z[1]=='Jantar')))
@@ -30,7 +30,7 @@ P.append(f'''<header><div class="hw"><nav class="nav"><a href="../geral/">← Pa
 
 <section><h2>Acumulado do mês <small>· {dias[0][8:10]} a {dm(last)}</small></h2>
 <div class="grid">
-<div class="card hl"><span>Total geral</span><b>{m(tot)}</b><small>venda + a receber</small></div>
+<div class="card hl"><span>Receita (o que entrou)</span><b>{m(tot)}</b><small>máquinas + espécie · a receber à parte</small></div>
 <div class="card "><span>Máquinas</span><b>{m(maq)}</b><small>Athos Pay + PagBank</small></div>
 <div class="card "><span>Espécie</span><b>{m(esp)}</b></div>
 <div class="card "><span>A receber</span><b>{m(arec+lori)}</b><small>vouchers e campo LORI</small></div>
@@ -82,7 +82,7 @@ for x in sorted(TS,key=lambda x:(x['data'],x['t']=='Jantar'),reverse=True):
     if x['amaze']: ob.append('Amaze: '+lab(x['amaze'])+' (voucher ou pagantes? a confirmar)')
     if ob: rows+=f'<tr class="obs"><td colspan="6"><div>{" · ".join(ob)}</div></td></tr>'
 P.append(rows+f'''</table></div>
-<p class="note">Total = máquinas + espécie + a receber (+ campo LORI de {m(lori)} no almoço de 07/12), como nas fichas. Espécie = dinheiro + despesas pagas no caixa + reforço de troco. {("Sem fichas: "+", ".join(falta)+".") if falta else "Todas as fichas de "+dias[0][8:10]+" a "+dm(last)+" lançadas."} Fora das somas: US$ {usd:.0f} (01 e 08/12, jantar). Os US$ 300 do jantar de 15/12 entraram na espécie convertidos pela ficha (R$ 1.590,00).</p></section>
+<p class="note">Total = só o que entrou: máquinas + espécie. A receber (vouchers e grupos, Amaze a R$ 45, demais a R$ 55) e o campo LORI de {m(lori)} (07/12) ficam fora da receita até entrarem. Espécie = dinheiro + despesas pagas no caixa + reforço de troco. {("Sem fichas: "+", ".join(falta)+".") if falta else "Todas as fichas de "+dias[0][8:10]+" a "+dm(last)+" lançadas."} Fora das somas: US$ {usd:.0f} (01 e 08/12, jantar). Os US$ 300 do jantar de 15/12 entraram na espécie convertidos pela ficha (R$ 1.590,00).</p></section>
 <section id="diarias" data-casa="masseria"></section>
 </main>
 <footer>Painel Masseria · NOAH | Método GPS · atualizado em {dm(HOJE)}/2026</footer>
