@@ -294,9 +294,9 @@ Painel: gardenfloripa.github.io/fechamento/garden/`
   },
   '2026-12-19': {
     garden: `*Garden · Dia 19/12 (sáb)*
-Operador: a confirmar (ficha não enviada)
+Operador: Fernanda
 
-*Total do dia: R$ 4.916,60*
+*Total do dia: R$ 5.174,70*
 Sábado passado (12/12): R$ 2.338,16
 
 *Tempo*
@@ -304,27 +304,28 @@ Sábado passado (12/12): R$ 2.338,16
 • Sábado passado (12/12): ☁️ Nublado · 19–22 °C · 15% de chance de chuva
 • Amanhã (20/12): 🌦️ Muitas nuvens e chuva isolada · 22–28 °C
 
+*Máquinas (Stone): R$ 2.248,84*
+• Débito: R$ 508,48
+• PIX: R$ 1.740,36
+
 *Máquinas (PagBank): R$ 2.118,96*
 • Débito: R$ 230,00
 • Crédito: R$ 1.178,24
 • PIX: R$ 710,72
 
-*Máquinas (Stone): R$ 2.254,64*
-• Débito: R$ 498,48
-• Crédito: R$ 1,00
-• PIX: R$ 1.755,16
-
 *Máquinas (Azulzinha): R$ 485,96*
 • Crédito: R$ 485,96
 
-*Espécie: R$ 57,04* (pelo sistema)
+*Espécie: R$ 320,94*
+• Dinheiro que sobrou no caixa: não anotado
+• Despesas pagas do caixa: R$ 320,94 (papelaria R$ 200,00 · gelo R$ 91,00 · alface R$ 29,94)
 
 *Conferência*
-✅ PagBank + Azulzinha + Stone + dinheiro = total do sistema (R$ 4.916,60)
-⚠️ Relatório da Stone cortado na foto: valores pela diferença do sistema
-⚠️ Falta a ficha escrita (dinheiro que sobrou e despesas do caixa)
+✅ PagBank e Azulzinha batem com os comprovantes
+⚠️ Sistema: R$ 4.916,60, com só R$ 57,04 em dinheiro; se as compras saíram do fundo, o dia fica em R$ 4.910,80
+⚠️ Relatório da Stone cortado na foto (pelo sistema seria R$ 2.254,64)
 
-*Acumulado de dezembro: R$ 55.504,65*
+*Acumulado de dezembro: R$ 55.762,75*
 
 Painel: gardenfloripa.github.io/fechamento/garden/`
   }
