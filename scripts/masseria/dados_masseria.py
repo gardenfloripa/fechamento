@@ -44,7 +44,7 @@ for d,t,op,ath,pb,esp_,rec,am in EXTRA:
 TS.append(T('2026-12-14','Almoço','Marta',705.00+4285.00,270.00+3829.80,2859.80+370.00,1000,510,[('Maximiliano',150),('Lucas',120),('Margarida',120),('Amparo',120)],rec=[('Nice Trip',2)],amaze={'alm':53}))
 TS.append(T('2026-12-14','Jantar','Amparo',629.70,2817.90+69.90,139.90+2829.10,920,610,[('Maximiliano',100),('Daniel',120),('Miriam',120),('Meiri',120),('George',150)],amaze={'alm':148}))
 TS.append(T('2026-12-15','Almoço','Marta',814.60,1410.00,1485.00,60,278.90,[('Margarida',120),('Max',100)],[('Artes Papelaria',58.90)],rec=[('Voucher Futsal',12)],amaze={'alm':20},
-  notas='A ficha escreveu os R$ 2.224,60 do terminal 16348 como PIX; pelo comprovante são débito R$ 814,60 e crédito R$ 1.410,00 · Voucher Futsal a R$ 50 por pessoa, confirmar o valor'))
+  notas='A ficha escreveu os R$ 2.224,60 do terminal 16348 como PIX; pelo comprovante são débito R$ 814,60 e crédito R$ 1.410,00 · Vouchers a R$ 55 (definido em 20/12)'))
 TS.append(T('2026-12-15','Jantar','Amparo',760.00+200.00,1674.40+70.00,1260.00,550+1590,510,[('Miriam',120),('Daniel',120),('Maximiliano',150),('Meiri',120)],amaze={'alunos':118,'staff':18},
   notas='Dólar: grupo de 21 pessoas a US$ 11 = US$ 231; recebidos US$ 300, que entraram na espécie a R$ 5,30 (R$ 1.590,00); troco de US$ 69 pago em reais (R$ 365,70), já fora da gaveta'))
 TS.append(T('2026-12-16','Almoço','Marta',350.00+2550.00,200.00+1535.00,2060.00+100.00,900,270,[('Jorge',150),('Lucas',120)],rec=[('Nice Trip',2),('Voucher Futsal',14)],amaze={'alm':50}))
@@ -68,11 +68,11 @@ def dm(d): return d[8:10]+'/'+d[5:7]
 def sem(d): return SEM[datetime.date.fromisoformat(d).weekday()]
 # ---- regra de 20/12 (CLAUDE.md): todo voucher a R$ 55 desde 01/12, inclusive Amaze (vouchers, alunos com voucher e staff);
 #      alunos anotados como "pagantes" pagam na hora e ficam fora (07/12 jantar e 08/12 almoço, a confirmar)
-PAGANTES=None  # alunos do Amaze: voucher ou pagantes? a confirmar com o Robson (CLAUDE.md)
+PAGANTES=None  # 20/12: Robson confirmou que os alunos do Amaze no jantar são voucher (R$ 55)
 for x in TS:
     x['rec']=[(r[0],r[1],55) for r in x['rec']]
     am=dict(x['amaze']); keep={}
-    pg_k='alunos'
+    pg_k=None
     n=0
     for k,v in am.items():
         if k==pg_k: keep[k]=v

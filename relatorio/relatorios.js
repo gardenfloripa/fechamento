@@ -369,7 +369,7 @@ Painel: gardenfloripa.github.io/fechamento/garden/`,
     masseria: `*Masseria · Sexta 18/12*
 
 *Total do dia: R$ 24.551,01*
-Sexta passada (11/12): R$ 16.718,20
+Sexta passada (11/12): R$ 16.773,20
 
 *Almoço (Marta): R$ 8.070,00*
 • Máquinas: R$ 3.860,00 (débito R$ 1.270,00 · crédito R$ 1.220,00 · PIX R$ 1.370,00)
@@ -389,7 +389,7 @@ Daniel R$ 240 inclui a diária de 17/12
 
 *Diárias de extras:* R$ 1.020,00 pagas no caixa (almoço R$ 360,00 · jantar R$ 660,00), conferir com os recibos do painel do caixa.
 
-*Acumulado de dezembro: R$ 385.961,03* (vouchers a R$ 55 desde 01/12)
+*Acumulado de dezembro: R$ 425.671,03* (vouchers a R$ 55 desde 01/12)
 
 Painel: gardenfloripa.github.io/fechamento/masseria/`
   },

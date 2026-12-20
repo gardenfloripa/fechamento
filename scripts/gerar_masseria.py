@@ -16,6 +16,7 @@ amz=[(x['data'],x['t'],sum(x['amaze'].values()),x['amaze']) for x in TS if x['am
 amz_q=sum(q for *_,q,_ in amz)
 amz_html=f'''<div class="bar"><div class="bl"><span>Amaze <em>{amz_q} vouchers</em></span><b>{m(amz_q*AMAZE_PRECO) if AMAZE_PRECO else "valor a definir"}</b></div><div class="track"><i style="width:{(amz_q*AMAZE_PRECO/mxr*100 if AMAZE_PRECO else 100):.1f}%;{"" if AMAZE_PRECO else "background:repeating-linear-gradient(45deg,#dc9aa6 0 6px,#f5e4e6 6px 12px)"}"></i></div></div>
 <p class="note">Amaze: {sum(a.get("alm",0) for *_,a in amz)} vouchers, {sum(a.get("alunos",0) for *_,a in amz)} alunos e {sum(a.get("staff",0) for *_,a in amz)} staff. Vouchers Amaze do almoço e staff entram no a receber a R$ 55. Os alunos do jantar ficam fora até confirmar se são voucher (R$ 55) ou pagantes (pagam na hora).</p>'''
+if not amz_q: amz_html=''
 def lab(a): return ', '.join(f'{v} {"voucher" if k=="alm" else {"alunos":"aluno"}.get(k,k)}{"" if v==1 or k=="staff" else "s"}' for k,v in a.items())
 tab+=''.join(f'<tr><td>{dm(d)} <em>{"alm." if t=="Almoço" else "jan."}</em></td><td>Amaze <em>{lab(a)}</em></td><td>{q}</td><td>{m(q*AMAZE_PRECO) if AMAZE_PRECO else "a definir"}</td></tr>' for d,t,q,a in sorted(amz,key=lambda z:(z[0],z[1]=='Jantar')))
 import json
@@ -44,7 +45,7 @@ P.append(f'''<header><div class="hw"><nav class="nav"><a href="../geral/">← Pa
 <p class="note">Máquinas: PIX {m(pix)} · crédito {m(cred)} · débito {m(deb)}. Athos Pay = terminais 16348 e 15746. A PagBank (máquina em nome do Lori) aparece em: {', '.join(dm(x['data'])+' '+x['t'].lower() for x in sorted(TS,key=lambda x:(x['data'],x['t']!='Almoço')) if x['pagbank'])}.</p>
 </section>
 
-<section><h2>A receber <small>· {m(arec+lori)} + {amz_q} alunos Amaze a confirmar</small></h2>
+<section><h2>A receber <small>· {m(arec+lori)}{(' + '+str(amz_q)+' alunos Amaze a confirmar') if amz_q else ''}</small></h2>
 <div class="two"><div>
 {"".join(bar(o,v,mxr,f"{q} un./pax",i==0) for i,(o,(q,v)) in enumerate(ro))}
 {bar("Campo LORI da ficha",lori,mxr,"07/12")}
@@ -68,7 +69,13 @@ for x in sorted(TS,key=lambda x:(x['data'],x['t']=='Jantar'),reverse=True):
     ob=[]
     _k=f"{dm(x['data'])}|{x['t']}"
     if _k in OBS:
-        rows+=f'<tr class="obs"><td colspan="6"><div>{OBS[_k]}</div></td></tr>'; continue
+        import re as _re
+        seg=[t for t in OBS[_k].split(' · ') if not _re.match(r'(A receber:|Amaze:)',t)]
+        seg=[_re.sub(r'Voucher Futsal a R\$ 50 por pessoa, confirmar o valor','Vouchers a R$ 55 (definido em 20/12)',t) for t in seg]
+        if x['rec']: seg.append('A receber: '+', '.join(f'{o} {q} = {m(q*p)}' for o,q,p in x['rec']))
+        if x['lori']: seg.append(f'Campo LORI: {m(x["lori"])}')
+        if seg: rows+=f'<tr class="obs"><td colspan="6"><div>{" · ".join(seg)}</div></td></tr>'
+        continue
     if x['rec']: ob.append('A receber: '+', '.join(f'{o} {q} = {m(q*p)}' for o,q,p in x['rec']))
     if x['lori']: ob.append(f'Campo LORI: {m(x["lori"])}')
     if any(k in x['notas'] for k in ('ficha não somou','Retirada','Dólar:','como PIX','sem o detalhe','Dinheiro contado zerado','Ficha nova')): ob.insert(0,x['notas'])
