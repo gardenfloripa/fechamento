@@ -272,7 +272,35 @@ Quinta passada (10/12): R$ 2.456,46
 
 *Acumulado de dezembro: R$ 46.554,49*
 
-Painel: gardenfloripa.github.io/fechamento/garden/`
+Painel: gardenfloripa.github.io/fechamento/garden/`,
+    masseria: `*Masseria · Quinta 17/12*
+
+*Total do dia: R$ 12.620,77*
+Quinta passada (10/12): R$ 20.131,20
+
+*Almoço (Marta): R$ 6.889,80*
+• Máquinas: R$ 5.969,80 (débito R$ 2.144,90 · crédito R$ 2.555,00 · PIX R$ 1.269,90)
+• Espécie: R$ 820,00 (gaveta R$ 600,00 + extras R$ 220,00: Lucas, Max)
+• A receber: 2 Voucher Costillas = R$ 100,00
+• Amaze: 49 vouchers (valor a definir)
+
+*Jantar (Kellen): R$ 5.730,97*
+• Máquinas: R$ 4.849,09 (débito R$ 0,00 · crédito R$ 1.469,70 · PIX R$ 3.379,39)
+• Espécie: R$ 581,88 (gaveta R$ 0,00 + extras R$ 510,00: Max, Meire, Felipe, Margarida + outras R$ 71,88)
+• A receber: 4 Food Voucher + 2 Voucher Costillas = R$ 300,00
+• Amaze: 133 alunos e 15 staff (valor a definir)
+
+*Conferência*
+✅ Máquinas batem com os comprovantes
+⚠️ Jantar: dinheiro contado zerado; a espécie são só as despesas pagas no caixa (R$ 581,88). A ficha tirou as despesas da venda (escreveu R$ 4.849,09)
+⚠️ Jantar: faltou pagar 2 extras (Bandeja e Daniel); pagos em 18/12
+⚠️ Jantar: terminal 16348 lançado como crédito (comprovante sem o detalhe)
+
+*Diárias de extras:* R$ 730,00 pagas no caixa, conferir com os recibos do painel do caixa.
+
+*Acumulado de dezembro: R$ 290.320,72*
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
   '2026-12-18': {
     costillas: `*Costillas · Dia 18/12 (sex)*
@@ -337,7 +365,28 @@ Sexta passada (11/12): R$ 1.953,80
 
 *Acumulado de dezembro: R$ 50.588,05*
 
-Painel: gardenfloripa.github.io/fechamento/garden/`
+Painel: gardenfloripa.github.io/fechamento/garden/`,
+    masseria: `*Masseria · Sexta 18/12*
+
+*Total do dia: R$ 16.481,01*
+Sexta passada (11/12): R$ 14.023,20
+
+*Jantar (Kellen): R$ 16.481,01*
+• Máquinas: R$ 7.039,80 (débito R$ 1.980,00 · crédito R$ 1.800,00 · PIX R$ 3.259,80)
+• Espécie: R$ 1.191,21 (gaveta R$ 462,00 + extras R$ 660,00: Max, Bandeja, Daniel, Felipe + outras R$ 69,21)
+• A receber: 128 Amaze + 9 Voucher Costillas + 8 Food Voucher + 5 Nice Trip = R$ 8.250,00
+
+*Conferência*
+✅ Máquinas batem com os comprovantes
+⚠️ Falta a ficha do almoço de 18/12
+✅ Ficha nova somou certo: dinheiro contado R$ 462,00 + despesas R$ 729,21 = R$ 1.191,21
+Daniel R$ 240 inclui a diária de 17/12
+
+*Diárias de extras:* R$ 660,00 pagas no caixa, conferir com os recibos do painel do caixa.
+
+*Acumulado de dezembro: R$ 306.801,73*
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
   '2026-12-19': {
     costillas: `*Costillas · Dia 19/12 (sáb)*
@@ -398,6 +447,31 @@ Sábado passado (12/12): R$ 2.338,16
 
 *Acumulado de dezembro: R$ 55.762,75*
 
-Painel: gardenfloripa.github.io/fechamento/garden/`
+Painel: gardenfloripa.github.io/fechamento/garden/`,
+    masseria: `*Masseria · Sábado 19/12*
+
+*Total do dia: R$ 25.469,30*
+Sábado passado (12/12): R$ 13.343,20
+
+*Almoço (Marta): R$ 11.959,30*
+• Máquinas: R$ 6.049,30 (débito R$ 2.129,30 · crédito R$ 1.910,00 · PIX R$ 2.010,00)
+• Espécie: R$ 1.015,00 (gaveta R$ 815,00 + extras R$ 200,00: Lucas, Margarida)
+• A receber: 57 Voucher Futebol + 32 Amaze = R$ 4.895,00
+
+*Jantar (Kellen): R$ 13.510,00*
+• Máquinas: R$ 5.520,00 (débito R$ 1.080,00 · crédito R$ 1.120,00 · PIX R$ 3.320,00)
+• Espécie: R$ 510,00 (gaveta R$ 0,00 + extras R$ 510,00: Daniel, Ricardo, Felipe, Maurício)
+• A receber: 131 Amaze + 2 Voucher Costillas + 3 Nice Trip = R$ 7.480,00
+
+*Conferência*
+✅ Máquinas batem com os comprovantes
+⚠️ Jantar: sem dinheiro no caixa no fim; a espécie são só as despesas (R$ 510,00). O Max (R$ 150) ficou para receber em 20/12
+⚠️ Jantar: a ficha escreveu os R$ 2.200,00 do terminal 16348 como crédito; pelo comprovante são débito R$ 1.080,00 e crédito R$ 1.120,00
+
+*Diárias de extras:* R$ 710,00 pagas no caixa, conferir com os recibos do painel do caixa.
+
+*Acumulado de dezembro: R$ 332.271,03*
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
   }
 };
