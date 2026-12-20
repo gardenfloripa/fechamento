@@ -41,3 +41,9 @@ if 'id="diarias"' not in g:
     print('corrigido: garden/index.html (gerado de novo)')
 else:
     print('ok: garden/index.html')
+
+# Regra do dinheiro (todas as casas): espécie = dinheiro que sobrou + despesas pagas do caixa.
+r = subprocess.run(['python3', str(raiz / 'scripts/auditar_dinheiro.py')], capture_output=True, text=True)
+print(r.stdout.strip())
+if r.returncode:
+    raise SystemExit('Corrija a espécie antes de enviar (scripts/auditar_dinheiro.py).')

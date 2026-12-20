@@ -13,6 +13,12 @@ Ele recoloca, se tiver sumido, o bloco "Diárias de extras" (`<section id="diari
 
 Mais detalhes no README.md.
 
+## Regra do dinheiro (todas as casas, auditada em 20/12)
+- **Espécie (receita bruta em dinheiro) = dinheiro que sobrou no caixa (linha DINHEIRO da ficha) + despesas pagas com o dinheiro do caixa (linha DESPESAS: extras, compras, papelaria etc.)**. Some também o reforço de troco ou o dólar convertido quando a ficha os soma. Fundo de caixa e suprimentos ficam fora.
+- Nunca use a "venda do dia" escrita na ficha quando ela subtraiu as despesas (ex.: "9.528,80 − 510,00 = 9.018,80", padrão das fichas do jantar da Masseria) nem quando somou só os cartões: recalcule pela regra acima.
+- As despesas continuam lançadas como despesas (no Garden, `pago:'Dinheiro'`; em Costillas e Masseria, nas anotações e em `CAIXA.diarias.caixa`): a regra só recompõe a receita, sem duplicar.
+- `garantir_caixa.py` roda `scripts/auditar_dinheiro.py` no fim e para com erro se a espécie de algum turno de Costillas ou Masseria for menor que as diárias pagas no caixa; no Garden, avisa quando a venda em dinheiro é menor que as despesas pagas (conferir se o fundo cobriu).
+
 ## Relatório do dia para o Lori (copia e cola)
 - Uma mensagem por casa. Página: `relatorio/?casa=garden|costillas|masseria`, com link em cada cartão do Painel Geral.
 - A página só libera o dia quando os 5 caixas estão lançados (almoço e jantar da Masseria e do Costillas + o caixa do Garden); o Robson envia cedo ao Lori.
