@@ -139,7 +139,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <div class="row"><div><label for="nFuncao">Função padrão</label><select id="nFuncao"></select></div><div><label for="nTel">Celular (opcional)</label><input id="nTel" inputmode="tel"></div></div>
 <label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:12px"><input type="checkbox" id="nFixo" style="width:20px;height:20px"> Freela fixo (pago por semana)</label>
 <div id="nFixoBox" class="hid">
-<div class="row"><div><label for="nDiaria">Diária</label><select id="nDiaria"><option value="120">R$ 120</option><option value="150">R$ 150</option><option value="180">R$ 180</option><option value="200">R$ 200</option></select></div><div></div></div>
+<div class="row"><div><label for="nDiaria">Diária</label><select id="nDiaria"><option value="80">R$ 80</option><option value="100">R$ 100</option><option value="120">R$ 120</option><option value="150">R$ 150</option><option value="180">R$ 180</option><option value="200">R$ 200</option></select></div><div></div></div>
 <div class="row3"><div><label for="nIni">Entrada padrão</label><input type="time" id="nIni" value="09:00"></div><div><label for="nFim">Saída padrão</label><input type="time" id="nFim" value="17:00"></div><div><label for="nIntv">Intervalo min</label><input type="number" id="nIntv" min="0" step="5" value="60"></div></div>
 </div>
 <div class="acts"><button class="btn" id="bAddColab">Salvar colaborador</button><button class="btn sec hid" id="bCancelEdit">Cancelar edição</button></div>
@@ -164,7 +164,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <script src="../../a4semanal.js"></script>
 <script>
 const CASAS = window.CASAS_RECIBO;
-const DIARIAS = [120,150,180,200];
+const DIARIAS = [80,100,120,150,180,200];
 const PAGS = ['Dinheiro']; // extras recebem sempre em dinheiro
 const FUNC_PADRAO = ['Garçom','Cumim','Barman','Bartender','Caixa','Recepção/Hostess','Cozinheiro','Auxiliar de cozinha','Churrasqueiro','Pizzaiolo','Copeiro','Lavador de louça','Auxiliar de limpeza'];
 const K = {colab:'rd_colab', func:'rd_func', hist:'rd_hist', seq:'rd_seq', pref:'rd_pref'};

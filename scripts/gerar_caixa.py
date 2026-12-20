@@ -62,7 +62,7 @@ for casa, pasta in LINKS.items():
     if casa != 'garden':   # previsão do tempo só no caixa do Garden
         p = troca(p, r'\n    <section class="card" aria-label="Tempo">.*?</section>', '', regex=True)
         p = troca(p, '<div class="duo">', '<div class="duo" style="grid-template-columns:1fr">')
-        p = troca(p, 'fechamento().then(tempo);', 'fechamento();')
+        p = troca(p, 'alertasGarden().then(tempo);', 'alertasGarden();')
     (cx / pasta).mkdir(exist_ok=True)
     (cx / pasta / 'index.html').write_text(p, encoding='utf-8')
 
