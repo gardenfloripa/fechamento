@@ -40,6 +40,8 @@ Mais detalhes no README.md.
 ## Auditoria do dinheiro (20/12/2026)
 - Relatório fechamento por fechamento: `auditoria/`. O painel do Costillas é gerado por `scripts/gerar_costillas.py` (espécie = dinheiro + despesas + troco/dólar como a ficha somou; para com erro se não bater com a ficha); depois rode `python3 scripts/garantir_caixa.py`.
 
-## Voucher a R$ 55 (definido pelo Robson em 20/12/2026)
-- R$ 55 é o valor padrão de cada voucher em dezembro e em todo o verão 2026–27: Voucher Costillas, Nice Trip, voucher sem origem, Amaze (vouchers e staff; alunos pagantes pagam na hora) e futsal. Entram em "A receber". Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos etc.) seguem o valor da ficha.
-- Costillas já aplica em `scripts/gerar_costillas.py` (constante VOUCHER). Masseria e Garden: aplicar o mesmo valor nos painéis deles.
+## Voucher a R$ 55 (definido pelo Robson em 20/12/2026 — vale para TODAS as empresas)
+- R$ 55 é o valor padrão de cada voucher no mês de dezembro inteiro (desde 01/12) e em todo o verão 2026–27, em Garden, Costillas e Masseria: Voucher Costillas, Nice Trip, Voucher Futebol/futsal, voucher sem origem e Amaze (vouchers e staff; alunos pagantes pagam na hora). Entram em "A receber". Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos etc.) seguem o valor da ficha.
+- Costillas: já aplicado em `scripts/gerar_costillas.py` (constante VOUCHER), de 01 a 19/12.
+- Masseria: PENDENTE refazer o painel inteiro com R$ 55 desde 01/12 (Voucher Costillas, Nice Trip e Voucher Futebol estavam a R$ 50; os 1.343 vouchers Amaze de 05 a 16/12 estavam "a definir"). Na Masseria, confirmar com o Robson se os "alunos" do Amaze no jantar são voucher ou pagantes antes de valorar. Suba o gerador da Masseria para `scripts/` (como o do Costillas) para outras conversas não perderem edições.
+- Garden: não tem vouchers lançados em dezembro; aplicar R$ 55 se aparecerem.
