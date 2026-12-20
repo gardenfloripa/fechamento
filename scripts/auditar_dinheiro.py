@@ -51,6 +51,15 @@ for x in json.loads(subprocess.run(['node', '-e', js], capture_output=True, text
                       f"(R$ {dp:.2f}). Confirmar se a linha DINHEIRO da ficha (o que sobrou) foi somada às despesas, "
                       'ou se o fundo de caixa cobriu a diferença.')
 
+# Garden: despesa paga em dinheiro que não aparece somada no dinheiro do dia (venda do sistema não bate e o dia
+# não está marcado como conferido com dinheiroBruto:true). Ex.: 14/12, copos de R$ 39,90 pagos em dinheiro.
+js2 = js.replace("desp:(x.despesas", "sis:x.vendaSistema,ok:!!x.dinheiroBruto,cart:(x.recebimentos||[]).filter(r=>r.maq!=='Caixa').reduce((a,r)=>a+r.valor,0),desp:(x.despesas")
+for x in json.loads(subprocess.run(['node', '-e', js2], capture_output=True, text=True, check=True).stdout):
+    if x['data'] < '2026-12-01' or not x['desp'] or x['ok'] or x['din'] + 0.005 < x['desp']: continue
+    if x.get('sis') and abs(x['cart'] + x['din'] - x['sis']) >= 1 and x['cart'] + x['din'] < x['sis']:
+        avisos.append(f"garden {x['data'][8:]}/12: R$ {x['desp']:.2f} de despesas pagas em dinheiro e a venda ainda fica abaixo do sistema "
+                      f"(R$ {x['sis']:.2f}). Confirmar se as despesas saíram da gaveta e somá-las ao dinheiro; depois marcar dinheiroBruto:true.")
+
 for a in avisos: print('aviso:', a)
 for e in erros: print('ERRO:', e)
 print('ok: regra do dinheiro conferida' if not erros else f'{len(erros)} erro(s) na regra do dinheiro')
