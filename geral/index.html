@@ -388,7 +388,7 @@ function render(dados, fonte){
       A.tot+=x.total; A.casa[c.id]+=x.total; A.esp+=x.esp; A.rec+=x.rec; A.outros+=x.outros||0; A.outrosCasa[c.id]=(A.outrosCasa[c.id]||0)+(x.outros||0);
       A.dia[d]=(A.dia[d]||0)+x.total;
       Object.entries(x.maq).forEach(([k,v])=>{ A.adq[k]=(A.adq[k]||0)+v; A.maq+=v; ((A.adqCasa[c.id] ||= {})[k] = (A.adqCasa[c.id][k]||0)+v); });
-      (x.orig||[]).forEach(o=>{ const idd = Math.round((new Date(HOJE_SP+'T12:00')-new Date(d+'T12:00'))/864e5); const fx = idd<=7?0:idd<=15?1:2; A.faixa[fx]+=o.v; const k=o.o.replace(/\s+\d+$/,''); (A.orig[k] ||= {v:0,q:0,casas:{},desde:d}); if(d<A.orig[k].desde) A.orig[k].desde=d; A.orig[k].v+=o.v; A.orig[k].q+=o.q; A.orig[k].casas[c.id]=(A.orig[k].casas[c.id]||0)+o.v; });
+      (x.orig||[]).forEach(o=>{ o = Object.assign({}, o, {o: /futebol|futsal/i.test(o.o) ? 'Voucher Futsal' : o.o}); const idd = Math.round((new Date(HOJE_SP+'T12:00')-new Date(d+'T12:00'))/864e5); const fx = idd<=7?0:idd<=15?1:2; A.faixa[fx]+=o.v; const k=o.o.replace(/\s+\d+$/,''); (A.orig[k] ||= {v:0,q:0,casas:{},desde:d}); if(d<A.orig[k].desde) A.orig[k].desde=d; A.orig[k].v+=o.v; A.orig[k].q+=o.q; A.orig[k].casas[c.id]=(A.orig[k].casas[c.id]||0)+o.v; });
       A.turnos.push({c, d, t:x.t, v:x.total});
       if(c.id==='garden'){ Object.entries(x.forma||{}).forEach(([k,v])=>A.formaG[k]=(A.formaG[k]||0)+v); if(x.trans){ A.cartaoG+=sumv(x.maq); A.transG+=x.trans; } }
     })));
