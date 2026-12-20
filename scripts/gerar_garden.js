@@ -31,14 +31,36 @@ const maqTxt=r=>maqNomes.filter(k=>r.maq[k]).map(k=>`${k} ${fm(r.maq[k])}`).join
 const ult=rows[rows.length-1];
 // Taxa de serviço (relatório do sistema): do último dia e acumulada no mês, só dos dias em que o relatório veio.
 const TSV=(()=>{const com=DAYS.filter(x=>x.servico);const ul=DAYS[DAYS.length-1];return {n:com.length,mes:com.reduce((a,x)=>a+x.servico.total,0),dia:ul.servico?ul.servico.total:null};})();
-// Regra da escala 5x2 (igual à do Painel Geral): alerta oficial (Inmet, Defesa Civil), tempestade/trovoada/granizo, chuva >= 70% ou vento >= 50 km/h => folga ou equipe mínima; pancadas/garoa, chuva >= 50% ou vento >= 35 km/h => equipe reduzida.
-const cAm=(DAYS[DAYS.length-1].clima||[])[1];
-let alerta='';
-if(cAm){const ch=+cAm.chuva||0,txt=(cAm.cond||'').toLowerCase();
-  const al=DAYS[DAYS.length-1].alertas||[],v=+cAm.vento||0;
-  const forte=al.length>0||/trovoad|tempestade|granizo|forte/.test(txt)||ch>=70||v>=50, media=!forte&&(/chuva|pancada|garoa/.test(txt)||ch>=50||v>=35);
-  const amanha=(()=>{const d=new Date(ult.data+'T12:00');d.setDate(d.getDate()+1);return d.toISOString().slice(0,10);})();
-  if(forte||media) alerta=`<section class="resumo"><h2>⚠️ Escala de amanhã · ${dd(amanha)} <small>(${wd(amanha)})</small></h2>${al.map(a=>`<p style="margin:0 0 4px"><b>${a.fonte}${a.nivel?' · alerta '+a.nivel.toLowerCase():''}: ${a.t}</b>${a.d?' · '+a.d:''}${a.vale?' · '+a.vale:''}</p>`).join('')}<p style="margin:0">${cAm.ic||''} ${cAm.cond} · ${cAm.min}–${cAm.max} °C · chuva ${cAm.chuva}%${cAm.vento?' · vento até '+cAm.vento+' km/h':''}</p><p style="margin:6px 0 0"><b>${forte?'Avaliar folga coletiva ou equipe mínima':'Equipe reduzida, com o resto de sobreaviso'}</b>, contando como folga da escala 5x2.</p></section>`;}
+// Escala de amanhã: calculada no navegador, sempre pelo dia em que o painel é aberto (fuso de São Paulo).
+// Previsão ao vivo do Open-Meteo (../geral/tempo.js); se falhar, usa a previsão salva no último fechamento.
+// Regra 5x2 (igual à do Painel Geral): alerta oficial, tempestade/trovoada/granizo, chuva >= 70% ou rajada >= 50 km/h => folga ou equipe mínima;
+// pancadas/garoa/chuva, chuva >= 50% ou rajada >= 35 km/h => equipe reduzida.
+const ultD=DAYS[DAYS.length-1];
+const SALVO=JSON.stringify({data:ultD.data, clima:ultD.clima||[], alertas:ultD.alertas||[]});
+const alerta=`<section class="resumo" id="escala" hidden></section>
+<script src="../geral/tempo.js?v=${Date.now()}"></script>
+<script>(function(){
+var SALVO=${SALVO};
+var WD=['dom','seg','ter','qua','qui','sex','sáb'];
+function hojeSP(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());}
+function mais(iso,n){var d=new Date(iso+'T12:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function dd(iso){return iso.slice(8,10)+'/'+iso.slice(5,7);}
+function regra(c,al){if(!c)return null;var ch=+c.chuva||0,v=+c.vento||0,tx=(c.cond||'').toLowerCase();
+  if(al.length||/trovoad|tempestade|granizo|forte/.test(tx)||ch>=70||v>=50)return 'forte';
+  if(/chuva|pancada|garoa/.test(tx)||ch>=50||v>=35)return 'media';return null;}
+var hoje=hojeSP(),am=mais(hoje,1);
+var al=(SALVO.alertas||[]).filter(function(a){return a.dia===am;});
+function pintar(c,fonte){var box=document.getElementById('escala');var n=regra(c,al);if(!c||!n){box.hidden=true;return;}
+  box.innerHTML='<h2>⚠️ Escala de amanhã · '+dd(am)+' <small>('+WD[new Date(am+'T12:00').getDay()]+')</small></h2>'
+   +al.map(function(a){return '<p style="margin:0 0 4px"><b>'+a.fonte+(a.nivel?' · alerta '+a.nivel.toLowerCase():'')+': '+a.t+'</b>'+(a.d?' · '+a.d:'')+(a.vale?' · '+a.vale:'')+'</p>';}).join('')
+   +'<p style="margin:0">'+(c.ic||'')+' '+c.cond+' · '+c.min+'–'+c.max+' °C · chuva '+c.chuva+'%'+(c.vento?' · rajadas até '+c.vento+' km/h':'')+'</p>'
+   +'<p style="margin:6px 0 0"><b>'+(n==='forte'?'Avaliar folga coletiva ou equipe mínima':'Equipe reduzida, com o resto de sobreaviso')+'</b>, contando como folga da escala 5x2.</p>'
+   +'<p class="note" style="margin:6px 0 0">'+fonte+'</p>';
+  box.hidden=false;}
+function reserva(){var i=SALVO.clima.findIndex(function(_,k){return mais(SALVO.data,k)===am;});
+  if(i<0){document.getElementById('escala').hidden=true;return;}pintar(SALVO.clima[i],'Previsão salva no fechamento de '+dd(SALVO.data)+'.');}
+if(window.previsaoCanas){window.previsaoCanas().then(function(P){var c=P.dias[am];if(c)pintar(c,'Previsão ao vivo (Open-Meteo), atualizada às '+P.hora+'.');else reserva();}).catch(reserva);}else reserva();
+})();</script>`;
 const ultMaq=maqNomes.filter(k=>ult.maq[k]).map(k=>`<div><span>${k}</span><span>${fm(ult.maq[k])}</span></div>`).join('');
 const linhas=[...rows].reverse().map(r=>`<tr><td>${dd(r.data)} <em>${wd(r.data)}</em></td><td>${r.op}</td><td>${maqTxt(r)}</td><td>${fm(r.esp)}</td><td>—</td><td><b>${fm(r.total)}</b></td></tr>`+(r.obs.length?`<tr class="obs"><td colspan="6"><div>A conferir: ${r.obs.join(' · ')}</div></td></tr>`:'')).join('');
 const css=fs.readFileSync(repo+'/costillas/index.html','utf8').match(/<style>([\s\S]*?)<\/style>/)[1]

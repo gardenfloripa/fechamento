@@ -40,7 +40,30 @@ footer{text-align:center;font-size:11.5px;color:var(--mut);padding:8px 16px 30px
 <header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../costillas/">Costillas</a><a href="../masseria/">Masseria</a><a href="../">Painel completo do Garden</a><a href="../caixa/garden-1c4d64/">Caixa e recibos</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Garden · Dezembro 2026</h1>
 <p>Faturamento por adquirente · fichas de 01/12 a 19/12</p></div></header>
 <main>
-<section class="resumo"><h2>⚠️ Escala de amanhã · 20/12 <small>(dom)</small></h2><p style="margin:0">🌦️ Muitas nuvens e chuva isolada · 22–28 °C · chuva —%</p><p style="margin:6px 0 0"><b>Equipe reduzida, com o resto de sobreaviso</b>, contando como folga da escala 5x2.</p></section>
+<section class="resumo" id="escala" hidden></section>
+<script src="../geral/tempo.js?v=1797798838187"></script>
+<script>(function(){
+var SALVO={"data":"2026-12-19","clima":[{"ic":"⛈️","cond":"Nublado com pancadas e trovoadas","min":23,"max":27,"chuva":"—"},{"ic":"🌦️","cond":"Muitas nuvens e chuva isolada","min":22,"max":28,"chuva":"—"}],"alertas":[]};
+var WD=['dom','seg','ter','qua','qui','sex','sáb'];
+function hojeSP(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());}
+function mais(iso,n){var d=new Date(iso+'T12:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function dd(iso){return iso.slice(8,10)+'/'+iso.slice(5,7);}
+function regra(c,al){if(!c)return null;var ch=+c.chuva||0,v=+c.vento||0,tx=(c.cond||'').toLowerCase();
+  if(al.length||/trovoad|tempestade|granizo|forte/.test(tx)||ch>=70||v>=50)return 'forte';
+  if(/chuva|pancada|garoa/.test(tx)||ch>=50||v>=35)return 'media';return null;}
+var hoje=hojeSP(),am=mais(hoje,1);
+var al=(SALVO.alertas||[]).filter(function(a){return a.dia===am;});
+function pintar(c,fonte){var box=document.getElementById('escala');var n=regra(c,al);if(!c||!n){box.hidden=true;return;}
+  box.innerHTML='<h2>⚠️ Escala de amanhã · '+dd(am)+' <small>('+WD[new Date(am+'T12:00').getDay()]+')</small></h2>'
+   +al.map(function(a){return '<p style="margin:0 0 4px"><b>'+a.fonte+(a.nivel?' · alerta '+a.nivel.toLowerCase():'')+': '+a.t+'</b>'+(a.d?' · '+a.d:'')+(a.vale?' · '+a.vale:'')+'</p>';}).join('')
+   +'<p style="margin:0">'+(c.ic||'')+' '+c.cond+' · '+c.min+'–'+c.max+' °C · chuva '+c.chuva+'%'+(c.vento?' · rajadas até '+c.vento+' km/h':'')+'</p>'
+   +'<p style="margin:6px 0 0"><b>'+(n==='forte'?'Avaliar folga coletiva ou equipe mínima':'Equipe reduzida, com o resto de sobreaviso')+'</b>, contando como folga da escala 5x2.</p>'
+   +'<p class="note" style="margin:6px 0 0">'+fonte+'</p>';
+  box.hidden=false;}
+function reserva(){var i=SALVO.clima.findIndex(function(_,k){return mais(SALVO.data,k)===am;});
+  if(i<0){document.getElementById('escala').hidden=true;return;}pintar(SALVO.clima[i],'Previsão salva no fechamento de '+dd(SALVO.data)+'.');}
+if(window.previsaoCanas){window.previsaoCanas().then(function(P){var c=P.dias[am];if(c)pintar(c,'Previsão ao vivo (Open-Meteo), atualizada às '+P.hora+'.');else reserva();}).catch(reserva);}else reserva();
+})();</script>
 <section><h2>Acumulado do mês <small>· 01 a 19/12</small></h2>
 <div class="grid">
 <div class="card hl"><span>Total geral</span><b>R$ 55.762,75</b><small>máquinas + espécie</small></div>
