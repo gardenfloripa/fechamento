@@ -239,9 +239,12 @@ Quinta passada (10/12): R$ 2.456,46
 • Dinheiro que sobrou no caixa: R$ 44,00
 • Despesas pagas do caixa: R$ 120,00 (compra Das Meninas)
 
+*Cortesia:* R$ 72,00
+
 *Conferência*
-⚠️ A ficha somou cartões R$ 3.851,50, mas as máquinas somam R$ 4.151,50 (R$ 300 a mais)
-⚠️ Comprovantes das máquinas não enviados
+✅ Comprovantes do PagBank, Azulzinha e Stone batem com as linhas da ficha
+⚠️ A ficha somou cartões R$ 3.851,50: o certo é R$ 4.151,50 (erro de R$ 300 na soma)
+⚠️ Sistema registrou só R$ 47,36 em dinheiro: conferir se a compra da Das Meninas saiu do fundo
 
 *Acumulado de dezembro: R$ 46.554,49*
 
@@ -251,7 +254,7 @@ Painel: gardenfloripa.github.io/fechamento/garden/`
     garden: `*Garden · Dia 18/12 (sex)*
 Operador: Fernanda
 
-*Total do dia: R$ 1.993,58*
+*Total do dia: R$ 4.033,56*
 Sexta passada (11/12): R$ 1.953,80
 
 *Tempo*
@@ -264,13 +267,15 @@ Sexta passada (11/12): R$ 1.953,80
 • Débito: R$ 345,92
 • PIX: R$ 237,44
 
-*Máquinas (Azulzinha): R$ 471,22*
-• Crédito: R$ 471,22
+*Máquinas (Azulzinha): R$ 471,20*
+• Crédito: R$ 471,20
 
 *Máquinas (PagBank): R$ 245,00*
 • Débito: R$ 40,00
 • Crédito: R$ 145,00
 • PIX: R$ 60,00
+
+*PIX fora das maquininhas: R$ 2.040,00* (buffet livre, 34 × R$ 60)
 
 *Espécie: R$ 694,00*
 • Dinheiro que sobrou no caixa: R$ 300,00
@@ -278,11 +283,12 @@ Sexta passada (11/12): R$ 1.953,80
 • Reposição do fundo: R$ 118,00 (fundo do dia R$ 479,00)
 
 *Conferência*
-✅ Venda do dia escrita (R$ 1.993,56) bate com a soma (R$ 1.993,58)
+✅ Comprovantes das máquinas e dinheiro batem com a ficha (R$ 1.993,56)
+✅ Total do sistema: R$ 4.034,60 (diferença de R$ 1,04 no dinheiro)
+⚠️ A ficha não lançou os R$ 2.040,00 de PIX do buffet: confirmar no extrato em que conta caiu
 ⚠️ Confirmar a reposição de R$ 118 no fundo de caixa
-⚠️ Comprovantes das máquinas não enviados
 
-*Acumulado de dezembro: R$ 48.548,07*
+*Acumulado de dezembro: R$ 50.588,05*
 
 Painel: gardenfloripa.github.io/fechamento/garden/`
   },
@@ -318,7 +324,7 @@ Sábado passado (12/12): R$ 2.338,16
 ⚠️ Relatório da Stone cortado na foto: valores pela diferença do sistema
 ⚠️ Falta a ficha escrita (dinheiro que sobrou e despesas do caixa)
 
-*Acumulado de dezembro: R$ 53.464,67*
+*Acumulado de dezembro: R$ 55.504,65*
 
 Painel: gardenfloripa.github.io/fechamento/garden/`
   }

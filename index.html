@@ -984,8 +984,9 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'🌦️', cond:'Nublado com chuva fraca', min:21.3, max:24.9, chuva:70}, {ic:'☁️', cond:'Muitas nuvens', min:20, max:26, chuva:'—'}]},
-  {data:'2026-12-17', turno:'o dia todo', operador:'Fernanda', vendaSistema:null, ponto:false, despesasEnviadas:false,
-    // Ficha nova do Garden (sem comprovantes na foto). Na ficha, "Athospay (Caixa)" = Azulzinha (máquina do caixa) e "Sicredi (Stone)" = Stone.
+  {data:'2026-12-17', turno:'o dia todo', operador:'Fernanda', vendaSistema:4265.04, ponto:false, despesasEnviadas:false,
+    // Ficha nova do Garden; comprovantes enviados depois (Stone R$ 1.181,12 · PagBank R$ 1.205,96: crédito Master 304,48 + Visa 366,24, débito Elo 48,00 + Maestro 324,80 + Visa 79,44, PIX 83,00 · Azulzinha R$ 1.764,42: crédito Master 1.186,50 + Visa 465,92, PIX 112,00) batem com as linhas da ficha.
+    // Sistema SGBr (09:13 a 20:15): dinheiro 47,36 · débito 1.822,96 · crédito 1.462,92 · PIX 859,80 · cortesia 72,00 · total 4.265,04 (cartões no sistema R$ 5,82 abaixo das máquinas; débito/crédito trocados em parte). Na ficha, "Athospay (Caixa)" = Azulzinha (máquina do caixa) e "Sicredi (Stone)" = Stone.
     // Azulzinha: crédito 1.652,42 · PIX 112,00. Stone: débito 516,32 · PIX 664,80. PagBank: débito 452,24 · crédito 670,72 · PIX 83,00. Soma das máquinas R$ 4.151,50.
     // A ficha somou PIX 859,80 (ok), mas escreveu cartões R$ 3.851,50 e total R$ 3.895,50: R$ 300 a menos que a soma das linhas.
     // Espécie: dinheiro R$ 44 (sobra) + despesas R$ 120 (compra Das Meninas) = R$ 164 de venda em dinheiro (regra de 20/12).
@@ -999,7 +1000,7 @@ const DAYS = [
       {maq:'PagBank', forma:'Crédito', valor:670.72, trans:null, taxa:4.99, prazo:0},
       {maq:'PagBank', forma:'PIX', valor:83.00, trans:null, taxa:0, prazo:0},
       {maq:'Caixa', forma:'Dinheiro', valor:164.00, trans:null, taxa:0, prazo:null}],
-    confirmar:[{t:'Soma da ficha de 17/12 com R$ 300 a menos', d:'As linhas das máquinas somam R$ 4.151,50, mas a ficha escreveu cartões R$ 3.851,50 (total R$ 3.895,50). Lancei pelas linhas; conferir com os comprovantes (não vieram na foto) e o total do sistema.'}],
+    confirmar:[{t:'Dinheiro de 17/12: ficha × sistema', d:'Os comprovantes confirmam R$ 4.151,50 nas máquinas (a ficha errou a soma em R$ 300). Pela regra, a venda em dinheiro é R$ 44 que sobraram + R$ 120 da Das Meninas = R$ 164, mas o sistema registrou só R$ 47,36 em dinheiro: conferir se a compra saiu do fundo de caixa. Cortesia do dia: R$ 72,00.'}],
     despesas:[
       {forn:'Das Meninas Embalagens', o:'Compra paga com dinheiro do caixa (ficha: "Compra Das Meninas")', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
     equipe:[
@@ -1014,8 +1015,10 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'☁️', cond:'Muitas nuvens', min:21, max:29, chuva:'—'}, {ic:'🌦️', cond:'Muitas nuvens e chuva isolada à tarde', min:21, max:29, chuva:'—'}]},
-  {data:'2026-12-18', turno:'o dia todo', operador:'Fernanda', vendaSistema:null, ponto:false, despesasEnviadas:false,
-    // Ficha nova do Garden (turno anotado "Almoço"; sem comprovantes na foto). Fundo de caixa do dia R$ 479. "Outra maquininha: Caixa" = Azulzinha.
+  {data:'2026-12-18', turno:'o dia todo', operador:'Fernanda', vendaSistema:4034.60, dinheiroBruto:true, ponto:false, despesasEnviadas:false,
+    // Ficha nova do Garden (turno anotado "Almoço"). Comprovantes: Stone R$ 583,36 · PagBank R$ 245,00 · Azulzinha crédito R$ 471,20 (Master 278,56 + Visa 192,64; a ficha escreveu 471,22).
+    // Sistema SGBr (09:20 a 20:19): dinheiro 695,04 · débito 385,92 · crédito 616,20 · PIX 2.337,44 · total 4.034,60 (produtos 3.855,00 − desconto 1,60 + outras taxas 181,20). Buffet livre: 33 × R$ 60 + 1 × R$ 60 = R$ 2.040,00.
+    // PIX do sistema R$ 2.337,44 × PIX das máquinas R$ 297,44: R$ 2.040,00 em PIX fora das maquininhas (valor do buffet), lançado como "PIX na conta" até confirmar o extrato. Fundo de caixa do dia R$ 479. "Outra maquininha: Caixa" = Azulzinha.
     // PagBank: débito 40,00 · crédito 145,00 · PIX 60,00 (245,00). Stone: débito 345,92 · PIX 237,44 (583,36). Azulzinha: crédito 471,22. Cartões R$ 1.299,58.
     // Dinheiro: contado R$ 300 + despesas R$ 276 (gelo) + reposição do fundo R$ 118 = R$ 694 vendido (fórmula D+E+F da ficha). Venda do dia escrita R$ 1.993,56 (a soma dá R$ 1.993,58).
     caixaGuardado:[{data:'18/12', v:300.00}],
@@ -1025,9 +1028,11 @@ const DAYS = [
       {maq:'PagBank', forma:'PIX', valor:60.00, trans:null, taxa:0, prazo:0},
       {maq:'Stone', forma:'Débito', valor:345.92, trans:null, taxa:0.89, prazo:1},
       {maq:'Stone', forma:'PIX', valor:237.44, trans:null, taxa:0, prazo:0},
-      {maq:'Azulzinha', forma:'Crédito', valor:471.22, trans:null, taxa:3.15, prazo:1},
+      {maq:'Azulzinha', forma:'Crédito', valor:471.20, trans:5, taxa:3.15, prazo:1},
+      {maq:'PIX na conta', forma:'PIX', valor:2040.00, trans:null, taxa:0, prazo:0},
       {maq:'Caixa', forma:'Dinheiro', valor:694.00, trans:null, taxa:0, prazo:null}],
-    confirmar:[{t:'Reposição de fundo de R$ 118 em 18/12', d:'A ficha soma ao dinheiro vendido R$ 118 de "estorno/reposição do fundo" (fundo do dia R$ 479). Confirmar de onde veio a falta do fundo; o "Resumo do dia" da ficha também traz cartões R$ 1.002,12, diferente da soma das máquinas (R$ 1.299,58).'}],
+    confirmar:[{t:'PIX de R$ 2.040 fora das maquininhas em 18/12', d:'O sistema fecha em R$ 4.034,60, com PIX de R$ 2.337,44; as máquinas só têm R$ 297,44 em PIX. Os R$ 2.040,00 batem com o buffet livre (34 × R$ 60). A ficha deixou em branco "Pix recebido fora do caixa". Confirmar no extrato em que conta caiu.'},
+      {t:'Reposição de fundo de R$ 118 em 18/12', d:'A ficha soma ao dinheiro vendido R$ 118 de "estorno/reposição do fundo" (fundo do dia R$ 479). Confirmar de onde veio a falta do fundo; o "Resumo do dia" da ficha também traz cartões R$ 1.002,12, diferente da soma das máquinas (R$ 1.299,58).'}],
     despesas:[
       {forn:'Gelo', o:'Compra de gelo paga com dinheiro do caixa', valor:276.00, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'}],
     equipe:[
