@@ -121,6 +121,18 @@ table.hm td{text-align:center;font-weight:600;border:2px solid var(--card);borde
 .vc-r{grid-template-columns:minmax(0,1.5fr) 56px 110px minmax(50px,1fr) 104px 40px}.vc-d{font-size:11.5px;color:var(--mut);white-space:nowrap}.vc-d.old{color:var(--bad);font-weight:700}
 @media(max-width:560px){.vc-r{grid-template-columns:minmax(0,1fr) 84px 92px 36px}}
 details.tabf{margin-top:14px}details.tabf>summary{cursor:pointer;font-size:13.5px;font-weight:700}
+
+.rz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.rz-top h2{margin:0}
+.modo{display:flex;background:var(--bg);border-radius:10px;padding:3px}.modo button{border:0;background:none;padding:7px 12px;border-radius:8px;font-weight:700;font-size:13px;color:var(--mut);cursor:pointer}.modo button.on{background:var(--ink);color:#fff}
+@media(min-width:1000px){.rz{grid-template-columns:repeat(6,1fr)}.rz-c{grid-column:span 2}.rz-c:nth-child(4){grid-column:span 2}.rz-c.al{grid-column:span 4}}
+.rz-t{font-size:12.5px;margin:8px 0 0;padding-top:6px;border-top:1px solid var(--line);line-height:1.6}
+.rk{list-style:none;margin:6px 0 4px;padding:0}.rk li{display:grid;grid-template-columns:22px 10px 1fr auto 44px;gap:6px;align-items:center;padding:5px 0;font-size:14px;border-bottom:1px solid var(--line)}.rk li:last-child{border:0}
+.rk em{font-style:normal}.rk i{width:9px;height:9px;border-radius:3px}.rk b{font-variant-numeric:tabular-nums}.rk small{text-align:right;font-size:12px}
+.rz-c li small.vup{color:#1f7a4c;font-weight:700}.rz-c li small.vdn{color:var(--bad);font-weight:700}.rz-n{display:block;font-size:11.5px;color:var(--mut);margin-top:6px}.rz-c li small{color:var(--mut);font-size:11px}
+body.modo-lori #mesviz,body.modo-lori #casas,body.modo-lori #calor,body.modo-lori #semanas,body.modo-lori #diarias,body.modo-lori main>section:has(#chart),body.modo-lori main>section:has(#pend){display:none!important}
+.vercompleto{display:none;width:100%;border:2px dashed var(--line);background:var(--card);border-radius:14px;padding:16px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:12px}body.modo-lori .vercompleto{display:block}
+.fx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}.fx-c{border-radius:10px;padding:8px 10px;background:var(--bg)}.fx-c span{display:block;font-size:11.5px;color:var(--mut);font-weight:700}.fx-c b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.fx-c small{font-size:11.5px;color:var(--mut)}
+.fx-c.f1{background:#fff6ec}.fx-c.f2{background:#fbe9e7}.fx-c.f2 b{color:var(--bad)}
 </style>
 </head><body>
 <script>if(/[?&]radar/.test(location.search)) document.body.classList.add("so-radar");</script>
@@ -346,6 +358,7 @@ function render(dados, fonte){
     `<tr class="sum"><td>Total</td>${CASAS.map(c=>`<td>${fm(S[c.id].tot)}</td>`).join('')}<td>${fm(G)}</td></tr></table>`;
 
   // ================= GERENCIAL: destaques, pizzas do mês, totalizações e semanas =================
+  const HOJE_SP = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
   const recT = CASAS.reduce((a,c)=>a+S[c.id].rec,0);
   const ADQ_COR = {'Athos Pay':'#5a52b8','Sicredi':'#3f8f3a','PagBank':'#d9a521','Azulzinha':'#2f86c9','Stone':'#c4572e'};
   const FORMA_COR = {'Crédito':'#2f5d9e','PIX':'#1f9e89','Débito':'#8e6bbf','Voucher-refeição':'#d9a521'};
@@ -369,13 +382,13 @@ function render(dados, fonte){
 
   // agrega um conjunto de dias: por casa, adquirente, composição, a receber por origem, turnos
   function agrega(lista){
-    const A = {tot:0, casa:{}, adq:{}, adqCasa:{}, outrosCasa:{}, esp:0, rec:0, outros:0, maq:0, orig:{}, turnos:[], dia:{}, formaG:{}, cartaoG:0, transG:0};
+    const A = {tot:0, casa:{}, adq:{}, adqCasa:{}, outrosCasa:{}, faixa:[0,0,0], esp:0, rec:0, outros:0, maq:0, orig:{}, turnos:[], dia:{}, formaG:{}, cartaoG:0, transG:0};
     CASAS.forEach(c=>A.casa[c.id]=0);
     lista.forEach(d=>CASAS.forEach(c=>((dados[c.id]||{})[d]||[]).forEach(x=>{
       A.tot+=x.total; A.casa[c.id]+=x.total; A.esp+=x.esp; A.rec+=x.rec; A.outros+=x.outros||0; A.outrosCasa[c.id]=(A.outrosCasa[c.id]||0)+(x.outros||0);
       A.dia[d]=(A.dia[d]||0)+x.total;
       Object.entries(x.maq).forEach(([k,v])=>{ A.adq[k]=(A.adq[k]||0)+v; A.maq+=v; ((A.adqCasa[c.id] ||= {})[k] = (A.adqCasa[c.id][k]||0)+v); });
-      (x.orig||[]).forEach(o=>{ const k=o.o.replace(/\s+\d+$/,''); (A.orig[k] ||= {v:0,q:0,casas:{},desde:d}); if(d<A.orig[k].desde) A.orig[k].desde=d; A.orig[k].v+=o.v; A.orig[k].q+=o.q; A.orig[k].casas[c.id]=(A.orig[k].casas[c.id]||0)+o.v; });
+      (x.orig||[]).forEach(o=>{ const idd = Math.round((new Date(HOJE_SP+'T12:00')-new Date(d+'T12:00'))/864e5); const fx = idd<=7?0:idd<=15?1:2; A.faixa[fx]+=o.v; const k=o.o.replace(/\s+\d+$/,''); (A.orig[k] ||= {v:0,q:0,casas:{},desde:d}); if(d<A.orig[k].desde) A.orig[k].desde=d; A.orig[k].v+=o.v; A.orig[k].q+=o.q; A.orig[k].casas[c.id]=(A.orig[k].casas[c.id]||0)+o.v; });
       A.turnos.push({c, d, t:x.t, v:x.total});
       if(c.id==='garden'){ Object.entries(x.forma||{}).forEach(([k,v])=>A.formaG[k]=(A.formaG[k]||0)+v); if(x.trans){ A.cartaoG+=sumv(x.maq); A.transG+=x.trans; } }
     })));
@@ -442,13 +455,14 @@ function render(dados, fonte){
       <tr class="sum"><td>Total</td>${CASAS.map(c=>`<td>${fm(totSemLori(c))}</td>`).join('')}<td>${fm(GL)}</td><td>100%</td></tr></table></div></details>
     <p class="note">Adquirentes separados pela operação que lançou a venda na ficha (não pelo CNPJ da maquininha: a PagBank da Masseria está em nome do Lori e a Azulzinha está somada ao Garden). ${loriT>0?`Campo LORI (${fm(loriT)}) fora das pizzas e da tabela.`:''}</p>
     ${CASAS.some(c=>formaCasa[c.id]['Sem detalhe']) ? `<p class="note">"Sem detalhe" = valor em máquina que o painel da casa ainda não separou por forma de pagamento.</p>` : ''}
-    <h3 style="margin-top:18px">A receber · vouchers e grupos <small>· ${fm(recT)} no mês</small></h3>
+    <h3 style="margin-top:18px">A receber · vouchers e grupos <small>· ${fm(recT)} no mês · idade contada até hoje (${dd(HOJE_SP)})</small></h3>
+    <div class="fx">${['Até 7 dias','8 a 15 dias','Mais de 15 dias'].map((n,k)=>`<div class="fx-c f${k}"><span>${n}</span><b>${fm(M.faixa[k])}</b><small>${pct(M.faixa[k], M.faixa[0]+M.faixa[1]+M.faixa[2])}</small></div>`).join('')}</div>
     ${(()=>{ const sem = /sem origem|não anotada|^voucher \(/i; let semV=0, semQ=0; const l = [];
       let semD=null; origens.forEach(([k,o])=>{ if(sem.test(k)){ semV+=o.v; semQ+=o.q; if(!semD||o.desde<semD) semD=o.desde; } else l.push({k, v:o.v, q:o.q, desde:o.desde}); });
       const topo = l.slice(0,4), resto = l.slice(4), rV = resto.reduce((a,x)=>a+x.v,0), rQ = resto.reduce((a,x)=>a+x.q,0);
       const rDesde = resto.reduce((a,x)=>!a||x.desde<a?x.desde:a,null);
       const rows = topo.concat(rV?[{k:`Demais (${resto.map(x=>x.k).join(', ')})`, v:rV, q:rQ, desde:rDesde}]:[]).concat(semV?[{k:'Sem origem anotada', v:semV, q:semQ, alerta:true, desde:semD}]:[]);
-      const idade = d => d ? Math.round((new Date(ult+'T12:00')-new Date(d+'T12:00'))/864e5) : null;
+      const idade = d => d ? Math.round((new Date(HOJE_SP+'T12:00')-new Date(d+'T12:00'))/864e5) : null;
       const tot = rows.reduce((a,x)=>a+x.v,0)||1;
       return rows.length ? `<div class="vc">${rows.map(x=>`<div class="vc-r${x.alerta?' al':''}"><span class="vc-n">${x.k}</span><span class="vc-q">${x.q?x.q+' un.':''}</span><span class="vc-d${idade(x.desde)>=15?' old':''}">${x.desde?`desde ${dd(x.desde)} · ${idade(x.desde)} d`:''}</span><span class="vc-b"><i style="width:${(x.v/rows[0].v*100).toFixed(1)}%"></i></span><b>${fm(x.v)}</b><em>${pct(x.v,tot)}</em></div>`).join('')}</div>` : '<p class="note">Nada a receber no mês.</p>'; })()}`;
 
@@ -471,21 +485,63 @@ function render(dados, fonte){
   const semRecibo = CX ? (CX.caixa||[]).filter(x=>x.data>=CX.inicio).length - (CX.recibos||[]).filter(x=>x.data>=CX.inicio).length : 0;
   const semReciboV = CX ? (CX.caixa||[]).filter(x=>x.data>=CX.inicio).reduce((a,x)=>a+x.valor,0) - (CX.recibos||[]).filter(x=>x.data>=CX.inicio).reduce((a,x)=>a+x.valor,0) : 0;
   CASAS.forEach(c=>{ const e = extras[c.id], box = el('ex-'+c.id); if(box && e && e.pago>0) box.innerHTML = `<span>Extras pagos no caixa desde ${dd(extrasIni)}</span><b>${fm(e.pago)}</b><em class="${e.p>=8?'vdn':''}">${e.p.toFixed(1).replace('.',',')}% da venda do período</em>`; else if(box && e) box.innerHTML = `<span>Extras pagos no caixa desde ${dd(extrasIni)}</span><b>—</b>`; });
+  // ---- (20/10) alertas de queda: ontem muito abaixo da média daquele dia da semana ----
+  const quedas = [];
+  CASAS.forEach(c=>{ const v = somaDia(c, ontemC); if(v==null || ((dados[c.id]||{})[ontemC]||[]).length < c.turnos) return;
+    const w = new Date(ontemC+'T12:00').getDay();
+    const l = Object.entries(S[c.id].dia).filter(([d])=>d!==ontemC && new Date(d+'T12:00').getDay()===w && ((dados[c.id]||{})[d]||[]).length>=c.turnos).map(([,x])=>x);
+    if(!l.length) return; const m = l.reduce((a,b)=>a+b,0)/l.length; const p = (v/m-1)*100;
+    if(p <= -20) quedas.push({c, v, m, p}); });
+  // ---- (20/10) ranking da semana ----
+  const totSem = (c, ini) => { let t=0; for(let k=0;k<7;k++){ const x=new Date(ini+'T12:00'); x.setDate(x.getDate()+k); const d=x.toISOString().slice(0,10); if(d<=ontemC) t += somaDia(c,d)||0; } return t; };
+  const rank = CASAS.map(c=>({c, t:totSem(c,iniSem), p:(varCasa.find(x=>x.c===c)||{}).p})).sort((a,b)=>b.t-a.t);
+  // ---- (20/10) turnos de ontem ----
+  const turnosOntem = []; CASAS.filter(c=>c.turnos>1).forEach(c=>((dados[c.id]||{})[ontemC]||[]).forEach(x=>turnosOntem.push({c, t:x.t, v:x.total})));
+  turnosOntem.sort((a,b)=>b.v-a.v);
+  // ---- (20/10) dinheiro que entra na conta no dia seguinte ao último fechamento ----
+  const PZ = Object.assign({'Athos Pay':1,'Sicredi':1,'PagBank':0,'Stone':1,'Azulzinha':1}, (window.RADAR&&window.RADAR.PRAZOS)||{});
+  const TX = (window.RADAR&&window.RADAR.TAXAS)||{};
+  const diaConta = (()=>{ const x=new Date(ontemC+'T12:00'); x.setDate(x.getDate()+1); return x.toISOString().slice(0,10); })();
+  const entra = {}; const maisD = (d,n)=>{ const x=new Date(d+'T12:00'); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); };
+  CASAS.forEach(c=>Object.entries(dados[c.id]||{}).forEach(([d,ts])=>ts.forEach(x=>{
+    const itens = x.itens || Object.entries(x.maq).map(([maq,valor])=>({maq,valor,prazo:null}));
+    itens.forEach(it=>{ const pz = it.prazo!=null ? it.prazo : (PZ[it.maq]??1), liq = maisD(d,pz);
+      if((d===ontemC && liq<=diaConta) || (d<ontemC && liq===diaConta)){ const k = it.maq; (entra[k] ||= {v:0,casas:{}}); const v = it.valor*(1-(TX[it.maq]||0)/100); entra[k].v += v; entra[k].casas[c.id]=(entra[k].casas[c.id]||0)+v; } });
+  })));
+  const entraL = Object.entries(entra).sort((a,b)=>b[1].v-a[1].v), entraT = entraL.reduce((a,[,o])=>a+o.v,0);
+  const espOntem = CASAS.reduce((a,c)=>a+((dados[c.id]||{})[ontemC]||[]).reduce((b,x)=>b+x.esp,0),0);
   const olhar = [];
   CASAS.forEach(c=>{ if(S[c.id].falta.length) olhar.push(`<b>${c.nome}</b>: ficha faltando (${S[c.id].falta.slice(-2).join(', ')})`); });
   const semOrig = Object.entries(M.orig).filter(([k])=>/sem origem|não anotada|^voucher \(/i.test(k)).reduce((a,[,o])=>a+o.v,0);
+  const ontemReal = (()=>{ const x=new Date(HOJE_SP+'T12:00'); x.setDate(x.getDate()-1); return x.toISOString().slice(0,10); })();
+  quedas.forEach(q=>olhar.unshift(`<b>${q.c.nome}</b> ontem: ${fk(q.v)}, <b>${Math.abs(q.p).toFixed(0)}% abaixo</b> da média de ${WDL[new Date(ontemC+'T12:00').getDay()].toLowerCase()} (${fk(q.m)})`));
+  if(ult < ontemReal){ const x=new Date(ult+'T12:00'); x.setDate(x.getDate()+1); const de=x.toISOString().slice(0,10); olhar.unshift(`<b>Fechamentos atrasados</b>: ${de===ontemReal?dd(de):dd(de)+' a '+dd(ontemReal)} ainda não lançados no painel`); }
   if(semOrig>0) olhar.push(`<b>${fm(semOrig)}</b> em vouchers <b>sem origem anotada</b>: de quem cobrar?`);
   if(semReciboV>0) olhar.push(`<b>${fm(semReciboV)}</b> em diárias pagas <b>sem recibo</b> desde ${dd(CX.inicio)}`);
   CASAS.forEach(c=>{ if(extras[c.id] && extras[c.id].p>=8) olhar.push(`<b>${c.nome}</b>: extras = <b>${extras[c.id].p.toFixed(0)}%</b> da venda desde ${dd(extrasIni)}`); });
-  el('resumo').innerHTML = `<h2>⚡ Em 10 segundos</h2><div class="rz">
+  const medalha = ['🥇','🥈','🥉'];
+  el('resumo').innerHTML = `<div class="rz-top"><h2>⚡ Em 10 segundos</h2><div class="modo"><button data-m="lori">⚡ Só o essencial</button><button data-m="completo">📊 Painel completo</button></div></div><div class="rz">
     <div class="rz-c"><span>Ontem · ${wd(ontemC)} ${dd(ontemC)}</span><b>${fm(gOntem)}</b><small>${gSP?seta(gOntem,gSP)+` vs ${wd(ontemC)} passado`:''}</small>
-      <ul>${CASAS.map(c=>`<li><i style="background:${c.hex}"></i>${c.nome} ${fk(somaDia(c,ontemC)||0)} ${seta(somaDia(c,ontemC), somaDia(c,menos7(ontemC)))}</li>`).join('')}</ul></div>
+      <ul>${CASAS.map(c=>`<li><i style="background:${c.hex}"></i>${c.nome} ${fk(somaDia(c,ontemC)||0)} ${seta(somaDia(c,ontemC), somaDia(c,menos7(ontemC)))}</li>`).join('')}</ul>
+      ${turnosOntem.length?`<p class="rz-t">🔝 ${turnosOntem[0].c.nome} ${turnosOntem[0].t.toLowerCase()} ${fk(turnosOntem[0].v)}<br>🔻 ${turnosOntem[turnosOntem.length-1].c.nome} ${turnosOntem[turnosOntem.length-1].t.toLowerCase()} ${fk(turnosOntem[turnosOntem.length-1].v)}</p>`:''}</div>
+    <div class="rz-c"><span>Ranking da semana · desde ${dd(iniSem)}</span>
+      <ol class="rk">${rank.map((r,k)=>`<li><em>${medalha[k]||''}</em><i style="background:${r.c.hex}"></i><span>${r.c.nome}</span><b>${fk(r.t)}</b>${r.p!=null?`<small class="${r.p>=0?'vup':'vdn'}">${r.p>=0?'▲':'▼'}${Math.abs(r.p).toFixed(0)}%</small>`:'<small></small>'}</li>`).join('')}</ol>
+      <small class="rz-n">▲▼ = média por dia vs semana passada</small></div>
     <div class="rz-c"><span>${MESES[+ym.slice(5)-1]} até agora</span><b>${fm(G)}</b><small>no ritmo atual fecha em <b>~R$ ${curto(proj)}</b></small>
       <ul><li>Média de <b>${fk(medDia)}</b> por dia</li><li>Melhor dia da semana: <b>${bestWd?WDL[bestWd.w].toLowerCase():'—'}</b></li></ul></div>
-    <div class="rz-c"><span>Esta semana × semana passada</span>${varCasa.length?`<b class="${varCasa[0].p>=0?'vup':'vdn'}">${varCasa[0].c.nome} ${varCasa[0].p>=0?'▲':'▼'} ${Math.abs(varCasa[0].p).toFixed(0)}%</b><small>média por dia, a casa que ${varCasa[0].p>=0?'mais cresceu':'menos caiu'}</small>
-      <ul>${varCasa.slice(1).map(x=>`<li><i style="background:${x.c.hex}"></i>${x.c.nome} <span class="${x.p>=0?'vup':'vdn'}">${x.p>=0?'▲':'▼'} ${Math.abs(x.p).toFixed(0)}%</span></li>`).join('')}</ul>`:'<b>—</b><small>semana ainda sem dias completos</small>'}</div>
+    <div class="rz-c"><span>💰 Entra na conta · ${wd(diaConta)} ${dd(diaConta)}</span><b>${fm(entraT)}</b><small>vendas de ${dd(ontemC)} já liquidadas${Object.values(TX).some(t=>t>0)?'':' · valor bruto'}</small>
+      <ul>${entraL.slice(0,4).map(([k,o])=>`<li><i style="background:${ADQ_COR[k]||'#777'}"></i>${k} <b>${fk(o.v)}</b> <small>${CASAS.filter(c=>o.casas[c.id]).map(c=>c.nome).join(' + ')}</small></li>`).join('')}</ul>
+      <small class="rz-n">+ ${fk(espOntem)} em espécie nos caixas</small></div>
     <div class="rz-c al"><span>⚠️ Olhar hoje</span>${olhar.length?`<ul class="rz-o">${olhar.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul>`:'<b class="vup">Tudo em dia ✓</b>'}</div>
   </div>`;
+  // modo "só o essencial" (padrão) × painel completo
+  const aplicaModo = m => { document.body.classList.toggle('modo-lori', m==='lori'); document.querySelectorAll('.modo button').forEach(b=>b.classList.toggle('on', b.dataset.m===m)); try{ localStorage.setItem('modoPainel', m); }catch(e){} };
+  let modo = 'lori'; try{ modo = localStorage.getItem('modoPainel') || 'lori'; }catch(e){}
+  if(/[?&]completo/.test(location.search)) modo = 'completo';
+  document.querySelectorAll('.modo button').forEach(b=>b.onclick=()=>{ aplicaModo(b.dataset.m); if(b.dataset.m==='completo') el('destaques').scrollIntoView({behavior:'smooth'}); });
+  aplicaModo(modo);
+  if(!el('vercompleto')) el('destaques').insertAdjacentHTML('afterend', `<button id="vercompleto" class="vercompleto">📊 Ver painel completo: pizzas, casas, gráficos e semanas ↓</button>`);
+  el('vercompleto').onclick = () => { aplicaModo('completo'); el('mesviz').scrollIntoView({behavior:'smooth'}); };
 
   // ================= MAPA DE CALOR: média por dia da semana × casa =================
   const ORD_W = [1,2,3,4,5,6,0];
