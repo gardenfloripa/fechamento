@@ -39,3 +39,7 @@ Mais detalhes no README.md.
 
 ## Auditoria do dinheiro (20/12/2026)
 - Relatório fechamento por fechamento: `auditoria/`. O painel do Costillas é gerado por `scripts/gerar_costillas.py` (espécie = dinheiro + despesas + troco/dólar como a ficha somou; para com erro se não bater com a ficha); depois rode `python3 scripts/garantir_caixa.py`.
+
+## Voucher a R$ 55 (definido pelo Robson em 20/12/2026)
+- R$ 55 é o valor padrão de cada voucher em dezembro e em todo o verão 2026–27: Voucher Costillas, Nice Trip, voucher sem origem, Amaze (vouchers e staff; alunos pagantes pagam na hora) e futsal. Entram em "A receber". Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos etc.) seguem o valor da ficha.
+- Costillas já aplica em `scripts/gerar_costillas.py` (constante VOUCHER). Masseria e Garden: aplicar o mesmo valor nos painéis deles.

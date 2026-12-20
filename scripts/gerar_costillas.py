@@ -140,6 +140,23 @@ for r in T:
     tol=0.51 if r["nota"].startswith("Itens") else 0.005
     assert abs(r["desp_items"]-r["esp"][1])<tol,(r["d"],r["t"],r["desp_items"],r["esp"][1])
 
+# ---------- voucher a R$ 55 (padrão de dezembro e de todo o verão, definido pelo Robson em 20/12/2026) ----------
+# Vale para Voucher Costillas, Nice Trip, voucher sem origem, Amaze (vouchers/staff; alunos pagantes pagam na hora) e futsal.
+# Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos) mantêm o valor da ficha.
+VOUCHER=55
+VOUCHERS={"Voucher Costillas","Nice Trip","Voucher (origem não anotada)","Amaze","Voucher Futsal"}
+FUTSAL={("2026-12-14","Almoço"):36,("2026-12-14","Jantar"):150,("2026-12-15","Almoço"):125,("2026-12-16","Almoço"):117,("2026-12-17","Almoço"):112}
+for r in T:
+    rec=[(("Voucher (origem não anotada)" if o.startswith("Voucher (2") else o),q,v) for o,q,v in r["rec"]]
+    rec=[(o,q,round(q*VOUCHER,2)) if o in VOUCHERS and q else (o,q,v) for o,q,v in rec]
+    nomes={o for o,_,_ in rec}
+    if r["amaze"][0] and "Amaze" not in nomes: rec.append(("Amaze",r["amaze"][0],round(r["amaze"][0]*VOUCHER,2)))
+    f=FUTSAL.get((r["d"],r["t"]))
+    if f and "Voucher Futsal" not in nomes: rec.append(("Voucher Futsal",f,round(f*VOUCHER,2)))
+    r["rec"]=rec
+    r["pend"]=round(sum(x[2] for x in rec),2)
+    r["total"]=round(r["venda"]+r["pend"]+r["lori"],2)
+
 def brl(v,c=True):
     s=f"{v:,.2f}" if c else f"{v:,.0f}"
     return "R$ "+s.replace(",","X").replace(".",",").replace("X",".")
