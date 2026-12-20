@@ -459,7 +459,8 @@ function render(dados, fonte){
     <div class="fx">${['Até 7 dias','8 a 15 dias','Mais de 15 dias'].map((n,k)=>`<div class="fx-c f${k}"><span>${n}</span><b>${fm(M.faixa[k])}</b><small>${pct(M.faixa[k], M.faixa[0]+M.faixa[1]+M.faixa[2])}</small></div>`).join('')}</div>
     ${(()=>{ const sem = /sem origem|não anotada|^voucher \(/i; let semV=0, semQ=0; const l = [];
       let semD=null; origens.forEach(([k,o])=>{ if(sem.test(k)){ semV+=o.v; semQ+=o.q; if(!semD||o.desde<semD) semD=o.desde; } else l.push({k, v:o.v, q:o.q, desde:o.desde}); });
-      const topo = l.slice(0,4), resto = l.slice(4), rV = resto.reduce((a,x)=>a+x.v,0), rQ = resto.reduce((a,x)=>a+x.q,0);
+
+      const topo = l.slice(0,4), resto = l.slice(4).concat(semV?[{k:'sem origem', v:semV, q:semQ, desde:semD}]:[]); semV=0; const _r=0, rV = resto.reduce((a,x)=>a+x.v,0), rQ = resto.reduce((a,x)=>a+x.q,0);
       const rDesde = resto.reduce((a,x)=>!a||x.desde<a?x.desde:a,null);
       const rows = topo.concat(rV?[{k:`Demais (${resto.map(x=>x.k).join(', ')})`, v:rV, q:rQ, desde:rDesde}]:[]).concat(semV?[{k:'Sem origem anotada', v:semV, q:semQ, alerta:true, desde:semD}]:[]);
       const idade = d => d ? Math.round((new Date(HOJE_SP+'T12:00')-new Date(d+'T12:00'))/864e5) : null;
@@ -514,7 +515,6 @@ function render(dados, fonte){
   const ontemReal = (()=>{ const x=new Date(HOJE_SP+'T12:00'); x.setDate(x.getDate()-1); return x.toISOString().slice(0,10); })();
   quedas.forEach(q=>olhar.unshift(`<b>${q.c.nome}</b> ontem: ${fk(q.v)}, <b>${Math.abs(q.p).toFixed(0)}% abaixo</b> da média de ${WDL[new Date(ontemC+'T12:00').getDay()].toLowerCase()} (${fk(q.m)})`));
   if(ult < ontemReal){ const x=new Date(ult+'T12:00'); x.setDate(x.getDate()+1); const de=x.toISOString().slice(0,10); olhar.unshift(`<b>Fechamentos atrasados</b>: ${de===ontemReal?dd(de):dd(de)+' a '+dd(ontemReal)} ainda não lançados no painel`); }
-  if(semOrig>0) olhar.push(`<b>${fm(semOrig)}</b> em vouchers <b>sem origem anotada</b>: de quem cobrar?`);
   // diárias sem recibo: usa a conferência do bloco de diárias (recibos lidos da planilha Google)
   const dxTxt = () => { const X = window.__DIARIAS; return (X && X.fonte !== 'falhou' && X.semRec > 0) ? `<b>${fm(X.semRec)}</b> em diárias pagas no caixa <b>sem recibo</b> (${X.n}) desde ${dd(X.inicio)}` : ''; };
   if(dxTxt()) olhar.push(dxTxt()); else olhar.push('<span id="olhar-dx"></span>');

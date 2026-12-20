@@ -24,6 +24,7 @@ window.CAIXA = {
   // Conferência das diárias × caixa (a partir de 'inicio').
   diarias: {
     inicio: '2026-12-14',
+    manualAte: '2026-12-20', // diárias pagas no caixa até esta data tiveram recibo manual (em papel), conferido pelo Robson em 20/12
     // Último dia com ficha de caixa lançada em cada painel: diárias até essa data já podem ser conferidas.
     fichas: {garden:'2026-12-19', costillas:'2026-12-19', masseria:'2026-12-19'},
     // Recibos emitidos, copiados do texto "DIÁRIAS EXTRAS" enviado com o fechamento (sem CPF).

@@ -53,6 +53,8 @@
     linhas.push({...r, s});
   });
   cx.forEach((c,k) => { if(usados.has(k)) return;
+    if(D.manualAte && c.data <= D.manualAte){ usados.add(k);
+      linhas.push({n:'manual', casa:c.casa, data:c.data, nome:c.nome||'(sem nome)', funcao:'', ini:'', fim:'', horas:null, valor:c.valor, pag:c.pag||'', s:{k:'ok', t:'recibo manual'}}); return; }
     alertas.push({nv:'alta', g:'semrec', casa:c.casa, data:c.data, nome:c.nome||'extra', v:c.valor, t:''});
     linhas.push({n:'—', casa:c.casa, data:c.data, nome:c.nome||'(sem nome)', funcao:'', ini:'', fim:'', horas:null, valor:c.valor, pag:c.pag||'', s:{k:'alta', t:'sem recibo'}}); });
   // jornada e frequência (o grupo todo conta para a frequência, porque é o mesmo grupo econômico)
@@ -66,7 +68,8 @@
     const qt = todos.filter(x => !semanal(x) && norm(x.nome) === norm(r.nome) && x.data >= ini && x.data <= r.data).length;
     if(qt >= 3 && !vistos.has(norm(r.nome))){ vistos.add(norm(r.nome)); alertas.push({nv:'media', g:'freq', nome:`${r.nome} (${qt})`, v:0, t:''}); }
   });
-  const tot = recs.reduce((a,r) => a + r.valor, 0), conf = linhas.filter(l => l.s.k === 'ok').length;
+  const man = linhas.filter(l => l.n === 'manual');
+  const tot = recs.reduce((a,r) => a + r.valor, 0) + man.reduce((a,l) => a + l.valor, 0), conf = linhas.filter(l => l.s.k === 'ok').length;
   const semRec = cx.filter((c,k) => !usados.has(k)).reduce((a,c) => a + c.valor, 0);
   linhas.sort((a,b) => b.data.localeCompare(a.data));
   // publica o resultado da conferência para o Painel Geral (Olhar hoje)
@@ -95,7 +98,7 @@
       <table>${l.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.nome)}</td><td>${esc(x.funcao)}${x.ini?` · ${x.ini}–${x.fim}`:''}</td><td>${fm(x.valor)}</td><td><span class="dx-t ${x.s.k}">${x.s.t}</span></td></tr>`).join('')}</table></details>`; };
   const MAXD = 5;
   box.innerHTML = `<h2>Diárias de extras <small>· recibos × caixa, desde ${dd(D.inicio)}</small></h2>
-  <div class="dx-g"><div class="dx-c"><span>Diárias com recibo</span><b>${recs.length}</b></div><div class="dx-c"><span>Total em recibos</span><b>${fm(tot)}</b></div>
+  <div class="dx-g"><div class="dx-c"><span>Diárias com recibo</span><b>${recs.length + man.length}</b>${man.length?`<small style="display:block;font-size:11px;color:#70675d">${man.length} manuais</small>`:''}</div><div class="dx-c"><span>Total em recibos</span><b>${fm(tot)}</b></div>
   <div class="dx-c"><span>Conferidas no caixa</span><b>${conf} de ${linhas.length}</b></div><div class="dx-c${semRec>0?' bad':''}"><span>Pago sem recibo</span><b>${fm(semRec)}</b></div></div>
   <ul class="dx-a">${linhasAl.length ? vis.map(liA).join('') : okMsg}</ul>
   ${resto.length ? `<details class="dx-mais"><summary>Ver mais ${resto.length} ${resto.length>1?'alertas':'alerta'}</summary><ul class="dx-a">${resto.map(liA).join('')}</ul></details>` : ''}

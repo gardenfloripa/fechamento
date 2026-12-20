@@ -8,6 +8,7 @@ Ele recoloca, se tiver sumido, o bloco "Diárias de extras" (`<section id="diari
 
 - Nunca colocar CPF, telefone ou salário em `caixa/dados.js` nem em nenhum arquivo do repositório (ele é público).
 - As páginas dos caixas (`caixa/<casa>-<código>/`) são geradas por `python3 scripts/gerar_caixa.py` a partir de `caixa/modelo/`. Cada caixa só recebe o link da sua casa.
+- Diárias pagas no caixa até `CAIXA.diarias.manualAte` tiveram recibo manual em papel (conferido pelo Robson): contam como conferidas, sem alerta de "sem recibo". Depois dessa data, o recibo deve vir do sistema.
 - Os recibos chegam sozinhos pela planilha Google (`CAIXA.planilha.url`). A cada fechamento, lance em `CAIXA.diarias.caixa` as diárias pagas que aparecem na ficha e atualize `CAIXA.diarias.fichas`.
 - Antes de enviar, faça `git pull --rebase` (outras sessões também publicam aqui).
 
@@ -41,7 +42,7 @@ Mais detalhes no README.md.
 - Relatório fechamento por fechamento: `auditoria/`. O painel do Costillas é gerado por `scripts/gerar_costillas.py` (espécie = dinheiro + despesas + troco/dólar como a ficha somou; para com erro se não bater com a ficha); depois rode `python3 scripts/garantir_caixa.py`.
 
 ## Voucher a R$ 55 (definido pelo Robson em 20/12/2026 — vale para TODAS as empresas)
-- R$ 55 é o valor padrão de cada voucher no mês de dezembro inteiro (desde 01/12) e em todo o verão 2026–27, em Garden, Costillas e Masseria: Voucher Costillas, Nice Trip, Voucher Futsal (futebol e futsal são o mesmo voucher: use sempre o nome "Voucher Futsal"), voucher sem origem e Amaze (vouchers e staff; alunos pagantes pagam na hora). Entram em "A receber". Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos etc.) seguem o valor da ficha.
+- R$ 55 é o valor padrão de cada voucher no mês de dezembro inteiro (desde 01/12) e em todo o verão 2026–27, em Garden, Costillas e Masseria: Voucher Costillas, Nice Trip, Voucher Futsal (futebol e futsal são o mesmo voucher: use sempre o nome "Voucher Futsal"), voucher sem origem (no Painel Geral fica dentro de "Demais", sem alerta) e Amaze (vouchers e staff; alunos pagantes pagam na hora). Entram em "A receber". Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos etc.) seguem o valor da ficha.
 - Costillas: já aplicado em `scripts/gerar_costillas.py` (constante VOUCHER), de 01 a 19/12.
 - Masseria: aplicado em 20/12 (todos os vouchers a R$ 55 desde 01/12; Amaze do almoço e staff valorados). Os "alunos" Amaze do jantar também são voucher (confirmado pelo Robson em 20/12): todos os 1.540 Amaze de 01 a 17/12 valorados a R$ 55. Gerador: `scripts/masseria/dados_masseria.py` (um T(...) por turno) + `python3 scripts/gerar_masseria.py`; depois `python3 scripts/garantir_caixa.py`.
 - Garden: não tem vouchers lançados em dezembro; aplicar R$ 55 se aparecerem.
