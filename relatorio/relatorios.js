@@ -87,7 +87,7 @@ Segunda passada (07/12): R$ 1.966,80
 ⚠️ A ficha inverteu débito e crédito do PagBank: valeu o comprovante
 ⚠️ Sistema marca R$ 1.257,41, R$ 79,76 acima da ficha
 
-*Acumulado de dezembro: R$ 35.566,33*
+*Acumulado de dezembro: R$ 35.842,33*
 
 Painel: gardenfloripa.github.io/fechamento/garden/`,
     masseria: `*Masseria · Segunda 14/12*
@@ -146,7 +146,7 @@ Painel: gardenfloripa.github.io/fechamento/costillas/`,
     garden: `*Garden · Dia 16/12 (qua)*
 Operador: Vinicius
 
-*Total do dia: R$ 2.745,88*
+*Total do dia: R$ 2.930,88*
 Quarta passada (09/12): R$ 595,00
 
 *Tempo*
@@ -166,9 +166,9 @@ Quarta passada (09/12): R$ 595,00
 • Débito: R$ 26,40
 • PIX: R$ 407,60
 
-*Espécie: R$ 432,00*
-• Dinheiro da venda: R$ 432,00
-• Despesas do caixa: R$ 185,00 (limpeza e copos R$ 161,55 · chaveiro R$ 24,00)
+*Espécie: R$ 617,00*
+• Dinheiro que sobrou no caixa: R$ 432,00
+• Despesas pagas do caixa: R$ 185,00 (limpeza e copos R$ 161,55 · chaveiro R$ 24,00)
 • Fundo de caixa: R$ 500,00
 
 *Cortesia:* mesa 115, R$ 275,52
@@ -176,9 +176,9 @@ Quarta passada (09/12): R$ 595,00
 *Conferência*
 ✅ Comprovantes do PagBank, Azulzinha e Stone batem com a ficha
 ✅ Despesas de R$ 185,00 batem com as notas (Das Meninas + chaveiro)
-⚠️ A venda do dia escrita (R$ 2.313,88) não somou os R$ 432,00 em dinheiro
+⚠️ A venda do dia escrita (R$ 2.313,88) somou só os cartões: faltaram os R$ 617,00 em dinheiro
 
-*Acumulado de dezembro: R$ 41.777,99*
+*Acumulado de dezembro: R$ 42.238,99*
 
 Painel: gardenfloripa.github.io/fechamento/garden/`,
     masseria: `*Masseria · Quarta 16/12*
@@ -209,5 +209,42 @@ Quarta passada (09/12): R$ 18.022,90
 A receber no mês: R$ 6.024,80 + 1.343 vouchers Amaze (valor a definir)
 
 Painel: gardenfloripa.github.io/fechamento/masseria/`
+  },
+  '2026-12-19': {
+    garden: `*Garden · Dia 19/12 (sáb)*
+Operador: a confirmar (ficha não enviada)
+
+*Total do dia: R$ 4.916,60*
+Sábado passado (12/12): R$ 2.338,16
+
+*Tempo*
+• Hoje: ⛈️ Nublado com pancadas e trovoadas · 23–27 °C
+• Sábado passado (12/12): ☁️ Nublado · 19–22 °C · 15% de chance de chuva
+• Amanhã (20/12): 🌦️ Muitas nuvens e chuva isolada · 22–28 °C
+
+*Máquinas (PagBank): R$ 2.118,96*
+• Débito: R$ 230,00
+• Crédito: R$ 1.178,24
+• PIX: R$ 710,72
+
+*Máquinas (Stone): R$ 2.254,64*
+• Débito: R$ 498,48
+• Crédito: R$ 1,00
+• PIX: R$ 1.755,16
+
+*Máquinas (Azulzinha): R$ 485,96*
+• Crédito: R$ 485,96
+
+*Espécie: R$ 57,04* (pelo sistema)
+
+*Conferência*
+✅ PagBank + Azulzinha + Stone + dinheiro = total do sistema (R$ 4.916,60)
+⚠️ Relatório da Stone cortado na foto: valores pela diferença do sistema
+⚠️ Falta a ficha escrita (dinheiro que sobrou e despesas do caixa)
+⚠️ Faltam as fichas de 17 e 18/12
+
+*Acumulado de dezembro: R$ 47.155,59*
+
+Painel: gardenfloripa.github.io/fechamento/garden/`
   }
 };

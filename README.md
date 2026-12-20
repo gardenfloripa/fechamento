@@ -52,3 +52,6 @@ Informações das ceias para os caixas (valores, cardápio, regras): `caixa/ceia
 ## Recibo semanal do extra (A4)
 `recibo-semanal/` e a aba "Freelas fixos" dos recibos do caixa usam o mesmo desenho (`caixa/a4semanal.js`). `recibo-semanal/` — página da gestão (não vai para os caixas) para imprimir em A4: holerite semanal em cima (proventos discriminados: horas, DSR, férias 1/12, 1/3, 13º 1/12; líquido e valor por extenso) e folha de ponto dos 7 dias embaixo, com assinatura por dia. Puxa da planilha os recibos diários do extra na semana (mesma casa e nome) ou aceita os dias marcados à mão; opção de ponto em branco. Nome, CPF e função ficam só no navegador de quem emite.
 - Taxa de serviço: a cada fechamento do Garden, lançar no dia `servico:{total, garcons:{nome:valor}}` com os valores do relatório do sistema (SGBr) que vem na foto. Aparece no painel completo (seção 8) e no Garden simples (do dia e acumulado do mês). É informativa: não muda o resultado nem a comissão de 5%.
+
+## Regra do dinheiro (Garden, desde 20/12)
+Venda em dinheiro do dia = dinheiro que sobra no caixa (linha DINHEIRO da ficha) + total de despesas pagas com o dinheiro do caixa (linha DESPESAS). O fundo de caixa (R$ 500) fica à parte. Conferido em todas as fichas de dezembro em 20/12: corrigidos 12/12 (R$ 50 → R$ 170), 13/12 (R$ 31 → R$ 187) e 16/12 (R$ 432 → R$ 617).
