@@ -211,6 +211,30 @@ A receber no mês: R$ 6.024,80 + 1.343 vouchers Amaze (valor a definir)
 Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
   '2026-12-17': {
+    costillas: `*Costillas · Dia 17/12 (qui)*
+Operador: João Victor (almoço e jantar)
+
+*Total do dia: R$ 13.578,31*
+Quinta passada (10/12): R$ 16.317,59
+
+*Almoço: R$ 8.083,31*
+• Sicredi: R$ 7.433,31 (débito R$ 1.779,63 · crédito R$ 3.562,96 · PIX R$ 2.090,72)
+• Espécie: R$ 650,00 (extras R$ 600 · VT Access R$ 50)
+
+*Jantar: R$ 5.495,00*
+• Sicredi: R$ 3.975,00 (débito R$ 735,00 · crédito R$ 2.678,00 · PIX R$ 562,00)
+• Espécie: R$ 1.270,00 (dinheiro R$ 450 · extras R$ 820)
+• A receber: R$ 250,00 (5 Nice Trip × R$ 50)
+
+*Amaze:* 121 vouchers e 45 alunos pagantes no almoço, 19 no jantar
+*Sem valor na ficha:* CREA 92 pax (assinado) e 112 vouchers futsal no almoço
+
+*Conferência*
+✅ Venda e despesas batem com a soma nos dois turnos
+⚠️ Jantar: 5 Nice Trip anotados fora da pendência; lançados a R$ 50
+⚠️ Comprovantes do Sicredi não enviados
+
+Painel: gardenfloripa.github.io/fechamento/costillas/`,
     garden: `*Garden · Dia 17/12 (qui)*
 Operador: Fernanda
 
@@ -251,6 +275,29 @@ Quinta passada (10/12): R$ 2.456,46
 Painel: gardenfloripa.github.io/fechamento/garden/`
   },
   '2026-12-18': {
+    costillas: `*Costillas · Dia 18/12 (sex)*
+Operador: João Victor (almoço e jantar) · ficha nova
+
+*Total do dia: R$ 22.116,34*
+Venda (máquinas + espécie): R$ 11.281,34 · Sexta passada (11/12): R$ 14.241,04
+
+*Almoço: R$ 13.852,34*
+• Sicredi: R$ 5.857,34 (débito R$ 1.565,16 · crédito R$ 3.586,48 · PIX R$ 705,70)
+• Espécie: R$ 460,00 (extras)
+• A receber: R$ 7.535,00 (Amaze 63 × R$ 55 · futsal 74 × R$ 55)
+
+*Jantar: R$ 8.264,00*
+• PagBank: R$ 4.174,00 (débito R$ 505,00 · crédito R$ 1.145,00 · PIX R$ 2.524,00)
+• Espécie: R$ 790,00 (dinheiro R$ 100 · extras R$ 690)
+• A receber: R$ 3.300,00 (Amaze 51 × R$ 55 · 9 vouchers Costillas × R$ 55)
+
+*Conferência*
+✅ Despesas batem com a ficha nos dois turnos
+⚠️ Almoço: subtotal Sicredi escrito R$ 5.887,34; débito + crédito + PIX somam R$ 5.857,34 (R$ 30 a menos)
+⚠️ Jantar: venda escrita R$ 4.864,00 sem os R$ 100 de dinheiro; o correto é R$ 4.964,00
+⚠️ Comprovantes das máquinas não enviados
+
+Painel: gardenfloripa.github.io/fechamento/costillas/`,
     garden: `*Garden · Dia 18/12 (sex)*
 Operador: Fernanda
 
@@ -293,6 +340,30 @@ Sexta passada (11/12): R$ 1.953,80
 Painel: gardenfloripa.github.io/fechamento/garden/`
   },
   '2026-12-19': {
+    costillas: `*Costillas · Dia 19/12 (sáb)*
+Operador: João Victor (almoço e jantar) · ficha nova
+
+*Total do dia: R$ 25.959,93*
+Venda (máquinas + espécie): R$ 13.144,93 · Sábado passado (12/12): R$ 10.275,52
+
+*Almoço: R$ 18.110,93*
+• PagBank: R$ 6.840,93 (débito R$ 2.455,79 · crédito R$ 2.609,24 · PIX R$ 1.775,90)
+• Espécie: R$ 1.535,00 (dinheiro R$ 200 · extras R$ 1.320 · estacionamento R$ 15)
+• A receber: R$ 9.735,00 (Amaze 116 × R$ 55 · futsal 61 × R$ 55)
+
+*Jantar: R$ 7.849,00*
+• PagBank: R$ 3.639,00 (débito R$ 220,00 · crédito R$ 1.779,00 · PIX R$ 1.640,00)
+• Espécie: R$ 1.130,00 (dinheiro R$ 100 · extras R$ 1.030)
+• A receber: R$ 3.080,00 (Amaze 45 · 9 vouchers Costillas · 2 Nice Trip, R$ 55 cada)
+
+*Conferência*
+✅ Despesas batem com a ficha nos dois turnos
+⚠️ Jantar: venda escrita R$ 4.669,00 sem os R$ 100 de dinheiro; o correto é R$ 4.769,00
+⚠️ Comprovantes do PagBank não enviados
+
+*Acumulado de dezembro: R$ 295.505,30*
+
+Painel: gardenfloripa.github.io/fechamento/costillas/`,
     garden: `*Garden · Dia 19/12 (sáb)*
 Operador: Fernanda
 

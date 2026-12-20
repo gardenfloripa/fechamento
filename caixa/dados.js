@@ -19,13 +19,13 @@ window.CAIXA = {
   planilha: {url: 'https://script.google.com/macros/s/AKfycbzX6fuTOEAfZUWXC1XNvau1s2VV-L5QjC11bmC84qJQlrWr7w2yndQZX2-_0AU_G9QXgw/exec', chave: 'gfc-recibos-2026'},
 
   // Operador de cada turno de Costillas e Masseria (o Garden já traz o operador no painel). Chave: 'AAAA-MM-DD|Turno'.
-  operadores: {costillas:{'2026-12-14|Almoço':'João Victor','2026-12-14|Jantar':'João Victor','2026-12-15|Almoço':'João Victor','2026-12-15|Jantar':'João Victor','2026-12-16|Almoço':'Daniel','2026-12-16|Jantar':'Genésio'}, masseria:{'2026-12-14|Almoço':'Marta','2026-12-14|Jantar':'Amparo','2026-12-15|Almoço':'Marta','2026-12-15|Jantar':'Amparo','2026-12-16|Almoço':'Marta','2026-12-16|Jantar':'Kellen'}},
+  operadores: {costillas:{'2026-12-14|Almoço':'João Victor','2026-12-14|Jantar':'João Victor','2026-12-15|Almoço':'João Victor','2026-12-15|Jantar':'João Victor','2026-12-16|Almoço':'Daniel','2026-12-16|Jantar':'Genésio','2026-12-17|Almoço':'João Victor','2026-12-17|Jantar':'João Victor','2026-12-18|Almoço':'João Victor','2026-12-18|Jantar':'João Victor','2026-12-19|Almoço':'João Victor','2026-12-19|Jantar':'João Victor'}, masseria:{'2026-12-14|Almoço':'Marta','2026-12-14|Jantar':'Amparo','2026-12-15|Almoço':'Marta','2026-12-15|Jantar':'Amparo','2026-12-16|Almoço':'Marta','2026-12-16|Jantar':'Kellen'}},
 
   // Conferência das diárias × caixa (a partir de 'inicio').
   diarias: {
     inicio: '2026-12-14',
     // Último dia com ficha de caixa lançada em cada painel: diárias até essa data já podem ser conferidas.
-    fichas: {garden:'2026-12-19', costillas:'2026-12-16', masseria:'2026-12-16'},
+    fichas: {garden:'2026-12-19', costillas:'2026-12-19', masseria:'2026-12-16'},
     // Recibos emitidos, copiados do texto "DIÁRIAS EXTRAS" enviado com o fechamento (sem CPF).
     // {n:'GAR-0001', casa:'garden', data:'2026-12-15', nome:'', funcao:'', ini:'09:00', fim:'18:00', horas:8, valor:120, pag:'Dinheiro'}
     recibos: [],
@@ -85,7 +85,40 @@ window.CAIXA = {
       {casa:'costillas', data:'2026-12-16', nome:'Breno', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
       {casa:'costillas', data:'2026-12-16', nome:'Anderson', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
       {casa:'costillas', data:'2026-12-16', nome:'Kailla', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
-      {casa:'costillas', data:'2026-12-16', nome:'Nakia', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'}
+      {casa:'costillas', data:'2026-12-16', nome:'Nakia', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Nakia', valor:240, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Jefferson', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Pedro', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Rafael', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Aline', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Cláudio', valor:240, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Isaías', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Jennifer', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Franco', valor:100, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-17', nome:'Genésio', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Pedro Barragan', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Gabriel Romani', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Nakia', valor:100, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Luz Romagnoli', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Luz Romagnoli', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Ryan Santos', valor:200, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Cláudio Andrade', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Samuel Souza', valor:150, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-18', nome:'Franco', valor:100, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Rafael', valor:240, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Gabriel', valor:240, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Tomás', valor:450, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Ryan', valor:150, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Nakia', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Ruan', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Anderson', valor:150, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Nakia', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Agustín', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Cláudio', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Luis', valor:150, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Franco', valor:100, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Luz Romagnoli', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'costillas', data:'2026-12-19', nome:'Tomás', valor:150, pag:'Dinheiro', o:'Extra · jantar (ficha)'}
     ]
   }
 };
