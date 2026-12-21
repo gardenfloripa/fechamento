@@ -1080,7 +1080,45 @@ const DAYS = [
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
-    clima:[{ic:'⛈️', cond:'Nublado com pancadas e trovoadas', min:23, max:27, chuva:'—'}, {ic:'🌦️', cond:'Muitas nuvens e chuva isolada', min:22, max:28, chuva:'—'}]}
+    clima:[{ic:'⛈️', cond:'Nublado com pancadas e trovoadas', min:23, max:27, chuva:'—'}, {ic:'🌦️', cond:'Muitas nuvens e chuva isolada', min:22, max:28, chuva:'—'}]},
+  {data:'2026-12-20', turno:'o dia todo', dinheiroBruto:true, operador:'Fernanda', vendaSistema:7680.06, ponto:false, despesasEnviadas:false,
+    // Ficha nova (turno anotado "Almoço"), fundo de caixa do dia anotado R$ 338. Máquina nova: Confrapag (junto com a Stone na ficha, "Stone/Confrapag").
+    // PagBank (12:01 a 18:26, 14 transações): crédito 1.623,68 (Master 858,72 + Visa 639,52 + Amex 125,44, 8) · débito 109,44 (Master 30,00 + Maestro 79,44, 2) · PIX 608,36 (4).
+    // Azulzinha ("Caixa" na ficha; a ficha escreveu na linha do PIX): crédito 1.052,40 (Amex 50,00 + Master 725,76 + Visa 276,64, 4).
+    // Stone (10 transações): débito 631,40 · PIX 633,70 = 1.265,10. Confrapag (38 transações; 4 canceladas, R$ 74,02): débito 510,04 · crédito 1.564,48 · PIX 645,52 = 2.720,04.
+    // Sistema SGBr (09:06 a 20:22): dinheiro 336,04 · débito 1.250,88 · crédito 4.205,56 · PIX 1.887,58 · total 7.680,06 (produtos 6.982,00 − desconto 0,34 + acréscimo 9,00 + taxa de serviço 689,40).
+    // Dinheiro: "dinheiro contado" em branco + despesas R$ 180 (balança 60 + teste de bartender 120) = R$ 180 (regra de 20/12). Venda do dia escrita R$ 7.559,02 = cartões 7.379,02 + 180.
+    caixaGuardado:[{data:'20/12', v:0}],
+    recebimentos:[
+      {maq:'PagBank', forma:'Débito', valor:109.44, trans:2, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:1623.68, trans:8, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:608.36, trans:4, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Crédito', valor:1052.40, trans:4, taxa:3.15, prazo:1},
+      {maq:'Stone', forma:'Débito', valor:631.40, trans:null, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:633.70, trans:null, taxa:0, prazo:0},
+      {maq:'Confrapag', forma:'Débito', valor:510.04, trans:9, taxa:0, prazo:1},
+      {maq:'Confrapag', forma:'Crédito', valor:1564.48, trans:13, taxa:0, prazo:1},
+      {maq:'Confrapag', forma:'PIX', valor:645.52, trans:16, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:180.00, trans:null, taxa:0, prazo:null}],
+    transCartao:66,
+    confirmar:[
+      {t:'Dinheiro de 20/12: ficha R$ 180 × sistema R$ 336,04', d:'De novo a ficha deixou "dinheiro contado" em branco e somou só as despesas (R$ 180: balança e teste de bartender). O sistema registrou R$ 336,04 em dinheiro. Se sobraram R$ 156,04 no caixa, a venda em dinheiro é R$ 336,04 e o dia fecha em R$ 7.715,06. Confirmar quanto sobrou (fundo do dia anotado R$ 338).'},
+      {t:'Confrapag: máquina nova em 20/12', d:'Primeira venda na Confrapag (R$ 2.720,04, 38 transações, 4 canceladas de R$ 74,02). Informar taxas, prazo de recebimento e em que conta cai. Crédito no sistema R$ 35,00 abaixo das máquinas.'}],
+    despesas:[
+      {forn:'Balança', o:'Compra de balança paga com dinheiro do caixa', valor:60.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'},
+      {forn:'Teste de bartender', o:'Diária de teste de bartender paga com dinheiro do caixa', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:22, max:26, chuva:61}, {ic:'⛅', cond:'Nuvens dispersas', min:21, max:29, chuva:'—', vento:33}]}
 ];
 
 /* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================

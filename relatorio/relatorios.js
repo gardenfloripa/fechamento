@@ -478,5 +478,47 @@ Sábado passado (12/12): R$ 13.343,20
 *Acumulado de dezembro: R$ 332.271,03*
 
 Painel: gardenfloripa.github.io/fechamento/masseria/`
+  },
+  '2026-12-20': {
+    garden: `*Garden · Dia 20/12 (dom)*
+Operador: Fernanda
+
+*Total do dia: R$ 7.559,02*
+Domingo passado (13/12): R$ 3.893,88
+
+*Tempo*
+• Hoje: 🌦️ Muitas nuvens com pancadas isoladas · 22–26 °C · 61% de chance de chuva
+• Domingo passado (13/12): 🌧️ Chuva · 21–24 °C · 75% de chance de chuva
+• Amanhã (21/12): ⛅ Nuvens dispersas · 21–29 °C · sem alerta
+
+*Máquinas (Confrapag): R$ 2.720,04*
+• Débito: R$ 510,04
+• Crédito: R$ 1.564,48
+• PIX: R$ 645,52
+
+*Máquinas (PagBank): R$ 2.341,48*
+• Débito: R$ 109,44
+• Crédito: R$ 1.623,68
+• PIX: R$ 608,36
+
+*Máquinas (Stone): R$ 1.265,10*
+• Débito: R$ 631,40
+• PIX: R$ 633,70
+
+*Máquinas (Azulzinha): R$ 1.052,40*
+• Crédito: R$ 1.052,40
+
+*Espécie: R$ 180,00*
+• Dinheiro que sobrou no caixa: não anotado
+• Despesas pagas do caixa: R$ 180,00 (balança R$ 60,00 · teste de bartender R$ 120,00)
+
+*Conferência*
+✅ Comprovantes das 4 máquinas batem com a ficha
+⚠️ Sistema: R$ 7.680,06, com R$ 336,04 em dinheiro: se sobraram R$ 156,04 no caixa, o dia fica em R$ 7.715,06
+⚠️ Confrapag é máquina nova: informar taxa, prazo e conta
+
+*Acumulado de dezembro: R$ 63.321,77*
+
+Painel: gardenfloripa.github.io/fechamento/garden/`
   }
 };
