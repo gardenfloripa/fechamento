@@ -303,12 +303,6 @@ window.IND_GARDEN = {
     "taxa": 347.64,
     "base": 2897.0,
     "dias": 4
-   },
-   {
-    "n": "Casa (sem garçom)",
-    "taxa": 224.04,
-    "base": 1867.0,
-    "dias": 7
    }
   ]
  },

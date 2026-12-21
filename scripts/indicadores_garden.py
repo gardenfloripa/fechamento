@@ -130,7 +130,7 @@ def main(pdf_prod, pdf_taxa):
         'topValor': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_v],
         'taxa': {'total': r2(tot_taxa), 'base': r2(base), 'pct': r2(tot_taxa / base * 100), 'dias': dias,
                  'sobreVendas': r2(tot_taxa / tot_geral * 100),
-                 'garcons': sorted([{'n': ('Casa (sem garçom)' if k == 'Garden Noah' else k), 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias']} for k, g in gar.items()], key=lambda g: -g['taxa'])},
+                 'garcons': sorted([{'n': k, 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias']} for k, g in gar.items() if k != 'Garden Noah'], key=lambda g: -g['taxa'])},  # sem a linha da casa (sem garçom), a pedido do Robson
         'contas': CONTAS,
     }
     js = ('/* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */\n'
