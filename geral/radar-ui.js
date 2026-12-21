@@ -5,7 +5,7 @@ const CASAS = [
   {id:'garden', nome:'Garden', em:'🟢', hex:'#0e8a68', turnos:1},
   {id:'costillas', nome:'Costillas', em:'🟠', hex:'#e0892c', turnos:2},
   {id:'masseria', nome:'Masseria', em:'🍷', hex:'#9a3c5c', turnos:2}];
-const ADQ_COR = {'Athos Pay':'#3b3a6b','Sicredi':'#3f7d3a','PagBank':'#c9a227','Stone':'#2f8f6f','Azulzinha':'#2f6fb5'};
+const ADQ_COR = {'Athos Pay':'#3b3a6b','Athos Pay (Garden)':'#6a5fc4','Sicredi':'#3f7d3a','PagBank':'#c9a227','Stone':'#2f8f6f','Azulzinha':'#2f6fb5'};
 const WD = ['dom','seg','ter','qua','qui','sex','sáb'], WDL = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const fm = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const mil = v => Math.abs(v) >= 1000 ? (v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' mil' : v.toLocaleString('pt-BR',{maximumFractionDigits:0});

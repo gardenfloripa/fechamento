@@ -5,9 +5,9 @@
    LEMBRETES: avisos sem valor (o que ele precisa lembrar ou decidir). ate = até quando aparece.
    RESOLVIDOS: o que foi resolvido, com a data em que foi resolvido (aparece no radar do dia seguinte). */
 window.RADAR = {
-  PRAZOS: {'Athos Pay':1, 'Sicredi':1, 'PagBank':0, 'Stone':1, 'Azulzinha':1, 'Confrapag':1},
-  PRAZOS_A_CONFIRMAR: ['Sicredi', 'Confrapag'],
-  TAXAS: {'Athos Pay':0, 'Sicredi':0, 'PagBank':0, 'Stone':0, 'Azulzinha':0, 'Confrapag':0},
+  PRAZOS: {'Athos Pay':1, 'Sicredi':1, 'PagBank':0, 'Stone':1, 'Azulzinha':1, 'Athos Pay (Garden)':1},
+  PRAZOS_A_CONFIRMAR: ['Sicredi'],
+  TAXAS: {'Athos Pay':0, 'Sicredi':0, 'PagBank':0, 'Stone':0, 'Azulzinha':0, 'Athos Pay (Garden)':0},
   PAGAMENTOS: [
     /* exemplo: {quem:'Tomaz', o:'FGTS', casa:'Garden', valor:1234.56, venc:'2026-12-20', status:'aberto'} */
     /* atrasado:true = já está atrasado mesmo sem data. Sem venc = aparece como "valor e data a confirmar". */

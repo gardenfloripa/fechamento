@@ -519,7 +519,7 @@ Domingo passado (13/12): R$ 3.893,88
 • Domingo passado (13/12): 🌧️ Chuva · 21–24 °C · 75% de chance de chuva
 • Amanhã (21/12): ⛅ Nuvens dispersas · 21–29 °C · sem alerta
 
-*Máquinas (Confrapag): R$ 2.720,04*
+*Máquinas (Athos Pay do Garden): R$ 2.720,04*
 • Débito: R$ 510,04
 • Crédito: R$ 1.564,48
 • PIX: R$ 645,52
@@ -543,7 +543,7 @@ Domingo passado (13/12): R$ 3.893,88
 *Conferência*
 ✅ Comprovantes das 4 máquinas batem com a ficha
 ⚠️ Sistema: R$ 7.680,06, com R$ 336,04 em dinheiro: se sobraram R$ 156,04 no caixa, o dia fica em R$ 7.715,06
-⚠️ Confrapag é máquina nova: informar taxa, prazo e conta
+⚠️ Athos Pay do Garden (relatório Confrapag) é máquina nova: informar a taxa
 
 *Acumulado de dezembro: R$ 63.321,77*
 
