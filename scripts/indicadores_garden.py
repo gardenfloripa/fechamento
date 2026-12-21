@@ -1,0 +1,124 @@
+"""Indicadores do Garden a partir dos relatórios do sistema (SGBr / Garden Noah).
+
+Uso, na raiz do repositório:
+    python3 scripts/indicadores_garden.py PRODUTOS.pdf TAXAS.pdf
+
+PRODUTOS.pdf = "Relatório de produtos vendidos"; TAXAS.pdf = "Relatório de taxas".
+Gera caixa/indicadores-garden.js (lido pelo Painel do Caixa do Garden e pelo Painel Geral).
+O repositório é público: a taxa de serviço sai só por dia e acumulada, nunca por garçom.
+"""
+import json, re, subprocess, sys, unicodedata, pathlib
+from collections import OrderedDict
+
+raiz = pathlib.Path(__file__).resolve().parent.parent
+
+def txt(pdf):
+    return subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True, check=True).stdout
+
+def num(s):
+    return float(s.replace('.', '').replace(',', '.'))
+
+def chave(nome):
+    n = unicodedata.normalize('NFKD', nome).encode('ascii', 'ignore').decode().lower()
+    n = re.sub(r'^\d+(?:[-.]\d+)?\s*(?:-\s*)?\.?\s*', '', n).strip()
+    return n
+
+# Nomes iguais com cadastro duplicado no sistema (código antigo × novo, "Suco Natural" × "Suco").
+SINONIMOS = {
+    'refrigerante coca-cola': 'coca-cola lata', 'refrigerante sprite': 'sprite lata', 'refrigerante fanta': 'fanta lata',
+    'batatas fritas 500g': 'batata frita', 'batatas fritas com cheddar e bacon 500g': 'fritas cheddar e bacon',
+    'camarao a milanesa 500g': 'camarao a milanesa (porcao)', 'agua com gas': 'agua com gas', 'agua sem gas': 'agua sem gas',
+}
+NOMES = {  # nome de exibição para a chave
+    'original 600ml': 'Original 600 ml', 'caipirinha de limao 500ml': 'Caipirinha de limão 500 ml', 'agua sem gas': 'Água sem gás',
+    'coca-cola lata': 'Coca-Cola', 'batata frita': 'Batata frita', 'heineken 600ml': 'Heineken 600 ml', 'agua com gas': 'Água com gás',
+    'agua de coco': 'Água de coco', 'caipiroska de fruta': 'Caipiroska de fruta', 'brahma 600ml': 'Brahma 600 ml',
+    'fritas cheddar e bacon': 'Fritas cheddar e bacon', 'camarao a milanesa (porcao)': 'Camarão à milanesa (porção)',
+    'tabua garden': 'Tábua Garden', 'tabua do mar': 'Tábua do Mar', 'tabua de carne': 'Tábua de Carne',
+    'iscas de peixe': 'Iscas de peixe', 'peixe molho de camarao': 'Peixe ao molho de camarão',
+}
+
+def produtos(texto):
+    cat, itens = None, []
+    for ln in texto.splitlines():
+        if 'reg.)' in ln or 'Média' in ln or 'RELATÓRIO' in ln or not ln.strip():
+            continue
+        m = re.match(r'^(\S.*?)\s{2,}(\S.*?)\s{2,}([\d.]+,\d\d)\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)\s*$', ln)
+        m2 = re.match(r'^\s{10,}(\S.*?)\s{2,}([\d.]+,\d\d)\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)\s*$', ln)
+        if m and not ln.startswith('Categoria'):
+            cat = m.group(1).strip(); nome, q, v = m.group(2), m.group(3), m.group(4)
+        elif m2:
+            nome, q, v = m2.group(1), m2.group(2), m2.group(3)
+        else:
+            continue
+        itens.append({'cat': cat, 'nome': nome.strip(), 'qtd': num(q), 'valor': num(v)})
+    return itens
+
+def taxas(texto):
+    dias = OrderedDict()
+    for ln in texto.splitlines():
+        m = re.search(r'(\d\d/\d\d/\d{4})\s+Taxa de Servi\S+\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)', ln)
+        if not m: continue
+        d = m.group(1); iso = d[6:] + '-' + d[3:5] + '-' + d[:2]
+        x = dias.setdefault(iso, {'base': 0.0, 'taxa': 0.0})
+        x['base'] += num(m.group(2)); x['taxa'] += num(m.group(3))
+    return dict(sorted(dias.items()))
+
+def main(pdf_prod, pdf_taxa):
+    tp, tt = txt(pdf_prod), txt(pdf_taxa)
+    itens = produtos(tp)
+    tot_geral = num(re.search(r'Total geral:\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)', tp).group(2))
+    tot_itens = num(re.search(r'Total geral:\s+([\d.]+,\d\d)', tp).group(1))
+    soma = sum(i['valor'] for i in itens)
+    assert abs(soma - tot_geral) < 0.05, f'produtos não somam o total geral ({soma:.2f} × {tot_geral:.2f})'
+    gerado_p = re.search(r'(\d\d/\d\d/\d{4}, \d\d:\d\d)', tp).group(1)
+    gerado_t = re.search(r'(\d\d/\d\d/\d{4}, \d\d:\d\d)', tt).group(1)
+
+    buffet = [i for i in itens if 'buffet' in i['nome'].lower()]
+    fora = [i for i in itens if i['cat'] == 'Diversos']  # banheiro, gelo avulso
+    vend = [i for i in itens if i not in buffet and i not in fora]
+    agg = {}
+    for i in vend:
+        k = chave(i['nome'])
+        if k == 'camarao a milanesa' and i['cat'].startswith('Porções'): k = 'camarao a milanesa (porcao)'
+        if k.startswith('suco natural de '): k = 'suco de ' + k[len('suco natural de '):]
+        if k == 'peixe molho camarao - meia porcao': k = 'peixe molho de camarao'
+        k = SINONIMOS.get(k, k)
+        a = agg.setdefault(k, {'nome': NOMES.get(k, i['nome'].split('. ', 1)[-1].strip()), 'qtd': 0.0, 'valor': 0.0, 'cat': i['cat']})
+        a['qtd'] += i['qtd']; a['valor'] += i['valor']
+    lista = list(agg.values())
+    top_q = sorted(lista, key=lambda a: (-a['qtd'], -a['valor']))[:10]
+    top_v = sorted(lista, key=lambda a: -a['valor'])[:10]
+    r2 = lambda x: round(x, 2)
+
+    bq, bv = sum(i['qtd'] for i in buffet), sum(i['valor'] for i in buffet)
+    vq, vv = sum(i['qtd'] for i in vend), sum(i['valor'] for i in vend)
+    tx = taxas(tt)
+    tot_taxa = num(re.search(r'Total geral:\s+([\d.]+,\d\d)', tt).group(1))
+    assert abs(sum(d['taxa'] for d in tx.values()) - tot_taxa) < 0.05, 'taxas por dia não somam o total geral'
+    ac, dias = 0.0, []
+    for d, x in tx.items():
+        ac += x['taxa']; dias.append({'d': d, 'base': r2(x['base']), 'taxa': r2(x['taxa']), 'acum': r2(ac)})
+    base = sum(x['base'] for x in tx.values())
+    out = {
+        'fonte': f'Sistema do Garden: produtos vendidos ({gerado_p}) e taxas ({gerado_t})',
+        'ate': dias[-1]['d'], 'de': dias[0]['d'],
+        'vendas': r2(tot_geral), 'itens': int(round(tot_itens)),
+        'buffet': {'pessoas': int(round(bq)), 'valor': r2(bv), 'medio': r2(bv / bq)},
+        'semBuffet': {'itens': int(round(vq)), 'valor': r2(vv), 'medioItem': r2(vv / vq)},
+        'medioItem': r2(tot_geral / tot_itens),
+        'top': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_q],
+        'topValor': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_v],
+        'taxa': {'total': r2(tot_taxa), 'base': r2(base), 'pct': r2(tot_taxa / base * 100), 'dias': dias,
+                 'sobreVendas': r2(tot_taxa / tot_geral * 100)},
+    }
+    js = ('/* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */\n'
+          'window.IND_GARDEN = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
+    (raiz / 'caixa' / 'indicadores-garden.js').write_text(js, encoding='utf-8')
+    print(json.dumps({k: out[k] for k in ('vendas', 'itens', 'medioItem', 'buffet', 'semBuffet')}, ensure_ascii=False))
+    for a in out['top']: print(f"  {a['q']:>4}  {a['v']:>9.2f}  {a['n']}")
+    print('taxa', out['taxa']['total'], 'base', out['taxa']['base'], out['taxa']['pct'], '%')
+    for d in dias: print('  ', d)
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])

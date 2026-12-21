@@ -72,6 +72,13 @@ details.tn[open] .chev{transform:rotate(90deg)}
 .pend b{font-size:13px;color:#4d2c03}.pend ul{margin:6px 0 0;padding-left:18px;font-size:14px}.pend li{margin:3px 0}
 .mut{color:var(--mut);font-size:14px}
 .sk{height:14px;background:linear-gradient(90deg,#eee 0,#f6f6f6 50%,#eee 100%);background-size:200% 100%;border-radius:6px;animation:sk 1.2s infinite;margin:6px 0}
+.ind .kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ind .kp div{background:var(--soft);border-radius:12px;padding:10px 12px}.ind .kp span{display:block;font-size:12px;color:var(--mut)}.ind .kp b{font-size:20px;display:block}.ind .kp small{font-size:12px;color:var(--mut)}
+.ind ol{margin:0;padding:0;list-style:none;counter-reset:t}.ind ol li{counter-increment:t;display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}
+.ind ol li:first-child{border-top:0}.ind ol li::before{content:counter(t);font-weight:800;color:var(--acc);width:20px;flex:none}.ind ol li em{margin-left:auto;font-style:normal;font-weight:700}.ind ol li small{color:var(--mut);font-size:12.5px;width:76px;text-align:right;flex:none}
+.ind .bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:8px 0 4px}.ind .bars i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;opacity:.85;min-height:2px}
+.ind .bx{display:flex;gap:4px;font-size:10.5px;color:var(--mut)}.ind .bx span{flex:1;text-align:center}
+.ind h3{font-size:13px;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 @keyframes sk{to{background-position:-200% 0}}
 footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:12.5px;color:var(--mut)}
 .trocar{display:inline-flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;justify-content:center}
@@ -103,7 +110,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <div id="ceias"></div>
     <a class="lnd" href="https://gardenfloripa.github.io/fechamento/ceias/" target="_blank" rel="noopener"><span>Página das ceias para o cliente<small>Envie este link: cardápio, valores e reserva pelo WhatsApp</small><b>gardenfloripa.github.io/fechamento/ceias</b></span><span class="go">›</span></a>
   </section>
-  <script src="../ceias.js?v=202612202117"></script>
+  <script src="../ceias.js?v=202612202152"></script>
   <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.costillas||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";document.getElementById("ceias").innerHTML=L.map(function(e,i){return "<details"+(i===0?" open":"")+"><summary><span><b>"+x(e.nome)+"</b><small>"+x(e.quando)+"</small></span><span class=\"chev\">›</span></summary><ul>"+e.valores.map(function(v){return "<li>"+x(v)+"</li>"}).join("")+"</ul>"+e.cardapio.map(function(c){return "<div class=\"cd\"><b>"+x(c[0])+"</b>"+x(c[1])+"</div>"}).join("")+((e.obs||[]).length?"<ul>"+e.obs.map(function(o){return "<li>"+x(o)+"</li>"}).join("")+"</ul>":"")+"</details>"}).join("")+((E.regras||[]).length?"<div class=\"rg\"><b>Para todas as ceias</b><ul>"+E.regras.map(function(r){return "<li>"+x(r)+"</li>"}).join("")+"</ul></div>":"");})();</script>
 
   <div class="duo" style="grid-template-columns:1fr">
@@ -121,6 +128,8 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <div class="res" id="cvRes"><div class="r1">Digite o valor da conta em reais</div></div>
   </section>
 
+  <section class="card ind" id="sInd" hidden aria-label="Indicadores do Garden"></section>
+
   <section class="card" id="sRec" hidden aria-label="Recados">
     <p class="lbl">Recados da Gestão</p>
     <ul class="rec" id="recados"></ul>
@@ -130,6 +139,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
   <div id="foot"></div>
 </footer>
 <script src="../dados.js"></script>
+
 <script>
 (() => {
 const C = window.CAIXA || {recados:[], operadores:{}};
@@ -248,6 +258,32 @@ async function alertasGarden(){
 dolar();
 alertasGarden();
 if(C.atualizado) el('foot').textContent = `Painel do Caixa · atualizado em ${new Date(C.atualizado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
+})();
+</script>
+<script>
+/* Indicadores do Garden (sistema): top 10 sem buffet, ticket médio e taxa de serviço acumulada. Dados: indicadores-garden.js */
+(function(){
+const I = window.IND_GARDEN, box = document.getElementById('sInd');
+if(!I || !box || !document.body.classList.contains('garden')) return;
+const R = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const D = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
+const T = I.taxa, dias = T.dias, ult = dias[dias.length-1], mx = Math.max(...dias.map(d=>d.taxa));
+box.innerHTML = `<p class="lbl">Indicadores do Garden <span>${D(I.de)} a ${D(I.ate)}</span></p>
+<div class="kp">
+ <div><span>Taxa de serviço acumulada</span><b>${R(T.total)}</b><small>${T.pct.toLocaleString('pt-BR')}% sobre ${R(T.base)}</small></div>
+ <div><span>Taxa de serviço · ${D(ult.d)}</span><b>${R(ult.taxa)}</b><small>média ${R(T.total/dias.length)} por dia</small></div>
+ <div><span>Ticket médio por item</span><b>${R(I.semBuffet.medioItem)}</b><small>${I.semBuffet.itens} itens à la carte</small></div>
+ <div><span>Buffet por pessoa</span><b>${R(I.buffet.medio)}</b><small>${I.buffet.pessoas} buffets · ${R(I.buffet.valor)}</small></div>
+</div>
+<h3>Taxa de serviço por dia</h3>
+<div class="bars">${dias.map(d=>`<i style="height:${(d.taxa/mx*100).toFixed(0)}%" title="${D(d.d)}: ${R(d.taxa)} · acumulado ${R(d.acum)}"></i>`).join('')}</div>
+<div class="bx">${dias.map(d=>`<span>${d.d.slice(8,10)}</span>`).join('')}</div>
+<details><summary class="mini" style="cursor:pointer">Ver dia a dia com o acumulado</summary>
+${dias.map(d=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0"><span>${D(d.d)}</span><span>${R(d.taxa)} · acum. <b>${R(d.acum)}</b></span></div>`).join('')}</details>
+<h3>Top 10 mais vendidos <small style="text-transform:none;letter-spacing:0">(sem buffet)</small></h3>
+<ol>${I.top.map(a=>`<li><span>${a.n}</span><em>${a.q}</em><small>${R(a.v)}</small></li>`).join('')}</ol>
+<p class="mini">Vendas no sistema: ${R(I.vendas)} (${I.itens} itens; buffet ${R(I.buffet.valor)}). Fonte: ${I.fonte}.</p>`;
+box.hidden = false;
 })();
 </script>
 </body></html>
