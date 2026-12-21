@@ -55,6 +55,7 @@ TS.append(T('2026-12-17','Jantar','Kellen',0,1469.70,3379.39,0,581.88,[('Max',15
   notas='Dinheiro contado zerado: a espécie são só as despesas pagas no caixa (R$ 581,88); a ficha tirou as despesas da venda (escreveu R$ 4.849,09) · Terminal 16348 (R$ 1.469,70) lançado como crédito, comprovante sem o detalhe · Faltou pagar 2 extras (Bandeja e Daniel), pagos em 18/12'))
 TS.append(T('2026-12-18','Jantar','Kellen',1980.00,1800.00,3259.80,462,729.21,[('Max',150),('Bandeja',150),('Daniel',240),('Felipe',120)],[('Prado Supermercado',69.21)],rec=[('Amaze',128),('Voucher Costillas',9),('Food Voucher',8),('Nice Trip',5)],
   notas='Daniel R$ 240 inclui a diária de 17/12 que ficou sem pagar'))
+TS.append(T('2026-12-20','Almoço','Amparo',660.00+2569.30,369.80+2477.20,2087.60+300.00,615,0,[],rec=[('Voucher Futsal',1)],amaze={'alunos':9,'staff':46},notas='Ficha nova · Athos Pay 1: débito R$ 660,00, crédito R$ 369,80, PIX R$ 2.087,60 · Athos Pay 2: débito R$ 2.569,30, crédito R$ 2.477,20, PIX R$ 300,00 · sem despesas no caixa · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-19','Almoço','Marta',2129.30,1680.00+230.00,2010.00,815,200,[('Lucas',120),('Margarida',80)],rec=[('Voucher Futsal',57)],amaze={'alm':32}))
 TS.append(T('2026-12-19','Jantar','Kellen',1080.00,1120.00,3320.00,0,510,[('Daniel',120),('Ricardo',150),('Felipe',120),('Maurício',120)],rec=[('Amaze',131),('Voucher Costillas',2),('Nice Trip',3)],
   notas='Dinheiro contado zerado: a espécie são só as despesas pagas no caixa (R$ 510,00) · Ficha: não havia dinheiro para pagar o Max (R$ 150,00), fica para 20/12 · Terminal 16348: débito R$ 1.080,00 e crédito R$ 1.120,00 pelo comprovante (a ficha escreveu tudo como crédito)'))
@@ -131,6 +132,6 @@ for d in dias:
     ts=[x['t'] for x in DIA[d]]
     for t in ('Almoço','Jantar'):
         if t not in ts: falta.append(f'{t.lower()} {dm(d)}')
-HOJE='2026-12-20'
+HOJE='2026-12-21'
 falta=[f for f in falta if f!='jantar '+dm(HOJE)]
 nt=len(TS)
