@@ -41,6 +41,27 @@ painel = (cx / 'modelo' / 'painel.html').read_text(encoding='utf-8')
 recibos = (cx / 'modelo' / 'recibos.html').read_text(encoding='utf-8')
 tutorial = (cx / 'modelo' / 'tutorial.html').read_text(encoding='utf-8')
 
+def bloco_escala(casa):
+    """Escala do Garden (somente consulta): imagens com marca d'água em caixa/escala-garden/."""
+    if casa != 'garden':
+        return ''
+    semanas = [('semana-1.jpg', '21 a 27/12'), ('semana-2.jpg', '28/12 a 03/01'), ('semana-3.jpg', '04 a 10/01')]
+    imgs = ''.join(f'<details class="esc-s"{" open" if i == 0 else ""}><summary>Semana {i+1} · {t}</summary>'
+                   f'<div class="esc-img"><img src="../escala-garden/{a}?v={V}" alt="Escala {t}" loading="lazy" draggable="false"></div></details>'
+                   for i, (a, t) in enumerate(semanas))
+    return ('  <section class="card esc" id="sEsc" aria-label="Escala da equipe">\n'
+            '    <p class="lbl">📅 Escala da equipe <span>21/12 a 10/01 · 5x2 · 42h</span></p>\n'
+            '    <div class="aviso forte" style="margin-bottom:10px"><span class="i">🔒</span><div><b>Somente para consulta</b>'
+            '<p>Não compartilhar, não tirar print e não imprimir. Versão para reunião: só folgas fixas; as variáveis ainda serão definidas.</p></div></div>\n'
+            '    ' + imgs + '\n'
+            '    <p class="mini">Deslize a escala para o lado para ver todos os dias.</p>\n'
+            '  </section>\n'
+            '  <style>.esc .esc-s{border-top:1px solid var(--line);padding:8px 0}.esc .esc-s summary{cursor:pointer;font-weight:700;font-size:14.5px}'
+            '.esc .esc-img{overflow-x:auto;margin-top:8px;border-radius:10px;border:1px solid var(--line)}.esc .esc-img img{display:block;width:100%;min-width:640px;'
+            '-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}'
+            '@media print{#sEsc{display:none!important}body::after{content:"Escala: somente consulta no Painel do Caixa"}}</style>\n'
+            '  <script>document.getElementById("sEsc").addEventListener("contextmenu",e=>e.preventDefault());</script>\n')
+
 def troca(s, a, b, regex=False):
     n = len(re.findall(a, s, flags=re.S)) if regex else s.count(a)
     assert n >= 1, f'não achei: {a[:60]}'
@@ -64,6 +85,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, '  <!--FICHA-->\n', link_ficha(casa))
     p = troca(p, '  <!--RESERVAS-->\n', cartao_reservas(casa))
     p = troca(p, '  <!--CEIAS-->\n', bloco_ceias(casa).replace('{V}', V))
+    p = troca(p, '  <!--ESCALA-->\n', bloco_escala(casa))
     if casa != 'garden':   # previsão do tempo só no caixa do Garden
         p = troca(p, r'\n    <section class="card" aria-label="Tempo">.*?</section>', '', regex=True)
         p = troca(p, '<div class="duo">', '<div class="duo" style="grid-template-columns:1fr">')

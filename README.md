@@ -58,3 +58,6 @@ Venda em dinheiro do dia = dinheiro que sobra no caixa (linha DINHEIRO da ficha)
 
 ## Indicadores do Garden (relatórios do sistema)
 Com o "Relatório de produtos vendidos" e o "Relatório de taxas" do sistema do Garden (PDF), rode `python3 scripts/indicadores_garden.py PRODUTOS.pdf TAXAS.pdf`. Ele gera `caixa/indicadores-garden.js` (top 5 bebidas e top 5 comidas sem buffet, ticket médio = venda do dia ÷ contas do dia — preencher CONTAS no script — e taxa de serviço por dia, acumulada e por garçom, com o fechamento da semana anterior de segunda a domingo e o campeão). Aparece completo no Painel do Caixa do Garden e resumido no Painel Geral. Depois rode `python3 scripts/gerar_caixa.py` e `python3 scripts/garantir_caixa.py`.
+
+## Escala do Garden no Painel do Caixa (somente consulta)
+Imagens com marca d'água em `caixa/escala-garden/semana-N.jpg`, geradas do PDF da escala (`pdftoppm -r 160`), e o bloco `bloco_escala()` em `scripts/gerar_caixa.py` (só no caixa do Garden). Aviso de "não compartilhar, não tirar print e não imprimir"; o bloco some na impressão. Para trocar a escala, gere as imagens de novo e rode `python3 scripts/gerar_caixa.py`.
