@@ -230,6 +230,7 @@ function lerTurnos(html, id){
   tab.querySelectorAll('tr').forEach(tr=>{
     if(tr.classList.contains('obs')){
       if(ultimo){ const t = tr.textContent; const m = t.match(/A receber:\s*([^·]+)/);
+        const tk = t.match(/Ticket médio[^:]*:\s*R\$\s*([\d.,]+)[^÷]*÷\s*(\d+)\s*pessoas/); if(tk) ultimo.tk = {v:num(tk[1]), n:+tk[2], prov:/provisório/i.test(t)};
         if(m) m[1].split(/,\s*(?=[^,]*=\s*R\$)/).forEach(p=>{ const mm = p.match(/^\s*(.+?)\s+(\d+)?\s*=\s*R\$\s*([\d.,]+)/); if(mm) ultimo.orig.push({o:mm[1].trim(), q:+(mm[2]||0), v:num(mm[3])}); }); }
       return; }
     const td = tr.querySelectorAll('td'); if(td.length<6) return;
@@ -423,12 +424,13 @@ function render(dados, fonte){
     ['Menor venda (dia)', minCD?fm(minCD.v):'—', minCD?`${minCD.c.nome} · ${dd(minCD.d)} ${wd(minCD.d)}`:''],
     ['Maior turno', maxT?fm(maxT.v):'—', maxT?turnoTxt(maxT):''],
     ['Melhor dia da semana', bestWd?WDL[bestWd.w]:'—', bestWd?`média ${fk(bestWd.m)} · pior: ${WDL[worstWd.w].toLowerCase()} ${fk(worstWd.m)}`:''],
+    ...CASAS.filter(c=>c.id!=='garden').map(c=>{ const l=Object.entries(dados[c.id]||{}).filter(([d])=>d.startsWith(ym)).flatMap(([d,ts])=>ts.filter(t=>t.tk).map(t=>({d,t}))).sort((x,y)=>x.d<y.d?-1:1); const u=l[l.length-1]; return u ? ['Ticket médio · '+c.nome, fm(u.t.tk.v), `${u.t.t.toLowerCase()} ${dd(u.d)} · ${u.t.tk.n} pessoas · venda + a receber${u.t.tk.prov?' · provisório':''}`] : null; }).filter(Boolean),
     ['Ticket médio · Garden', ticketG?fm(ticketG):'—', ticketG?`por pagamento no cartão/PIX · ${M.transG} pagamentos`:'sem contagem de pagamentos'],
     ['A receber (fora da receita)', fm(recT), `vouchers e grupos · equivale a ${pct(recT,G)} da receita`],
     ['Espécie', fm(M.esp), `${pct(M.esp,G)} da receita`]
   ];
   el('destaques').innerHTML = `<h2>Destaques do mês <small>· ${dd(dias[0])} a ${dd(ult)}</small></h2><div class="dest-f">${DEST.map(h=>`<div class="hl"><span>${h[0]}</span><b>${h[1]}</b><small>${h[2]}</small></div>`).join('')}</div>
-    <p class="note">Ticket médio só do Garden por enquanto: as fichas do Costillas e da Masseria não trazem o número de clientes ou de pagamentos. Maior e menor venda: o dia de um restaurante, contando só dias com todos os caixas daquela casa lançados.</p>`;
+    <p class="note">Ticket médio do Garden por pagamento; no Costillas e na Masseria, só nos turnos em que a ficha traz o número de pessoas (venda + a receber ÷ pessoas). Maior e menor venda: o dia de um restaurante, contando só dias com todos os caixas daquela casa lançados.</p>`;
 
   // ---- pizzas do mês ----
   const formaCasa = {};

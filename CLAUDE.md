@@ -41,6 +41,8 @@ Mais detalhes no README.md.
 - Lori tem TDAH forte: o topo responde em segundos (números grandes, setas ▲▼ verde/vermelho, no máximo 4 alertas); tabelas longas ficam recolhidas. Campo LORI fica fora de pizzas, tabelas e cartões. Adquirentes por operação (não por CNPJ) até o Robson confirmar o CNPJ de cada máquina.
 - Abre em "⚡ Só o essencial" (Em 10 segundos + Destaques + as 3 pizzas do mês; o resto aparece com "Painel completo", escolha lembrada no aparelho; `?completo` abre tudo). O Em 10 segundos traz: ontem com melhor/pior turno, ranking da semana, mês e projeção, dinheiro que entra na conta no dia seguinte ao último fechamento (prazos/taxas de `geral/radar.js`) e Olhar hoje (fechamentos atrasados, quedas de 20%+ vs média do dia da semana, vouchers sem origem, diárias sem recibo, extras ≥ 8% da venda). Vouchers por idade (até 7, 8–15, 15+ dias) contada até hoje.
 
+- Ticket médio de Costillas/Masseria: só nos turnos em que a ficha traz o número de pessoas. Escreva na anotação do turno "Ticket médio provisório: R$ X por pessoa (… ÷ N pessoas …)" (Masseria: `PESSOAS` em `scripts/masseria/dados_masseria.py`); o Painel Geral lê essa frase e mostra o último em Destaques do mês.
+
 ## Auditoria do dinheiro (20/12/2026)
 - Relatório fechamento por fechamento: `auditoria/`. O painel do Costillas é gerado por `scripts/gerar_costillas.py` (espécie = dinheiro + despesas + troco/dólar como a ficha somou; para com erro se não bater com a ficha); depois rode `python3 scripts/garantir_caixa.py`.
 
