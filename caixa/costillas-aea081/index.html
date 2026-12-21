@@ -102,7 +102,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <div id="ceias"></div>
     <a class="lnd" href="https://gardenfloripa.github.io/fechamento/ceias/" target="_blank" rel="noopener"><span>Página das ceias para o cliente<small>Envie este link: cardápio, valores e reserva pelo WhatsApp</small><b>gardenfloripa.github.io/fechamento/ceias</b></span><span class="go">›</span></a>
   </section>
-  <script src="../ceias.js?v=202612201839"></script>
+  <script src="../ceias.js?v=202612202111"></script>
   <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.costillas||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";document.getElementById("ceias").innerHTML=L.map(function(e,i){return "<details"+(i===0?" open":"")+"><summary><span><b>"+x(e.nome)+"</b><small>"+x(e.quando)+"</small></span><span class=\"chev\">›</span></summary><ul>"+e.valores.map(function(v){return "<li>"+x(v)+"</li>"}).join("")+"</ul>"+e.cardapio.map(function(c){return "<div class=\"cd\"><b>"+x(c[0])+"</b>"+x(c[1])+"</div>"}).join("")+((e.obs||[]).length?"<ul>"+e.obs.map(function(o){return "<li>"+x(o)+"</li>"}).join("")+"</ul>":"")+"</details>"}).join("")+((E.regras||[]).length?"<div class=\"rg\"><b>Para todas as ceias</b><ul>"+E.regras.map(function(r){return "<li>"+x(r)+"</li>"}).join("")+"</ul></div>":"");})();</script>
 
   <div class="duo" style="grid-template-columns:1fr">
@@ -164,10 +164,11 @@ if(hj.length) el('ctaTxt').textContent = `Hoje: ${hj.length} ${hj.length>1?'reci
 
 /* recados */
 const rcAll = (C.recados||[]).filter(r => (r.casa === 'todos' || r.casa === casaId) && (!r.ate || r.ate >= hoje));
+const lk = r => r.link && /^https:\/\//.test(r.link) ? ` <a href="${esc(r.link)}" target="_blank" rel="noopener" style="font-weight:700;white-space:nowrap">${esc(r.linkTxt||'Abrir')} →</a>` : '';
 const rcD = rcAll.filter(r => r.destaque);
-el('recadoDestaque').innerHTML = rcD.map(r => `<div class="aviso media"><span class="i">📌</span><div><b>Aviso importante</b><p>${esc(r.t)}</p></div></div>`).join('');
+el('recadoDestaque').innerHTML = rcD.map(r => `<div class="aviso media"><span class="i">📌</span><div><b>Aviso importante</b><p>${esc(r.t)}${lk(r)}</p></div></div>`).join('');
 const rc = rcAll.filter(r => !r.destaque);
-el('sRec').hidden = !rc.length; el('recados').innerHTML = rc.map(r => `<li>${esc(r.t)}</li>`).join('');
+el('sRec').hidden = !rc.length; el('recados').innerHTML = rc.map(r => `<li>${esc(r.t)}${lk(r)}</li>`).join('');
 
 /* dólar: turismo do dia menos o desconto, arredondado para baixo */
 let TAXA = 0, modo = 'conta';

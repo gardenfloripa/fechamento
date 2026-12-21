@@ -168,10 +168,11 @@ if(hj.length) el('ctaTxt').textContent = `Hoje: ${hj.length} ${hj.length>1?'reci
 
 /* recados */
 const rcAll = (C.recados||[]).filter(r => (r.casa === 'todos' || r.casa === casaId) && (!r.ate || r.ate >= hoje));
+const lk = r => r.link && /^https:\/\//.test(r.link) ? ` <a href="${esc(r.link)}" target="_blank" rel="noopener" style="font-weight:700;white-space:nowrap">${esc(r.linkTxt||'Abrir')} →</a>` : '';
 const rcD = rcAll.filter(r => r.destaque);
-el('recadoDestaque').innerHTML = rcD.map(r => `<div class="aviso media"><span class="i">📌</span><div><b>Aviso importante</b><p>${esc(r.t)}</p></div></div>`).join('');
+el('recadoDestaque').innerHTML = rcD.map(r => `<div class="aviso media"><span class="i">📌</span><div><b>Aviso importante</b><p>${esc(r.t)}${lk(r)}</p></div></div>`).join('');
 const rc = rcAll.filter(r => !r.destaque);
-el('sRec').hidden = !rc.length; el('recados').innerHTML = rc.map(r => `<li>${esc(r.t)}</li>`).join('');
+el('sRec').hidden = !rc.length; el('recados').innerHTML = rc.map(r => `<li>${esc(r.t)}${lk(r)}</li>`).join('');
 
 /* dólar: turismo do dia menos o desconto, arredondado para baixo */
 let TAXA = 0, modo = 'conta';
