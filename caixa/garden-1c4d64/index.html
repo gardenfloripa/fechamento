@@ -91,6 +91,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <span class="go">›</span>
   </a>
   <a class="ajuda" href="como-usar/">❓ Primeira vez? <b>Veja o passo a passo do recibo</b></a>
+  <a class="ajuda" href="https://www.youtube.com/playlist?list=PLbE_5tBxDsA5HiTVnGiISIR9qA2pAcp8x" target="_blank" rel="noopener">🎓 PDV Comanda 10: <b>vídeos de treinamento</b></a>
   <a class="ajuda" href="../fichas/garden.pdf" download>📄 <b>Baixar ficha de fechamento</b> (em branco, para imprimir)</a>
   <a class="cta res" href="../../reservas/" target="_blank" rel="noopener">
     <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h3"/></svg></span>
@@ -102,7 +103,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <div id="ceias"></div>
     <a class="lnd" href="https://gardenfloripa.github.io/fechamento/ceias/" target="_blank" rel="noopener"><span>Página das ceias para o cliente<small>Envie este link: cardápio, valores e reserva pelo WhatsApp</small><b>gardenfloripa.github.io/fechamento/ceias</b></span><span class="go">›</span></a>
   </section>
-  <script src="../ceias.js?v=202612202111"></script>
+  <script src="../ceias.js?v=202612202117"></script>
   <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.garden||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";document.getElementById("ceias").innerHTML=L.map(function(e,i){return "<details"+(i===0?" open":"")+"><summary><span><b>"+x(e.nome)+"</b><small>"+x(e.quando)+"</small></span><span class=\"chev\">›</span></summary><ul>"+e.valores.map(function(v){return "<li>"+x(v)+"</li>"}).join("")+"</ul>"+e.cardapio.map(function(c){return "<div class=\"cd\"><b>"+x(c[0])+"</b>"+x(c[1])+"</div>"}).join("")+((e.obs||[]).length?"<ul>"+e.obs.map(function(o){return "<li>"+x(o)+"</li>"}).join("")+"</ul>":"")+"</details>"}).join("")+((E.regras||[]).length?"<div class=\"rg\"><b>Para todas as ceias</b><ul>"+E.regras.map(function(r){return "<li>"+x(r)+"</li>"}).join("")+"</ul></div>":"");})();</script>
 
   <div class="duo">

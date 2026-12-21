@@ -12,6 +12,8 @@ Ele recoloca, se tiver sumido, o bloco "Diárias de extras" (`<section id="diari
 - Os recibos chegam sozinhos pela planilha Google (`CAIXA.planilha.url`). A cada fechamento, lance em `CAIXA.diarias.caixa` as diárias pagas que aparecem na ficha e atualize `CAIXA.diarias.fichas`.
 - Antes de enviar, faça `git pull --rebase` (outras sessões também publicam aqui).
 
+- Todos os painéis (Geral, Garden completo, Garden simples, Costillas, Masseria e os Painéis do Caixa) têm o link "🎓 Treinamento Comanda 10" (playlist oficial no YouTube); `garantir_caixa.py` recoloca se sumir.
+
 Mais detalhes no README.md.
 
 ## Regra do dinheiro (todas as casas, auditada em 20/12)

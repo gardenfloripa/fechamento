@@ -34,6 +34,24 @@ garante('costillas/index.html', '<section id="diarias" data-casa="costillas"></s
 garante('masseria/index.html', '<section id="diarias" data-casa="masseria"></section>', '../', 'masseria')
 garante('geral/index.html', '<section id="diarias"></section>', '../')
 garante('index.html', '<section id="diarias" class="card" data-casa="garden"></section>', '', antes_de='\n</div>\n<div class="viewer"')
+# Link do treinamento do PDV Comanda 10 em todos os painéis (pedido do Robson em 20/12/2026)
+TREINO = "https://www.youtube.com/playlist?list=PLbE_5tBxDsA5HiTVnGiISIR9qA2pAcp8x"
+def garante_treino(arq, depois_de=None):
+    p = raiz / arq; s = p.read_text(encoding='utf-8')
+    if TREINO in s: print('ok treino:', arq); return
+    if depois_de:
+        assert depois_de in s, (arq, depois_de)
+        s = s.replace(depois_de, depois_de + f'<a class="r-link treino" href="{TREINO}" target="_blank" rel="noopener">🎓 Treinamento Comanda 10 →</a>', 1)
+    else:
+        s = s.replace('</nav>', f'<a href="{TREINO}" target="_blank" rel="noopener">🎓 Treinamento Comanda 10</a></nav>', 1)
+    p.write_text(s, encoding='utf-8'); print('corrigido treino:', arq)
+garante_treino('costillas/index.html'); garante_treino('masseria/index.html')
+garante_treino('geral/index.html', '<a class="r-link" href="?radar">🧭 Radar do dia (copiar) →</a>')
+s0 = (raiz/'index.html').read_text(encoding='utf-8')
+if TREINO not in s0:
+    s0 = s0.replace('📲 Resumo no WhatsApp</a>', f'📲 Resumo no WhatsApp</a>\n  <a class="modebtn" href="{TREINO}" target="_blank" rel="noopener">🎓 Treinamento Comanda 10</a>', 1)
+    (raiz/'index.html').write_text(s0, encoding='utf-8'); print('corrigido treino: index.html')
+
 # Garden simples: vem do gerador, que já inclui o bloco
 g = (raiz / 'garden/index.html').read_text(encoding='utf-8')
 if 'id="diarias"' not in g:
@@ -41,6 +59,7 @@ if 'id="diarias"' not in g:
     print('corrigido: garden/index.html (gerado de novo)')
 else:
     print('ok: garden/index.html')
+garante_treino('garden/index.html')
 
 # Regra do dinheiro (todas as casas): espécie = dinheiro que sobrou + despesas pagas do caixa.
 r = subprocess.run(['python3', str(raiz / 'scripts/auditar_dinheiro.py')], capture_output=True, text=True)
