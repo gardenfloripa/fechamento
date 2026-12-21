@@ -130,7 +130,7 @@ window.CAIXA = {
       {casa:'masseria', data:'2026-12-17', nome:'Meire', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
       {casa:'masseria', data:'2026-12-17', nome:'Felipe', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
       {casa:'masseria', data:'2026-12-17', nome:'Margarida', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
-      {casa:'masseria', data:'2026-12-20', nome:'Max', valor:150, pag:'Dinheiro', o:'Extra · jantar (ficha) · provavelmente a diária de 19/12'},
+      {casa:'masseria', data:'2026-12-20', nome:'Max', valor:150, pag:'Dinheiro', o:'Extra · jantar (ficha) · diária pendente de 19/12'},
       {casa:'masseria', data:'2026-12-18', nome:'Lucas Riquelme', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
       {casa:'masseria', data:'2026-12-18', nome:'Margarida Alves', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
       {casa:'masseria', data:'2026-12-18', nome:'Miriam', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},

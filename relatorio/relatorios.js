@@ -539,7 +539,7 @@ Domingo passado (13/12): R$ 23.112,10
 ✅ Vendas das duas fichas conferem (máquinas + espécie)
 ⚠️ Comprovantes das máquinas não enviados nos dois turnos
 ⚠️ Jantar: 3 "tíquete pago" na ficha, fora do a receber até confirmar o que são
-Max R$ 150 no jantar: deve ser a diária que ficou pendente em 19/12
+Max R$ 150 no jantar: diária que ficou pendente em 19/12
 
 *Diárias de extras:* R$ 150,00 pagas no caixa, conferir com os recibos do painel do caixa.
 
