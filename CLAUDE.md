@@ -20,6 +20,7 @@ Mais detalhes no README.md.
 - **Espécie (receita bruta em dinheiro) = dinheiro que sobrou no caixa (linha DINHEIRO da ficha) + despesas pagas com o dinheiro do caixa (linha DESPESAS: extras, compras, papelaria etc.)**. Some também o reforço de troco ou o dólar convertido quando a ficha os soma. Fundo de caixa e suprimentos ficam fora.
 - Nunca use a "venda do dia" escrita na ficha quando ela subtraiu as despesas (ex.: "9.528,80 − 510,00 = 9.018,80", padrão das fichas do jantar da Masseria) nem quando somou só os cartões: recalcule pela regra acima.
 - As despesas continuam lançadas como despesas (no Garden, `pago:'Dinheiro'`; em Costillas e Masseria, nas anotações e em `CAIXA.diarias.caixa`): a regra só recompõe a receita, sem duplicar.
+- Ficha nova com "Estorno / reposição fundo" negativo: a parte das despesas paga pelo fundo de caixa não é receita (espécie = D + E + F). No Costillas, anote em `grupos` "Fundo de caixa cobriu R$ X…"; o auditor desconta esse valor das diárias.
 - `garantir_caixa.py` roda `scripts/auditar_dinheiro.py` no fim e para com erro se a espécie de algum turno de Costillas ou Masseria for menor que as diárias pagas no caixa; no Garden, avisa quando a venda em dinheiro é menor que as despesas pagas (conferir se o fundo cobriu).
 
 ## Relatório do dia para o Lori (copia e cola)

@@ -33,6 +33,10 @@ for casa in ('costillas', 'masseria'):
     for d, tu, esp in re.findall(r'<tr><td>(\d\d)/12 <em>[^<]*</em></td><td>(Almoço|Jantar)</td><td>.*?</td><td>R\$ ([\d.,]+)</td>', t):
         data = f'2026-12-{d}'
         dp = pago.get((casa, data, tu), 0)
+        # despesa coberta pelo fundo de caixa (ficha nova: "Estorno / reposição fundo" negativo) não é receita
+        m = re.search(rf'<tr><td>{d}/12 <em>[^<]*</em></td><td>{tu}</td>.*?(?=<tr><td>\d\d/12 |</table>)', t, re.S)
+        fundo = re.search(r'[Ff]undo de caixa cobriu R\$ ([\d.,]+)', m.group(0)) if m else None
+        if fundo: dp -= br(fundo.group(1))
         if dp and br(esp) + 0.005 < dp:
             erros.append(f'{casa} {d}/12 {tu.lower()}: espécie R$ {esp} menor que as diárias pagas no caixa (R$ {dp:.2f}). '
                          'A espécie precisa somar o dinheiro que sobrou + as despesas pagas.')

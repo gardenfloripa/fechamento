@@ -296,7 +296,7 @@ def maqcell(r): return "<br>".join(f'{m[0]} {brl(sum(m[1:]))}' for m in r["maq"]
 linhas="".join(
  f'<tr><td>{dm(r["d"])} <em>{sem(r["d"])}</em></td><td>{r["t"]}</td><td>{maqcell(r)}</td><td>{brl(r["esp_tot"])}</td>'
  f'<td>{brl(r["pend"]) if r["pend"] else "—"}</td><td><b>{brl(r["total"])}</b></td></tr>'
- + (f'<tr class="obs"><td colspan="6"><div>A receber: '+", ".join(f'{o}{f" {q}" if q else ""} = {brl(v)}' for o,q,v in r["rec"])+'</div></td></tr>' if r["rec"] else "")
+ + (f'<tr class="obs"><td colspan="6"><div>'+" · ".join(x for x in [("A receber: "+", ".join(f'{o}{f" {q}" if q else ""} = {brl(v)}' for o,q,v in r["rec"])) if r["rec"] else "", (r["grupos"] if "Fundo de caixa cobriu" in r["grupos"] else "")] if x)+'</div></td></tr>' if (r["rec"] or "Fundo de caixa cobriu" in r["grupos"]) else "")
  for r in sorted(T,key=lambda r:(r["d"],r["t"]!="Almoço"),reverse=True))
 STYLE='''<style>.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.nav a{color:#fff;text-decoration:none;font-size:12.5px;background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:5px 11px}.nav a:first-child{background:var(--brand);border-color:var(--brand)}
 :root{--bg:#f5f1ec;--card:#fff;--ink:#1f1b17;--mut:#70675d;--line:#e7dfd5;--brand:#8f2a1c;--brand2:#cf6a4c;--soft:#f6e6df;--alta:#b42318;--media:#b7791f;--baixa:#5f6b7a}
