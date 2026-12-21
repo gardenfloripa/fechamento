@@ -122,6 +122,9 @@ dict(d="2026-12-19",t="Almoço",op="João Victor",maq=[("PagBank",2455.79,2609.2
 dict(d="2026-12-19",t="Jantar",op="João Victor",maq=[("PagBank",220,1779,1640,0)],esp=(100,1030,0,0),
  rec=[("Nice Trip",2,110),("Amaze",45,2475),("Voucher Costillas",9,495)],eq=[("Anderson",150),("Nakia",120),("Agustín",120),("Cláudio",120),("Luis",150),("Franco",100),("Luz",120),("Tomás",150)],comp=[],com=0,out=[],amaze=(45,0),
  grupos="Ficha nova: vouchers a R$ 55",ficha=(4769,7849),nota="Venda escrita R$ 4.669,00 sem os R$ 100 de dinheiro contado; pela regra (dinheiro + despesas) a venda é R$ 4.769,00"),
+dict(d="2026-12-20",t="Almoço",op="João Victor",maq=[("PagBank",2579.12,2114.98,1792.03,0)],esp=(0,590,-90,0),
+ rec=[("Amaze",87,4350)],eq=[("Rafael",120),("Gabriel",100),("Nakia",120),("Randy",100),("Ryan",150)],comp=[],com=0,out=[],amaze=(87,0),
+ grupos="Fundo de caixa cobriu R$ 90 das despesas (reposição −R$ 90): fundo ficou em R$ 110",ficha=(6986.13,11336.13),nota="Ficha valorou o Amaze a R$ 50 (R$ 4.350); pelo padrão de R$ 55 são R$ 4.785"),
 ]
 
 # ---------- cálculos e conferência ----------
