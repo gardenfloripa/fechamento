@@ -480,6 +480,34 @@ Sábado passado (12/12): R$ 13.343,20
 Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
   '2026-12-20': {
+    costillas: `*Costillas · Dia 20/12 (dom)*
+Operador: João Victor (almoço e jantar) · ficha nova
+
+*Total do dia: R$ 13.089,03*
+Domingo passado (13/12): R$ 10.412,34 ▲
+
+*Almoço: R$ 6.986,13*
+• PagBank: R$ 6.486,13 (débito R$ 2.579,12 · crédito R$ 2.114,98 · PIX R$ 1.792,03)
+• Espécie: R$ 500,00 (extras R$ 590; o fundo de caixa cobriu R$ 90)
+
+*Jantar: R$ 6.102,90*
+• Sicredi: R$ 3.372,90 (débito R$ 30,00 · crédito R$ 1.289,90 · PIX R$ 2.053,00)
+• PagBank: R$ 990,00 (crédito R$ 520,00 · PIX R$ 470,00)
+• Espécie: R$ 1.740,00 (dinheiro R$ 1.300 · extras R$ 420 · pão R$ 20)
+
+*A receber do dia: R$ 6.570,00*
+• Amaze: 124 vouchers × R$ 45 = R$ 5.580,00
+• Voucher Costillas 9 · Nice Trip 3 · futsal 6 (R$ 55 cada) = R$ 990,00
+
+*Conferência*
+✅ Venda e despesas batem com a ficha nos dois turnos
+⚠️ Amaze lançado na ficha a R$ 50 no almoço e a R$ 55 no jantar; o valor é R$ 45
+⚠️ Fundo de caixa ficou em R$ 110 depois do almoço: repor R$ 90
+⚠️ Comprovantes do PagBank e do Sicredi não enviados
+
+*Acumulado de dezembro: R$ 256.544,33*
+
+Painel: gardenfloripa.github.io/fechamento/costillas/`,
     garden: `*Garden · Dia 20/12 (dom)*
 Operador: Fernanda
 

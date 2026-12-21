@@ -125,6 +125,9 @@ dict(d="2026-12-19",t="Jantar",op="João Victor",maq=[("PagBank",220,1779,1640,0
 dict(d="2026-12-20",t="Almoço",op="João Victor",maq=[("PagBank",2579.12,2114.98,1792.03,0)],esp=(0,590,-90,0),
  rec=[("Amaze",87,4350)],eq=[("Rafael",120),("Gabriel",100),("Nakia",120),("Randy",100),("Ryan",150)],comp=[],com=0,out=[],amaze=(87,0),
  grupos="Fundo de caixa cobriu R$ 90 das despesas (reposição −R$ 90): fundo ficou em R$ 110",ficha=(6986.13,11336.13),nota="Ficha valorou o Amaze a R$ 50 (R$ 4.350); pelo padrão de R$ 55 são R$ 4.785"),
+dict(d="2026-12-20",t="Jantar",op="João Victor",maq=[("Sicredi",30,1289.90,2053,0),("PagBank",0,520,470,0)],esp=(1300,440,0,0),
+ rec=[("Amaze",37,2035),("Nice Trip",3,165),("Voucher Costillas",9,495),("Voucher Futsal",6,330)],eq=[("Cláudio",120),("Franco",100),("Tomás",150),("Luis",50)],comp=[("Pão",20)],com=0,out=[],amaze=(37,0),
+ grupos="Fundo de caixa do jantar: R$ 110",ficha=(6102.90,9127.90),nota="Ficha valorou o Amaze a R$ 55 (R$ 2.035); o valor é R$ 45"),
 ]
 
 # ---------- cálculos e conferência ----------
