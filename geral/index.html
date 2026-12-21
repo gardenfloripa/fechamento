@@ -421,7 +421,6 @@ function render(dados, fonte){
     ['Projeção do mês', 'R$ '+curto(proj), `no ritmo de ${fk(medDia)}/dia`],
     ['Média por dia', fm(medDia), `${diasC.length} dias completos`],
     ['Maior venda (dia)', maxCD?fm(maxCD.v):'—', maxCD?`${maxCD.c.nome} · ${dd(maxCD.d)} ${wd(maxCD.d)}`:''],
-    ['Menor venda (dia)', minCD?fm(minCD.v):'—', minCD?`${minCD.c.nome} · ${dd(minCD.d)} ${wd(minCD.d)}`:''],
     ['Maior turno', maxT?fm(maxT.v):'—', maxT?turnoTxt(maxT):''],
     ['Melhor dia da semana', bestWd?WDL[bestWd.w]:'—', bestWd?`média ${fk(bestWd.m)} · pior: ${WDL[worstWd.w].toLowerCase()} ${fk(worstWd.m)}`:''],
     ...CASAS.filter(c=>c.id!=='garden').map(c=>{ const l=Object.entries(dados[c.id]||{}).filter(([d])=>d.startsWith(ym)).flatMap(([d,ts])=>ts.filter(t=>t.tk).map(t=>({d,t}))).sort((x,y)=>x.d<y.d?-1:1); const u=l[l.length-1]; return u ? ['Ticket médio · '+c.nome, fm(u.t.tk.v), `${u.t.t.toLowerCase()} ${dd(u.d)} · ${u.t.tk.n} pessoas · venda + a receber${u.t.tk.prov?' · provisório':''}`] : null; }).filter(Boolean),
@@ -430,7 +429,7 @@ function render(dados, fonte){
     ['Espécie', fm(M.esp), `${pct(M.esp,G)} da receita`]
   ];
   el('destaques').innerHTML = `<h2>Destaques do mês <small>· ${dd(dias[0])} a ${dd(ult)}</small></h2><div class="dest-f">${DEST.map(h=>`<div class="hl"><span>${h[0]}</span><b>${h[1]}</b><small>${h[2]}</small></div>`).join('')}</div>
-    <p class="note">Ticket médio do Garden por pagamento; no Costillas e na Masseria, só nos turnos em que a ficha traz o número de pessoas (venda + a receber ÷ pessoas). Maior e menor venda: o dia de um restaurante, contando só dias com todos os caixas daquela casa lançados.</p>`;
+    <p class="note">Ticket médio do Garden por pagamento; no Costillas e na Masseria, só nos turnos em que a ficha traz o número de pessoas (venda + a receber ÷ pessoas). Maior venda: o dia de um restaurante, contando só dias com todos os caixas daquela casa lançados.</p>`;
 
   // ---- pizzas do mês ----
   const formaCasa = {};
@@ -581,7 +580,6 @@ function render(dados, fonte){
       <div class="dest-f sm">
         <div class="hl"><span>Média por dia</span><b>${med?fm(med):'—'}</b><small>${dc.length} dias completos</small></div>
         <div class="hl"><span>Maior venda (dia)</span><b>${mx?fm(mx.v):'—'}</b><small>${mx?`${mx.c.nome} · ${dd(mx.d)} ${wd(mx.d)}`:''}</small></div>
-        <div class="hl"><span>Menor venda (dia)</span><b>${mn?fm(mn.v):'—'}</b><small>${mn?`${mn.c.nome} · ${dd(mn.d)} ${wd(mn.d)}`:''}</small></div>
         <div class="hl"><span>Maior turno</span><b>${mxT?fm(mxT.v):'—'}</b><small>${mxT?turnoTxt(mxT):''}</small></div>
         <div class="hl"><span>A receber</span><b>${fm(A.rec)}</b><small>fora da receita da semana</small></div>
         <div class="hl"><span>Espécie</span><b>${fm(A.esp)}</b><small>${pct(A.esp,A.tot)} da semana</small></div>
