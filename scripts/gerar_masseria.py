@@ -54,7 +54,12 @@ P.append(f'''<header><div class="hw"><nav class="nav"><a href="../geral/">← Pa
 <div class="scroll"><table><tr><th>Data</th><th>Origem</th><th>Qtd</th><th>Valor</th></tr>{tab}</table></div></div>
 </section>
 ''')
-ult=''.join(f'<div class="turno"><div class="th"><b>{x["t"]}</b><span>{x["op"]}</span></div><div><span>Máquinas</span><span>{mqs(x).replace("<br>"," · ")}</span></div><div><span>Espécie</span><span>{m(x["esp"])}</span></div><div><span>A receber</span><span>{m(x["areceber"]+x["lori"]) if x["areceber"]+x["lori"] else "—"}</span></div><div><span>Total</span><b>{m(x["total"])}</b></div></div>' for x in sorted(L,key=lambda x:x['t']!='Almoço'))
+def tkm(x):
+    n=PESSOAS.get((x['data'],x['t']))
+    if not n: return ''
+    v=(x['total']+x['areceber'])/n
+    return f'<div><span>Ticket médio</span><b>{m(v)}</b></div><div><span></span><span style="font-size:.8em;opacity:.7">venda + a receber ÷ {n} pessoas (provisório)</span></div>'
+ult=''.join(f'<div class="turno"><div class="th"><b>{x["t"]}</b><span>{x["op"]}</span></div><div><span>Máquinas</span><span>{mqs(x).replace("<br>"," · ")}</span></div><div><span>Espécie</span><span>{m(x["esp"])}</span></div><div><span>A receber</span><span>{m(x["areceber"]+x["lori"]) if x["areceber"]+x["lori"] else "—"}</span></div><div><span>Total</span><b>{m(x["total"])}</b></div>{tkm(x)}</div>' for x in sorted(L,key=lambda x:x['t']!='Almoço'))
 ult+=''.join(f'<div class="turno"><div class="th"><b>{t}</b><span>—</span></div><div><span>{"Ainda não fechou" if last==HOJE else "Ficha não chegou"}</span></div></div>' for t in falt)
 P.append(f'''<section><h2>Último dia · {dm(last)} <small>({sem(last)}) · {m(lt)}</small></h2>
 <div class="turnos">{ult}</div></section>

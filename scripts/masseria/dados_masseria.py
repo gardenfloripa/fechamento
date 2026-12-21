@@ -70,6 +70,8 @@ def dm(d): return d[8:10]+'/'+d[5:7]
 def sem(d): return SEM[datetime.date.fromisoformat(d).weekday()]
 # ---- regra de 20/12 (CLAUDE.md): todo voucher a R$ 55 desde 01/12, inclusive Amaze (vouchers, alunos com voucher e staff);
 #      alunos anotados como "pagantes" pagam na hora e ficam fora (07/12 jantar e 08/12 almoço, a confirmar)
+# pessoas atendidas por turno (para o ticket médio = (venda + a receber) ÷ pessoas). 20/12 jantar: só as 125 pessoas anotadas na ficha, provisório
+PESSOAS={('2026-12-20','Jantar'):125}
 AMAZE=45  # 20/12: Robson definiu Amaze a R$ 45 (demais vouchers seguem R$ 55)
 PAGANTES=None  # 20/12: Robson confirmou que os alunos do Amaze no jantar são voucher (R$ 55)
 for x in TS:
