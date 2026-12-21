@@ -22,7 +22,7 @@ window.CAIXA = {
   planilha: {url: 'https://script.google.com/macros/s/AKfycbzX6fuTOEAfZUWXC1XNvau1s2VV-L5QjC11bmC84qJQlrWr7w2yndQZX2-_0AU_G9QXgw/exec', chave: 'gfc-recibos-2026'},
 
   // Operador de cada turno de Costillas e Masseria (o Garden já traz o operador no painel). Chave: 'AAAA-MM-DD|Turno'.
-  operadores: {costillas:{'2026-12-14|Almoço':'João Victor','2026-12-14|Jantar':'João Victor','2026-12-15|Almoço':'João Victor','2026-12-15|Jantar':'João Victor','2026-12-16|Almoço':'Daniel','2026-12-16|Jantar':'Genésio','2026-12-17|Almoço':'João Victor','2026-12-17|Jantar':'João Victor','2026-12-18|Almoço':'João Victor','2026-12-18|Jantar':'João Victor','2026-12-19|Almoço':'João Victor','2026-12-19|Jantar':'João Victor','2026-12-20|Almoço':'João Victor'}, masseria:{'2026-12-14|Almoço':'Marta','2026-12-14|Jantar':'Amparo','2026-12-15|Almoço':'Marta','2026-12-15|Jantar':'Amparo','2026-12-16|Almoço':'Marta','2026-12-16|Jantar':'Kellen','2026-12-17|Almoço':'Marta','2026-12-17|Jantar':'Kellen','2026-12-18|Almoço':'Marta','2026-12-18|Jantar':'Kellen','2026-12-19|Almoço':'Marta','2026-12-19|Jantar':'Kellen','2026-12-20|Almoço':'Amparo'}},
+  operadores: {costillas:{'2026-12-14|Almoço':'João Victor','2026-12-14|Jantar':'João Victor','2026-12-15|Almoço':'João Victor','2026-12-15|Jantar':'João Victor','2026-12-16|Almoço':'Daniel','2026-12-16|Jantar':'Genésio','2026-12-17|Almoço':'João Victor','2026-12-17|Jantar':'João Victor','2026-12-18|Almoço':'João Victor','2026-12-18|Jantar':'João Victor','2026-12-19|Almoço':'João Victor','2026-12-19|Jantar':'João Victor','2026-12-20|Almoço':'João Victor'}, masseria:{'2026-12-14|Almoço':'Marta','2026-12-14|Jantar':'Amparo','2026-12-15|Almoço':'Marta','2026-12-15|Jantar':'Amparo','2026-12-16|Almoço':'Marta','2026-12-16|Jantar':'Kellen','2026-12-17|Almoço':'Marta','2026-12-17|Jantar':'Kellen','2026-12-18|Almoço':'Marta','2026-12-18|Jantar':'Kellen','2026-12-19|Almoço':'Marta','2026-12-19|Jantar':'Kellen','2026-12-20|Almoço':'Amparo','2026-12-20|Jantar':'Kellen'}},
 
   // Conferência das diárias × caixa (a partir de 'inicio').
   diarias: {
@@ -130,6 +130,7 @@ window.CAIXA = {
       {casa:'masseria', data:'2026-12-17', nome:'Meire', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
       {casa:'masseria', data:'2026-12-17', nome:'Felipe', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
       {casa:'masseria', data:'2026-12-17', nome:'Margarida', valor:120, pag:'Dinheiro', o:'Extra · jantar (ficha)'},
+      {casa:'masseria', data:'2026-12-20', nome:'Max', valor:150, pag:'Dinheiro', o:'Extra · jantar (ficha) · provavelmente a diária de 19/12'},
       {casa:'masseria', data:'2026-12-18', nome:'Lucas Riquelme', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
       {casa:'masseria', data:'2026-12-18', nome:'Margarida Alves', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},
       {casa:'masseria', data:'2026-12-18', nome:'Miriam', valor:120, pag:'Dinheiro', o:'Extra · almoço (ficha)'},

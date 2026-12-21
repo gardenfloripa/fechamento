@@ -519,6 +519,33 @@ Domingo passado (13/12): R$ 3.893,88
 
 *Acumulado de dezembro: R$ 63.321,77*
 
-Painel: gardenfloripa.github.io/fechamento/garden/`
+Painel: gardenfloripa.github.io/fechamento/garden/`,
+    masseria: `*Masseria · Domingo 20/12*
+
+*Total do dia: R$ 12.978,80*
+Domingo passado (13/12): R$ 23.112,10
+
+*Almoço (Amparo): R$ 9.078,90*
+• Máquinas: R$ 8.463,90 (débito R$ 3.229,30 · crédito R$ 2.847,00 · PIX R$ 2.387,60)
+• Espécie: R$ 615,00 (gaveta, sem despesas)
+• A receber: 55 Amaze × R$ 45 + 1 Voucher Futsal × R$ 55 = R$ 2.530,00
+
+*Jantar (Kellen): R$ 3.899,90*
+• Máquinas: R$ 3.699,90 (débito R$ 420,00 · crédito R$ 1.924,90 · PIX R$ 1.355,00)
+• Espécie: R$ 200,00 (gaveta R$ 50,00 + extra Max R$ 150,00)
+• A receber: 118 Amaze × R$ 45 + 2 Voucher Costillas + 2 Nice Trip × R$ 55 = R$ 5.530,00
+
+*Conferência*
+✅ Vendas das duas fichas conferem (máquinas + espécie)
+⚠️ Comprovantes das máquinas não enviados nos dois turnos
+⚠️ Jantar: 3 "tíquete pago" na ficha, fora do a receber até confirmar o que são
+Max R$ 150 no jantar: deve ser a diária que ficou pendente em 19/12
+
+*Diárias de extras:* R$ 150,00 pagas no caixa, conferir com os recibos do painel do caixa.
+
+*Acumulado de dezembro: R$ 322.860,03*
+A receber no mês: R$ 105.155,00
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
   }
 };
