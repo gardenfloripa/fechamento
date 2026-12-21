@@ -271,10 +271,7 @@ box.innerHTML = `<p class="lbl">Indicadores do Garden <span>${D(I.de)} a ${D(I.a
 ${semG.length ? `<div style="background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:6px"><span class="mini" style="margin:0">Campeão da semana</span><div style="font-size:20px;font-weight:800">🏆 ${semG[0].n}</div><div class="mini" style="margin:0">${R(semG[0].v)} de taxa de serviço</div></div><ol>${semG.map(g=>`<li><span>${g.n}</span><em>${R(g.v)}</em></li>`).join('')}</ol>` : '<p class="mini">Sem taxa de serviço lançada nessa semana.</p>'}
 <h3>Taxa de serviço por garçom <small style="text-transform:none;letter-spacing:0">(acumulada)</small></h3>
 <ol>${T.garcons.map(g=>`<li><span>${g.n}</span><em>${R(g.taxa)}</em><small>${g.dias} dia${g.dias>1?'s':''}</small></li>`).join('')}</ol>
-<h3>Taxa de serviço por dia</h3>
-<div class="bars">${dias.map(d=>`<i style="height:${(d.taxa/mx*100).toFixed(0)}%" title="${D(d.d)}: ${R(d.taxa)} · acumulado ${R(d.acum)}"></i>`).join('')}</div>
-<div class="bx">${dias.map(d=>`<span>${d.d.slice(8,10)}</span>`).join('')}</div>
-<details><summary class="mini" style="cursor:pointer">Ver dia a dia com o acumulado</summary>
+<details><summary class="mini" style="cursor:pointer">Ver a taxa de serviço dia a dia com o acumulado</summary>
 ${dias.map(d=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0"><span>${D(d.d)}</span><span>${R(d.taxa)} · acum. <b>${R(d.acum)}</b></span></div>`).join('')}</details>
 <h3>🍹 Top 5 bebidas</h3>${lista(I.topBebidas)}
 <h3>🍽️ Top 5 comidas</h3>${lista(I.topComidas)}
