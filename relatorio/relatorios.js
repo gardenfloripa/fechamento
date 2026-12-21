@@ -534,6 +534,7 @@ Domingo passado (13/12): R$ 23.112,10
 • Máquinas: R$ 3.699,90 (débito R$ 420,00 · crédito R$ 1.924,90 · PIX R$ 1.355,00)
 • Espécie: R$ 200,00 (gaveta R$ 50,00 + extra Max R$ 150,00)
 • A receber: 118 Amaze × R$ 45 + 2 Voucher Costillas + 2 Nice Trip × R$ 55 = R$ 5.530,00
+• Ticket médio: R$ 75,44 por pessoa (R$ 9.429,90 ÷ 125 pessoas, venda + a receber; provisório, considerando só as pessoas anotadas na ficha)
 
 *Conferência*
 ✅ Vendas das duas fichas conferem (máquinas + espécie)
