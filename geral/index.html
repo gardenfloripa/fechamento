@@ -628,7 +628,7 @@ carregar().then(d=>esperaCaixa().then(()=>render(d,'vivo'))).catch(err=>{ consol
 </script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("tempo.js",function(){if(window.__TEMPO_PENDENTE!==undefined)window.desenharTempoVivo(window.__TEMPO_PENDENTE)});L("radar.js",function(){L("radar-ui.js")})})()</script>
-<script src="../caixa/indicadores-garden.js?v=202612205"></script>
+<script src="../caixa/indicadores-garden.js?v=202612206"></script>
 <script>
 /* Indicadores do Garden (relatórios do sistema): resumo. Completo no Painel do Caixa do Garden. */
 (function(){
@@ -637,19 +637,23 @@ const R = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximum
 const D = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
 const T = I.taxa, u = T.dias[T.dias.length-1];
 const CT = Object.entries(I.contas||{}).sort(), ctU = CT.length ? CT[CT.length-1] : null;
+const semAnt = (() => { const hj = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date()); const d = new Date(hj+'T12:00'); const dw = (d.getDay()+6)%7; d.setDate(d.getDate()-dw-7); const ini = d.toISOString().slice(0,10); d.setDate(d.getDate()+6); return {ini, fim:d.toISOString().slice(0,10)}; })();
+const semG = T.garcons.map(g => ({n:g.n, v:Object.entries(g.pd||{}).filter(([d])=>d>=semAnt.ini && d<=semAnt.fim).reduce((s,[,v])=>s+v,0)})).filter(g=>g.v>0).sort((a,b)=>b.v-a.v);
 const li = L => L.map(a=>`<li>${a.n} <em>· ${a.q} un.</em></li>`).join('');
 box.innerHTML = `<h2>🍹 Garden · indicadores do sistema <small>${D(I.de)} a ${D(I.ate)}</small></h2>
 <div class="ig">
  <div><span>Taxa de serviço acumulada</span><b>${R(T.total)}</b><small>${D(u.d)}: ${R(u.taxa)} · ${T.pct.toLocaleString('pt-BR')}% sobre ${R(T.base)}</small></div>
  <div><span>2% da taxa de serviço (dos 12%)</span><b>${R(T.base*0.02)}</b><small>${D(u.d)}: ${R(u.base*0.02)} · acumulado de ${D(I.de)} a ${D(I.ate)}</small></div>
  <div><span>Ticket médio por conta</span><b>${ctU ? R(ctU[1].venda/ctU[1].contas) : '—'}</b><small>${ctU ? `${D(ctU[0])}: ${ctU[1].contas} contas` : 'aguardando nº de contas'}</small></div>
+ <div><span>🏆 Garçom da semana (seg a dom)</span><b>${semG.length ? semG[0].n : '—'}</b><small>${semG.length ? R(semG[0].v)+' · '+D(semAnt.ini)+' a '+D(semAnt.fim) : 'sem taxa lançada'}</small></div>
  <div><span>Bebida campeã</span><b>${I.topBebidas[0].n}</b><small>${I.topBebidas[0].q} un.</small></div>
  <div><span>Comida campeã</span><b>${I.topComidas[0].n}</b><small>${I.topComidas[0].q} un.</small></div>
 </div>
 <details><summary>Top 5 bebidas, comidas e itens mais caros · taxa por garçom</summary>
 <div class="ig3"><div><b>🍹 Bebidas</b><ol>${li(I.topBebidas)}</ol></div><div><b>🍽️ Comidas</b><ol>${li(I.topComidas)}</ol></div>
 <div><b>💎 Mais caros</b><ol>${I.topCaros.map(a=>`<li>${a.n} <em>· ${R(a.p)} · ${a.q} vend.</em></li>`).join('')}</ol></div>
-<div><b>💁 Taxa por garçom</b><ol>${T.garcons.map(g=>`<li>${g.n} <em>· ${R(g.taxa)}</em></li>`).join('')}</ol></div></div></details>`;
+<div><b>🏆 Semana ${D(semAnt.ini)} a ${D(semAnt.fim)}</b><ol>${semG.length ? semG.map((g,i)=>`<li>${i?'':'🏆 '}${g.n} <em>· ${R(g.v)}</em></li>`).join('') : '<li><em>sem taxa lançada</em></li>'}</ol></div>
+<div><b>💁 Taxa por garçom (acumulada)</b><ol>${T.garcons.map(g=>`<li>${g.n} <em>· ${R(g.taxa)}</em></li>`).join('')}</ol></div></div></details>`;
 box.hidden = false;
 })();
 </script>

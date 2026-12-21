@@ -73,6 +73,7 @@ def taxas(texto):
         x['base'] += num(m.group(2)); x['taxa'] += num(m.group(3))
         g = gar.setdefault(atual, {'base': 0.0, 'taxa': 0.0, 'dias': 0})
         g['base'] += num(m.group(2)); g['taxa'] += num(m.group(3)); g['dias'] += 1
+        pd = g.setdefault('pd', {}); pd[iso] = round(pd.get(iso, 0) + num(m.group(3)), 2)
     return dict(sorted(dias.items())), gar
 
 def main(pdf_prod, pdf_taxa):
@@ -130,7 +131,7 @@ def main(pdf_prod, pdf_taxa):
         'topValor': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_v],
         'taxa': {'total': r2(tot_taxa), 'base': r2(base), 'pct': r2(tot_taxa / base * 100), 'dias': dias,
                  'sobreVendas': r2(tot_taxa / tot_geral * 100),
-                 'garcons': sorted([{'n': k, 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias']} for k, g in gar.items() if k != 'Garden Noah'], key=lambda g: -g['taxa'])},  # sem a linha da casa (sem garçom), a pedido do Robson
+                 'garcons': sorted([{'n': k, 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias'], 'pd': g['pd']} for k, g in gar.items() if k != 'Garden Noah'], key=lambda g: -g['taxa'])},  # sem a linha da casa (sem garçom), a pedido do Robson
         'contas': CONTAS,
     }
     js = ('/* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */\n'

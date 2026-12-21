@@ -274,6 +274,8 @@ const D = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
 const T = I.taxa, dias = T.dias, ult = dias[dias.length-1], mx = Math.max(...dias.map(d=>d.taxa));
 const CT = Object.entries(I.contas||{}).sort(), ctU = CT.length ? CT[CT.length-1] : null;
 const ctTot = CT.reduce((s,[,c])=>s+c.contas,0), ctV = CT.reduce((s,[,c])=>s+c.venda,0);
+const semAnt = (() => { const hj = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date()); const d = new Date(hj+'T12:00'); const dw = (d.getDay()+6)%7; d.setDate(d.getDate()-dw-7); const ini = d.toISOString().slice(0,10); d.setDate(d.getDate()+6); return {ini, fim:d.toISOString().slice(0,10)}; })();
+const semG = T.garcons.map(g => ({n:g.n, v:Object.entries(g.pd||{}).filter(([d])=>d>=semAnt.ini && d<=semAnt.fim).reduce((s,[,v])=>s+v,0)})).filter(g=>g.v>0).sort((a,b)=>b.v-a.v);
 const lista = L => `<ol>${L.map(a=>`<li><span>${a.n}</span><em>${a.q}</em><small>${R(a.v)}</small></li>`).join('')}</ol>`;
 box.innerHTML = `<p class="lbl">Indicadores do Garden <span>${D(I.de)} a ${D(I.ate)}</span></p>
 <div class="kp">
@@ -281,6 +283,8 @@ box.innerHTML = `<p class="lbl">Indicadores do Garden <span>${D(I.de)} a ${D(I.a
  <div><span>Taxa de serviço · ${D(ult.d)}</span><b>${R(ult.taxa)}</b><small>média ${R(T.total/dias.length)} por dia</small></div>
  <div style="grid-column:1/-1"><span>Ticket médio (venda do dia ÷ contas do dia)</span>${ctU ? `<b>${R(ctU[1].venda/ctU[1].contas)}</b><small>${D(ctU[0])}: ${R(ctU[1].venda)} ÷ ${ctU[1].contas} contas${CT.length>1?` · período: ${R(ctV/ctTot)} (${ctTot} contas)`:''}</small>` : '<b>—</b><small>aguardando o número de contas do sistema</small>'}</div>
 </div>
+<h3>🏆 Fechamento da semana <small style="text-transform:none;letter-spacing:0">(seg ${D(semAnt.ini)} a dom ${D(semAnt.fim)})</small></h3>
+${semG.length ? `<div style="background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:6px"><span class="mini" style="margin:0">Campeão da semana</span><div style="font-size:20px;font-weight:800">🏆 ${semG[0].n}</div><div class="mini" style="margin:0">${R(semG[0].v)} de taxa de serviço</div></div><ol>${semG.map(g=>`<li><span>${g.n}</span><em>${R(g.v)}</em></li>`).join('')}</ol>` : '<p class="mini">Sem taxa de serviço lançada nessa semana.</p>'}
 <h3>Taxa de serviço por garçom <small style="text-transform:none;letter-spacing:0">(acumulada)</small></h3>
 <ol>${T.garcons.map(g=>`<li><span>${g.n}</span><em>${R(g.taxa)}</em><small>${g.dias} dia${g.dias>1?'s':''}</small></li>`).join('')}</ol>
 <h3>Taxa de serviço por dia</h3>
