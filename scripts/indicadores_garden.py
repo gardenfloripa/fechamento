@@ -1,9 +1,11 @@
 """Indicadores do Garden a partir dos relatórios do sistema (SGBr / Garden Noah).
 
 Uso, na raiz do repositório:
-    python3 scripts/indicadores_garden.py PRODUTOS.pdf TAXAS.pdf
+    python3 scripts/indicadores_garden.py RELATORIO.pdf [RELATORIO.pdf ...]
 
-PRODUTOS.pdf = "Relatório de produtos vendidos"; TAXAS.pdf = "Relatório de taxas".
+Aceita "Relatório de produtos vendidos" e "Relatório de taxas" (qualquer período, um ou vários).
+Cada envio é somado ao que já está em scripts/dados/garden_relatorios.json: taxas por dia (um dia reenviado substitui o anterior);
+produtos por relatório (um relatório que começa antes e foi gerado depois substitui os que ele contém).
 Gera caixa/indicadores-garden.js (lido pelo Painel do Caixa do Garden e pelo Painel Geral).
 Taxa de serviço por dia, acumulada e por garçom (pedido do Robson em 20/12/2026).
 Ticket médio = venda do dia ÷ número de contas do dia (CONTAS abaixo, do relatório "Vendas por origem" do sistema).
@@ -51,7 +53,7 @@ def produtos(texto):
         if 'reg.)' in ln or 'Média' in ln or 'RELATÓRIO' in ln or not ln.strip():
             continue
         m = re.match(r'^(\S.*?)\s{2,}(\S.*?)\s{2,}([\d.]+,\d\d)\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)\s*$', ln)
-        m2 = re.match(r'^\s{10,}(\S.*?)\s{2,}([\d.]+,\d\d)\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)\s*$', ln)
+        m2 = re.match(r'^\s{3,}(\S.*?)\s{2,}([\d.]+,\d\d)\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)\s*$', ln)
         if m and not ln.startswith('Categoria'):
             cat = m.group(1).strip(); nome, q, v = m.group(2), m.group(3), m.group(4)
         elif m2:
@@ -68,23 +70,67 @@ def taxas(texto):
         if mg and not ln.startswith('Atendente'): atual = mg.group(1).strip()
         m = re.search(r'(\d\d/\d\d/\d{4})\s+Taxa de Servi\S+\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)', ln)
         if not m: continue
-        d = m.group(1); iso = d[6:] + '-' + d[3:5] + '-' + d[:2]
-        x = dias.setdefault(iso, {'base': 0.0, 'taxa': 0.0})
+        d = m.group(1); dia = d[6:] + '-' + d[3:5] + '-' + d[:2]
+        x = dias.setdefault(dia, {'base': 0.0, 'taxa': 0.0})
         x['base'] += num(m.group(2)); x['taxa'] += num(m.group(3))
         g = gar.setdefault(atual, {'base': 0.0, 'taxa': 0.0, 'dias': 0})
         g['base'] += num(m.group(2)); g['taxa'] += num(m.group(3)); g['dias'] += 1
-        pd = g.setdefault('pd', {}); pd[iso] = round(pd.get(iso, 0) + num(m.group(3)), 2)
+        pd = g.setdefault('pd', {}); pd[dia] = round(pd.get(dia, 0) + num(m.group(3)), 2)
+        pb = g.setdefault('pb', {}); pb[dia] = round(pb.get(dia, 0) + num(m.group(2)), 2)
     return dict(sorted(dias.items())), gar
 
-def main(pdf_prod, pdf_taxa):
-    tp, tt = txt(pdf_prod), txt(pdf_taxa)
-    itens = produtos(tp)
-    tot_geral = num(re.search(r'Total geral:\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)', tp).group(2))
-    tot_itens = num(re.search(r'Total geral:\s+([\d.]+,\d\d)', tp).group(1))
-    soma = sum(i['valor'] for i in itens)
-    assert abs(soma - tot_geral) < 0.05, f'produtos não somam o total geral ({soma:.2f} × {tot_geral:.2f})'
-    gerado_p = re.search(r'(\d\d/\d\d/\d{4}, \d\d:\d\d)', tp).group(1)
-    gerado_t = re.search(r'(\d\d/\d\d/\d{4}, \d\d:\d\d)', tt).group(1)
+ARQ = raiz / 'scripts' / 'dados' / 'garden_relatorios.json'
+
+def iso(d):  # 'dd/mm/aaaa, hh:mm' -> 'aaaa-mm-dd hh:mm'
+    return d[6:10] + '-' + d[3:5] + '-' + d[:2] + d[10:].replace(',', '')
+
+def guardar(pdfs):
+    """Acumula os relatórios em scripts/dados/garden_relatorios.json (produtos por relatório; taxas por dia e garçom)."""
+    st = json.loads(ARQ.read_text(encoding='utf-8')) if ARQ.exists() else {'produtos': {}, 'taxas': {}, 'geradoTaxas': ''}
+    for pdf in pdfs:
+        t = txt(pdf)
+        gerado = iso(re.search(r'(\d\d/\d\d/\d{4}, \d\d:\d\d)', t).group(1))
+        per = re.search(r'Per\S+do \((\d\d/\d\d/\d{4}, \d\d:\d\d) at\S+ (\d\d/\d\d/\d{4}, \d\d:\d\d)\)', t)
+        ini = iso(per.group(1))
+        if 'PRODUTOS VENDIDOS' in t:
+            itens = produtos(t)
+            tot = num(re.search(r'Total geral:\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)', t).group(2))
+            qt = num(re.search(r'Total geral:\s+([\d.]+,\d\d)', t).group(1))
+            assert abs(sum(i['valor'] for i in itens) - tot) < 0.05, f'{pdf}: produtos não somam o total geral'
+            # relatório que começa antes e foi gerado depois engole os relatórios contidos nele
+            for k in [k for k, r in st['produtos'].items() if k >= ini and r['gerado'] <= gerado]:
+                del st['produtos'][k]
+            st['produtos'][ini] = {'gerado': gerado, 'total': tot, 'itens': qt, 'lista': itens}
+        elif 'TAXAS' in t:
+            _, gar = taxas(t)
+            tot = num(re.search(r'Total geral:\s+([\d.]+,\d\d)', t).group(1))
+            assert abs(sum(g['taxa'] for g in gar.values()) - tot) < 0.05, f'{pdf}: taxas não somam o total geral'
+            novos = {}
+            for nome, g in gar.items():
+                for d, v in g['pd'].items():
+                    novos.setdefault(d, {})[nome] = {'taxa': v, 'base': g['pb'][d]}
+            st['taxas'].update(novos)  # dia a dia: o relatório novo substitui o dia inteiro
+            st['geradoTaxas'] = max(st.get('geradoTaxas', ''), gerado)
+        else:
+            raise SystemExit(f'{pdf}: relatório não reconhecido')
+    ARQ.parent.mkdir(exist_ok=True)
+    ARQ.write_text(json.dumps(st, ensure_ascii=False, indent=1, sort_keys=True), encoding='utf-8')
+    return st
+
+def main(pdfs):
+    st = guardar(pdfs)
+    itens = [i for r in st['produtos'].values() for i in r['lista']]
+    tot_geral = sum(r['total'] for r in st['produtos'].values())
+    tot_itens = sum(r['itens'] for r in st['produtos'].values())
+    br = lambda g: g[8:10] + '/' + g[5:7] + ' ' + g[11:]
+    gerado_p = br(max(r['gerado'] for r in st['produtos'].values())); gerado_t = br(st['geradoTaxas'])
+    tx, gar = OrderedDict(), {}
+    for d in sorted(st['taxas']):
+        for nome, v in st['taxas'][d].items():
+            x = tx.setdefault(d, {'base': 0.0, 'taxa': 0.0}); x['base'] += v['base']; x['taxa'] += v['taxa']
+            g = gar.setdefault(nome, {'base': 0.0, 'taxa': 0.0, 'dias': 0, 'pd': {}})
+            g['base'] += v['base']; g['taxa'] += v['taxa']; g['dias'] += 1; g['pd'][d] = v['taxa']
+    tot_taxa = sum(x['taxa'] for x in tx.values())
 
     buffet = [i for i in itens if 'buffet' in i['nome'].lower()]
     fora = [i for i in itens if i['cat'] == 'Diversos']  # banheiro, gelo avulso
@@ -109,9 +155,6 @@ def main(pdf_prod, pdf_taxa):
 
     bq, bv = sum(i['qtd'] for i in buffet), sum(i['valor'] for i in buffet)
     vq, vv = sum(i['qtd'] for i in vend), sum(i['valor'] for i in vend)
-    tx, gar = taxas(tt)
-    tot_taxa = num(re.search(r'Total geral:\s+([\d.]+,\d\d)', tt).group(1))
-    assert abs(sum(d['taxa'] for d in tx.values()) - tot_taxa) < 0.05, 'taxas por dia não somam o total geral'
     ac, dias = 0.0, []
     for d, x in tx.items():
         ac += x['taxa']; dias.append({'d': d, 'base': r2(x['base']), 'taxa': r2(x['taxa']), 'acum': r2(ac)})
@@ -120,7 +163,7 @@ def main(pdf_prod, pdf_taxa):
         'fonte': f'Sistema do Garden: produtos vendidos ({gerado_p}) e taxas ({gerado_t})',
         'ate': dias[-1]['d'], 'de': dias[0]['d'],
         'vendas': r2(tot_geral), 'itens': int(round(tot_itens)),
-        'buffet': {'pessoas': int(round(bq)), 'valor': r2(bv), 'medio': r2(bv / bq)},
+        'buffet': {'pessoas': int(round(bq)), 'valor': r2(bv), 'medio': r2(bv / bq) if bq else 0},
         'semBuffet': {'itens': int(round(vq)), 'valor': r2(vv), 'medioItem': r2(vv / vq)},
         'medioItem': r2(tot_geral / tot_itens),
         'topBebidas': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in ordem(beb)],
@@ -144,4 +187,4 @@ def main(pdf_prod, pdf_taxa):
     for d in dias: print('  ', d)
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1:])

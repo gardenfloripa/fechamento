@@ -576,5 +576,48 @@ Max R$ 150 no jantar: diária que ficou pendente em 19/12
 A receber no mês: R$ 105.155,00
 
 Painel: gardenfloripa.github.io/fechamento/masseria/`
+  },
+  '2026-12-21': {
+    garden: `*Garden · Dia 21/12 (seg)*
+Operador: Fernanda
+
+*Total do dia: R$ 7.532,92*
+Segunda passada (14/12): R$ 1.177,65
+
+*Tempo*
+• Hoje: ⛅ Nuvens dispersas · 21–29 °C
+• Segunda passada (14/12): 🌧️ Chuva · 23–28 °C · 81% de chance de chuva
+
+*Máquinas (Athos Pay do Garden): R$ 3.123,96*
+• Débito: R$ 540,64
+• Crédito: R$ 1.718,36
+• PIX: R$ 864,96
+
+*Máquinas (PagBank): R$ 2.567,92*
+• Débito: R$ 237,44
+• Crédito: R$ 1.790,64
+• PIX: R$ 539,84
+
+*Máquinas (Stone): R$ 793,76*
+• Débito: R$ 239,36
+• Crédito: R$ 302,40
+• PIX: R$ 252,00
+
+*Máquinas (Azulzinha): R$ 525,28*
+• Crédito: R$ 525,28
+
+*Espécie: R$ 522,00*
+• Dinheiro que sobrou no caixa: R$ 300,00
+• Despesas pagas do caixa: R$ 120,00 (extra bartender)
+• Reposição do fundo: R$ 102,00 (fundo do dia R$ 440,00)
+
+*Conferência*
+✅ Comprovantes das 4 máquinas batem com a ficha (R$ 7.010,92)
+✅ Total do sistema: R$ 7.535,56 (diferença de R$ 2,64)
+⚠️ Confirmar a reposição de R$ 102 no fundo de caixa
+
+*Acumulado de dezembro: R$ 70.854,69*
+
+Painel: gardenfloripa.github.io/fechamento/garden/`
   }
 };

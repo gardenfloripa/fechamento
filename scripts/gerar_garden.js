@@ -57,7 +57,7 @@ function pintar(c,fonte){var box=document.getElementById('escala');var n=regra(c
    +'<p style="margin:6px 0 0"><b>'+(n==='forte'?'Avaliar folga coletiva ou equipe mínima':'Equipe reduzida, com o resto de sobreaviso')+'</b>, contando como folga da escala 5x2.</p>'
    +'<p class="note" style="margin:6px 0 0">'+fonte+'</p>';
   box.hidden=false;}
-function reserva(){var i=SALVO.clima.findIndex(function(_,k){return mais(SALVO.data,k)===am;});
+function reserva(){var i=SALVO.clima.findIndex(function(c,k){return c&&c.min!=null&&mais(SALVO.data,k)===am;});
   if(i<0){document.getElementById('escala').hidden=true;return;}pintar(SALVO.clima[i],'Previsão salva no fechamento de '+dd(SALVO.data)+'.');}
 if(window.previsaoCanas){window.previsaoCanas().then(function(P){var c=P.dias[am];if(c)pintar(c,'Previsão ao vivo (Open-Meteo), atualizada às '+P.hora+'.');else reserva();}).catch(reserva);}else reserva();
 })();</script>`;

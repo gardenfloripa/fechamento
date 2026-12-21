@@ -72,7 +72,7 @@ window.desenharTempoVivo = function(salvo){
     // reserva: previsão salva no último fechamento do Garden, só de hoje em diante
     if(!salvo || !salvo.clima){ box.hidden = true; return; }
     const P = {fonte:'salva', base:salvo.data, dias:{}};
-    salvo.clima.forEach((c,i)=>{ const d = mais(salvo.data,i); if(c && d>=hoje) P.dias[d] = Object.assign({}, c, {almoco:null}); });
+    salvo.clima.forEach((c,i)=>{ const d = mais(salvo.data,i); if(c && c.min!=null && d>=hoje) P.dias[d] = Object.assign({}, c, {almoco:null}); });
     pintar(P);
   });
 };

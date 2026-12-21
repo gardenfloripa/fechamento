@@ -1118,7 +1118,43 @@ const DAYS = [
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
-    clima:[{ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:22, max:26, chuva:61}, {ic:'⛅', cond:'Nuvens dispersas', min:21, max:29, chuva:'—', vento:33}]}
+    clima:[{ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:22, max:26, chuva:61}, {ic:'⛅', cond:'Nuvens dispersas', min:21, max:29, chuva:'—', vento:33}]},
+  {data:'2026-12-21', turno:'o dia todo', dinheiroBruto:true, operador:'Fernanda', vendaSistema:7535.56, ponto:false, despesasEnviadas:false,
+    // Ficha nova (turno anotado "Almoço"), fundo de caixa do dia R$ 440. Linhas do PagBank deslocadas na ficha: vale o comprovante.
+    // PagBank (12:24 a 18:08, 13 transações): crédito 1.790,64 (Elo 275,50 + Master 881,42 + Visa 633,72, 9) · débito Visa 237,44 (1) · PIX 539,84 (3) = 2.567,92.
+    // Stone (4 transações): débito 239,36 · crédito 302,40 · PIX 252,00 = 793,76.
+    // "Caixa/Confrapag" na ficha: Azulzinha crédito 525,28 (Master 306,88 + Visa 218,40, 3) + Athos Pay do Garden (relatório Confrapag, 22 transações): débito 540,64 · crédito 1.718,36 · PIX 864,96 = 3.123,96.
+    // Dinheiro (fórmula da ficha): contado R$ 300 + despesas R$ 120 (extra bartender) + reposição do fundo R$ 102 = R$ 522 vendido (a ficha escreveu na linha do dólar). Venda do dia R$ 7.532,92.
+    // Sistema SGBr (10:40 a 18:58): dinheiro 702,00 · débito 1.081,60 · crédito 4.095,16 · PIX 1.656,80 · total 7.535,56 (produtos 6.821,00 − desconto 0,64 + acréscimo 15,00 + taxa de serviço 700,20).
+    caixaGuardado:[{data:'21/12', v:300.00}],
+    recebimentos:[
+      {maq:'PagBank', forma:'Débito', valor:237.44, trans:1, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:1790.64, trans:9, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:539.84, trans:3, taxa:0, prazo:0},
+      {maq:'Stone', forma:'Débito', valor:239.36, trans:null, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:302.40, trans:null, taxa:3.85, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:252.00, trans:null, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Crédito', valor:525.28, trans:3, taxa:3.15, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:540.64, trans:3, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:1718.36, trans:11, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:864.96, trans:8, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:522.00, trans:null, taxa:0, prazo:null}],
+    transCartao:56,
+    confirmar:[{t:'Reposição de fundo de R$ 102 em 21/12', d:'A ficha soma R$ 102 de "estorno/reposição do fundo" ao dinheiro vendido (R$ 300 contados + R$ 120 do extra + R$ 102 = R$ 522); o sistema registrou R$ 702 em dinheiro. Confirmar o fundo do dia (anotado R$ 440) e o que ficou para amanhã.'}],
+    despesas:[
+      {forn:'Extra bartender', o:'Diária de bartender (teste) paga com dinheiro do caixa', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'⛅', cond:'Nuvens dispersas', min:21, max:29, chuva:'—', vento:33}, {ic:'❔', cond:'Ver previsão ao vivo no painel', min:null, max:null, chuva:'—'}]}
 ];
 
 /* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================
@@ -1239,7 +1275,7 @@ const resumoDia = (d) => {
   const sic = rec.filter(r => GERAL.contaCNPJ.maqs.includes(r.maq));
   const card = d.transCartao ? rec.filter(r => r.maq !== 'Caixa') : rec.filter(r => r.maq !== 'Caixa' && r.trans), nT = d.transCartao || S(card.map(r => r.trans || 0));
   const minT = S(d.equipe.map(p => p.min)), c0 = d.clima[0];
-  const n1 = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+  const n1 = v => v==null ? '—' : v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
   return {data:d.data, receita, imposto, cmv, taxas, equipe, outras, fixos: fixoDia(d.data), ticket: nT ? R(S(card.map(r => r.valor)) / nT) : 0,
     sicBruto:R(S(sic.map(r => r.valor))), sicLiq:R(S(sic.map(r => r.liq))),
     jornada:Object.fromEntries(d.equipe.map(p => [p.nome, p.sit === 'Folga' ? 'f' : p.sit === 'Sem ponto' ? 'sp' : p.sit === 'Trabalhou' ? p.min : 'nr'])),
@@ -1261,7 +1297,7 @@ const hm = m => Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
 const el = (id) => document.getElementById(id);
 const h = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const n1h = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+const n1h = v => v==null ? '—' : v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const WD = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const dt = (iso, add = 0) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + add)); };
@@ -1825,7 +1861,7 @@ el('legend').innerHTML = fs.map(([f, v]) => `<span><i style="background:${fc[f]}
 el('ticket').textContent = ticket !== null ? money(ticket) : '—'; el('ticket-n').textContent = nTrans;
 
 /* ===================== CLIMA ===================== */
-const n1 = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+const n1 = v => v==null ? '—' : v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
 el('wx').innerHTML = D.clima.map(c => `<div><div class="ic">${c.ic}</div><b>${c.cond}, ${n1(c.min)}–${n1(c.max)} °C</b><span class="small muted">${c.dia} · chuva ${c.chuva}%</span></div>`).join('');
 el('wx-read').innerHTML = `${D.clima[0].cond} hoje, ${n1(D.clima[0].min)}–${n1(D.clima[0].max)} °C: o Garden vendeu <b class="num">${money(vendas)}</b>${ANT ? ` — <b>${vendas >= ANT.receita ? '+' : '−'}${money(Math.abs(r2(vendas - ANT.receita)))}</b> em relação a ${ddmm(dt(ANT.data))} (${money(ANT.receita)})` : ''}. Amanhã: ${D.clima[1].cond.toLowerCase()}, chuva ${D.clima[1].chuva}% — se o movimento cair, ajustar a escala.`;
 
@@ -1889,7 +1925,7 @@ el('tdah').addEventListener('change', e => { const k = e.target.dataset && e.tar
    Sem emojis: alguns aparelhos e o WhatsApp Web trocam emoji por "�" no link wa.me. */
 {
   const L = [], vAnt = ANT ? ANT.receita : null, dv = vAnt !== null ? r2(vendas - vAnt) : null;
-  const n1w = v => v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+  const n1w = v => v==null ? '—' : v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
   L.push(`*GARDEN · FECHAMENTO ${abrev(D.data).toUpperCase()} ${dm(D.data)}*`);
   L.push(`Vendeu ${money(vendas)}${dv !== null ? ` (${dv >= 0 ? '+' : ''}${money(dv)} vs ${dm(ANT.data)})` : ''}`);
   // conferência do extrato por máquina, valor líquido: cartões do dia anterior (D+1) + PIX do dia
