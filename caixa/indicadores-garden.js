@@ -16,6 +16,60 @@ window.IND_GARDEN = {
   "medioItem": 38.85
  },
  "medioItem": 43.5,
+ "topBebidas": [
+  {
+   "n": "Original 600 ml",
+   "q": 106,
+   "v": 2650.0
+  },
+  {
+   "n": "Caipirinha de limão 500 ml",
+   "q": 74,
+   "v": 2220.0
+  },
+  {
+   "n": "Água sem gás",
+   "q": 69,
+   "v": 552.0
+  },
+  {
+   "n": "Coca-Cola",
+   "q": 67,
+   "v": 672.0
+  },
+  {
+   "n": "Heineken 600 ml",
+   "q": 40,
+   "v": 1200.0
+  }
+ ],
+ "topComidas": [
+  {
+   "n": "Batata frita",
+   "q": 42,
+   "v": 1764.0
+  },
+  {
+   "n": "Fritas cheddar e bacon",
+   "q": 16,
+   "v": 960.0
+  },
+  {
+   "n": "Iscas de peixe",
+   "q": 14,
+   "v": 1190.0
+  },
+  {
+   "n": "Iscas Frango Milanesa",
+   "q": 10,
+   "v": 720.0
+  },
+  {
+   "n": "Camarão à milanesa (porção)",
+   "q": 8,
+   "v": 1120.0
+  }
+ ],
  "top": [
   {
    "n": "Original 600 ml",
@@ -186,6 +240,50 @@ window.IND_GARDEN = {
     "acum": 3313.43
    }
   ],
-  "sobreVendas": 6.7
+  "sobreVendas": 6.7,
+  "garcons": [
+   {
+    "n": "Juan Garcia",
+    "taxa": 970.8,
+    "base": 8090.0,
+    "dias": 9
+   },
+   {
+    "n": "Agustin Barela",
+    "taxa": 747.96,
+    "base": 6233.0,
+    "dias": 9
+   },
+   {
+    "n": "Vinicius Alves",
+    "taxa": 583.55,
+    "base": 4862.9,
+    "dias": 8
+   },
+   {
+    "n": "Fernanda Ledesma",
+    "taxa": 439.44,
+    "base": 3662.0,
+    "dias": 5
+   },
+   {
+    "n": "Santiago Britez",
+    "taxa": 347.64,
+    "base": 2897.0,
+    "dias": 4
+   },
+   {
+    "n": "Casa (sem garçom)",
+    "taxa": 224.04,
+    "base": 1867.0,
+    "dias": 7
+   }
+  ]
+ },
+ "contas": {
+  "2026-12-14": {
+   "contas": 11,
+   "venda": 1257.41
+  }
  }
 };

@@ -110,7 +110,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <div id="ceias"></div>
     <a class="lnd" href="https://gardenfloripa.github.io/fechamento/ceias/" target="_blank" rel="noopener"><span>Página das ceias para o cliente<small>Envie este link: cardápio, valores e reserva pelo WhatsApp</small><b>gardenfloripa.github.io/fechamento/ceias</b></span><span class="go">›</span></a>
   </section>
-  <script src="../ceias.js?v=202612202152"></script>
+  <script src="../ceias.js?v=202612202203"></script>
   <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.costillas||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";document.getElementById("ceias").innerHTML=L.map(function(e,i){return "<details"+(i===0?" open":"")+"><summary><span><b>"+x(e.nome)+"</b><small>"+x(e.quando)+"</small></span><span class=\"chev\">›</span></summary><ul>"+e.valores.map(function(v){return "<li>"+x(v)+"</li>"}).join("")+"</ul>"+e.cardapio.map(function(c){return "<div class=\"cd\"><b>"+x(c[0])+"</b>"+x(c[1])+"</div>"}).join("")+((e.obs||[]).length?"<ul>"+e.obs.map(function(o){return "<li>"+x(o)+"</li>"}).join("")+"</ul>":"")+"</details>"}).join("")+((E.regras||[]).length?"<div class=\"rg\"><b>Para todas as ceias</b><ul>"+E.regras.map(function(r){return "<li>"+x(r)+"</li>"}).join("")+"</ul></div>":"");})();</script>
 
   <div class="duo" style="grid-template-columns:1fr">
@@ -261,28 +261,32 @@ if(C.atualizado) el('foot').textContent = `Painel do Caixa · atualizado em ${ne
 })();
 </script>
 <script>
-/* Indicadores do Garden (sistema): top 10 sem buffet, ticket médio e taxa de serviço acumulada. Dados: indicadores-garden.js */
+/* Indicadores do Garden (sistema): top 5 bebidas e comidas, ticket médio por conta e taxa de serviço acumulada e por garçom. Dados: indicadores-garden.js */
 (function(){
 const I = window.IND_GARDEN, box = document.getElementById('sInd');
 if(!I || !box || !document.body.classList.contains('garden')) return;
 const R = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const D = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
 const T = I.taxa, dias = T.dias, ult = dias[dias.length-1], mx = Math.max(...dias.map(d=>d.taxa));
+const CT = Object.entries(I.contas||{}).sort(), ctU = CT.length ? CT[CT.length-1] : null;
+const ctTot = CT.reduce((s,[,c])=>s+c.contas,0), ctV = CT.reduce((s,[,c])=>s+c.venda,0);
+const lista = L => `<ol>${L.map(a=>`<li><span>${a.n}</span><em>${a.q}</em><small>${R(a.v)}</small></li>`).join('')}</ol>`;
 box.innerHTML = `<p class="lbl">Indicadores do Garden <span>${D(I.de)} a ${D(I.ate)}</span></p>
 <div class="kp">
  <div><span>Taxa de serviço acumulada</span><b>${R(T.total)}</b><small>${T.pct.toLocaleString('pt-BR')}% sobre ${R(T.base)}</small></div>
  <div><span>Taxa de serviço · ${D(ult.d)}</span><b>${R(ult.taxa)}</b><small>média ${R(T.total/dias.length)} por dia</small></div>
- <div><span>Ticket médio por item</span><b>${R(I.semBuffet.medioItem)}</b><small>${I.semBuffet.itens} itens à la carte</small></div>
- <div><span>Buffet por pessoa</span><b>${R(I.buffet.medio)}</b><small>${I.buffet.pessoas} buffets · ${R(I.buffet.valor)}</small></div>
+ <div style="grid-column:1/-1"><span>Ticket médio (venda do dia ÷ contas do dia)</span>${ctU ? `<b>${R(ctU[1].venda/ctU[1].contas)}</b><small>${D(ctU[0])}: ${R(ctU[1].venda)} ÷ ${ctU[1].contas} contas${CT.length>1?` · período: ${R(ctV/ctTot)} (${ctTot} contas)`:''}</small>` : '<b>—</b><small>aguardando o número de contas do sistema</small>'}</div>
 </div>
+<h3>Taxa de serviço por garçom <small style="text-transform:none;letter-spacing:0">(acumulada)</small></h3>
+<ol>${T.garcons.map(g=>`<li><span>${g.n}</span><em>${R(g.taxa)}</em><small>${g.dias} dia${g.dias>1?'s':''}</small></li>`).join('')}</ol>
 <h3>Taxa de serviço por dia</h3>
 <div class="bars">${dias.map(d=>`<i style="height:${(d.taxa/mx*100).toFixed(0)}%" title="${D(d.d)}: ${R(d.taxa)} · acumulado ${R(d.acum)}"></i>`).join('')}</div>
 <div class="bx">${dias.map(d=>`<span>${d.d.slice(8,10)}</span>`).join('')}</div>
 <details><summary class="mini" style="cursor:pointer">Ver dia a dia com o acumulado</summary>
 ${dias.map(d=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0"><span>${D(d.d)}</span><span>${R(d.taxa)} · acum. <b>${R(d.acum)}</b></span></div>`).join('')}</details>
-<h3>Top 10 mais vendidos <small style="text-transform:none;letter-spacing:0">(sem buffet)</small></h3>
-<ol>${I.top.map(a=>`<li><span>${a.n}</span><em>${a.q}</em><small>${R(a.v)}</small></li>`).join('')}</ol>
-<p class="mini">Vendas no sistema: ${R(I.vendas)} (${I.itens} itens; buffet ${R(I.buffet.valor)}). Fonte: ${I.fonte}.</p>`;
+<h3>🍹 Top 5 bebidas</h3>${lista(I.topBebidas)}
+<h3>🍽️ Top 5 comidas</h3>${lista(I.topComidas)}
+<p class="mini">Fonte: ${I.fonte}. Buffet fora dos rankings.</p>`;
 box.hidden = false;
 })();
 </script>

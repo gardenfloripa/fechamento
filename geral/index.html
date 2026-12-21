@@ -131,8 +131,7 @@ details.tabf{margin-top:14px}details.tabf>summary{cursor:pointer;font-size:13.5p
 .rz-c li small.vup{color:#1f7a4c;font-weight:700}.rz-c li small.vdn{color:var(--bad);font-weight:700}.rz-n{display:block;font-size:11.5px;color:var(--mut);margin-top:6px}.rz-c li small{color:var(--mut);font-size:11px}
 body.modo-lori #mesviz>:not(h2):not(.dn-g){display:none!important}body.modo-lori #casas,body.modo-lori #calor,body.modo-lori #semanas,body.modo-lori #diarias,body.modo-lori main>section:has(#chart),body.modo-lori main>section:has(#pend){display:none!important}
 #indg .ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#indg .ig div{background:#f7f4ef;border-radius:10px;padding:10px 12px}#indg .ig span{display:block;font-size:11.5px;color:var(--mut)}#indg .ig b{font-size:19px;font-variant-numeric:tabular-nums}#indg .ig small{display:block;font-size:11.5px;color:var(--mut)}
-#indg ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:24px;font-size:13.5px}#indg ol li{break-inside:avoid;padding:2px 0}#indg ol li em{font-style:normal;color:var(--mut)}#indg summary{cursor:pointer;font-size:13px;margin-top:10px;font-weight:600}
-@media(max-width:560px){#indg ol{columns:1}}
+#indg .ig3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}#indg .ig3>div>b{font-size:13.5px}#indg ol{margin:6px 0 0;padding-left:20px;font-size:13.5px}#indg ol li{break-inside:avoid;padding:2px 0}#indg ol li em{font-style:normal;color:var(--mut)}#indg summary{cursor:pointer;font-size:13px;margin-top:10px;font-weight:600}
 .vercompleto{display:none;width:100%;border:2px dashed var(--line);background:var(--card);border-radius:14px;padding:16px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:12px}body.modo-lori .vercompleto{display:block}
 .fx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}.fx-c{border-radius:10px;padding:8px 10px;background:var(--bg)}.fx-c span{display:block;font-size:11.5px;color:var(--mut);font-weight:700}.fx-c b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.fx-c small{font-size:11.5px;color:var(--mut)}
 .fx-c.f1{background:#fff6ec}.fx-c.f2{background:#fbe9e7}.fx-c.f2 b{color:var(--bad)}
@@ -629,7 +628,7 @@ carregar().then(d=>esperaCaixa().then(()=>render(d,'vivo'))).catch(err=>{ consol
 </script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("tempo.js",function(){if(window.__TEMPO_PENDENTE!==undefined)window.desenharTempoVivo(window.__TEMPO_PENDENTE)});L("radar.js",function(){L("radar-ui.js")})})()</script>
-<script src="../caixa/indicadores-garden.js?v=20261220"></script>
+<script src="../caixa/indicadores-garden.js?v=202612202"></script>
 <script>
 /* Indicadores do Garden (relatórios do sistema): resumo. Completo no Painel do Caixa do Garden. */
 (function(){
@@ -637,14 +636,18 @@ const I = window.IND_GARDEN, box = document.getElementById('indg'); if(!I || !bo
 const R = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const D = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
 const T = I.taxa, u = T.dias[T.dias.length-1];
+const CT = Object.entries(I.contas||{}).sort(), ctU = CT.length ? CT[CT.length-1] : null;
+const li = L => L.map(a=>`<li>${a.n} <em>· ${a.q} un.</em></li>`).join('');
 box.innerHTML = `<h2>🍹 Garden · indicadores do sistema <small>${D(I.de)} a ${D(I.ate)}</small></h2>
 <div class="ig">
  <div><span>Taxa de serviço acumulada</span><b>${R(T.total)}</b><small>${D(u.d)}: ${R(u.taxa)} · ${T.pct.toLocaleString('pt-BR')}% sobre ${R(T.base)}</small></div>
- <div><span>Ticket médio por item</span><b>${R(I.semBuffet.medioItem)}</b><small>à la carte, sem buffet</small></div>
- <div><span>Buffet por pessoa</span><b>${R(I.buffet.medio)}</b><small>${I.buffet.pessoas} buffets</small></div>
- <div><span>Campeão de vendas</span><b>${I.top[0].n}</b><small>${I.top[0].q} un. · ${R(I.top[0].v)}</small></div>
+ <div><span>Ticket médio por conta</span><b>${ctU ? R(ctU[1].venda/ctU[1].contas) : '—'}</b><small>${ctU ? `${D(ctU[0])}: ${ctU[1].contas} contas` : 'aguardando nº de contas'}</small></div>
+ <div><span>Bebida campeã</span><b>${I.topBebidas[0].n}</b><small>${I.topBebidas[0].q} un.</small></div>
+ <div><span>Comida campeã</span><b>${I.topComidas[0].n}</b><small>${I.topComidas[0].q} un.</small></div>
 </div>
-<details><summary>Top 10 mais vendidos (sem buffet)</summary><ol>${I.top.map(a=>`<li>${a.n} <em>· ${a.q} un. · ${R(a.v)}</em></li>`).join('')}</ol></details>`;
+<details><summary>Top 5 bebidas, top 5 comidas e taxa por garçom</summary>
+<div class="ig3"><div><b>🍹 Bebidas</b><ol>${li(I.topBebidas)}</ol></div><div><b>🍽️ Comidas</b><ol>${li(I.topComidas)}</ol></div>
+<div><b>💁 Taxa por garçom</b><ol>${T.garcons.map(g=>`<li>${g.n} <em>· ${R(g.taxa)}</em></li>`).join('')}</ol></div></div></details>`;
 box.hidden = false;
 })();
 </script>

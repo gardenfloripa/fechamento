@@ -5,12 +5,19 @@ Uso, na raiz do repositório:
 
 PRODUTOS.pdf = "Relatório de produtos vendidos"; TAXAS.pdf = "Relatório de taxas".
 Gera caixa/indicadores-garden.js (lido pelo Painel do Caixa do Garden e pelo Painel Geral).
-O repositório é público: a taxa de serviço sai só por dia e acumulada, nunca por garçom.
+Taxa de serviço por dia, acumulada e por garçom (pedido do Robson em 20/12/2026).
+Ticket médio = venda do dia ÷ número de contas do dia (CONTAS abaixo, do relatório "Vendas por origem" do sistema).
 """
 import json, re, subprocess, sys, unicodedata, pathlib
 from collections import OrderedDict
 
 raiz = pathlib.Path(__file__).resolve().parent.parent
+
+# Número de contas (comandas/mesas) por dia, do relatório "Vendas por origem" do sistema. Preencha a cada envio.
+# Ticket médio do dia = venda do dia no sistema (vendas[d]) ÷ contas do dia.
+CONTAS = {
+    '2026-12-14': {'contas': 11, 'venda': 1257.41},   # fechamento do sistema: mesa 10 + venda rápida 1
+}
 
 def txt(pdf):
     return subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True, check=True).stdout
@@ -55,14 +62,18 @@ def produtos(texto):
     return itens
 
 def taxas(texto):
-    dias = OrderedDict()
+    dias = OrderedDict(); gar = {}; atual = None
     for ln in texto.splitlines():
+        mg = re.match(r'^(\S.*?)\s{2,}\d\d/\d\d/\d{4}', ln)
+        if mg and not ln.startswith('Atendente'): atual = mg.group(1).strip()
         m = re.search(r'(\d\d/\d\d/\d{4})\s+Taxa de Servi\S+\s+([\d.]+,\d\d)\s+([\d.]+,\d\d)', ln)
         if not m: continue
         d = m.group(1); iso = d[6:] + '-' + d[3:5] + '-' + d[:2]
         x = dias.setdefault(iso, {'base': 0.0, 'taxa': 0.0})
         x['base'] += num(m.group(2)); x['taxa'] += num(m.group(3))
-    return dict(sorted(dias.items()))
+        g = gar.setdefault(atual, {'base': 0.0, 'taxa': 0.0, 'dias': 0})
+        g['base'] += num(m.group(2)); g['taxa'] += num(m.group(3)); g['dias'] += 1
+    return dict(sorted(dias.items())), gar
 
 def main(pdf_prod, pdf_taxa):
     tp, tt = txt(pdf_prod), txt(pdf_taxa)
@@ -87,13 +98,17 @@ def main(pdf_prod, pdf_taxa):
         a = agg.setdefault(k, {'nome': NOMES.get(k, i['nome'].split('. ', 1)[-1].strip()), 'qtd': 0.0, 'valor': 0.0, 'cat': i['cat']})
         a['qtd'] += i['qtd']; a['valor'] += i['valor']
     lista = list(agg.values())
+    BEB = ('Bebidas', 'Cervejas', 'Doses', 'Drinks', 'Mais Drinks')
+    beb = [a for a in lista if a['cat'].startswith(BEB)]
+    com = [a for a in lista if not a['cat'].startswith(BEB)]
+    ordem = lambda L: sorted(L, key=lambda a: (-a['qtd'], -a['valor']))[:5]
     top_q = sorted(lista, key=lambda a: (-a['qtd'], -a['valor']))[:10]
     top_v = sorted(lista, key=lambda a: -a['valor'])[:10]
     r2 = lambda x: round(x, 2)
 
     bq, bv = sum(i['qtd'] for i in buffet), sum(i['valor'] for i in buffet)
     vq, vv = sum(i['qtd'] for i in vend), sum(i['valor'] for i in vend)
-    tx = taxas(tt)
+    tx, gar = taxas(tt)
     tot_taxa = num(re.search(r'Total geral:\s+([\d.]+,\d\d)', tt).group(1))
     assert abs(sum(d['taxa'] for d in tx.values()) - tot_taxa) < 0.05, 'taxas por dia não somam o total geral'
     ac, dias = 0.0, []
@@ -107,15 +122,20 @@ def main(pdf_prod, pdf_taxa):
         'buffet': {'pessoas': int(round(bq)), 'valor': r2(bv), 'medio': r2(bv / bq)},
         'semBuffet': {'itens': int(round(vq)), 'valor': r2(vv), 'medioItem': r2(vv / vq)},
         'medioItem': r2(tot_geral / tot_itens),
+        'topBebidas': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in ordem(beb)],
+        'topComidas': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in ordem(com)],
         'top': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_q],
         'topValor': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_v],
         'taxa': {'total': r2(tot_taxa), 'base': r2(base), 'pct': r2(tot_taxa / base * 100), 'dias': dias,
-                 'sobreVendas': r2(tot_taxa / tot_geral * 100)},
+                 'sobreVendas': r2(tot_taxa / tot_geral * 100),
+                 'garcons': sorted([{'n': ('Casa (sem garçom)' if k == 'Garden Noah' else k), 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias']} for k, g in gar.items()], key=lambda g: -g['taxa'])},
+        'contas': CONTAS,
     }
     js = ('/* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */\n'
           'window.IND_GARDEN = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
     (raiz / 'caixa' / 'indicadores-garden.js').write_text(js, encoding='utf-8')
     print(json.dumps({k: out[k] for k in ('vendas', 'itens', 'medioItem', 'buffet', 'semBuffet')}, ensure_ascii=False))
+    print('beb', out['topBebidas']); print('com', out['topComidas']); print('garcons', out['taxa']['garcons'])
     for a in out['top']: print(f"  {a['q']:>4}  {a['v']:>9.2f}  {a['n']}")
     print('taxa', out['taxa']['total'], 'base', out['taxa']['base'], out['taxa']['pct'], '%')
     for d in dias: print('  ', d)
