@@ -70,6 +70,38 @@ window.IND_GARDEN = {
    "v": 1120.0
   }
  ],
+ "topCaros": [
+  {
+   "n": "Tábua Garden",
+   "q": 5,
+   "v": 1600.0,
+   "p": 320.0
+  },
+  {
+   "n": "Picanha",
+   "q": 3,
+   "v": 780.0,
+   "p": 260.0
+  },
+  {
+   "n": "Salmão Grelhado",
+   "q": 1,
+   "v": 260.0,
+   "p": 260.0
+  },
+  {
+   "n": "Tábua do Mar",
+   "q": 6,
+   "v": 1440.0,
+   "p": 240.0
+  },
+  {
+   "n": "Camarão à Milanesa",
+   "q": 1,
+   "v": 240.0,
+   "p": 240.0
+  }
+ ],
  "top": [
   {
    "n": "Original 600 ml",

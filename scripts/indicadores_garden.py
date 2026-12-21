@@ -124,6 +124,8 @@ def main(pdf_prod, pdf_taxa):
         'medioItem': r2(tot_geral / tot_itens),
         'topBebidas': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in ordem(beb)],
         'topComidas': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in ordem(com)],
+        'topCaros': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor']), 'p': r2(a['valor'] / a['qtd'])}
+                     for a in sorted(lista, key=lambda a: (-(a['valor'] / a['qtd']), -a['qtd']))[:5]],
         'top': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_q],
         'topValor': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_v],
         'taxa': {'total': r2(tot_taxa), 'base': r2(base), 'pct': r2(tot_taxa / base * 100), 'dias': dias,
@@ -135,7 +137,7 @@ def main(pdf_prod, pdf_taxa):
           'window.IND_GARDEN = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
     (raiz / 'caixa' / 'indicadores-garden.js').write_text(js, encoding='utf-8')
     print(json.dumps({k: out[k] for k in ('vendas', 'itens', 'medioItem', 'buffet', 'semBuffet')}, ensure_ascii=False))
-    print('beb', out['topBebidas']); print('com', out['topComidas']); print('garcons', out['taxa']['garcons'])
+    print('caros', out['topCaros']); print('beb', out['topBebidas']); print('com', out['topComidas']); print('garcons', out['taxa']['garcons'])
     for a in out['top']: print(f"  {a['q']:>4}  {a['v']:>9.2f}  {a['n']}")
     print('taxa', out['taxa']['total'], 'base', out['taxa']['base'], out['taxa']['pct'], '%')
     for d in dias: print('  ', d)

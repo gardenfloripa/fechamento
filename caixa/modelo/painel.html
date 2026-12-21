@@ -290,6 +290,7 @@ box.innerHTML = `<p class="lbl">Indicadores do Garden <span>${D(I.de)} a ${D(I.a
 ${dias.map(d=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0"><span>${D(d.d)}</span><span>${R(d.taxa)} · acum. <b>${R(d.acum)}</b></span></div>`).join('')}</details>
 <h3>🍹 Top 5 bebidas</h3>${lista(I.topBebidas)}
 <h3>🍽️ Top 5 comidas</h3>${lista(I.topComidas)}
+<h3>💎 Top 5 itens mais caros</h3><ol>${I.topCaros.map(a=>`<li><span>${a.n}</span><em>${R(a.p)}</em><small>${a.q} vend.</small></li>`).join('')}</ol>
 <p class="mini">Fonte: ${I.fonte}. Buffet fora dos rankings.</p>`;
 box.hidden = false;
 })();

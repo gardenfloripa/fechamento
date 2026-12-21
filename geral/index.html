@@ -628,7 +628,7 @@ carregar().then(d=>esperaCaixa().then(()=>render(d,'vivo'))).catch(err=>{ consol
 </script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("tempo.js",function(){if(window.__TEMPO_PENDENTE!==undefined)window.desenharTempoVivo(window.__TEMPO_PENDENTE)});L("radar.js",function(){L("radar-ui.js")})})()</script>
-<script src="../caixa/indicadores-garden.js?v=202612202"></script>
+<script src="../caixa/indicadores-garden.js?v=202612203"></script>
 <script>
 /* Indicadores do Garden (relatórios do sistema): resumo. Completo no Painel do Caixa do Garden. */
 (function(){
@@ -645,8 +645,9 @@ box.innerHTML = `<h2>🍹 Garden · indicadores do sistema <small>${D(I.de)} a $
  <div><span>Bebida campeã</span><b>${I.topBebidas[0].n}</b><small>${I.topBebidas[0].q} un.</small></div>
  <div><span>Comida campeã</span><b>${I.topComidas[0].n}</b><small>${I.topComidas[0].q} un.</small></div>
 </div>
-<details><summary>Top 5 bebidas, top 5 comidas e taxa por garçom</summary>
+<details><summary>Top 5 bebidas, comidas e itens mais caros · taxa por garçom</summary>
 <div class="ig3"><div><b>🍹 Bebidas</b><ol>${li(I.topBebidas)}</ol></div><div><b>🍽️ Comidas</b><ol>${li(I.topComidas)}</ol></div>
+<div><b>💎 Mais caros</b><ol>${I.topCaros.map(a=>`<li>${a.n} <em>· ${R(a.p)} · ${a.q} vend.</em></li>`).join('')}</ol></div>
 <div><b>💁 Taxa por garçom</b><ol>${T.garcons.map(g=>`<li>${g.n} <em>· ${R(g.taxa)}</em></li>`).join('')}</ol></div></div></details>`;
 box.hidden = false;
 })();
