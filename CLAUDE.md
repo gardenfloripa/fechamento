@@ -14,7 +14,8 @@ Ele recoloca, se tiver sumido, o bloco "Diárias de extras" (`<section id="diari
 
 - Todos os painéis (Geral, Garden completo, Garden simples, Costillas, Masseria e os Painéis do Caixa) têm o link "🎓 Treinamento Comanda 10" (playlist oficial no YouTube); `garantir_caixa.py` recoloca se sumir.
 
-- Painel Geral tem, no topo, atalhos para o Lori: Gestão do Comanda 10 (gestao.comanda10.com.br), Ponto Oppi (ponto.oppitech.com.br) e Treinamento Comanda 10, com as logos em `geral/img/`.
+- Painel Geral tem, no topo, atalhos para o Lori: Gestão do Comanda 10 (gestao.comanda10.com.br), Ponto Oppi (ponto.oppitech.com.br) e Treinamento Comanda 10, em blocos com ícone (`geral/img/c10-icone.png`, `geral/img/oppi-icone.png`; treinamento com ícone de play). No celular, os 3 blocos ficam lado a lado com o ícone em cima.
+- Ticket médio do Garden (bloco "Garden · indicadores do sistema"): valor em cartão/PIX ÷ nº de pagamentos (campo `trans` de cada recebimento), no mês e nos últimos 7 dias × 7 anteriores, mais o buffet por pessoa de `caixa/indicadores-garden.js`.
 
 Mais detalhes no README.md.
 
