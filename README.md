@@ -87,4 +87,6 @@ Escreva o que mudou, por exemplo: "reserve as mesas 105 e 106", "libere a 112" o
 
 Não apague vírgulas, aspas nem chaves. Se o mapa sumir e aparecer "Não foi possível carregar o mapa agora", o arquivo ficou com algum sinal errado: abra o histórico (History) e copie a versão anterior.
 
-Nunca escreva nome, telefone, valor, sinal ou observação de cliente nesse arquivo nem na mensagem do commit: o repositório é público. Esses dados ficam só no sistema de reservas.
+Se quiser mostrar quem reservou, acrescente só o primeiro nome depois do status: `"status": "reservada", "nome": "Karine"`. Ao liberar a mesa, apague também o nome.
+
+Nunca escreva sobrenome, telefone, valor, sinal ou observação de cliente nesse arquivo nem na mensagem do commit: o repositório é público. Esses dados ficam só no sistema de reservas.

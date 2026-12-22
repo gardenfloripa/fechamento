@@ -173,22 +173,24 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* status escrito errado nunca aparece como livre */
 const st=m=>{const s=String(m.status??'').trim().toLowerCase();return Object.hasOwn(ST,s)?s:'bloqueada'};
+/* primeiro nome, só em mesa reservada */
+const nm=m=>st(m)==='reservada'?String(m.nome??'').trim().split(/\s+/)[0]:'';
 let M=[],sel=null,last='';
 
 let d='';for(let y=92;y<290;y+=16)d+=`M14 ${y}H746`;for(let y=306;y<515;y+=16)d+=`M14 ${y}H746`;for(let y=530;y<778;y+=16)d+=`M14 ${y}H262`;$('mmPl').setAttribute('d',d);
 
 function draw(){
  const f=document.activeElement?.dataset?.mesa;
- $('mmMs').innerHTML=M.map(m=>{const s=st(m),l=Math.max(0,+m.lugares||0),a=Math.min(5,Math.ceil(l/2)),b=Math.min(5,Math.floor(l/2));
+ $('mmMs').innerHTML=M.map(m=>{const s=st(m),nome=nm(m),l=Math.max(0,+m.lugares||0),a=Math.min(5,Math.ceil(l/2)),b=Math.min(5,Math.floor(l/2));
   const ch=(k,y)=>Array.from({length:k},(_,i)=>`<rect x="${-46+92*(i+.5)/k-Math.min(11,34/k)}" y="${y}" width="${Math.min(22,68/k)}" height="9" rx="3" fill="#24150c"/>`).join('');
-  return `<g class="mm-t${sel===m.numero?' on':''}" data-mesa="${esc(m.numero)}" transform="translate(${+m.x||0} ${+m.y||0})" tabindex="0" role="button" aria-pressed="${sel===m.numero}" aria-label="${esc(`Mesa ${m.numero}, ${m.area}, ${l} lugares, ${ST[s][0].toLowerCase()}`)}"><rect x="-55" y="-42" width="110" height="84" fill="transparent"/>${ch(a,-37)}${ch(b,28)}<rect class="mm-p" x="-47" y="-29" width="94" height="58" rx="8" fill="${ST[s][3]}" stroke="#0006" stroke-width="1.5"/><text class="mm-n" y="11" fill="${ST[s][2]}"${s==='bloqueada'?' stroke="#2b2932" stroke-width="7" paint-order="stroke" stroke-linejoin="round"':''}>${esc(m.numero)}</text>${s==='reservada'?'<path d="M-36 17H36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}</g>`}).join('');
+  return `<g class="mm-t${sel===m.numero?' on':''}" data-mesa="${esc(m.numero)}" transform="translate(${+m.x||0} ${+m.y||0})" tabindex="0" role="button" aria-pressed="${sel===m.numero}" aria-label="${esc(`Mesa ${m.numero}, ${m.area}, ${l} lugares, ${ST[s][0].toLowerCase()}${nome?' para '+nome:''}`)}"><rect x="-55" y="-42" width="110" height="84" fill="transparent"/>${ch(a,-37)}${ch(b,28)}<rect class="mm-p" x="-47" y="-29" width="94" height="58" rx="8" fill="${ST[s][3]}" stroke="#0006" stroke-width="1.5"/><text class="mm-n" y="${nome?0:11}" fill="${ST[s][2]}"${s==='bloqueada'?' stroke="#2b2932" stroke-width="7" paint-order="stroke" stroke-linejoin="round"':''}>${esc(m.numero)}</text>${nome?`<text y="20" fill="#fff" style="font-size:20px;font-weight:600">${esc(nome.length>9?nome.slice(0,8)+'…':nome)}</text>`:s==='reservada'?'<path d="M-36 17H36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}</g>`}).join('');
  $('mmLeg').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>st(m)===k).length;return `<g transform="translate(340 ${620+i*54})"><rect width="50" height="34" rx="6" fill="${ST[k][3]}" stroke="#ffffff59" stroke-width="1.5"/>${k==='reservada'?'<path d="M10 24H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}<text x="68" y="27">${ST[k][1]}: ${n}</text></g>`}).join('');
  if(f)document.querySelector(`#mmMs [data-mesa="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
 }
 function box(){
  const m=M.find(x=>x.numero===sel);if(!m)return;
  const s=st(m),t=`Olá! Quero reservar a mesa ${m.numero} (${m.area}, ${m.lugares} lugares) no Réveillon do Garden Floripa, em 31/12/2026. Ela ainda está disponível?`;
- $('mmBox').innerHTML=`<h3>Mesa ${esc(m.numero)}</h3><dl><div><dt>Área</dt><dd>${esc(m.area)}</dd></div><div><dt>Lugares</dt><dd>${esc(m.lugares)}</dd></div><div><dt>Status</dt><dd><i style="background:var(--${s})"></i>${ST[s][0]}</dd></div></dl>`+
+ $('mmBox').innerHTML=`<h3>Mesa ${esc(m.numero)}</h3><dl><div><dt>Área</dt><dd>${esc(m.area)}</dd></div><div><dt>Lugares</dt><dd>${esc(m.lugares)}</dd></div><div><dt>Status</dt><dd><i style="background:var(--${s})"></i>${ST[s][0]}</dd></div>${nm(m)?`<div><dt>Reserva</dt><dd>${esc(nm(m))}</dd></div>`:''}</dl>`+
  (s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
 }
 function pick(n){sel=M.find(m=>String(m.numero)===n)?.numero??null;draw();box();
