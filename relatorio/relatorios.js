@@ -578,6 +578,33 @@ A receber no mês: R$ 105.155,00
 Painel: gardenfloripa.github.io/fechamento/masseria/`
   },
   '2026-12-21': {
+    costillas: `*Costillas · Dia 21/12 (seg)*
+Operador: João Victor (almoço e jantar) · ficha nova
+
+*Total do dia: R$ 9.432,41*
+Segunda passada (14/12): R$ 10.831,42 ▼
+
+*Almoço: R$ 5.666,41*
+• Sicredi: R$ 5.406,41 (débito R$ 1.975,00 · crédito R$ 2.426,03 · PIX R$ 1.005,38)
+• Espécie: R$ 260,00 (VT Alessandra R$ 50 · chaveiro R$ 20 · R$ 190 da venda repuseram o fundo de caixa, que voltou a R$ 300)
+
+*Jantar: R$ 3.766,00*
+• Sicredi: R$ 3.321,00 (débito R$ 931,00 · crédito R$ 751,00 · PIX R$ 1.639,00)
+• Espécie: R$ 445,00 (R$ 500 contados − R$ 55 que eram do fundo)
+
+*A receber do dia: R$ 2.845,00*
+• Amaze: 56 vouchers × R$ 40 = R$ 2.240,00
+• Voucher Costillas 6 · Nice Trip 5 (R$ 55 cada) = R$ 605,00
+
+*Conferência*
+✅ Venda e despesas batem com a ficha nos dois turnos
+✅ Nenhum extra pago no caixa hoje
+⚠️ Amaze lançado na ficha a R$ 55; o valor é R$ 40
+⚠️ Comprovantes do Sicredi não enviados
+
+*Acumulado de dezembro: R$ 265.976,74*
+
+Painel: gardenfloripa.github.io/fechamento/costillas/`,
     garden: `*Garden · Dia 21/12 (seg)*
 Operador: Fernanda
 
