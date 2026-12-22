@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réveillon pé na areia · Garden Floripa</title>
-<meta name="claude:search" content="Landing page do Réveillon pé na areia do Garden Floripa, em Canasvieiras, Florianópolis: valores, cardápio, dúvidas frequentes e endereço, com um formulário que calcula o total e o sinal de 50% e envia o pedido pelo WhatsApp. Visual noturno elegante com dourado.">
-<meta name="description" content="Réveillon (31/12) pé na areia no Garden Floripa, em Canasvieiras. Veja o cardápio e o valor e reserve pelo WhatsApp com sinal de 50% via Pix.">
+<meta name="claude:search" content="Landing page do Réveillon pé na areia do Garden Floripa, em Canasvieiras, Florianópolis: valores, cardápio, mapa de mesas com as mesas livres, dúvidas frequentes e endereço, com um formulário que calcula o total e o sinal de 50% e envia o pedido pelo WhatsApp. Visual noturno elegante com dourado.">
+<meta name="description" content="Réveillon (31/12) pé na areia no Garden Floripa, em Canasvieiras. Veja o cardápio, o valor e o mapa de mesas e reserve pelo WhatsApp com sinal de 50% via Pix.">
 <meta property="og:title" content="Réveillon pé na areia · Garden Floripa">
-<meta property="og:description" content="Canasvieiras · cardápio, valor e reservas pelo WhatsApp.">
+<meta property="og:description" content="Canasvieiras · cardápio, valor, mapa de mesas e reservas pelo WhatsApp.">
 <meta property="og:image" content="img/reveillon-garden-topo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#topo">Réveillon <span>2026/27</span></a>
-<nav aria-label="Seções"><a href="#eventos">A ceia</a><a href="#cardapios">Cardápio</a><a href="#reservar">Reservar</a><a href="#duvidas">Dúvidas</a><a href="#onde">Onde</a></nav>
+<nav aria-label="Seções"><a href="#eventos">A ceia</a><a href="#cardapios">Cardápio</a><a href="#mapa">Mapa de mesas</a><a href="#reservar">Reservar</a><a href="#duvidas">Dúvidas</a><a href="#onde">Onde</a></nav>
 <a class="btn g" href="#reservar">Reservar</a>
 </div></header>
 
@@ -124,6 +124,92 @@ button,input,textarea{font:inherit;color:inherit}
 <div class="menu" id="menu"></div>
 </div>
 </section>
+
+<!-- MAPA DE MESAS (Réveillon do Garden): só leitura. Os status ficam em ceias/mesas.json -->
+<style>
+#mapa{--livre:#f6dc9c;--reservada:#8f1d33;--bloqueada:#4a4853;border-top:1px solid var(--line);background:radial-gradient(ellipse 60% 45% at 50% 0%,#0f2c22,transparent 70%),var(--bg)}
+.mm{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
+.mm-map{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.mm-map svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.mm-map text{font-family:Inter,system-ui,sans-serif;text-anchor:middle}
+.mm-z{fill:#f5efe3;font-size:25px;font-weight:600}
+.mm-t{cursor:pointer;-webkit-tap-highlight-color:transparent}.mm-t:focus{outline:none}
+.mm-n{font-size:31px;font-weight:800}
+.mm-t.on .mm-p,.mm-t:focus-visible .mm-p{stroke:#fff;stroke-width:6}
+.mm-leg text{text-anchor:start;fill:var(--ink);font-size:29px;font-weight:600}
+.mm-box{position:sticky;top:84px;border-radius:18px;padding:26px;background:var(--card);border:1px solid var(--line);scroll-margin:84px 0 90px}
+.mm-box h3{font-size:30px}.mm-box p{margin:8px 0 0;color:#ddd3c1}
+.mm-box dl{margin:16px 0 0}.mm-box dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dotted #3a3742}
+.mm-box dt{color:var(--mute)}.mm-box dd{margin:0;font-weight:700;display:flex;align-items:center;gap:8px}
+.mm-box dd i{width:14px;height:14px;border-radius:4px;border:1px solid #ffffff59}
+.mm-box .btn{width:100%;margin-top:18px;padding:0 14px}
+.mm-box .mm-av{font-size:14px;color:var(--mute);margin-top:12px}
+.mm-up{font-size:14px;color:var(--mute);margin:12px 0 0}
+@media(max-width:920px){.mm{grid-template-columns:minmax(0,1fr)}.mm-box{position:static;padding:20px}}
+</style>
+<section class="sec" id="mapa">
+<div class="wrap">
+<div class="sh"><h2>Mapa de mesas do Garden</h2><p>Réveillon de 31/12. Toque em uma mesa para ver a área, os lugares e se está livre.</p></div>
+<div class="mm">
+<div><div class="mm-map"><svg viewBox="0 0 760 790" role="group" aria-label="Planta do Garden Floripa, vista de cima, com o mar no topo">
+<defs><pattern id="mmHa" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#4a4853"/><path d="M0 0V14" stroke="#77747f" stroke-width="6"/></pattern></defs>
+<rect width="760" height="52" fill="#0f5c6d"/><path d="M0 46q48-14 95 0t95 0 95 0 95 0 95 0 95 0 95 0 95 0V78H0z" fill="#8a7450"/><text class="mm-z" x="380" y="32">Mar</text>
+<rect x="14" y="76" width="732" height="214" fill="#6a4d35"/><path d="M14 290H746V515H262V778H14z" fill="#543b28"/>
+<path id="mmPl" stroke="#5d432e" stroke-width="1.5" fill="none"/>
+<rect x="119" y="66" width="42" height="712" fill="#b99b69"/><path d="M14 77H119M161 77H746M746 290V515M14 290V778" stroke="#2f1d11" stroke-width="6" fill="none"/><path d="M14 290H119M161 290H746" stroke="#bfe6ec" stroke-width="5"/>
+<rect x="262" y="515" width="190" height="46" rx="4" fill="#2a1a10"/><text class="mm-z" x="357" y="547">Bar</text>
+<text class="mm-z" x="380" y="191">Deck</text><text class="mm-z" x="375" y="411">Salão</text><g style="fill:#1d1407"><text class="mm-z" style="fill:inherit" transform="translate(149 645) rotate(-90)">Entrada</text><text class="mm-z" style="fill:inherit" transform="translate(149 300) rotate(-90)">Acesso à praia</text><path d="M140 100V190M128 116L140 100L152 116M140 415V560M128 431L140 415L152 431" stroke="#1d1407" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="mm-leg" id="mmLeg"></g><g id="mmMs"></g></svg></div>
+<p class="mm-up" id="mmUp" role="status">Carregando o mapa…</p></div>
+<div class="mm-box" id="mmBox" aria-live="polite"><h3>Escolha a sua mesa</h3><p>Toque em uma mesa livre no mapa para pedir a reserva pelo WhatsApp.</p></div>
+</div>
+</div>
+</section>
+<script>
+{
+const WA='5548984636247';
+const ST={livre:['Livre','Livres','#1d1407','var(--livre)'],reservada:['Reservada','Reservadas','#fff','var(--reservada)'],bloqueada:['Bloqueada','Bloqueadas','#fff','url(#mmHa)']};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* status escrito errado nunca aparece como livre */
+const st=m=>{const s=String(m.status??'').trim().toLowerCase();return Object.hasOwn(ST,s)?s:'bloqueada'};
+let M=[],sel=null,last='';
+
+let d='';for(let y=92;y<290;y+=16)d+=`M14 ${y}H746`;for(let y=306;y<515;y+=16)d+=`M14 ${y}H746`;for(let y=530;y<778;y+=16)d+=`M14 ${y}H262`;$('mmPl').setAttribute('d',d);
+
+function draw(){
+ const f=document.activeElement?.dataset?.mesa;
+ $('mmMs').innerHTML=M.map(m=>{const s=st(m),l=Math.max(0,+m.lugares||0),a=Math.min(5,Math.ceil(l/2)),b=Math.min(5,Math.floor(l/2));
+  const ch=(k,y)=>Array.from({length:k},(_,i)=>`<rect x="${-46+92*(i+.5)/k-Math.min(11,34/k)}" y="${y}" width="${Math.min(22,68/k)}" height="9" rx="3" fill="#24150c"/>`).join('');
+  return `<g class="mm-t${sel===m.numero?' on':''}" data-mesa="${esc(m.numero)}" transform="translate(${+m.x||0} ${+m.y||0})" tabindex="0" role="button" aria-pressed="${sel===m.numero}" aria-label="${esc(`Mesa ${m.numero}, ${m.area}, ${l} lugares, ${ST[s][0].toLowerCase()}`)}"><rect x="-55" y="-42" width="110" height="84" fill="transparent"/>${ch(a,-37)}${ch(b,28)}<rect class="mm-p" x="-47" y="-29" width="94" height="58" rx="8" fill="${ST[s][3]}" stroke="#0006" stroke-width="1.5"/><text class="mm-n" y="11" fill="${ST[s][2]}"${s==='bloqueada'?' stroke="#2b2932" stroke-width="7" paint-order="stroke" stroke-linejoin="round"':''}>${esc(m.numero)}</text>${s==='reservada'?'<path d="M-36 17H36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}</g>`}).join('');
+ $('mmLeg').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>st(m)===k).length;return `<g transform="translate(340 ${620+i*54})"><rect width="50" height="34" rx="6" fill="${ST[k][3]}" stroke="#ffffff59" stroke-width="1.5"/>${k==='reservada'?'<path d="M10 24H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}<text x="68" y="27">${ST[k][1]}: ${n}</text></g>`}).join('');
+ if(f)document.querySelector(`#mmMs [data-mesa="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
+}
+function box(){
+ const m=M.find(x=>x.numero===sel);if(!m)return;
+ const s=st(m),t=`Olá! Quero reservar a mesa ${m.numero} (${m.area}, ${m.lugares} lugares) no Réveillon do Garden Floripa, em 31/12/2026. Ela ainda está disponível?`;
+ $('mmBox').innerHTML=`<h3>Mesa ${esc(m.numero)}</h3><dl><div><dt>Área</dt><dd>${esc(m.area)}</dd></div><div><dt>Lugares</dt><dd>${esc(m.lugares)}</dd></div><div><dt>Status</dt><dd><i style="background:var(--${s})"></i>${ST[s][0]}</dd></div></dl>`+
+ (s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
+}
+function pick(n){sel=M.find(m=>String(m.numero)===n)?.numero??null;draw();box();
+ if(innerWidth<=920)$('mmBox').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('mmMs').addEventListener('click',e=>{const g=e.target.closest('.mm-t');if(g)pick(g.dataset.mesa)});
+$('mmMs').addEventListener('keydown',e=>{const g=e.target.closest('.mm-t');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.mesa)}});
+
+async function load(){
+ try{
+  const r=await fetch('mesas.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  const j=await r.json();if(!Array.isArray(j.mesas))throw new Error('formato');
+  $('mmUp').textContent=`Atualizado em ${j.atualizado}. Planta ilustrativa, fora de escala.`;
+  const k=JSON.stringify(j);if(k===last)return;last=k;M=j.mesas;draw();box();
+ }catch(_){
+  $('mmUp').innerHTML=(M.length?'Não foi possível atualizar o mapa agora.':'Não foi possível carregar o mapa agora.')+` Consulte as mesas livres pelo <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a>.`;
+ }
+}
+load();setInterval(()=>{if(!document.hidden)load()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
 
 <style>
 .res{background:radial-gradient(ellipse 70% 50% at 50% 0%,#241c10,transparent 70%),var(--bg2);border-top:1px solid var(--line)}

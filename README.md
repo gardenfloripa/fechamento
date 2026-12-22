@@ -69,3 +69,22 @@ Taxas informadas pelo Robson: débito 0,89% D+1; crédito nacional 1,99% + 1,55%
 ### Páginas das ceias para o cliente
 - `ceias/`: só o Réveillon do Garden, com um link discreto para o Costilla's no rodapé.
 - `ceias/costillas/`: Natal e Réveillon do Costilla's (https://gardenfloripa.github.io/fechamento/ceias/costillas/).
+
+## Mapa de mesas do Réveillon do Garden (`ceias/`)
+O mapa aparece na página das ceias (https://gardenfloripa.github.io/fechamento/ceias/#mapa). O público só vê. Tudo o que muda fica em um arquivo: `ceias/mesas.json`.
+
+### Pelo Claude
+Escreva o que mudou, por exemplo: "reserve as mesas 105 e 106", "libere a 112" ou "bloqueie a 130". O Claude altera só essas mesas, atualiza a data e a hora, publica e confirma. Se a mesa já estiver reservada ou não existir, ele avisa antes de mexer.
+
+### Sozinho, no site do GitHub
+1. Entre no GitHub com a conta que tem permissão neste repositório.
+2. Abra a pasta `ceias` e o arquivo `mesas.json`.
+3. Clique no lápis (Edit this file).
+4. Ache a linha da mesa e troque só a palavra do `status`. Use uma destas três, em minúsculas e entre aspas: `"livre"`, `"reservada"` ou `"bloqueada"`.
+5. No alto do arquivo, troque a data e a hora em `atualizado`, por exemplo `"23/12/2026 14:30"`.
+6. Clique em **Commit changes** e confirme na branch `main`.
+7. Espere cerca de 1 a 2 minutos e abra a página para conferir.
+
+Não apague vírgulas, aspas nem chaves. Se o mapa sumir e aparecer "Não foi possível carregar o mapa agora", o arquivo ficou com algum sinal errado: abra o histórico (History) e copie a versão anterior.
+
+Nunca escreva nome, telefone, valor, sinal ou observação de cliente nesse arquivo nem na mensagem do commit: o repositório é público. Esses dados ficam só no sistema de reservas.

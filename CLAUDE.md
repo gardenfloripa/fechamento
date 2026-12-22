@@ -63,3 +63,11 @@ Mais detalhes no README.md.
 - Masseria: aplicado em 20/12 (todos os vouchers a R$ 55 desde 01/12; Amaze do almoço e staff valorados). Os "alunos" Amaze do jantar também são voucher (confirmado pelo Robson em 20/12): todos os 1.540 Amaze de 01 a 17/12 valorados a R$ 55. Gerador: `scripts/masseria/dados_masseria.py` (um T(...) por turno) + `python3 scripts/gerar_masseria.py`; depois `python3 scripts/garantir_caixa.py`.
 - Masseria tem turno "Tarde" (16h às 19h) desde 21/12: lance como `T(...,'Tarde',...)`; o gerador ordena Almoço → Tarde → Jantar.
 - Garden: não tem vouchers lançados em dezembro; aplicar R$ 55 se aparecerem.
+
+## Mapa de mesas do Réveillon do Garden (`ceias/mesas.json`)
+- A seção `#mapa` de `ceias/index.html` só lê `ceias/mesas.json`. Cada mesa tem somente: `numero`, `area`, `lugares`, `x`, `y` e `status` (`livre`, `reservada` ou `bloqueada`). No alto fica `atualizado` ("DD/MM/AAAA HH:MM", horário de São Paulo).
+- Quando o Robson pedir para reservar, liberar ou bloquear mesas: faça `git pull --rebase`, confira o status atual, altere só as mesas pedidas, atualize `atualizado`, valide o JSON, envie para a `main`, confira no site e diga o que mudou (mesa, antes e depois).
+- Se alguma mesa pedida não existir ou já estiver reservada (ou bloqueada, se o pedido for reservar), avise antes de alterar qualquer mesa.
+- Nunca colocar no repositório, na página ou na mensagem do commit: nome, telefone, valores, sinal ou observações de clientes. O repositório é público.
+- A página é só de visualização: não criar botão de editar, senha no código nem token do GitHub. Só quem tem permissão de escrita no repositório muda o mapa.
+- Mudanças no desenho ou no código da página: branch separada, prévia e publicação só depois do "pode publicar" do Robson. A troca de status pedida por ele já é a autorização para publicar.
