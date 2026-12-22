@@ -65,3 +65,7 @@ Imagens com marca d'água em `caixa/escala-garden/semana-N.jpg`, geradas do PDF 
 
 ## Glover Sicredi (a partir de 22/12/2026)
 Taxas informadas pelo Robson: débito 0,89% D+1; crédito nacional 1,99% + 1,55% = 3,54% D+1; crédito internacional 1,99% D+2; PIX isento (D+0). Ficam em `geral/radar.js` (`TAXAS_FORMA` e `PRAZOS_FORMA`, por forma de pagamento). No Garden, lance a máquina como `maq:'Sicredi (Garden)'` com `taxa`/`prazo` por forma (débito 0.89/1, crédito 3.54/1, crédito internacional 1.99/2, PIX 0/0); ela entra na conta Sicredi do CNPJ do Garden no painel completo. As Glover são só do Garden (confirmado em 21/12); a 'Sicredi' do Costillas não usa essas taxas.
+
+### Páginas das ceias para o cliente
+- `ceias/`: só o Réveillon do Garden, com um link discreto para o Costilla's no rodapé.
+- `ceias/costillas/`: Natal e Réveillon do Costilla's (https://gardenfloripa.github.io/fechamento/ceias/costillas/).
