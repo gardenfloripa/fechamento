@@ -46,7 +46,7 @@ def garante_treino(arq, depois_de=None):
         s = s.replace('</nav>', f'<a href="{TREINO}" target="_blank" rel="noopener">🎓 Treinamento Comanda 10</a></nav>', 1)
     p.write_text(s, encoding='utf-8'); print('corrigido treino:', arq)
 garante_treino('costillas/index.html'); garante_treino('masseria/index.html')
-garante_treino('geral/index.html', '<a class="r-link" href="?radar">🧭 Radar do dia (copiar) →</a>')
+garante_treino('geral/index.html', '<div class="acessos">')
 s0 = (raiz/'index.html').read_text(encoding='utf-8')
 if TREINO not in s0:
     s0 = s0.replace('📲 Resumo no WhatsApp</a>', f'📲 Resumo no WhatsApp</a>\n  <a class="modebtn" href="{TREINO}" target="_blank" rel="noopener">🎓 Treinamento Comanda 10</a>', 1)

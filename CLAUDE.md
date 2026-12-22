@@ -14,6 +14,8 @@ Ele recoloca, se tiver sumido, o bloco "Diárias de extras" (`<section id="diari
 
 - Todos os painéis (Geral, Garden completo, Garden simples, Costillas, Masseria e os Painéis do Caixa) têm o link "🎓 Treinamento Comanda 10" (playlist oficial no YouTube); `garantir_caixa.py` recoloca se sumir.
 
+- Painel Geral tem, no topo, atalhos para o Lori: Gestão do Comanda 10 (gestao.comanda10.com.br), Ponto Oppi (ponto.oppitech.com.br) e Treinamento Comanda 10, com as logos em `geral/img/`.
+
 Mais detalhes no README.md.
 
 ## Regra do dinheiro (todas as casas, auditada em 20/12)
@@ -28,7 +30,8 @@ Mais detalhes no README.md.
 - A página só libera o dia quando os 5 caixas estão lançados (almoço e jantar da Masseria e do Costillas + o caixa do Garden); o Robson envia cedo ao Lori.
 - A cada fechamento, salve o texto exato do relatório montado no chat em `relatorio/relatorios.js`, na data do fechamento e na chave da casa. Sem texto salvo, a página monta uma versão automática a partir do painel.
 
-## Radar do dia (Lori, WhatsApp)
+## Radar do dia (EXCLUÍDO do Painel Geral em 22/12/2026 a pedido do Robson)
+- Não há mais link nem tela do radar no Painel Geral; `geral/radar.js` continua só por causa dos prazos e taxas das adquirentes usados no "Entra na conta". O texto abaixo fica como histórico.
 - Tela própria em `geral/?radar` (link "Radar do dia" no topo do Painel Geral; o dashboard normal não mostra o radar), código em `geral/radar-ui.js`, montado com o último dia com os 5 caixas: dinheiro na conta hoje por casa e adquirente (prazos e taxas em `geral/radar.js`), espécie de ontem, pagamentos, cobranças automáticas, tempo, casas e link do Dashboard Geral.
 - O texto se divide sozinho em mensagens de até ~480 caracteres (sem "Ler mais" no WhatsApp), sem partir seção; só a primeira tem o cabeçalho. Ordem: hoje, tempo, pagamentos, cobrar, informações, resolvidos, conta por adquirente e espécie, casas e link. Pagamentos, lembretes, informações e resolvidos ficam em `geral/radar.js`: atualize quando o Robson avisar ("paguei X", "entra o boleto Y dia 20"). Máximo 3 itens em "HOJE".
 
