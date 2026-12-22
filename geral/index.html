@@ -325,15 +325,21 @@ function render(dados, fonte){
   }).join('');
 
   // gráfico de evolução: faturamento por dia, por casa e do grupo
-  el('dia-sub').textContent = `· ${dd(dias[0])} a ${dd(ult)} · ○ = dia com ficha faltando`;
+  el('dia-sub').textContent = `· ${dd(dias[0])} a ${dd(ult)} · faixa lilás = fim de semana (domingo mais forte) · ícone e temperatura média do dia · ○ = ficha faltando`;
   el('leg').innerHTML = `<span><i style="background:var(--ink)"></i>Grupo (soma)</span>` + CASAS.map(c=>`<span><i style="background:${c.cor}"></i>${c.nome}</span>`).join('');
-  const W=Math.max(320,Math.round(el('chart').clientWidth||980)),H=W<600?260:320,L=48,R=14,T=16,B=34, pw=W-L-R, ph=H-T-B;
+  const W=Math.max(320,Math.round(el('chart').clientWidth||980)),H=W<600?300:360,L=48,R=14,T=16,B=72, pw=W-L-R, ph=H-T-B;
+  // tempo de cada dia (registrado no fechamento do Garden)
+  const tempoDia = d => { const g=((dados.garden||{})[d]||[])[0]; const c=g&&g.clima&&g.clima[0]; if(!c||c.min==null||c.max==null) return null; const med=(+c.min + +c.max)/2; const frio = med<18; return {ic: frio?'🥶':(c.ic||''), med, cond:c.cond, chuva:c.chuva, frio}; };
   const vmax = Math.max(...Object.values(gdia)); const step = vmax>40000?10000:5000; const top = Math.ceil(vmax/step)*step;
   const y = v => T+ph-(v/top*ph), slot = pw/dias.length, xc = i => L+slot*i+slot/2;
   const parcial = d => !CASAS.every(c=>((dados[c.id]||{})[d]||[]).length >= c.turnos);
   let g = '';
+  dias.forEach((d,i)=>{ const w=new Date(d+'T12:00').getDay(); if(w===0||w===6) g+=`<rect x="${L+i*slot}" y="${T}" width="${slot}" height="${ph+B}" fill="${w===0?'#efe7f7':'#f6f2fa'}"/>`; });
   for(let v=0; v<=top; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v? (v/1000)+' mil':'0'}</text>`; }
-  dias.forEach((d,i)=>{ if(W>=600 || i%2===0) g+=`<text x="${xc(i)}" y="${H-B+15}" text-anchor="middle">${d.slice(8)}</text><text x="${xc(i)}" y="${H-B+28}" text-anchor="middle" style="font-size:9.5px">${wd(d)}</text>`; });
+  dias.forEach((d,i)=>{ const w=new Date(d+'T12:00').getDay(), dom=w===0, fds=w===0||w===6; const tp=tempoDia(d); const mostra = W>=600 || w===0 || (i%2===0 && w!==6 && w!==1);
+    if(tp && mostra) g+=`<text x="${xc(i)}" y="${H-B+18}" text-anchor="middle" style="font-size:${W>=600?15:12}px"><title>${tp.cond} · média ${tp.med.toFixed(0)} °C${tp.chuva!=null&&tp.chuva!=='—'?' · '+tp.chuva+'% de chuva':''}</title>${tp.ic}</text>`;
+    if(tp && mostra) g+=`<text x="${xc(i)}" y="${H-B+33}" text-anchor="middle" style="font-size:10px;fill:${tp.frio?'#2f6fb5':'var(--mut)'}">${tp.med.toFixed(0)}°</text>`;
+    if(mostra) g+=`<text x="${xc(i)}" y="${H-B+50}" text-anchor="middle" style="${fds?'font-weight:700;fill:var(--ink)':''}">${d.slice(8)}</text><text x="${xc(i)}" y="${H-B+63}" text-anchor="middle" style="font-size:9.5px;${dom?'font-weight:700;fill:#7a4fa8':(fds?'font-weight:700;fill:var(--ink)':'')}">${wd(d)}</text>`; });
   const serie = (val, cor, w) => { const pts = dias.map((d,i)=>{ const v = val(d); return v>0 ? [xc(i), y(v), d] : null; });
     let path = '', on = false; pts.forEach(p=>{ if(p){ path += (on?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1); on = true; } else on = false; });
     return `<path d="${path}" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>` +
@@ -350,7 +356,8 @@ function render(dados, fonte){
     const r = e.target.closest('.hit'); if(!r){ tip.style.opacity=0; cross.setAttribute('opacity',0); return; }
     const d = r.dataset.d, i = +r.dataset.i;
     cross.setAttribute('x1', xc(i)); cross.setAttribute('x2', xc(i)); cross.setAttribute('opacity', .6);
-    tip.innerHTML = `<b>${dd(d)} · ${wd(d)}${parcial(d)?' · parcial':''}</b>` + CASAS.map(c=>`<div><span><i style="background:${c.cor}"></i>${c.nome}</span><span>${S[c.id].dia[d]!=null?fm(S[c.id].dia[d]):'sem ficha'}</span></div>`).join('') + `<div class="t"><span>Grupo</span><span>${fm(gdia[d])}</span></div>`;
+    const tq = tempoDia(d);
+    tip.innerHTML = `<b>${dd(d)} · ${wd(d)}${parcial(d)?' · parcial':''}</b>` + (tq?`<div style="display:block;opacity:.85;font-size:12px">${tq.ic} ${tq.cond} · média ${tq.med.toFixed(0)} °C</div>`:'') + CASAS.map(c=>`<div><span><i style="background:${c.cor}"></i>${c.nome}</span><span>${S[c.id].dia[d]!=null?fm(S[c.id].dia[d]):'sem ficha'}</span></div>`).join('') + `<div class="t"><span>Grupo</span><span>${fm(gdia[d])}</span></div>`;
     const cb = ch.getBoundingClientRect(), rb = r.getBoundingClientRect();
     let left = rb.left-cb.left+rb.width/2+12; if(left+190 > cb.width) left = rb.left-cb.left+rb.width/2-202; left = Math.max(0,left);
     tip.style.left = left+'px'; tip.style.top = '8px'; tip.style.opacity=1;
