@@ -618,6 +618,38 @@ Segunda passada (14/12): R$ 1.177,65
 
 *Acumulado de dezembro: R$ 70.854,69*
 
-Painel: gardenfloripa.github.io/fechamento/garden/`
+Painel: gardenfloripa.github.io/fechamento/garden/`,
+    masseria: `*Masseria · Segunda 21/12*
+
+*Total do dia: R$ 13.726,90*
+Segunda passada (14/12): R$ 21.846,10
+
+*Almoço (Marta): R$ 5.082,10*
+• Máquinas: R$ 4.712,10 (débito R$ 1.833,60 · crédito R$ 1.708,80 · PIX R$ 1.169,70)
+• Espécie: R$ 370,00 (gaveta, sem despesas)
+• A receber: 6 Amaze × R$ 45 = R$ 270,00
+
+*Tarde (Amparo, 16h às 19h): R$ 510,80*
+• Máquinas: R$ 365,80 (débito R$ 120,00 · PIX R$ 245,80)
+• Espécie: R$ 145,00 (gaveta R$ 94,00 + saco de lixo R$ 51,00)
+• A receber: 2 Amaze × R$ 45 = R$ 90,00
+
+*Jantar (Marta): R$ 8.134,00*
+• Máquinas: R$ 7.678,00 (débito R$ 1.588,00 · crédito R$ 3.745,00 · PIX R$ 2.345,00)
+• Espécie: R$ 456,00 (gaveta, sem despesas)
+• A receber: 7 Amaze × R$ 45 + 2 Voucher Costillas + 5 Nice Trip × R$ 55 = R$ 700,00
+
+*Conferência*
+✅ Vendas das três fichas conferem (máquinas + espécie)
+⚠️ Tarde: os R$ 120,00 do terminal 16348 vieram como crédito na ficha; pelo comprovante é débito, e o comprovante mostra uma transação cancelada de R$ 120,00. Confirmar se a venda valeu
+⚠️ Jantar: a ficha valorou os 7 Amaze a R$ 55 (R$ 385,00); no painel ficam a R$ 45 (R$ 315,00)
+⚠️ Comprovantes das máquinas do almoço e do jantar não enviados
+
+*Diárias de extras:* nenhuma paga no caixa.
+
+*Acumulado de dezembro: R$ 336.586,93*
+A receber no mês: R$ 106.215,00
+
+Painel: gardenfloripa.github.io/fechamento/masseria/`
   }
 };

@@ -55,6 +55,9 @@ TS.append(T('2026-12-17','Jantar','Kellen',0,1469.70,3379.39,0,581.88,[('Max',15
   notas='Dinheiro contado zerado: a espécie são só as despesas pagas no caixa (R$ 581,88); a ficha tirou as despesas da venda (escreveu R$ 4.849,09) · Terminal 16348 (R$ 1.469,70) lançado como crédito, comprovante sem o detalhe · Faltou pagar 2 extras (Bandeja e Daniel), pagos em 18/12'))
 TS.append(T('2026-12-18','Jantar','Kellen',1980.00,1800.00,3259.80,462,729.21,[('Max',150),('Bandeja',150),('Daniel',240),('Felipe',120)],[('Prado Supermercado',69.21)],rec=[('Amaze',128),('Voucher Costillas',9),('Food Voucher',8),('Nice Trip',5)],
   notas='Daniel R$ 240 inclui a diária de 17/12 que ficou sem pagar'))
+TS.append(T('2026-12-21','Almoço','Marta',1833.60,1708.80,1169.70,370,0,[],rec=[],amaze={'alm':6},notas='Athos Pay: PIX R$ 1.169,70 em um terminal; débito R$ 1.833,60 e crédito R$ 1.708,80 no outro · fundo de troco R$ 503,00 fora da venda · comprovantes das máquinas não enviados'))
+TS.append(T('2026-12-21','Tarde','Amparo',120.00,0,245.80,94,51,[],[('Saco de lixo (3 pacotes 200 L)',51)],rec=[],amaze={'alm':2},notas='Turno da tarde (16h às 19h) · a ficha escreveu os R$ 120,00 do terminal 16348 como crédito; pelo comprovante é débito, e o comprovante mostra 1 transação cancelada de R$ 120,00: confirmar se a venda valeu · PIX R$ 245,80 no terminal 15746 · fundo de troco R$ 500,00 fora da venda'))
+TS.append(T('2026-12-21','Jantar','Marta',1588.00,3745.00,2345.00,456,0,[],rec=[('Voucher Costillas',2),('Nice Trip',5)],amaze={'alm':7},notas='Athos Pay: PIX R$ 2.345,00 em um terminal; débito R$ 1.588,00 e crédito R$ 3.745,00 no outro · a ficha valorou os 7 Amaze a R$ 55 (R$ 385,00); no painel ficam a R$ 45 · fundo de troco R$ 500,00 fora da venda · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-20','Jantar','Kellen',420.00,1924.90,1355.00,50,150,[('Max',150)],rec=[('Voucher Costillas',2),('Nice Trip',2)],amaze={'alunos':104,'staff':14},notas='Ficha nova da Kellen (operadora confirmada) e ficha antiga assinada por Anderson com os mesmos valores · Athos Pay: débito R$ 420,00, crédito R$ 1.924,90, PIX R$ 1.355,00 · Extra Max R$ 150,00: diária pendente de 19/12 (confirmado pelo Robson) · 3 tíquetes já pagos (confirmado pelo Robson), fora do a receber · Ticket médio provisório: R$ 75,44 por pessoa (venda R$ 3.899,90 + a receber R$ 5.530,00 = R$ 9.429,90 ÷ 125 pessoas da ficha) · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-20','Almoço','Amparo',660.00+2569.30,369.80+2477.20,2087.60+300.00,615,0,[],rec=[('Voucher Futsal',1)],amaze={'alunos':9,'staff':46},notas='Ficha nova · Athos Pay 1: débito R$ 660,00, crédito R$ 369,80, PIX R$ 2.087,60 · Athos Pay 2: débito R$ 2.569,30, crédito R$ 2.477,20, PIX R$ 300,00 · sem despesas no caixa · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-19','Almoço','Marta',2129.30,1680.00+230.00,2010.00,815,200,[('Lucas',120),('Margarida',80)],rec=[('Voucher Futsal',57)],amaze={'alm':32}))
@@ -93,7 +96,9 @@ for x in TS:
     x['total']=x['venda']  # 20/12: receita = só o que entrou (máquinas + espécie); a receber e campo LORI ficam à parte
     x['itens']=sum(v for _,v in x['equipe'])+sum(v for _,v in x['outras'])
 dias=sorted({x['data'] for x in TS}); DIA={d:[x for x in TS if x['data']==d] for d in dias}
-comp=[d for d in dias if len(DIA[d])==2]
+comp=[d for d in dias if len(DIA[d])>=2]
+ORD={'Almoço':0,'Tarde':1,'Jantar':2}
+ABV={'Almoço':'alm.','Tarde':'tar.','Jantar':'jan.'}
 S=lambda k,L=TS: sum(x[k] for x in L)
 tot=S('total'); venda=S('venda'); arec=S('areceber'); lori=S('lori')
 alm=[x for x in TS if x['t']=='Almoço']; jan=[x for x in TS if x['t']=='Jantar']
@@ -135,6 +140,6 @@ for d in dias:
     ts=[x['t'] for x in DIA[d]]
     for t in ('Almoço','Jantar'):
         if t not in ts: falta.append(f'{t.lower()} {dm(d)}')
-HOJE='2026-12-21'
+HOJE='2026-12-22'
 falta=[f for f in falta if f!='jantar '+dm(HOJE)]
 nt=len(TS)

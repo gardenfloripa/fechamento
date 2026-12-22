@@ -8,8 +8,8 @@ head=re.sub(r'--brand:#[0-9a-f]+;--brand2:#[0-9a-f]+;--soft:#[0-9a-f]+','--brand
 head=head.replace('#cf6a4c','#b8566b').replace('#e3a38d','#dc9aa6').replace('#f1d3ca','#efd0d6').replace('#ecd0c4','#ebcfd4')
 mx=rk[0][1]
 ro=sorted(orig.items(),key=lambda x:-x[1][1]); mxr=ro[0][1][1]
-recs.sort(key=lambda r:(r[0],r[1]!='Almoço'))
-tab=''.join(f'<tr><td>{dm(d)} <em>{"alm." if t=="Almoço" else "jan."}</em></td><td>{o}</td><td>{q}</td><td>{m(v)}</td></tr>' for d,t,o,q,v in recs)+f'<tr><td>07/12 <em>alm.</em></td><td>Campo LORI</td><td>—</td><td>{m(lori)}</td></tr>'
+recs.sort(key=lambda r:(r[0],ORD.get(r[1],9)))
+tab=''.join(f'<tr><td>{dm(d)} <em>{ABV.get(t,"jan.")}</em></td><td>{o}</td><td>{q}</td><td>{m(v)}</td></tr>' for d,t,o,q,v in recs)+f'<tr><td>07/12 <em>alm.</em></td><td>Campo LORI</td><td>—</td><td>{m(lori)}</td></tr>'
 lt=sum(x['total'] for x in L); falt=[t for t in ('Almoço','Jantar') if t not in [x['t'] for x in L]]
 AMAZE_PRECO=None   # preço por voucher Amaze: preencher quando confirmado
 amz=[(x['data'],x['t'],sum(x['amaze'].values()),x['amaze']) for x in TS if x['amaze']]
@@ -18,7 +18,7 @@ amz_html=f'''<div class="bar"><div class="bl"><span>Amaze <em>{amz_q} vouchers</
 <p class="note">Amaze: {sum(a.get("alm",0) for *_,a in amz)} vouchers, {sum(a.get("alunos",0) for *_,a in amz)} alunos e {sum(a.get("staff",0) for *_,a in amz)} staff. Vouchers Amaze entram no a receber a R$ 45. Os alunos do jantar ficam fora até confirmar se são voucher (R$ 55) ou pagantes (pagam na hora).</p>'''
 if not amz_q: amz_html=''
 def lab(a): return ', '.join(f'{v} {"voucher" if k=="alm" else {"alunos":"aluno"}.get(k,k)}{"" if v==1 or k=="staff" else "s"}' for k,v in a.items())
-tab+=''.join(f'<tr><td>{dm(d)} <em>{"alm." if t=="Almoço" else "jan."}</em></td><td>Amaze <em>{lab(a)}</em></td><td>{q}</td><td>{m(q*AMAZE_PRECO) if AMAZE_PRECO else "a definir"}</td></tr>' for d,t,q,a in sorted(amz,key=lambda z:(z[0],z[1]=='Jantar')))
+tab+=''.join(f'<tr><td>{dm(d)} <em>{ABV.get(t,"jan.")}</em></td><td>Amaze <em>{lab(a)}</em></td><td>{q}</td><td>{m(q*AMAZE_PRECO) if AMAZE_PRECO else "a definir"}</td></tr>' for d,t,q,a in sorted(amz,key=lambda z:(z[0],z[1]=='Jantar')))
 import json
 OBS=json.load(open(os.path.join(M,'obs_atual.json')))
 def mqs(x): return f'Athos {m(x["athos"])}'+(f'<br>PagBank {m(x["pagbank"])}' if x['pagbank'] else '')
@@ -68,7 +68,7 @@ P.append(f'''<section><h2>Último dia · {dm(last)} <small>({sem(last)}) · {m(l
 <tr><th>Data</th><th>Turno</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
 ''')
 rows=''
-for x in sorted(TS,key=lambda x:(x['data'],x['t']=='Jantar'),reverse=True):
+for x in sorted(TS,key=lambda x:(x['data'],ORD.get(x['t'],9)),reverse=True):
     ar=x['areceber']+x['lori']
     rows+=f'<tr><td>{dm(x["data"])} <em>{sem(x["data"])}</em></td><td>{x["t"]}</td><td>{mqs(x)}</td><td>{m(x["esp"])}</td><td>{m(ar) if ar else "—"}</td><td><b>{m(x["total"])}</b></td></tr>'
     ob=[]
