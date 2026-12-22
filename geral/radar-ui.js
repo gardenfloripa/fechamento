@@ -5,7 +5,7 @@ const CASAS = [
   {id:'garden', nome:'Garden', em:'🟢', hex:'#0e8a68', turnos:1},
   {id:'costillas', nome:'Costillas', em:'🟠', hex:'#e0892c', turnos:2},
   {id:'masseria', nome:'Masseria', em:'🍷', hex:'#9a3c5c', turnos:2}];
-const ADQ_COR = {'Athos Pay':'#3b3a6b','Athos Pay (Garden)':'#6a5fc4','Sicredi':'#3f7d3a','PagBank':'#c9a227','Stone':'#2f8f6f','Azulzinha':'#2f6fb5'};
+const ADQ_COR = {'Athos Pay':'#3b3a6b','Athos Pay (Garden)':'#6a5fc4','Sicredi (Garden)':'#5a9a55','Sicredi':'#3f7d3a','PagBank':'#c9a227','Stone':'#2f8f6f','Azulzinha':'#2f6fb5'};
 const WD = ['dom','seg','ter','qua','qui','sex','sáb'], WDL = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const fm = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const mil = v => Math.abs(v) >= 1000 ? (v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' mil' : v.toLocaleString('pt-BR',{maximumFractionDigits:0});
@@ -43,10 +43,10 @@ window.desenharRadar = function(dados){
     Object.entries(dados[c.id]||{}).forEach(([d,ts])=>{
       if(d.slice(0,7)===ym && d<=ontem) mes[c.id] += ts.reduce((a,x)=>a+x.total,0);
       ts.forEach(x=>itensDoDia(x).forEach(it=>{
-        const pz = it.prazo!=null ? it.prazo : (R.PRAZOS[it.maq] ?? 1);
+        const pz = it.prazo!=null ? it.prazo : (((R.PRAZOS_FORMA||{})[it.maq]||{})[it.forma] ?? R.PRAZOS[it.maq] ?? 1);
         const liquida = mais(d,pz);
         if((d===ontem && liquida<=hoje) || (d<ontem && liquida===hoje)){
-          const liq = it.valor * (1 - (R.TAXAS[it.maq]||0)/100);
+          const liq = it.valor * (1 - ((((R.TAXAS_FORMA||{})[it.maq]||{})[it.forma]) ?? (R.TAXAS[it.maq]||0))/100);
           conta[c.id][it.maq] = (conta[c.id][it.maq]||0) + liq;
         }
       }));
@@ -59,7 +59,7 @@ window.desenharRadar = function(dados){
   const adqs = Object.entries(porAdq).map(([k,o])=>({k,o,t:sum(o)})).sort((a,b)=>b.t-a.t);
   const contaCasa = Object.fromEntries(CASAS.map(c=>[c.id, sum(conta[c.id])]));
   const contaTot = sum(contaCasa), espTot = sum(esp);
-  const temTaxa = Object.values(R.TAXAS||{}).some(t=>t>0);
+  const temTaxa = Object.values(R.TAXAS||{}).some(t=>t>0) || Object.values(R.TAXAS_FORMA||{}).some(o=>Object.values(o).some(t=>t>0));
 
   // pagamentos
   const fimSemana = mais(hoje,6);

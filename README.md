@@ -61,3 +61,6 @@ Com o "Relatório de produtos vendidos" e o "Relatório de taxas" do sistema do 
 
 ## Escala do Garden no Painel do Caixa (somente consulta)
 Imagens com marca d'água em `caixa/escala-garden/semana-N.jpg`, geradas do PDF da escala (`pdftoppm -r 160`), e o bloco `bloco_escala()` em `scripts/gerar_caixa.py` (só no caixa do Garden). Aviso de "não compartilhar, não tirar print e não imprimir"; o bloco some na impressão. Para trocar a escala, gere as imagens de novo e rode `python3 scripts/gerar_caixa.py`.
+
+## Glover Sicredi (a partir de 22/12/2026)
+Taxas informadas pelo Robson: débito 0,89% D+1; crédito nacional 1,99% + 1,55% = 3,54% D+1; crédito internacional 1,99% D+2; PIX isento (D+0). Ficam em `geral/radar.js` (`TAXAS_FORMA` e `PRAZOS_FORMA`, por forma de pagamento). No Garden, lance a máquina como `maq:'Sicredi (Garden)'` com `taxa`/`prazo` por forma (débito 0.89/1, crédito 3.54/1, crédito internacional 1.99/2, PIX 0/0); ela entra na conta Sicredi do CNPJ do Garden no painel completo. Em Costillas e Masseria a máquina continua como 'Sicredi' (sem separação por forma, o radar mostra o bruto).

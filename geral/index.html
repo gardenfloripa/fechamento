@@ -211,7 +211,7 @@ function lerGarden(html){
     x.recebimentos.forEach(r=>{ if(r.maq==='Caixa') esp+=r.valor; else maq[r.maq]=(maq[r.maq]||0)+r.valor; });
     const m = Object.values(maq).reduce((a,b)=>a+b,0);
     const forma={}; x.recebimentos.forEach(r=>{ if(r.maq!=='Caixa' && r.forma!=='Dinheiro') forma[r.forma]=(forma[r.forma]||0)+r.valor; });
-    out[x.data] = [{t:'Dia', maq, esp, rec:0, outros:0, total:m+esp, forma, trans:x.transCartao||null, op:x.operador, vs:x.vendaSistema, cf:(x.confirmar||[]).map(c=>c.t), clima:x.clima||null, alertas:x.alertas||[], itens:x.recebimentos.filter(r=>r.maq!=='Caixa').map(r=>({maq:r.maq, valor:r.valor, prazo:r.prazo}))}];
+    out[x.data] = [{t:'Dia', maq, esp, rec:0, outros:0, total:m+esp, forma, trans:x.transCartao||null, op:x.operador, vs:x.vendaSistema, cf:(x.confirmar||[]).map(c=>c.t), clima:x.clima||null, alertas:x.alertas||[], itens:x.recebimentos.filter(r=>r.maq!=='Caixa').map(r=>({maq:r.maq, forma:r.forma, valor:r.valor, prazo:r.prazo}))}];
   });
   const u = DAYS[DAYS.length-1];
   TEMPO = {data:u.data, amanha:(u.clima||[])[1], clima:u.clima||[], alertas:u.alertas||[]}; window.__TEMPO = TEMPO;
@@ -365,7 +365,7 @@ function render(dados, fonte){
   // ================= GERENCIAL: destaques, pizzas do mês, totalizações e semanas =================
   const HOJE_SP = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
   const recT = CASAS.reduce((a,c)=>a+S[c.id].rec,0);
-  const ADQ_COR = {'Athos Pay':'#5a52b8','Athos Pay (Garden)':'#8f86e0','Sicredi':'#3f8f3a','PagBank':'#d9a521','Azulzinha':'#2f86c9','Stone':'#c4572e'};
+  const ADQ_COR = {'Athos Pay':'#5a52b8','Athos Pay (Garden)':'#8f86e0','Sicredi (Garden)':'#6fb36a','Sicredi':'#3f8f3a','PagBank':'#d9a521','Azulzinha':'#2f86c9','Stone':'#c4572e'};
   const FORMA_COR = {'Crédito':'#2f5d9e','PIX':'#1f9e89','Débito':'#8e6bbf','Voucher-refeição':'#d9a521'};
   const NEUTRO = {'Espécie':'#a89c8c','A receber':'#d9cfc1','Campo LORI':'#ece5da','Sem detalhe':'#ece5da'};
   const pct = (v,t) => t ? (v/t*100).toLocaleString('pt-BR',{maximumFractionDigits:v/t<0.1?1:0})+'%' : '—';
@@ -509,8 +509,9 @@ function render(dados, fonte){
   const entra = {}; const maisD = (d,n)=>{ const x=new Date(d+'T12:00'); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); };
   CASAS.forEach(c=>Object.entries(dados[c.id]||{}).forEach(([d,ts])=>ts.forEach(x=>{
     const itens = x.itens || Object.entries(x.maq).map(([maq,valor])=>({maq,valor,prazo:null}));
-    itens.forEach(it=>{ const pz = it.prazo!=null ? it.prazo : (PZ[it.maq]??1), liq = maisD(d,pz);
-      if((d===ontemC && liq<=diaConta) || (d<ontemC && liq===diaConta)){ const k = it.maq; (entra[k] ||= {v:0,casas:{}}); const v = it.valor*(1-(TX[it.maq]||0)/100); entra[k].v += v; entra[k].casas[c.id]=(entra[k].casas[c.id]||0)+v; } });
+    const TXF = (window.RADAR&&window.RADAR.TAXAS_FORMA)||{}, PZF = (window.RADAR&&window.RADAR.PRAZOS_FORMA)||{};
+    itens.forEach(it=>{ const pz = it.prazo!=null ? it.prazo : ((PZF[it.maq]||{})[it.forma] ?? PZ[it.maq] ?? 1), liq = maisD(d,pz);
+      if((d===ontemC && liq<=diaConta) || (d<ontemC && liq===diaConta)){ const k = it.maq; (entra[k] ||= {v:0,casas:{}}); const v = it.valor*(1-(((TXF[it.maq]||{})[it.forma]) ?? (TX[it.maq]||0))/100); entra[k].v += v; entra[k].casas[c.id]=(entra[k].casas[c.id]||0)+v; } });
   })));
   const entraL = Object.entries(entra).sort((a,b)=>b[1].v-a[1].v), entraT = entraL.reduce((a,[,o])=>a+o.v,0);
   const espOntem = CASAS.reduce((a,c)=>a+((dados[c.id]||{})[ontemC]||[]).reduce((b,x)=>b+x.esp,0),0);
