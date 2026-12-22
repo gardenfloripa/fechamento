@@ -89,10 +89,10 @@ body.so-radar .hero,body.so-radar .share,body.so-radar #periodo,body.so-radar .r
 .dest h2{margin-bottom:10px}.dest-f{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:720px){.dest-f{grid-template-columns:repeat(4,1fr)}}@media(min-width:980px){.dest-f{grid-template-columns:repeat(5,1fr)}}
 .dest-f.sm{margin:10px 0}@media(min-width:980px){.dest-f.sm{grid-template-columns:repeat(6,1fr)}}
 .hl{background:var(--bg);border-radius:10px;padding:9px 11px}.hl span{display:block;font-size:11.5px;color:var(--mut);font-weight:600}.hl b{display:block;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:2px}.hl small{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
-.dest-f>.hl:first-child{background:var(--ink);color:#fff}.dest-f>.hl:first-child span,.dest-f>.hl:first-child small{color:#d3c9bd}
+
 .dn-g{display:grid;grid-template-columns:1fr;gap:16px}#mesviz .dn-g .dn{flex-direction:column;align-items:stretch}#mesviz .dn-g .dn svg{margin:0 auto}@media(min-width:820px){.dn-g{grid-template-columns:repeat(3,1fr)}.dn-g.two-d{grid-template-columns:repeat(2,1fr)}}
 .dn-g h3,#mesviz h3{font-size:14px;margin:0 0 8px}#mesviz h3 small{font-weight:400;color:var(--mut)}
-.dn{display:flex;gap:12px;align-items:center}.dn svg{width:150px;height:150px;flex:none}.dn-c{font-size:14px;font-weight:700;fill:var(--ink)}.dn-s{font-size:10px;fill:var(--mut)}
+.dn{display:flex;gap:12px;align-items:center}.dn svg{width:150px;height:150px;flex:none}.dn-c{font-size:22px;font-weight:700;fill:var(--ink)}.dn-s{font-size:10px;fill:var(--mut)}
 .dn-l{list-style:none;margin:0;padding:0;flex:1;min-width:0;font-size:12.5px}.dn-l li{display:grid;grid-template-columns:12px 1fr auto 38px;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}
 .dn-l i{width:10px;height:10px;border-radius:3px}.dn-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn-l b{font-variant-numeric:tabular-nums;font-weight:600;font-size:12px}.dn-l em{font-style:normal;color:var(--mut);text-align:right;font-size:11.5px}
 @media(max-width:420px){.dn{flex-direction:column;align-items:stretch}.dn svg{margin:0 auto}}
@@ -145,6 +145,18 @@ body.modo-lori #mesviz>:not(h2):not(.dn-g){display:none!important}body.modo-lori
 @media(max-width:860px){.acessos{float:none;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ac{min-width:0;flex-direction:column;gap:6px;padding:10px 4px 8px;text-align:center}.ac span{align-items:center}.ac b{font-size:12.5px;white-space:nowrap}.ac small{font-size:10.5px}}
 .tv{margin:10px 0 4px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:13.5px;display:flex;flex-direction:column;gap:3px}.tv>b{font-size:14px}
 
+
+/* visual 22/12 */
+body{font-variant-numeric:tabular-nums}
+.menu{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px max(12px,calc((100% - 1016px)/2));background:rgba(243,239,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.menu::-webkit-scrollbar{display:none}.menu a{flex:none;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line)}.menu a:hover{border-color:var(--ink)}
+body.modo-lori .menu{display:none}main section,main .casas{scroll-margin-top:56px}
+body.modo-lori #indg{display:none!important}
+.rz-c.al{align-self:start}.rz-o{margin-top:8px!important}.rz-o li{background:#fff;border:0!important;border-radius:9px;padding:9px 12px!important;margin:0 0 6px;font-size:13.5px;box-shadow:0 1px 0 #f1e3cc}.rz-o li:last-child{margin:0}
+.sem-v.zero{color:var(--mut)}
+.dn-g h3 small{font-weight:500;color:var(--mut)}
+@media(max-width:600px){header h1{font-size:21px}}
+@media(max-width:819px){#mesviz .dn-g .dn:not(.dn-long),#semanas .dn-g .dn:not(.dn-long){flex-direction:row!important;align-items:center!important}#mesviz .dn-g .dn:not(.dn-long) svg,#semanas .dn-g .dn:not(.dn-long) svg{width:112px;height:112px;margin:0!important}.dn-g{gap:22px}}
 </style>
 </head><body>
 <script>if(/[?&]radar/.test(location.search)) document.body.classList.add("so-radar");</script>
@@ -158,15 +170,16 @@ body.modo-lori #mesviz>:not(h2):not(.dn-g){display:none!important}body.modo-lori
  <div><span>Melhor dia do grupo</span><b id="h-best">—</b><small id="h-best-s"></small></div>
 </div>
 </div></header>
+<nav class="menu" id="menu" aria-label="Seções do painel"><a href="#resumo">⚡ Resumo</a><a href="#destaques">⭐ Destaques</a><a href="#mesviz">🥧 Mês</a><a href="#casas">🏠 Casas</a><a href="#indg">🍹 Garden</a><a href="#evol">📈 Evolução</a><a href="#calor">🗓️ Dia da semana</a><a href="#semanas">📆 Semanas</a><a href="#diarias">🧾 Diárias</a></nav>
 <main>
 <a class="r-back" href="./">← Dashboard Geral</a>
 <section id="resumo" class="resumo"></section>
 <section id="destaques" class="dest"></section>
-<section id="indg" hidden></section>
 <section id="mesviz"></section>
 <div class="casas" id="casas"></div>
+<section id="indg" hidden></section>
 
-<section><h2>Evolução do faturamento por dia <small id="dia-sub"></small></h2>
+<section id="evol"><h2>Evolução do faturamento por dia <small id="dia-sub"></small></h2>
 <div class="leg" id="leg"></div>
 <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
 <p class="tv" id="tv"></p>
@@ -392,8 +405,8 @@ function render(dados, fonte){
       if(ang>=Math.PI*2-0.0001) return `<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${x.c}" stroke-width="${R-r}"><title>${x.n} · ${fm(x.v)} · ${pct(x.v,T)}</title></circle>`;
       const L = (s1-s0)>Math.PI?1:0, p=(rr,a)=>`${(cx+rr*Math.cos(a)).toFixed(2)},${(cy+rr*Math.sin(a)).toFixed(2)}`;
       return `<path d="M${p(R,s0)} A${R},${R} 0 ${L} 1 ${p(R,s1)} L${p(r,s1)} A${r},${r} 0 ${L} 0 ${p(r,s0)} Z" fill="${x.c}"><title>${x.n} · ${fm(x.v)} · ${pct(x.v,T)}</title></path>`; }).join('');
-    return `<div class="dn"><svg viewBox="0 0 160 160" role="img" aria-label="${centro}">${arcs}<text x="80" y="77" text-anchor="middle" class="dn-c">${centro}</text><text x="80" y="94" text-anchor="middle" class="dn-s">${sub||''}</text></svg>
-      <ul class="dn-l">${segs.map(x=>`<li><i style="background:${x.c}"></i><span>${x.dot?`<u style="background:${x.dot}"></u>`:''}${x.n}</span><b>${fm(x.v)}</b><em>${pct(x.v,T)}</em></li>`).join('')}</ul></div>`;
+    return `<div class="dn${segs.length>6?' dn-long':''}"><svg viewBox="0 0 160 160" role="img" aria-label="${centro}">${arcs}${(()=>{ const t=segs.reduce((a,x)=>!a||x.v>a.v?x:a,null); if(!t) return ''; const nm=t.n.split(' · ')[0]; return `<text x="80" y="80" text-anchor="middle" class="dn-c">${pct(t.v,T)}</text><text x="80" y="97" text-anchor="middle" class="dn-s">${nm.length>16?nm.slice(0,15)+'…':nm}</text>`; })()}</svg>
+      <ul class="dn-l">${segs.map(x=>`<li><i style="background:${x.c}"></i><span>${x.dot?`<u style="background:${x.dot}"></u>`:''}${x.n}</span><b title="${fm(x.v)}">${fk(x.v)}</b><em>${pct(x.v,T)}</em></li>`).join('')}</ul></div>`;
   }
   const curto = v => v>=1e6 ? (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi' : v>=1000 ? (v/1000).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil' : v.toLocaleString('pt-BR',{maximumFractionDigits:0});
 
@@ -429,11 +442,11 @@ function render(dados, fonte){
   const ticketG = M.transG ? M.cartaoG/M.transG : null;
   const turnoTxt = t => `${t.c.nome} · ${t.t.toLowerCase()==='dia'?'dia':t.t.toLowerCase()} ${dd(t.d)}`;
   const DEST = [
-    ['Maior venda (dia)', maxCD?fm(maxCD.v):'—', maxCD?`${maxCD.c.nome} · ${dd(maxCD.d)} ${wd(maxCD.d)}`:''],
-    ['Maior turno', maxT?fm(maxT.v):'—', maxT?turnoTxt(maxT):''],
-    ['Melhor dia da semana', bestWd?WDL[bestWd.w]:'—', bestWd?`média ${fk(bestWd.m)} · pior: ${WDL[worstWd.w].toLowerCase()} ${fk(worstWd.m)}`:''],
-    ...CASAS.filter(c=>c.id!=='garden').map(c=>{ const l=Object.entries(dados[c.id]||{}).filter(([d])=>d.startsWith(ym)).flatMap(([d,ts])=>ts.filter(t=>t.tk).map(t=>({d,t}))).sort((x,y)=>x.d<y.d?-1:1); const u=l[l.length-1]; return u ? ['Ticket médio · '+c.nome, fm(u.t.tk.v), `${u.t.t.toLowerCase()} ${dd(u.d)} · ${u.t.tk.n} pessoas · venda + a receber${u.t.tk.prov?' · provisório':''}`] : null; }).filter(Boolean),
-    ['Espécie', fm(M.esp), `${pct(M.esp,G)} da receita`]
+    ['🏆 Maior venda (dia)', maxCD?fm(maxCD.v):'—', maxCD?`${maxCD.c.nome} · ${dd(maxCD.d)} ${wd(maxCD.d)}`:''],
+    ['🔝 Maior turno', maxT?fm(maxT.v):'—', maxT?turnoTxt(maxT):''],
+    ['📅 Melhor dia da semana', bestWd?WDL[bestWd.w]:'—', bestWd?`média ${fk(bestWd.m)} · pior: ${WDL[worstWd.w].toLowerCase()} ${fk(worstWd.m)}`:''],
+    ...CASAS.filter(c=>c.id!=='garden').map(c=>{ const l=Object.entries(dados[c.id]||{}).filter(([d])=>d.startsWith(ym)).flatMap(([d,ts])=>ts.filter(t=>t.tk).map(t=>({d,t}))).sort((x,y)=>x.d<y.d?-1:1); const u=l[l.length-1]; return u ? ['🎟️ Ticket médio · '+c.nome, fm(u.t.tk.v), `${u.t.t.toLowerCase()} ${dd(u.d)} · ${u.t.tk.n} pessoas · venda + a receber${u.t.tk.prov?' · provisório':''}`] : null; }).filter(Boolean),
+    ['💵 Espécie', fm(M.esp), `${pct(M.esp,G)} da receita`]
   ];
   el('destaques').innerHTML = `<h2>Destaques do mês <small>· ${dd(dias[0])} a ${dd(ult)}</small></h2><div class="dest-f">${DEST.map(h=>`<div class="hl"><span>${h[0]}</span><b>${h[1]}</b><small>${h[2]}</small></div>`).join('')}</div>
     <p class="note">Ticket médio do Costillas e da Masseria: só nos turnos em que a ficha traz o número de pessoas (venda + a receber ÷ pessoas). Maior venda: o dia de um restaurante, contando só dias com todos os caixas daquela casa lançados.</p>`;
@@ -468,9 +481,9 @@ function render(dados, fonte){
   const omax = origens.length ? origens[0][1].v : 1;
   el('mesviz').innerHTML = `<h2>Mês vigente <small>· acumulado de ${dd(dias[0])} a ${dd(ult)}</small></h2>
     <div class="dn-g">
-      <div><h3>Por casa</h3>${donut(CASAS.map(c=>({n:c.nome,v:totSemLori(c),c:c.hex})).sort((a,b)=>b.v-a.v), 'R$ '+curto(GL), 'grupo')}</div>
-      <div><h3>Forma de pagamento</h3>${donut(ORDEM_F.map(k=>({n:k,v:formaG[k],c:corF(k)})), 'R$ '+curto(GL), 'grupo')}</div>
-      <div><h3>Por adquirente e operação</h3>${donut(adqSegs, 'R$ '+curto(GL), 'grupo')}</div>
+      <div><h3>Por casa <small>· R$ ${curto(GL)}</small></h3>${donut(CASAS.map(c=>({n:c.nome,v:totSemLori(c),c:c.hex})).sort((a,b)=>b.v-a.v), 'R$ '+curto(GL), 'grupo')}</div>
+      <div><h3>Forma de pagamento <small>· R$ ${curto(GL)}</small></h3>${donut(ORDEM_F.map(k=>({n:k,v:formaG[k],c:corF(k)})), 'R$ '+curto(GL), 'grupo')}</div>
+      <div><h3>Por adquirente e operação <small>· R$ ${curto(GL)}</small></h3>${donut(adqSegs, 'R$ '+curto(GL), 'grupo')}</div>
     </div>
     <details class="tabf"><summary>Ver totalização por forma de pagamento (tabela por casa)</summary>
     <div class="scroll"><table class="tf"><tr><th></th>${CASAS.map(c=>`<th><span class="dot" style="background:${c.hex}"></span>${c.nome}</th>`).join('')}<th>Grupo</th><th>%</th></tr>
@@ -595,17 +608,17 @@ function render(dados, fonte){
     const mx = cdW.reduce((a,x)=>!a||x.v>a.v?x:a,null), mn = cdW.filter(x=>x.v>0).reduce((a,x)=>!a||x.v<a.v?x:a,null);
     const tW = A.turnos.filter(t=>completoDia(t.d)), mxT = tW.reduce((a,t)=>!a||t.v>a.v?t:a,null);
     const aberta = w.dias[w.dias.length-1] > ult;
-    const html = `<details class="sem"${i===comDados.length-1?' open':''}><summary><b>Semana ${i+1}</b> <span class="sem-p">${dd(w.dias[0])} a ${dd(w.dias[w.dias.length-1])}${aberta?' · em andamento':''}</span><span class="sem-t">${fm(A.tot)}</span>${comp!=null?`<span class="sem-v ${comp>=0?'up':'dn'}">${comp>=0?'▲':'▼'} ${Math.abs(comp).toFixed(0)}% <small>média/dia vs semana ${i}</small></span>`:''}</summary>
+    const html = `<details class="sem"${i===comDados.length-1?' open':''}><summary><b>Semana ${i+1}</b> <span class="sem-p">${dd(w.dias[0])} a ${dd(w.dias[w.dias.length-1])}${aberta?' · em andamento':''}</span><span class="sem-t">${fm(A.tot)}</span>${comp!=null?(Math.abs(comp)<0.5?`<span class="sem-v zero">= 0% <small>média/dia vs semana ${i}</small></span>`:`<span class="sem-v ${comp>=0?'up':'dn'}">${comp>=0?'▲':'▼'} ${Math.abs(comp).toFixed(0)}% <small>média/dia vs semana ${i}</small></span>`):''}</summary>
       <div class="dest-f sm">
-        <div class="hl"><span>Média por dia</span><b>${med?fm(med):'—'}</b><small>${dc.length} dias completos</small></div>
+        ${med?`<div class="hl"><span>Média por dia</span><b>${fm(med)}</b><small>${dc.length} dias completos</small></div>`:''}
         <div class="hl"><span>Maior venda (dia)</span><b>${mx?fm(mx.v):'—'}</b><small>${mx?`${mx.c.nome} · ${dd(mx.d)} ${wd(mx.d)}`:''}</small></div>
-        <div class="hl"><span>Maior turno</span><b>${mxT?fm(mxT.v):'—'}</b><small>${mxT?turnoTxt(mxT):''}</small></div>
+        ${mxT?`<div class="hl"><span>Maior turno</span><b>${fm(mxT.v)}</b><small>${turnoTxt(mxT)}</small></div>`:''}
         <div class="hl"><span>A receber</span><b>${fm(A.rec)}</b><small>fora da receita da semana</small></div>
         <div class="hl"><span>Espécie</span><b>${fm(A.esp)}</b><small>${pct(A.esp,A.tot)} da semana</small></div>
       </div>
       <div class="dn-g two-d">
-        <div><h3>Por casa</h3>${donut(CASAS.map(c=>({n:c.nome,v:A.casa[c.id]-(A.outrosCasa[c.id]||0),c:c.hex})).sort((a,b)=>b.v-a.v), 'R$ '+curto(A.tot-A.outros), 'semana')}</div>
-        <div><h3>Por adquirente e operação</h3>${donut(segsAdq(A), 'R$ '+curto(A.tot-A.outros), 'semana')}</div>
+        <div><h3>Por casa <small>· R$ ${curto(A.tot-A.outros)}</small></h3>${donut(CASAS.map(c=>({n:c.nome,v:A.casa[c.id]-(A.outrosCasa[c.id]||0),c:c.hex})).sort((a,b)=>b.v-a.v), 'R$ '+curto(A.tot-A.outros), 'semana')}</div>
+        <div><h3>Por adquirente e operação <small>· R$ ${curto(A.tot-A.outros)}</small></h3>${donut(segsAdq(A), 'R$ '+curto(A.tot-A.outros), 'semana')}</div>
       </div>
       <div class="scroll"><table class="tf"><tr><th>Dia</th>${CASAS.map(c=>`<th><span class="dot" style="background:${c.hex}"></span>${c.nome}</th>`).join('')}<th>Grupo</th></tr>
         ${lista.map(d=>`<tr><td>${dd(d)} <em>${wd(d)}</em></td>${CASAS.map(c=>{ const ts=(dados[c.id]||{})[d]||[]; return ts.length?`<td>${fm(ts.reduce((a,x)=>a+x.total,0))}${ts.length<c.turnos?' <em>parcial</em>':''}</td>`:'<td class="miss">—</td>'; }).join('')}<td><b>${fm(A.dia[d]||0)}</b></td></tr>`).join('')}
