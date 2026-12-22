@@ -79,6 +79,11 @@ details.tn[open] .chev{transform:rotate(90deg)}
 .ind .bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:8px 0 4px}.ind .bars i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;opacity:.85;min-height:2px}
 .ind .bx{display:flex;gap:4px;font-size:10.5px;color:var(--mut)}.ind .bx span{flex:1;text-align:center}
 .ind h3{font-size:13px;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.emi .lbl button{font:inherit;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;border:1px solid #d9d2c8;background:#fff;color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer}
+.emi .it{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.emi .it span{min-width:0;overflow-wrap:anywhere}.emi .it small{display:block;font-size:13px;color:var(--mut)}.emi .it em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}
+.emi .it.x b,.emi .it.x em{text-decoration:line-through;color:var(--mut);font-weight:400}
+.emi details{border-top:1px solid var(--line);margin-top:4px}.emi summary{cursor:pointer;padding:12px 0 8px;font-size:14px;font-weight:600;color:var(--mut)}.emi h3{font-size:13px;margin:10px 0 4px;color:var(--mut)}
+.emi .av{background:var(--media-bg);color:#4d2c03;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
 @keyframes sk{to{background-position:-200% 0}}
 footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:12.5px;color:var(--mut)}
 .trocar{display:inline-flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;justify-content:center}
@@ -97,6 +102,10 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <span><b>Recibo de diária</b><small id="ctaTxt">Pagar um extra e imprimir o recibo</small></span>
     <span class="go">›</span>
   </a>
+  <section class="card emi" aria-label="Recibos emitidos">
+    <p class="lbl">🧾 Recibos emitidos <button type="button" id="emAt">Atualizar</button></p>
+    <div id="emitidos"><div class="sk"></div><div class="sk" style="width:60%"></div></div>
+  </section>
   <a class="ajuda" href="como-usar/">❓ Primeira vez? <b>Veja o passo a passo do recibo</b></a>
   <a class="ajuda" href="https://www.youtube.com/playlist?list=PLbE_5tBxDsA5HiTVnGiISIR9qA2pAcp8x" target="_blank" rel="noopener">🎓 PDV Comanda 10: <b>vídeos de treinamento</b></a>
   <a class="ajuda" href="../fichas/masseria.pdf" download>📄 <b>Baixar ficha de fechamento</b> (em branco, para imprimir)</a>
@@ -160,6 +169,31 @@ el('sub').innerHTML = `${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'} · <b>${da
 let hist = []; try{ hist = JSON.parse(localStorage.getItem('rd_hist')) || []; }catch(e){}
 const hj = hist.filter(x => x.casa === casaId && x.data === hoje && !x.cancelado);
 if(hj.length) el('ctaTxt').textContent = `Hoje: ${hj.length} ${hj.length>1?'recibos':'recibo'} · ${fm(hj.reduce((a,x)=>a+x.valor,0))}`;
+
+/* recibos emitidos em qualquer aparelho (lidos da planilha Google): só os desta casa, hoje + 7 dias anteriores */
+async function emitidos(){
+  const box = el('emitidos'), hj = new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}), ini = desloca(hj,-7), P = C.planilha || {};
+  const soma = l => l.filter(r => !r.cancelado).reduce((a,r) => a + r.valor, 0), qt = l => { const n = l.filter(r => !r.cancelado).length; return `${n} ${n===1?'recibo':'recibos'}`; };
+  const item = r => `<div class="it${r.cancelado?' x':''}"><span><b>${esc(r.nome)}</b><small>${esc(r.n)} · ${esc(r.funcao)} · ${esc(r.ini)}–${esc(r.fim)}${r.cancelado?' · cancelado':''}</small></span><em>${fm(r.valor)}</em></div>`;
+  let meus = []; try{ meus = JSON.parse(localStorage.getItem('rd_hist')) || []; }catch(e){}
+  const pend = meus.filter(r => r.casa === casaId && !r.enviado).length;
+  const aviso = pend ? `<div class="av">${pend} ${pend>1?'recibos deste aparelho ainda não foram':'recibo deste aparelho ainda não foi'} para a planilha. Abra "Recibo de diária" com internet para enviar.</div>` : '';
+  el('emAt').disabled = true; el('emAt').textContent = 'Atualizando…';
+  try{
+    if(!P.url) throw 0;
+    const j = await (await fetch(P.url + '?desde=' + ini)).json(); if(!j.ok) throw 0;
+    const L = j.recibos.filter(r => r.casa === casaId && r.data >= ini).reverse(), H = L.filter(r => r.data === hj), O = L.filter(r => r.data < hj);
+    const dias = [...new Set(O.map(r => r.data))].sort().reverse(), aberto = box.querySelector('details')?.open;
+    box.innerHTML = `<div class="big">${fm(soma(H))}</div><div class="mini" style="margin-bottom:8px">hoje · ${qt(H)}</div>` + H.map(item).join('')
+      + (dias.length ? `<details${aberto?' open':''}><summary>Últimos 7 dias · ${qt(O)}</summary>${dias.map(d => { const l = O.filter(r => r.data === d); return `<h3>${dd(d)} (${wd(d)}) · ${fm(soma(l))}</h3>${l.map(item).join('')}`; }).join('')}</details>` : '')
+      + aviso + `<div class="mini">Todos os aparelhos desta casa · lido às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}</div>`;
+  }catch(e){ box.innerHTML = `<div class="av">Não consegui ler os recibos agora. Confira a internet e toque em Atualizar.</div>` + aviso; }
+  el('emAt').disabled = false; el('emAt').textContent = 'Atualizar';
+}
+el('emAt').onclick = emitidos;
+document.addEventListener('visibilitychange', () => { if(!document.hidden) emitidos(); });
+window.addEventListener('pageshow', e => { if(e.persisted) emitidos(); });
+emitidos();
 
 /* recados */
 const rcAll = (C.recados||[]).filter(r => (r.casa === 'todos' || r.casa === casaId) && (!r.ate || r.ate >= hoje));
