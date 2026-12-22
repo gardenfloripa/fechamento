@@ -127,7 +127,7 @@ dict(d="2026-12-20",t="Almoço",op="João Victor",maq=[("PagBank",2579.12,2114.9
  grupos="Fundo de caixa cobriu R$ 90 das despesas (reposição −R$ 90): fundo ficou em R$ 110",ficha=(6986.13,11336.13),nota="Ficha valorou o Amaze a R$ 50 (R$ 4.350); pelo padrão de R$ 55 são R$ 4.785"),
 dict(d="2026-12-20",t="Jantar",op="João Victor",maq=[("Sicredi",30,1289.90,2053,0),("PagBank",0,520,470,0)],esp=(1300,440,0,0),
  rec=[("Amaze",37,2035),("Nice Trip",3,165),("Voucher Costillas",9,495),("Voucher Futsal",6,330)],eq=[("Cláudio",120),("Franco",100),("Tomás",150),("Luis",50)],comp=[("Pão",20)],com=0,out=[],amaze=(37,0),
- grupos="Fundo de caixa do jantar: R$ 110",ficha=(6102.90,9127.90),nota="Ficha valorou o Amaze a R$ 55 (R$ 2.035); o valor é R$ 45"),
+ grupos="Fundo de caixa do jantar: R$ 110",ficha=(6102.90,9127.90),nota="Ficha valorou o Amaze a R$ 55 (R$ 2.035); o valor é R$ 40"),
 ]
 
 # ---------- cálculos e conferência ----------
@@ -150,7 +150,7 @@ for r in T:
 # Vale para Voucher Costillas, Nice Trip, voucher sem origem, Amaze (vouchers/staff; alunos pagantes pagam na hora) e futsal.
 # Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos) mantêm o valor da ficha.
 VOUCHER=55
-AMAZE=45  # 20/12: Amaze a R$ 45 (demais vouchers a R$ 55)
+AMAZE=40  # 21/12: voucher Amaze a R$ 40 (staff a R$ 35, mas as fichas do Costillas não separam staff); demais vouchers a R$ 55
 VOUCHERS={"Voucher Costillas","Nice Trip","Voucher (origem não anotada)","Amaze","Voucher Futsal"}
 FUTSAL={("2026-12-14","Almoço"):36,("2026-12-14","Jantar"):150,("2026-12-15","Almoço"):125,("2026-12-16","Almoço"):117,("2026-12-17","Almoço"):112}
 for r in T:
@@ -377,7 +377,7 @@ STYLE
 <section><h2>Por turno</h2><div class="scroll"><table>
 <tr><th>Data</th><th>Turno</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
 {linhas}</table></div>
-<p class="note">Total = só o que entrou: máquinas + espécie. A receber (vouchers e grupos; Amaze a R$ 45, demais a R$ 55) e o campo LORI de {brl(lori)} (05/12) ficam fora da receita até entrarem.</p></section>
+<p class="note">Total = só o que entrou: máquinas + espécie. A receber (vouchers e grupos; Amaze a R$ 40 e staff Amaze a R$ 35, demais a R$ 55) e o campo LORI de {brl(lori)} (05/12) ficam fora da receita até entrarem.</p></section>
 </main>
 <footer>Painel Costillas · NOAH | Método GPS · atualizado em 12/12/2026</footer>
 </body></html>""".replace("STYLE",STYLE)
