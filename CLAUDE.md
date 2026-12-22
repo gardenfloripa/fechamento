@@ -26,11 +26,8 @@ Mais detalhes no README.md.
 - Ficha nova com "Estorno / reposição fundo" negativo: a parte das despesas paga pelo fundo de caixa não é receita (espécie = D + E + F). No Costillas, anote em `grupos` "Fundo de caixa cobriu R$ X…"; o auditor desconta esse valor das diárias.
 - `garantir_caixa.py` roda `scripts/auditar_dinheiro.py` no fim e para com erro se a espécie de algum turno de Costillas ou Masseria for menor que as diárias pagas no caixa; no Garden, avisa quando a venda em dinheiro é menor que as despesas pagas (conferir se o fundo cobriu).
 
-## Relatório do dia para o Lori (copia e cola) — link EXCLUÍDO do Painel Geral em 22/12/2026 a pedido do Robson
-- Os cartões das casas não têm mais o link "Relatório do dia (copiar)"; a página `relatorio/` continua no ar só por endereço direto. O texto abaixo fica como histórico.
-- Uma mensagem por casa. Página: `relatorio/?casa=garden|costillas|masseria`.
-- A página só libera o dia quando os 5 caixas estão lançados (almoço e jantar da Masseria e do Costillas + o caixa do Garden); o Robson envia cedo ao Lori.
-- A cada fechamento, salve o texto exato do relatório montado no chat em `relatorio/relatorios.js`, na data do fechamento e na chave da casa. Sem texto salvo, a página monta uma versão automática a partir do painel.
+## Relatório do dia para o Lori (APAGADO em 22/12/2026 a pedido do Robson)
+- A página `relatorio/` e o link nos cartões do Painel Geral foram excluídos. Não recriar nem salvar textos de relatório no repositório.
 
 ## Radar do dia (EXCLUÍDO do Painel Geral em 22/12/2026 a pedido do Robson)
 - Não há mais link nem tela do radar no Painel Geral; `geral/radar.js` continua só por causa dos prazos e taxas das adquirentes usados no "Entra na conta". O texto abaixo fica como histórico.
