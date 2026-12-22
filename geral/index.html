@@ -339,7 +339,7 @@ function render(dados, fonte){
       <div class="spark"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Faturamento diário ${c.nome}">${bars}</svg></div>
       <div class="ex" id="ex-${c.id}"></div>
       ${s.falta.length?`<div class="alert">⚠ Sem ficha: ${s.falta.join(', ')}</div>`:''}
-      <a href="${c.link||c.url}">Abrir painel ${c.nome} →</a><a class="rel" href="../relatorio/?casa=${c.id}">Relatório do dia (copiar) →</a></div>`;
+      <a href="${c.link||c.url}">Abrir painel ${c.nome} →</a></div>`;
   }).join('');
 
   // gráfico de evolução: faturamento por dia, por casa e do grupo
