@@ -55,6 +55,8 @@ TS.append(T('2026-12-17','Jantar','Kellen',0,1469.70,3379.39,0,581.88,[('Max',15
   notas='Dinheiro contado zerado: a espécie são só as despesas pagas no caixa (R$ 581,88); a ficha tirou as despesas da venda (escreveu R$ 4.849,09) · Terminal 16348 (R$ 1.469,70) lançado como crédito, comprovante sem o detalhe · Faltou pagar 2 extras (Bandeja e Daniel), pagos em 18/12'))
 TS.append(T('2026-12-18','Jantar','Kellen',1980.00,1800.00,3259.80,462,729.21,[('Max',150),('Bandeja',150),('Daniel',240),('Felipe',120)],[('Prado Supermercado',69.21)],rec=[('Amaze',128),('Voucher Costillas',9),('Food Voucher',8),('Nice Trip',5)],
   notas='Daniel R$ 240 inclui a diária de 17/12 que ficou sem pagar'))
+TS.append(T('2026-12-22','Almoço','Marta',1018.80,1264.80,1744.60,750,0,[],rec=[],notas='Athos Pay: PIX R$ 1.744,60 em um terminal; débito R$ 1.018,80 e crédito R$ 1.264,80 no outro · a ficha escreveu venda R$ 4.778,00; máquinas R$ 4.028,20 + dinheiro R$ 750,00 = R$ 4.778,20 · sem vouchers e sem despesas · comprovantes das máquinas não enviados'))
+TS.append(T('2026-12-22','Jantar','Marta',1870.00,2300.00,2180.00,1450+1923.90,0,[],rec=[],notas='Dólar: grupo EGA, 33 pessoas × US$ 11 = US$ 363, convertidos pela ficha em R$ 1.923,90 e somados na espécie (dinheiro contado R$ 1.450,00 + R$ 1.923,90); pagaram com US$ 400 e receberam R$ 196,00 de troco do caixa · Athos Pay: PIX R$ 2.180,00 em um terminal; débito R$ 1.870,00 e crédito R$ 2.300,00 no outro · a ficha escreveu venda R$ 7.800,00 (cartões + dinheiro) + R$ 1.923,90 = R$ 9.723,90 · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-21','Almoço','Marta',1833.60,1708.80,1169.70,370,0,[],rec=[],amaze={'alm':6},notas='Athos Pay: PIX R$ 1.169,70 em um terminal; débito R$ 1.833,60 e crédito R$ 1.708,80 no outro · fundo de troco R$ 503,00 fora da venda · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-21','Tarde','Amparo',120.00,0,245.80,94,51,[],[('Saco de lixo (3 pacotes 200 L)',51)],rec=[],amaze={'alm':2},notas='Turno da tarde (16h às 19h) · a ficha escreveu os R$ 120,00 do terminal 16348 como crédito; pelo comprovante é débito, e o comprovante mostra 1 transação cancelada de R$ 120,00: confirmar se a venda valeu · PIX R$ 245,80 no terminal 15746 · fundo de troco R$ 500,00 fora da venda'))
 TS.append(T('2026-12-21','Jantar','Marta',1588.00,3745.00,2345.00,456,0,[],rec=[('Voucher Costillas',2),('Nice Trip',5)],amaze={'alm':7},notas='Athos Pay: PIX R$ 2.345,00 em um terminal; débito R$ 1.588,00 e crédito R$ 3.745,00 no outro · a ficha valorou os 7 Amaze a R$ 55 (R$ 385,00); no painel ficam a R$ 40 · fundo de troco R$ 500,00 fora da venda · comprovantes das máquinas não enviados'))
@@ -143,6 +145,6 @@ for d in dias:
     ts=[x['t'] for x in DIA[d]]
     for t in ('Almoço','Jantar'):
         if t not in ts: falta.append(f'{t.lower()} {dm(d)}')
-HOJE='2026-12-22'
+HOJE='2026-12-23'
 falta=[f for f in falta if f!='jantar '+dm(HOJE)]
 nt=len(TS)
