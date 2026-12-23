@@ -134,6 +134,12 @@ dict(d="2026-12-21",t="Almoço",op="João Victor",maq=[("Sicredi",1975,2426.03,1
 dict(d="2026-12-21",t="Jantar",op="João Victor",maq=[("Sicredi",931,751,1639,0)],esp=(500,0,-55,0),
  rec=[("Amaze",2,110),("Nice Trip",2,110)],eq=[],comp=[],com=0,out=[],amaze=(2,0),
  grupos="Estorno de fundo −R$ 55: dos R$ 500 contados, R$ 55 eram do fundo de caixa",ficha=(3766,3986),nota="Ficha valorou o Amaze staff a R$ 55; o valor é R$ 45"),
+dict(d="2026-12-22",t="Almoço",op="João Victor",maq=[("Sicredi",1615.28,3008.56,2329.81,0)],esp=(350,0,12,0),
+ rec=[("Voucher Costillas",6,330)],eq=[],comp=[],com=0,out=[],amaze=(0,0),
+ grupos="R$ 12 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 12)",ficha=(7315.65,7645.65)),
+dict(d="2026-12-22",t="Jantar",op="João Victor",maq=[("Athos Pay",100,0,0,0),("Sicredi",510,1960,3078,0)],esp=(2560,40,160,0),
+ rec=[("Voucher Costillas",16,880)],eq=[],comp=[("Padaria (pão)",40)],com=0,out=[],amaze=(0,0),
+ grupos="R$ 160 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 160)",ficha=(8408,9288)),
 ]
 
 # ---------- cálculos e conferência ----------
