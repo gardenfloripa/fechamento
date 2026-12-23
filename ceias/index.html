@@ -154,11 +154,11 @@ button,input,textarea{font:inherit;color:inherit}
 <div><div class="mm-map"><svg viewBox="0 0 760 790" role="group" aria-label="Planta do Garden Floripa, vista de cima, com o mar no topo">
 <defs><pattern id="mmHa" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#4a4853"/><path d="M0 0V14" stroke="#77747f" stroke-width="6"/></pattern></defs>
 <rect width="760" height="52" fill="#0f5c6d"/><path d="M0 46q48-14 95 0t95 0 95 0 95 0 95 0 95 0 95 0 95 0V78H0z" fill="#8a7450"/><text class="mm-z" x="380" y="32">Mar</text>
-<rect x="14" y="76" width="732" height="214" fill="#6a4d35"/><path d="M108 290H746V515H353V778H108z" fill="#543b28"/>
+<rect x="14" y="76" width="732" height="214" fill="#6a4d35"/><path d="M14 290H746V515H245V778H14z" fill="#543b28"/>
 <path id="mmPl" stroke="#5d432e" stroke-width="1.5" fill="none"/>
-<rect x="213" y="66" width="40" height="712" fill="#b99b69"/><path d="M14 77H213M253 77H746M746 290V515M108 290V778" stroke="#2f1d11" stroke-width="6" fill="none"/><path d="M14 290H213M253 290H746" stroke="#bfe6ec" stroke-width="5"/>
-<rect x="353" y="515" width="190" height="46" rx="4" fill="#2a1a10"/><text class="mm-z" x="448" y="547">Bar</text>
-<text class="mm-z" x="499" y="191">Deck</text><text class="mm-z" x="499" y="411">Salão</text><g style="fill:#1d1407"><text class="mm-z" style="fill:inherit" transform="translate(242 645) rotate(-90)">Entrada</text><text class="mm-z" style="fill:inherit" transform="translate(242 300) rotate(-90)">Acesso à praia</text><path d="M233 100V190M221 116L233 100L245 116M233 415V560M221 431L233 415L245 431" stroke="#1d1407" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="110" y="66" width="37" height="712" fill="#b99b69"/><path d="M14 77H110M147 77H746M746 290V515M14 290V778" stroke="#2f1d11" stroke-width="6" fill="none"/><path d="M14 290H110M147 290H746" stroke="#bfe6ec" stroke-width="5"/>
+<rect x="245" y="515" width="190" height="46" rx="4" fill="#2a1a10"/><text class="mm-z" x="340" y="547">Bar</text>
+<text class="mm-z" x="442" y="191">Deck</text><text class="mm-z" x="442" y="411">Salão</text><g style="fill:#1d1407"><text class="mm-z" style="fill:inherit" transform="translate(137 645) rotate(-90)">Entrada</text><text class="mm-z" style="fill:inherit" transform="translate(137 300) rotate(-90)">Acesso à praia</text><path d="M128 100V190M116 116L128 100L140 116M128 415V560M116 431L128 415L140 431" stroke="#1d1407" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g class="mm-leg" id="mmLeg"></g><g id="mmMs"></g></svg></div>
 <p class="mm-up" id="mmUp" role="status">Carregando o mapa…</p></div>
 <div class="mm-box" id="mmBox" aria-live="polite"><h3>Escolha a sua mesa</h3><p>Toque em uma mesa livre no mapa para pedir a reserva pelo WhatsApp.</p></div>
@@ -177,14 +177,14 @@ const st=m=>{const s=String(m.status??'').trim().toLowerCase();return Object.has
 const nm=m=>st(m)==='reservada'?String(m.nome??'').trim().split(/\s+/)[0]:'';
 let M=[],sel=null,last='';
 
-let d='';for(let y=92;y<290;y+=16)d+=`M14 ${y}H746`;for(let y=306;y<515;y+=16)d+=`M108 ${y}H746`;for(let y=530;y<778;y+=16)d+=`M108 ${y}H353`;$('mmPl').setAttribute('d',d);
+let d='';for(let y=92;y<290;y+=16)d+=`M14 ${y}H746`;for(let y=306;y<515;y+=16)d+=`M14 ${y}H746`;for(let y=530;y<778;y+=16)d+=`M14 ${y}H245`;$('mmPl').setAttribute('d',d);
 
 function draw(){
  const f=document.activeElement?.dataset?.mesa;
  $('mmMs').innerHTML=M.map(m=>{const s=st(m),nome=nm(m),l=Math.max(0,+m.lugares||0),a=Math.min(5,Math.ceil(l/2)),b=Math.min(5,Math.floor(l/2));
   const ch=(k,y)=>Array.from({length:k},(_,i)=>`<rect x="${-43+86*(i+.5)/k-Math.min(11,34/k)}" y="${y}" width="${Math.min(22,68/k)}" height="9" rx="3" fill="#24150c"/>`).join('');
   return `<g class="mm-t${sel===m.numero?' on':''}" data-mesa="${esc(m.numero)}" transform="translate(${+m.x||0} ${+m.y||0})" tabindex="0" role="button" aria-pressed="${sel===m.numero}" aria-label="${esc(`Mesa ${m.numero}, ${m.area}, ${l} lugares, ${ST[s][0].toLowerCase()}${nome?' para '+nome:''}`)}"><rect x="-49" y="-42" width="98" height="84" fill="transparent"/>${ch(a,-37)}${ch(b,28)}<rect class="mm-p" x="-44" y="-29" width="88" height="58" rx="8" fill="${ST[s][3]}" stroke="#0006" stroke-width="1.5"/><text class="mm-n" y="${nome?0:11}" fill="${ST[s][2]}"${s==='bloqueada'?' stroke="#2b2932" stroke-width="7" paint-order="stroke" stroke-linejoin="round"':''}>${esc(m.numero)}</text>${nome?`<text y="20" fill="#fff" style="font-size:20px;font-weight:600">${esc(nome.length>9?nome.slice(0,8)+'…':nome)}</text>`:s==='reservada'?'<path d="M-36 17H36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}</g>`}).join('');
- $('mmLeg').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>st(m)===k).length;return `<g transform="translate(400 ${620+i*54})"><rect width="50" height="34" rx="6" fill="${ST[k][3]}" stroke="#ffffff59" stroke-width="1.5"/>${k==='reservada'?'<path d="M10 24H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}<text x="68" y="27">${ST[k][1]}: ${n}</text></g>`}).join('');
+ $('mmLeg').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>st(m)===k).length;return `<g transform="translate(320 ${620+i*54})"><rect width="50" height="34" rx="6" fill="${ST[k][3]}" stroke="#ffffff59" stroke-width="1.5"/>${k==='reservada'?'<path d="M10 24H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}<text x="68" y="27">${ST[k][1]}: ${n}</text></g>`}).join('');
  if(f)document.querySelector(`#mmMs [data-mesa="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
 }
 function box(){
