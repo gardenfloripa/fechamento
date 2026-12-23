@@ -1154,7 +1154,41 @@ const DAYS = [
       {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
-    clima:[{ic:'⛅', cond:'Nuvens dispersas', min:21, max:29, chuva:'—', vento:33}, {ic:'❔', cond:'Ver previsão ao vivo no painel', min:null, max:null, chuva:'—'}]}
+    clima:[{ic:'⛅', cond:'Nuvens dispersas', min:21, max:29, chuva:'—', vento:33}, {ic:'❔', cond:'Ver previsão ao vivo no painel', min:null, max:null, chuva:'—'}]},
+  {data:'2026-12-22', turno:'o dia todo', operador:'Fernanda', vendaSistema:7216.79, ponto:false, despesasEnviadas:false,
+    // Ficha impressa com o cabeçalho COSTILLAS (comprovantes do Garden), turno anotado "Almoço", fundo anotado R$ 501. Sem venda nas Glover Sicredi neste dia.
+    // "Caixa/Confrapag" na ficha: Athos Pay do Garden (relatório Confrapag, 19 transações): débito 344,64 · crédito 677,92 · PIX 1.619,68 = 2.642,24 + Azulzinha crédito 544,32 (Master 381,92 + Visa 162,40, 6).
+    // Stone (15 transações): débito 1.152,74 · PIX 1.237,05 = 2.389,79. PagBank (11:16 a 18:28, 4 transações): crédito 869,12 (Visa 56,00 + Master 813,12) · PIX 20,00.
+    // Espécie: dinheiro R$ 520 + despesas R$ 120 (extra bartender) = R$ 640 (regra do dinheiro). Anotado "Reposição fundo R$ 60", não somado pela ficha. Venda do dia R$ 7.105,47.
+    // Sistema SGBr (10:35 a 19:49): dinheiro 733,40 · débito 1.211,05 · crédito 2.091,36 · PIX 3.152,98 · cortesia 28,00 · total 7.216,79.
+    caixaGuardado:[{data:'22/12', v:520.00}],
+    recebimentos:[
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:344.64, trans:null, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:677.92, trans:null, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:1619.68, trans:null, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Crédito', valor:544.32, trans:6, taxa:3.15, prazo:1},
+      {maq:'Stone', forma:'Débito', valor:1152.74, trans:null, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:1237.05, trans:null, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:869.12, trans:3, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:20.00, trans:1, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:640.00, trans:null, taxa:0, prazo:null}],
+    transCartao:44,
+    confirmar:[{t:'Dinheiro de 22/12: ficha R$ 640 × sistema R$ 733,40', d:'A ficha soma R$ 520 + R$ 120 (extra bartender) = R$ 640 e anota "Reposição fundo R$ 60" sem somar. Com a reposição, seriam R$ 700. O sistema registrou R$ 733,40 em dinheiro (e R$ 7.188,79 sem a cortesia de R$ 28). Confirmar a reposição e o fundo (anotado R$ 501).'}],
+    despesas:[
+      {forn:'Extra bartender', o:'Diária de bartender paga com dinheiro do caixa', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'⛅', cond:'Parcialmente nublado com chuva isolada', min:24, max:32, chuva:'—', vento:40}, {ic:'⛈️', cond:'Nublado com pancadas de chuva e trovoadas isoladas', min:24, max:35, chuva:87}],
+    alertas:[]}
 ];
 
 /* ===================== PEDIDOS DE COMPRA (grupo "Compras Garden") =====================

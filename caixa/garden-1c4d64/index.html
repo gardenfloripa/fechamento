@@ -119,7 +119,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <div id="ceias"></div>
     <a class="lnd" href="https://gardenfloripa.github.io/fechamento/ceias/" target="_blank" rel="noopener"><span>Página das ceias para o cliente<small>Envie este link: cardápio, valores e reserva pelo WhatsApp</small><b>gardenfloripa.github.io/fechamento/ceias</b></span><span class="go">›</span></a>
   </section>
-  <script src="../ceias.js?v=202612212306"></script>
+  <script src="../ceias.js?v=202612230632"></script>
   <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.garden||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";document.getElementById("ceias").innerHTML=L.map(function(e,i){return "<details"+(i===0?" open":"")+"><summary><span><b>"+x(e.nome)+"</b><small>"+x(e.quando)+"</small></span><span class=\"chev\">›</span></summary><ul>"+e.valores.map(function(v){return "<li>"+x(v)+"</li>"}).join("")+"</ul>"+e.cardapio.map(function(c){return "<div class=\"cd\"><b>"+x(c[0])+"</b>"+x(c[1])+"</div>"}).join("")+((e.obs||[]).length?"<ul>"+e.obs.map(function(o){return "<li>"+x(o)+"</li>"}).join("")+"</ul>":"")+"</details>"}).join("")+((E.regras||[]).length?"<div class=\"rg\"><b>Para todas as ceias</b><ul>"+E.regras.map(function(r){return "<li>"+x(r)+"</li>"}).join("")+"</ul></div>":"");})();</script>
 
   <div class="duo">
@@ -144,7 +144,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
   <section class="card esc" id="sEsc" aria-label="Escala da equipe">
     <p class="lbl">📅 Escala da equipe <span>21/12 a 10/01 · 5x2 · 42h</span></p>
     <div class="aviso forte" style="margin-bottom:10px"><span class="i">🔒</span><div><b>Somente para consulta</b><p>Não compartilhar, não tirar print e não imprimir. Versão para reunião: só folgas fixas; as variáveis ainda serão definidas.</p></div></div>
-    <details class="esc-s" open><summary>Semana 1 · 21 a 27/12</summary><div class="esc-img"><img src="../escala-garden/semana-1.jpg?v=202612212306" alt="Escala 21 a 27/12" loading="lazy" draggable="false"></div></details><details class="esc-s"><summary>Semana 2 · 28/12 a 03/01</summary><div class="esc-img"><img src="../escala-garden/semana-2.jpg?v=202612212306" alt="Escala 28/12 a 03/01" loading="lazy" draggable="false"></div></details><details class="esc-s"><summary>Semana 3 · 04 a 10/01</summary><div class="esc-img"><img src="../escala-garden/semana-3.jpg?v=202612212306" alt="Escala 04 a 10/01" loading="lazy" draggable="false"></div></details>
+    <details class="esc-s" open><summary>Semana 1 · 21 a 27/12</summary><div class="esc-img"><img src="../escala-garden/semana-1.jpg?v=202612230632" alt="Escala 21 a 27/12" loading="lazy" draggable="false"></div></details><details class="esc-s"><summary>Semana 2 · 28/12 a 03/01</summary><div class="esc-img"><img src="../escala-garden/semana-2.jpg?v=202612230632" alt="Escala 28/12 a 03/01" loading="lazy" draggable="false"></div></details><details class="esc-s"><summary>Semana 3 · 04 a 10/01</summary><div class="esc-img"><img src="../escala-garden/semana-3.jpg?v=202612230632" alt="Escala 04 a 10/01" loading="lazy" draggable="false"></div></details>
     <p class="mini">Deslize a escala para o lado para ver todos os dias.</p>
   </section>
   <style>.esc .esc-s{border-top:1px solid var(--line);padding:8px 0}.esc .esc-s summary{cursor:pointer;font-weight:700;font-size:14.5px}.esc .esc-img{overflow-x:auto;margin-top:8px;border-radius:10px;border:1px solid var(--line)}.esc .esc-img img{display:block;width:100%;min-width:640px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}@media print{#sEsc{display:none!important}body::after{content:"Escala: somente consulta no Painel do Caixa"}}</style>
@@ -160,7 +160,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
   <div id="foot"></div>
 </footer>
 <script src="../dados.js"></script>
-<script src="../indicadores-garden.js?v=202612212306"></script>
+<script src="../indicadores-garden.js?v=202612230632"></script>
 <script>
 (() => {
 const C = window.CAIXA || {recados:[], operadores:{}};
