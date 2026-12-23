@@ -1,8 +1,8 @@
 {
-  "atualizado": "22/12/2026 19:05",
+  "atualizado": "23/12/2026 14:31",
   "mesas": [
     {"numero": 101, "area": "Deck", "lugares": 4, "x": 68, "y": 125, "status": "reservada", "nome": "Robson"},
-    {"numero": 102, "area": "Deck", "lugares": 4, "x": 212, "y": 125, "status": "reservada"},
+    {"numero": 102, "area": "Deck", "lugares": 4, "x": 212, "y": 125, "status": "reservada", "nome": "Julio"},
     {"numero": 103, "area": "Deck", "lugares": 4, "x": 329, "y": 125, "status": "reservada"},
     {"numero": 104, "area": "Deck", "lugares": 4, "x": 446, "y": 125, "status": "reservada", "nome": "Adriana"},
     {"numero": 105, "area": "Deck", "lugares": 4, "x": 563, "y": 125, "status": "reservada", "nome": "Karine"},
