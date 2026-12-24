@@ -55,7 +55,8 @@ Mais detalhes no README.md.
 
 ## Amaze: R$ 40 voucher, R$ 35 staff (definido pelo Robson em 21/12/2026; substitui os R$ 45 de 20/12)
 - Voucher Amaze (vouchers e alunos com voucher) vale **R$ 40** e **staff Amaze vale R$ 35** no a receber, em todas as casas, desde 01/12. Os demais vouchers seguem a R$ 55 (regra abaixo).
-- Masseria: `AMAZE=40` e `AMAZE_STAFF=35` em `scripts/masseria/dados_masseria.py` (staff vira a origem "Amaze staff"). Costillas: `AMAZE=40` em `scripts/gerar_costillas.py`; as fichas do Costillas não separam staff, então tudo vai a R$ 40 até o Robson confirmar o que é o 2º número da tupla `amaze`.
+- Masseria: `AMAZE=40` e `AMAZE_STAFF=35` em `scripts/masseria/dados_masseria.py` (staff vira a origem "Amaze staff"). Costillas: `AMAZE=40` e `AMAZE_STAFF=35` em `scripts/gerar_costillas.py`; o 2º número da tupla `amaze` (ex.: "120 + 28" na ficha) é **staff** (confirmado pelo Robson em 24/12) e vira a origem "Amaze staff" a R$ 35.
+- Masseria: "Food Voucher" é o mesmo Voucher Futsal (confirmado em 24/12): lance sempre como `Voucher Futsal`.
 
 ## Voucher a R$ 55 (definido pelo Robson em 20/12/2026 — vale para TODAS as empresas)
 - R$ 55 é o valor padrão de cada voucher no mês de dezembro inteiro (desde 01/12) e em todo o verão 2026–27, em Garden, Costillas e Masseria: Voucher Costillas, Nice Trip, Voucher Futsal (futebol e futsal são o mesmo voucher: use sempre o nome "Voucher Futsal"), voucher sem origem (no Painel Geral fica dentro de "Demais", sem alerta) e Amaze (vouchers e staff; alunos pagantes pagam na hora). Entram em "A receber". Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos etc.) seguem o valor da ficha.

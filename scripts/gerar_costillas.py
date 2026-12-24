@@ -7,7 +7,7 @@ from datetime import date
 
 # maquina: (nome, débito, crédito, pix, voucher-cartão) ; esp: (dinheiro, despesas, troco, dólar somado em R$)
 # rec: [(origem, qtd, valor)] ; eq: [(nome, valor)] ; comp: [(item, valor)] ; com: comissões ; out: [(item, valor)]
-# amaze: (vouchers, alunos pagantes) ; usd_fora: US$ anotado fora das somas ; grupos: texto ; comprovante: texto ou None
+# amaze: (vouchers, staff) — 24/12: Robson confirmou que o 2º número é staff (R$ 35) ; usd_fora: US$ anotado fora das somas ; grupos: texto ; comprovante: texto ou None
 T=[
 dict(d="2026-12-01",t="Almoço",op="João Victor",maq=[("Sicredi",1415.71,2134.86,526.82,0)],esp=(100,515,0,0),
  rec=[],eq=[("Pedro",120),("Ryan",150),("Emanuel",120),("Gabriel",120)],comp=[],com=0,out=[("Papelaria",5)],amaze=(0,0),
@@ -168,7 +168,8 @@ for r in T:
 # Vale para Voucher Costillas, Nice Trip, voucher sem origem, Amaze (vouchers/staff; alunos pagantes pagam na hora) e futsal.
 # Grupos com preço por pessoa (Funtour, Via Brasil, CDGA, Vipmar, Los Amigos) mantêm o valor da ficha.
 VOUCHER=55
-AMAZE=40  # 21/12: voucher Amaze a R$ 40 (staff a R$ 35, mas as fichas do Costillas não separam staff); demais vouchers a R$ 55
+AMAZE=40  # 21/12: voucher Amaze a R$ 40; demais vouchers a R$ 55
+AMAZE_STAFF=35  # 24/12: o 2º número da tupla amaze é staff (confirmado pelo Robson)
 VOUCHERS={"Voucher Costillas","Nice Trip","Voucher (origem não anotada)","Amaze","Voucher Futsal"}
 FUTSAL={("2026-12-14","Almoço"):36,("2026-12-14","Jantar"):150,("2026-12-15","Almoço"):125,("2026-12-16","Almoço"):117,("2026-12-17","Almoço"):112}
 for r in T:
@@ -176,6 +177,7 @@ for r in T:
     rec=[(o,q,round(q*(AMAZE if o=="Amaze" else VOUCHER),2)) if o in VOUCHERS and q else (o,q,v) for o,q,v in rec]
     nomes={o for o,_,_ in rec}
     if r["amaze"][0] and "Amaze" not in nomes: rec.append(("Amaze",r["amaze"][0],round(r["amaze"][0]*AMAZE,2)))
+    if r["amaze"][1] and "Amaze staff" not in nomes: rec.append(("Amaze staff",r["amaze"][1],round(r["amaze"][1]*AMAZE_STAFF,2)))
     f=FUTSAL.get((r["d"],r["t"]))
     if f and "Voucher Futsal" not in nomes: rec.append(("Voucher Futsal",f,round(f*VOUCHER,2)))
     r["rec"]=rec
@@ -258,7 +260,7 @@ def obs(r):
     p=[]
     if r["grupos"]: p.append(r["grupos"])
     if r["rec"]: p.append("A receber: "+", ".join(f'{o}{f" {q}" if q else ""} = {brl(v)}' for o,q,v in r["rec"]))
-    if r["amaze"][0] or r["amaze"][1]: p.append("Amaze: "+" · ".join(x for x in [f'{r["amaze"][0]} vouchers' if r["amaze"][0] else "", f'{r["amaze"][1]} alunos pagantes' if r["amaze"][1] else ""] if x))
+    if r["amaze"][0] or r["amaze"][1]: p.append("Amaze: "+" · ".join(x for x in [f'{r["amaze"][0]} vouchers' if r["amaze"][0] else "", f'{r["amaze"][1]} staff' if r["amaze"][1] else ""] if x))
     p.append("Equipe: "+", ".join(f"{n} {v:.0f}" for n,v in r["eq"]))
     o=[f"{n} {brl(v)}" for n,v in r["comp"]+r["out"]]
     if r["com"]: o.insert(0,f"Comissão {brl(r['com'])}")
