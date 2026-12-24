@@ -1248,6 +1248,28 @@
     "base": 1811.0,
     "taxa": 217.32
    }
+  },
+  "2026-12-23": {
+   "Agustin Barela": {
+    "base": 616.0,
+    "taxa": 73.92
+   },
+   "Ignacio": {
+    "base": 1536.0,
+    "taxa": 184.32
+   },
+   "Isaias Severo": {
+    "base": 1555.0,
+    "taxa": 186.6
+   },
+   "Santiago Britez": {
+    "base": 2602.0,
+    "taxa": 312.24
+   },
+   "Vinicius Alves": {
+    "base": 199.0,
+    "taxa": 23.88
+   }
   }
  }
 }

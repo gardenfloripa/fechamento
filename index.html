@@ -1188,6 +1188,39 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'⛅', cond:'Parcialmente nublado com chuva isolada', min:24, max:32, chuva:'—', vento:40}, {ic:'⛈️', cond:'Nublado com pancadas de chuva e trovoadas isoladas', min:24, max:35, chuva:87}],
+    alertas:[]},
+  {data:'2026-12-23', turno:'o dia todo', operador:'—', vendaSistema:7928.96, ponto:false, despesasEnviadas:false,
+    // Ficha nova sem operador e sem fundo anotados (sistema: suprimento inicial R$ 501). Sem venda nas Glover Sicredi.
+    // Athos Pay do Garden (relatório Confrapag, 24 transações): débito 1.262,40 (9) · crédito 796,96 (6) · PIX 545,84 = 2.605,20. Stone (16 transações): débito 628,56 · PIX 1.115,44 = 1.744,00.
+    // Azulzinha crédito 2.562,46 (Elo 200,00 + Master 2.294,80 + Visa 67,66, 12). PagBank (14:58, 1 transação): PIX 173,60 — a ficha escreveu em "despesas" e somou à parte ("7.814,66 + 173,00").
+    // Dinheiro: ficha "dinheiro vendido total (D+E+F)" R$ 903,00 (despesas R$ 38 sem descrição); bate com o "valor conferido" do sistema (R$ 903,00) e com o dinheiro operado (R$ 904,16).
+    // Sistema SGBr (09:48 a 20:28): dinheiro 904,16 · débito 1.628,56 · crédito 3.661,36 · PIX 1.734,88 · total 7.928,96; total conferido 7.814,66 (sem o PagBank). Taxa de serviço R$ 780,96.
+    caixaGuardado:[{data:'23/12', v:903.00}],
+    recebimentos:[
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:1262.40, trans:9, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:796.96, trans:6, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:545.84, trans:9, taxa:0, prazo:0},
+      {maq:'Stone', forma:'Débito', valor:628.56, trans:null, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:1115.44, trans:null, taxa:0, prazo:0},
+      {maq:'Azulzinha', forma:'Crédito', valor:2562.46, trans:12, taxa:3.15, prazo:1},
+      {maq:'PagBank', forma:'PIX', valor:173.60, trans:1, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:903.00, trans:null, taxa:0, prazo:null}],
+    transCartao:53,
+    confirmar:[{t:'Ficha de 23/12 sem operador e com despesa de R$ 38 sem descrição', d:'Anotar quem fechou o caixa e o que foram os R$ 38 de despesas. A linha "dinheiro contado" está ilegível; o dinheiro vendido (R$ 903) bate com o sistema. O PIX de R$ 173,60 no PagBank foi lançado como venda, não como despesa.'}],
+    despesas:[
+      {forn:'Despesa do caixa', o:'Despesa paga com dinheiro do caixa (ficha: R$ 38, sem descrição)', valor:38.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'⛈️', cond:'Nublado com pancadas de chuva e trovoadas isoladas', min:24, max:35, chuva:87}, {ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:25, max:36, chuva:'—'}],
     alertas:[]}
 ];
 
