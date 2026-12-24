@@ -1,7 +1,7 @@
 # Dados e cálculos do painel da Masseria (um T(...) por turno). Gere com: python3 scripts/gerar_masseria.py
 import datetime
 from collections import defaultdict
-VALOR={'Food Voucher':50,'Voucher Futsal':50,'Voucher Costillas':50,'Nice Trip':50,'Voucher (origem não anotada)':50}
+VALOR={'Eletrônico 360':55,'Food Voucher':50,'Voucher Futsal':50,'Voucher Costillas':50,'Nice Trip':50,'Voucher (origem não anotada)':50}
 def T(data,t,op,deb,cred,pix,din,desp,equipe=(),outras=(),troco=0,rec=(),lori=0,amaze=None,pag=None,usd=0,notas='',itens_ok=True,desp_ficha=None):
     return dict(data=data,t=t,op=op,deb=deb,cred=cred,pix=pix,din=din,desp=desp,troco=troco,equipe=list(equipe),outras=list(outras),rec=list(rec),lori=lori,amaze=amaze or {},pag=pag,usd=usd,notas=notas)
 TS=[
@@ -55,6 +55,9 @@ TS.append(T('2026-12-17','Jantar','Kellen',0,1469.70,3379.39,0,581.88,[('Max',15
   notas='Dinheiro contado zerado: a espécie são só as despesas pagas no caixa (R$ 581,88); a ficha tirou as despesas da venda (escreveu R$ 4.849,09) · Terminal 16348 (R$ 1.469,70) lançado como crédito, comprovante sem o detalhe · Faltou pagar 2 extras (Bandeja e Daniel), pagos em 18/12'))
 TS.append(T('2026-12-18','Jantar','Kellen',1980.00,1800.00,3259.80,462,729.21,[('Max',150),('Bandeja',150),('Daniel',240),('Felipe',120)],[('Prado Supermercado',69.21)],rec=[('Amaze',128),('Voucher Costillas',9),('Food Voucher',8),('Nice Trip',5)],
   notas='Daniel R$ 240 inclui a diária de 17/12 que ficou sem pagar'))
+TS.append(T('2026-12-23','Almoço','Marta',870.00,535.00,1080.00,440,0,[],rec=[],notas='Athos Pay: PIX R$ 1.080,00 em um terminal; débito R$ 870,00 e crédito R$ 535,00 no outro · fundo de caixa R$ 505,00 fora da venda · sem vouchers e sem despesas · comprovantes das máquinas não enviados'))
+TS.append(T('2026-12-23','Tarde','Anderson',300.00,295.00,515.00,320,0,[],rec=[],notas='Segunda ficha marcada como ALMOÇO, do Anderson; lançada como turno da tarde até confirmar se é outro caixa ou a tarde · Athos Pay: PIX R$ 515,00 em um terminal; débito R$ 300,00 e crédito R$ 295,00 no outro · fundo de caixa R$ 505,00 fora da venda · comprovantes das máquinas não enviados'))
+TS.append(T('2026-12-23','Jantar','Marta',2014.00,3055.00,2035.00,1616,27,[],[('Prado Supermercado',27)],rec=[('Eletrônico 360',9),('Voucher Costillas',8)],notas='Athos Pay: PIX R$ 2.035,00 em um terminal; débito R$ 2.014,00 e crédito R$ 3.055,00 no outro · Eletrônico 360: origem nova, a R$ 55 como na ficha · despesa Prado R$ 27,00 paga no caixa · fundo de caixa R$ 501,00 fora da venda · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-22','Almoço','Marta',1018.80,1264.80,1744.60,750,0,[],rec=[],notas='Athos Pay: PIX R$ 1.744,60 em um terminal; débito R$ 1.018,80 e crédito R$ 1.264,80 no outro · a ficha escreveu venda R$ 4.778,00; máquinas R$ 4.028,20 + dinheiro R$ 750,00 = R$ 4.778,20 · sem vouchers e sem despesas · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-22','Jantar','Marta',1870.00,2300.00,2180.00,1450+1923.90,0,[],rec=[],notas='Dólar: grupo EGA, 33 pessoas × US$ 11 = US$ 363, convertidos pela ficha em R$ 1.923,90 e somados na espécie (dinheiro contado R$ 1.450,00 + R$ 1.923,90); pagaram com US$ 400 e receberam R$ 196,00 de troco do caixa · Athos Pay: PIX R$ 2.180,00 em um terminal; débito R$ 1.870,00 e crédito R$ 2.300,00 no outro · a ficha escreveu venda R$ 7.800,00 (cartões + dinheiro) + R$ 1.923,90 = R$ 9.723,90 · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-21','Almoço','Marta',1833.60,1708.80,1169.70,370,0,[],rec=[],amaze={'alm':6},notas='Athos Pay: PIX R$ 1.169,70 em um terminal; débito R$ 1.833,60 e crédito R$ 1.708,80 no outro · fundo de troco R$ 503,00 fora da venda · comprovantes das máquinas não enviados'))
@@ -145,6 +148,6 @@ for d in dias:
     ts=[x['t'] for x in DIA[d]]
     for t in ('Almoço','Jantar'):
         if t not in ts: falta.append(f'{t.lower()} {dm(d)}')
-HOJE='2026-12-23'
+HOJE='2026-12-24'
 falta=[f for f in falta if f!='jantar '+dm(HOJE)]
 nt=len(TS)
