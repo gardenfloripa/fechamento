@@ -140,6 +140,12 @@ dict(d="2026-12-22",t="Almoço",op="João Victor",maq=[("Sicredi",1615.28,3008.5
 dict(d="2026-12-22",t="Jantar",op="João Victor",maq=[("Athos Pay",100,0,0,0),("Sicredi",510,1960,3078,0)],esp=(2560,40,160,0),
  rec=[("Voucher Costillas",16,880)],eq=[],comp=[("Padaria (pão)",40)],com=0,out=[],amaze=(0,0),
  grupos="R$ 160 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 160)",ficha=(8408,9288)),
+dict(d="2026-12-23",t="Almoço",op="Daniel",maq=[("Sicredi",1599.58,1726.89,1438.68,0)],esp=(550,33,228.75,0),
+ rec=[],eq=[],comp=[("Dos Meninos",33)],com=0,out=[],amaze=(0,0),
+ grupos="R$ 228,75 da venda em dinheiro repuseram o fundo de caixa (R$ 412 → R$ 640)",ficha=(5576.90,5576.90)),
+dict(d="2026-12-23",t="Jantar",op="João Victor",maq=[("PagBank",235,2349,1652,0)],esp=(190,0,0,0),
+ rec=[("Voucher Costillas",9,495)],eq=[],comp=[],com=0,out=[],amaze=(0,0),
+ grupos="Fundo de caixa do jantar: R$ 640",ficha=(4426,4921)),
 ]
 
 # ---------- cálculos e conferência ----------
