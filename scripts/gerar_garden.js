@@ -110,4 +110,10 @@ ${linhas}</table></div>
 `;
 fs.mkdirSync(repo+'/garden',{recursive:true});
 fs.writeFileSync(repo+'/garden/index.html',out);
+
+// Ticket médio por dia (cartão/PIX ÷ nº de pagamentos, só recebimentos com "trans"), para o gráfico do Painel do Caixa do Garden.
+{
+  const serie = DAYS.map(x => { let v = 0, n = 0; x.recebimentos.forEach(r => { if (r.trans && r.maq !== 'Caixa' && !/dinheiro/i.test(r.forma || '')) { v += r.valor; n += r.trans; } }); return n ? {d: x.data, v: Math.round(v * 100) / 100, n, t: Math.round(v / n * 100) / 100} : null; }).filter(Boolean);
+  fs.writeFileSync(repo + '/caixa/ticket-garden.js', '/* Gerado por scripts/gerar_garden.js a cada fechamento do Garden. Ticket médio = cartão/PIX ÷ nº de pagamentos. */\nwindow.TICKET_GARDEN = ' + JSON.stringify(serie) + ';\n');
+}
 console.log('ok',fm(tot.total),fm(tot.m),fm(tot.esp),adq,forma);

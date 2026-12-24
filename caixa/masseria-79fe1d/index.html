@@ -137,6 +137,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
 </footer>
 <script src="../dados.js"></script>
 
+
 <script>
 (() => {
 const C = window.CAIXA || {recados:[], operadores:{}};
@@ -298,9 +299,21 @@ const lista = L => `<ol>${L.map(a=>`<li><span>${a.n}</span><em>${a.q}</em><small
 box.innerHTML = `<p class="lbl">Indicadores do Garden <span>${D(I.de)} a ${D(I.ate)}</span></p>
 <div class="kp">
  <div><span>Taxa de serviço acumulada</span><b>${R(T.total)}</b><small>${T.pct.toLocaleString('pt-BR')}% sobre ${R(T.base)}</small></div>
- <div><span>Taxa de serviço · ${D(ult.d)}</span><b>${R(ult.taxa)}</b><small>média ${R(T.total/dias.length)} por dia</small></div>
- <div style="grid-column:1/-1"><span>Ticket médio (venda do dia ÷ contas do dia)</span>${ctU ? `<b>${R(ctU[1].venda/ctU[1].contas)}</b><small>${D(ctU[0])}: ${R(ctU[1].venda)} ÷ ${ctU[1].contas} contas${CT.length>1?` · período: ${R(ctV/ctTot)} (${ctTot} contas)`:''}</small>` : '<b>—</b><small>aguardando o número de contas do sistema</small>'}</div>
+ <div><span>Taxa de serviço · ${D(ult.d)}${ult.d>=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date())?' (parcial)':''}</span><b>${R(ult.taxa)}</b><small>média ${R(T.total/dias.length)} por dia</small></div>
 </div>
+${(() => { const S = (window.TICKET_GARDEN||[]).filter(x=>x.d.slice(0,7)===I.ate.slice(0,7)); if(S.length<2) return '';
+  const W=320,H=130,pl=6,pr=6,pt=16,pb=20, mx=Math.max(...S.map(x=>x.t))*1.1, mn=0, X=i=>pl+i*(W-pl-pr)/(S.length-1), Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+  const med = S.reduce((a,x)=>a+x.v,0)/S.reduce((a,x)=>a+x.n,0), u=S[S.length-1];
+  const pts = S.map((x,i)=>`${X(i).toFixed(1)},${Y(x.t).toFixed(1)}`).join(' ');
+  return `<h3>📈 Ticket médio por dia <small style="text-transform:none;letter-spacing:0">(cartão/PIX ÷ pagamentos)</small></h3>
+  <div class="kp" style="grid-template-columns:1fr 1fr"><div><span>Último dia · ${D(u.d)}</span><b>${R(u.t)}</b><small>${u.n} pagamentos</small></div><div><span>Média do mês</span><b>${R(med)}</b><small>${S.length} dias com contagem</small></div></div>
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Evolução do ticket médio">
+   <line x1="${pl}" x2="${W-pr}" y1="${Y(med).toFixed(1)}" y2="${Y(med).toFixed(1)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 4"/>
+   <text x="${pl}" y="${pt-5}" text-anchor="start" font-size="9" fill="currentColor" fill-opacity=".6">- - - média do mês ${R(med)}</text>
+   <polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+   ${S.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.t).toFixed(1)}" r="${i===S.length-1?4:2.6}" fill="var(--acc)"><title>${D(x.d)}: ${R(x.t)} (${x.n} pagamentos)</title></circle>`).join('')}
+   ${S.map((x,i)=>(i%Math.ceil(S.length/8)===0||i===S.length-1)?`<text x="${X(i).toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="9" fill="currentColor" fill-opacity=".6">${x.d.slice(8,10)}</text>`:'').join('')}
+  </svg>`; })()}
 <h3>🏆 Fechamento da semana <small style="text-transform:none;letter-spacing:0">(seg ${D(semAnt.ini)} a dom ${D(semAnt.fim)})</small></h3>
 ${semG.length ? `<div style="background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:6px"><span class="mini" style="margin:0">Campeão da semana</span><div style="font-size:20px;font-weight:800">🏆 ${semG[0].n}</div><div class="mini" style="margin:0">${R(semG[0].v)} de taxa de serviço</div></div><ol>${semG.map(g=>`<li><span>${g.n}</span><em>${R(g.v)}</em></li>`).join('')}</ol>` : '<p class="mini">Sem taxa de serviço lançada nessa semana.</p>'}
 <h3>Taxa de serviço por garçom <small style="text-transform:none;letter-spacing:0">(acumulada)</small></h3>

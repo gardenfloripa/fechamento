@@ -75,6 +75,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, r"let casaId = new URLSearchParams.*?history\.replaceState\(null,'','\?casa='\+casaId\);",
               "const casaId = '" + casa + "';\nconst CASA = CASAS[0];", regex=True)
     p = troca(p, '<script src="dados.js"></script>', '<script src="../dados.js"></script>')
+    p = troca(p, '<script src="ticket-garden.js"></script>', ('<script src="../ticket-garden.js?v=' + V + '"></script>') if casa == 'garden' else '')
     p = troca(p, '<script src="indicadores-garden.js"></script>', ('<script src="../indicadores-garden.js?v=' + V + '"></script>') if casa == 'garden' else '')
     p = troca(p, 'src="img/garden.png"', f'src="../img/{casa}.png"')
     p = troca(p, '<body class="garden">', f'<body class="{casa}">')

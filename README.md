@@ -90,3 +90,6 @@ Não apague vírgulas, aspas nem chaves. Se o mapa sumir e aparecer "Não foi po
 Se quiser mostrar quem reservou, acrescente só o primeiro nome depois do status: `"status": "reservada", "nome": "Karine"`. Ao liberar a mesa, apague também o nome.
 
 Nunca escreva sobrenome, telefone, valor, sinal ou observação de cliente nesse arquivo nem na mensagem do commit: o repositório é público. Esses dados ficam só no sistema de reservas.
+
+## Ticket médio no Painel do Caixa do Garden
+`scripts/gerar_garden.js` gera `caixa/ticket-garden.js` a cada fechamento (ticket do dia = cartão/PIX ÷ nº de pagamentos, só recebimentos com `trans`). O Painel do Caixa do Garden mostra o gráfico de evolução do mês, o último dia e a média do mês. Depois rode `python3 scripts/gerar_caixa.py`.
