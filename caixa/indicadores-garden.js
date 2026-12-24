@@ -1,73 +1,73 @@
 /* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */
 window.IND_GARDEN = {
- "fonte": "Sistema do Garden: produtos vendidos (21/12 20:15) e taxas (21/12 20:15)",
- "ate": "2026-12-23",
+ "fonte": "Sistema do Garden: produtos vendidos (24/12 11:33) e taxas (24/12 11:34)",
+ "ate": "2026-12-24",
  "de": "2026-12-11",
- "vendas": 56277.9,
- "itens": 1308,
+ "vendas": 54924.9,
+ "itens": 1467,
  "buffet": {
-  "pessoas": 305,
-  "valor": 17375.0,
-  "medio": 56.97
+  "pessoas": 34,
+  "valor": 2040.0,
+  "medio": 60.0
  },
  "semBuffet": {
-  "itens": 991,
-  "valor": 38752.9,
-  "medioItem": 39.1
+  "itens": 1418,
+  "valor": 52704.9,
+  "medioItem": 37.17
  },
- "medioItem": 43.03,
+ "medioItem": 37.44,
  "topBebidas": [
   {
    "n": "Original 600 ml",
-   "q": 128,
-   "v": 3200.0
-  },
-  {
-   "n": "Caipirinha de limão 500 ml",
-   "q": 81,
-   "v": 2430.0
-  },
-  {
-   "n": "Água sem gás",
-   "q": 78,
-   "v": 624.0
+   "q": 159,
+   "v": 3975.0
   },
   {
    "n": "Coca-Cola",
-   "q": 77,
-   "v": 772.0
+   "q": 110,
+   "v": 1104.0
   },
   {
-   "n": "Água com gás",
-   "q": 45,
-   "v": 367.0
+   "n": "Água sem gás",
+   "q": 109,
+   "v": 873.0
+  },
+  {
+   "n": "Caipirinha de limão 500 ml",
+   "q": 108,
+   "v": 3240.0
+  },
+  {
+   "n": "Água de coco",
+   "q": 67,
+   "v": 1340.0
   }
  ],
  "topComidas": [
   {
    "n": "Batata frita",
-   "q": 49,
-   "v": 2058.0
-  },
-  {
-   "n": "Fritas cheddar e bacon",
-   "q": 16,
-   "v": 960.0
+   "q": 69,
+   "v": 2898.0
   },
   {
    "n": "Iscas de peixe",
-   "q": 15,
-   "v": 1275.0
+   "q": 31,
+   "v": 2635.0
+  },
+  {
+   "n": "Fritas cheddar e bacon",
+   "q": 24,
+   "v": 1440.0
   },
   {
    "n": "Iscas Frango Milanesa",
-   "q": 13,
-   "v": 936.0
+   "q": 16,
+   "v": 1152.0
   },
   {
    "n": "Camarão à milanesa (porção)",
-   "q": 11,
-   "v": 1540.0
+   "q": 15,
+   "v": 2100.0
   }
  ],
  "topCaros": [
@@ -79,8 +79,8 @@ window.IND_GARDEN = {
   },
   {
    "n": "Picanha",
-   "q": 3,
-   "v": 780.0,
+   "q": 4,
+   "v": 1040.0,
    "p": 260.0
   },
   {
@@ -91,8 +91,8 @@ window.IND_GARDEN = {
   },
   {
    "n": "Tábua do Mar",
-   "q": 7,
-   "v": 1680.0,
+   "q": 8,
+   "v": 1920.0,
    "p": 240.0
   },
   {
@@ -105,70 +105,80 @@ window.IND_GARDEN = {
  "top": [
   {
    "n": "Original 600 ml",
-   "q": 128,
-   "v": 3200.0
-  },
-  {
-   "n": "Caipirinha de limão 500 ml",
-   "q": 81,
-   "v": 2430.0
-  },
-  {
-   "n": "Água sem gás",
-   "q": 78,
-   "v": 624.0
+   "q": 159,
+   "v": 3975.0
   },
   {
    "n": "Coca-Cola",
-   "q": 77,
-   "v": 772.0
+   "q": 110,
+   "v": 1104.0
+  },
+  {
+   "n": "Água sem gás",
+   "q": 109,
+   "v": 873.0
+  },
+  {
+   "n": "Caipirinha de limão 500 ml",
+   "q": 108,
+   "v": 3240.0
   },
   {
    "n": "Batata frita",
-   "q": 49,
-   "v": 2058.0
-  },
-  {
-   "n": "Água com gás",
-   "q": 45,
-   "v": 367.0
-  },
-  {
-   "n": "Heineken 600 ml",
-   "q": 41,
-   "v": 1230.0
+   "q": 69,
+   "v": 2898.0
   },
   {
    "n": "Água de coco",
-   "q": 36,
-   "v": 720.0
+   "q": 67,
+   "v": 1340.0
+  },
+  {
+   "n": "Água com gás",
+   "q": 62,
+   "v": 505.0
   },
   {
    "n": "Coca Zero Lata",
-   "q": 34,
-   "v": 349.0
+   "q": 53,
+   "v": 540.0
+  },
+  {
+   "n": "Heineken 600 ml",
+   "q": 47,
+   "v": 1410.0
   },
   {
    "n": "Caipiroska de fruta",
-   "q": 32,
-   "v": 1280.0
+   "q": 39,
+   "v": 1560.0
   }
  ],
  "topValor": [
   {
    "n": "Original 600 ml",
-   "q": 128,
-   "v": 3200.0
+   "q": 159,
+   "v": 3975.0
   },
   {
    "n": "Caipirinha de limão 500 ml",
-   "q": 81,
-   "v": 2430.0
+   "q": 108,
+   "v": 3240.0
   },
   {
    "n": "Batata frita",
-   "q": 49,
-   "v": 2058.0
+   "q": 69,
+   "v": 2898.0
+  },
+  {
+   "n": "Iscas de peixe",
+   "q": 31,
+   "v": 2635.0
+  },
+  {
+   "n": "Camarão à milanesa (porção)",
+   "q": 15,
+   "v": 2100.0
   },
   {
    "n": "Tábua Garden",
@@ -177,38 +187,28 @@ window.IND_GARDEN = {
   },
   {
    "n": "Tábua do Mar",
-   "q": 7,
-   "v": 1680.0
-  },
-  {
-   "n": "Camarão à milanesa (porção)",
-   "q": 11,
-   "v": 1540.0
-  },
-  {
-   "n": "Tábua de Carne",
-   "q": 7,
-   "v": 1330.0
-  },
-  {
-   "n": "Peixe ao molho de camarão",
-   "q": 7,
-   "v": 1326.0
+   "q": 8,
+   "v": 1920.0
   },
   {
    "n": "Caipiroska de fruta",
-   "q": 32,
-   "v": 1280.0
+   "q": 39,
+   "v": 1560.0
   },
   {
-   "n": "Iscas de peixe",
-   "q": 15,
-   "v": 1275.0
+   "n": "Peixe ao molho de camarão",
+   "q": 8,
+   "v": 1524.0
+  },
+  {
+   "n": "Fritas cheddar e bacon",
+   "q": 24,
+   "v": 1440.0
   }
  ],
  "taxa": {
-  "total": 4794.59,
-  "base": 39954.9,
+  "total": 5531.75,
+  "base": 46097.9,
   "pct": 12.0,
   "dias": [
    {
@@ -278,19 +278,31 @@ window.IND_GARDEN = {
     "acum": 4013.63
    },
    {
+    "d": "2026-12-22",
+    "base": 6123.0,
+    "taxa": 734.76,
+    "acum": 4748.39
+   },
+   {
     "d": "2026-12-23",
     "base": 6508.0,
     "taxa": 780.96,
-    "acum": 4794.59
+    "acum": 5529.35
+   },
+   {
+    "d": "2026-12-24",
+    "base": 20.0,
+    "taxa": 2.4,
+    "acum": 5531.75
    }
   ],
-  "sobreVendas": 8.52,
+  "sobreVendas": 10.07,
   "garcons": [
    {
     "n": "Juan Garcia",
-    "taxa": 1188.12,
-    "base": 9901.0,
-    "dias": 10,
+    "taxa": 1379.04,
+    "base": 11492.0,
+    "dias": 11,
     "pd": {
      "2026-12-11": 92.52,
      "2026-12-12": 54.6,
@@ -301,7 +313,8 @@ window.IND_GARDEN = {
      "2026-12-18": 46.2,
      "2026-12-19": 145.56,
      "2026-12-20": 166.68,
-     "2026-12-21": 217.32
+     "2026-12-21": 217.32,
+     "2026-12-22": 190.92
     }
    },
    {
@@ -324,30 +337,33 @@ window.IND_GARDEN = {
     }
    },
    {
+    "n": "Santiago Britez",
+    "taxa": 901.68,
+    "base": 7514.0,
+    "dias": 7,
+    "pd": {
+     "2026-12-17": 29.28,
+     "2026-12-18": 84.84,
+     "2026-12-19": 78.24,
+     "2026-12-20": 155.28,
+     "2026-12-22": 239.4,
+     "2026-12-23": 312.24,
+     "2026-12-24": 2.4
+    }
+   },
+   {
     "n": "Fernanda Ledesma",
-    "taxa": 720.24,
-    "base": 6002.0,
-    "dias": 6,
+    "taxa": 881.88,
+    "base": 7349.0,
+    "dias": 7,
     "pd": {
      "2026-12-13": 8.64,
      "2026-12-16": 101.28,
      "2026-12-17": 151.8,
      "2026-12-19": 100.56,
      "2026-12-20": 77.16,
-     "2026-12-21": 280.8
-    }
-   },
-   {
-    "n": "Santiago Britez",
-    "taxa": 659.88,
-    "base": 5499.0,
-    "dias": 5,
-    "pd": {
-     "2026-12-17": 29.28,
-     "2026-12-18": 84.84,
-     "2026-12-19": 78.24,
-     "2026-12-20": 155.28,
-     "2026-12-23": 312.24
+     "2026-12-21": 280.8,
+     "2026-12-22": 161.64
     }
    },
    {
@@ -368,21 +384,23 @@ window.IND_GARDEN = {
     }
    },
    {
-    "n": "Isaias Severo",
-    "taxa": 186.6,
-    "base": 1555.0,
-    "dias": 1,
+    "n": "Ignacio",
+    "taxa": 322.32,
+    "base": 2686.0,
+    "dias": 2,
     "pd": {
-     "2026-12-23": 186.6
+     "2026-12-22": 138.0,
+     "2026-12-23": 184.32
     }
    },
    {
-    "n": "Ignacio",
-    "taxa": 184.32,
-    "base": 1536.0,
-    "dias": 1,
+    "n": "Isaias Severo",
+    "taxa": 191.4,
+    "base": 1595.0,
+    "dias": 2,
     "pd": {
-     "2026-12-23": 184.32
+     "2026-12-22": 4.8,
+     "2026-12-23": 186.6
     }
    }
   ]
