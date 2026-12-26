@@ -146,6 +146,9 @@ dict(d="2026-12-23",t="Almoço",op="Daniel",maq=[("Sicredi",1599.58,1726.89,1438
 dict(d="2026-12-23",t="Jantar",op="João Victor",maq=[("PagBank",235,2349,1652,0)],esp=(190,0,0,0),
  rec=[("Voucher Costillas",9,495)],eq=[],comp=[],com=0,out=[],amaze=(0,0),
  grupos="Fundo de caixa do jantar: R$ 640",ficha=(4426,4921)),
+dict(d="2026-12-25",t="Almoço",op="João Victor",maq=[("PagBank",1774.43,2052.35,2054,0),("Sicredi",0,0,30,37.69)],esp=(550,360,0,0),
+ rec=[("Voucher Costillas",5,275)],eq=[("Jefferson",240),("Lisandra",120)],comp=[],com=0,out=[],amaze=(0,0),
+ grupos="Jefferson: 2 diárias de extra",ficha=(6858.47,7133.47)),
 ]
 
 # ---------- cálculos e conferência ----------
