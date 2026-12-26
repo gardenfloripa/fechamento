@@ -149,6 +149,12 @@ dict(d="2026-12-23",t="Jantar",op="João Victor",maq=[("PagBank",235,2349,1652,0
 dict(d="2026-12-25",t="Almoço",op="João Victor",maq=[("PagBank",1774.43,2052.35,2054,0),("Sicredi",0,0,30,37.69)],esp=(550,360,0,0),
  rec=[("Voucher Costillas",5,275)],eq=[("Jefferson",240),("Lisandra",120)],comp=[],com=0,out=[],amaze=(0,0),
  grupos="Jefferson: 2 diárias de extra",ficha=(6858.47,7133.47)),
+dict(d="2026-12-24",t="Almoço",op="João Victor",maq=[("PagBank",1815.63,1720.60,544.99,0)],esp=(300,85,0,0),
+ rec=[("Voucher Costillas",4,220)],eq=[],comp=[("Gelo",85)],com=0,out=[],amaze=(0,0),
+ grupos="",ficha=(4466.22,4686.22)),
+dict(d="2026-12-24",t="Jantar",op="João Victor",maq=[("PagBank",2280,4887,3993,0)],esp=(3590,240,0,0),
+ rec=[],eq=[("Rafael Cunha",120),("Trindade",120)],comp=[],com=0,out=[],amaze=(0,0),
+ grupos="Véspera de Natal",ficha=(14990,14990)),
 ]
 
 # ---------- cálculos e conferência ----------
