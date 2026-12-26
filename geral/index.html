@@ -347,7 +347,7 @@ function render(dados, fonte){
   el('leg').innerHTML = `<span><i style="background:var(--ink)"></i>Grupo (soma)</span>` + CASAS.map(c=>`<span><i style="background:${c.cor}"></i>${c.nome}</span>`).join('');
   const W=Math.max(320,Math.round(el('chart').clientWidth||980)),H=W<600?300:360,L=48,R=14,T=16,B=72, pw=W-L-R, ph=H-T-B;
   // tempo de cada dia (registrado no fechamento do Garden)
-  const tempoDia = d => { const g=((dados.garden||{})[d]||[])[0]; const c=g&&g.clima&&g.clima[0]; if(!c||c.min==null||c.max==null) return null; const med=(+c.min + +c.max)/2; const frio = med<18; return {ic: frio?'🥶':(c.ic||''), med, cond:c.cond, chuva:c.chuva, frio}; };
+  const tempoDia = d => { const g=((dados.garden||{})[d]||[])[0]; const c=g&&g.clima&&g.clima[0]; if(!c||(!c.ic&&c.min==null)) return null; const med=(c.min!=null&&c.max!=null)?(+c.min + +c.max)/2:null; const frio = med!=null&&med<18; return {ic: frio?'🥶':(c.ic||''), med, cond:c.cond||'', chuva:c.chuva, frio}; };
   const vmax = Math.max(...Object.values(gdia)); const step = vmax>40000?10000:5000; const top = Math.ceil(vmax/step)*step;
   const y = v => T+ph-(v/top*ph), slot = pw/dias.length, xc = i => L+slot*i+slot/2;
   const parcial = d => !CASAS.every(c=>((dados[c.id]||{})[d]||[]).length >= c.turnos);
@@ -355,8 +355,8 @@ function render(dados, fonte){
   dias.forEach((d,i)=>{ const w=new Date(d+'T12:00').getDay(); if(w===0||w===6) g+=`<rect x="${L+i*slot}" y="${T}" width="${slot}" height="${ph+B}" fill="${w===0?'#efe7f7':'#f6f2fa'}"/>`; });
   for(let v=0; v<=top; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v? (v/1000)+' mil':'0'}</text>`; }
   dias.forEach((d,i)=>{ const w=new Date(d+'T12:00').getDay(), dom=w===0, fds=w===0||w===6; const tp=tempoDia(d); const mostra = W>=600 || w===0 || (i%2===0 && w!==6 && w!==1);
-    if(tp && mostra) g+=`<text x="${xc(i)}" y="${H-B+18}" text-anchor="middle" style="font-size:${W>=600?15:12}px"><title>${tp.cond} · média ${tp.med.toFixed(0)} °C${tp.chuva!=null&&tp.chuva!=='—'?' · '+tp.chuva+'% de chuva':''}</title>${tp.ic}</text>`;
-    if(tp && mostra) g+=`<text x="${xc(i)}" y="${H-B+33}" text-anchor="middle" style="font-size:10px;fill:${tp.frio?'#2f6fb5':'var(--mut)'}">${tp.med.toFixed(0)}°</text>`;
+    if(tp && mostra) g+=`<text x="${xc(i)}" y="${H-B+18}" text-anchor="middle" style="font-size:${W>=600?15:12}px"><title>${tp.cond}${tp.med!=null?' · média '+tp.med.toFixed(0)+' °C':''}${tp.chuva!=null&&tp.chuva!=='—'?' · '+tp.chuva+'% de chuva':''}</title>${tp.ic}</text>`;
+    if(tp && tp.med!=null && mostra) g+=`<text x="${xc(i)}" y="${H-B+33}" text-anchor="middle" style="font-size:10px;fill:${tp.frio?'#2f6fb5':'var(--mut)'}">${tp.med.toFixed(0)}°</text>`;
     if(mostra) g+=`<text x="${xc(i)}" y="${H-B+50}" text-anchor="middle" style="${fds?'font-weight:700;fill:var(--ink)':''}">${d.slice(8)}</text><text x="${xc(i)}" y="${H-B+63}" text-anchor="middle" style="font-size:9.5px;${dom?'font-weight:700;fill:#7a4fa8':(fds?'font-weight:700;fill:var(--ink)':'')}">${wd(d)}</text>`; });
   const serie = (val, cor, w) => { const pts = dias.map((d,i)=>{ const v = val(d); return v>0 ? [xc(i), y(v), d] : null; });
     let path = '', on = false; pts.forEach(p=>{ if(p){ path += (on?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1); on = true; } else on = false; });
@@ -375,7 +375,7 @@ function render(dados, fonte){
     const d = r.dataset.d, i = +r.dataset.i;
     cross.setAttribute('x1', xc(i)); cross.setAttribute('x2', xc(i)); cross.setAttribute('opacity', .6);
     const tq = tempoDia(d);
-    tip.innerHTML = `<b>${dd(d)} · ${wd(d)}${parcial(d)?' · parcial':''}</b>` + (tq?`<div style="display:block;opacity:.85;font-size:12px">${tq.ic} ${tq.cond} · média ${tq.med.toFixed(0)} °C</div>`:'') + CASAS.map(c=>`<div><span><i style="background:${c.cor}"></i>${c.nome}</span><span>${S[c.id].dia[d]!=null?fm(S[c.id].dia[d]):'sem ficha'}</span></div>`).join('') + `<div class="t"><span>Grupo</span><span>${fm(gdia[d])}</span></div>`;
+    tip.innerHTML = `<b>${dd(d)} · ${wd(d)}${parcial(d)?' · parcial':''}</b>` + (tq?`<div style="display:block;opacity:.85;font-size:12px">${tq.ic} ${tq.cond}${tq.med!=null?' · média '+tq.med.toFixed(0)+' °C':''}</div>`:'') + CASAS.map(c=>`<div><span><i style="background:${c.cor}"></i>${c.nome}</span><span>${S[c.id].dia[d]!=null?fm(S[c.id].dia[d]):'sem ficha'}</span></div>`).join('') + `<div class="t"><span>Grupo</span><span>${fm(gdia[d])}</span></div>`;
     const cb = ch.getBoundingClientRect(), rb = r.getBoundingClientRect();
     let left = rb.left-cb.left+rb.width/2+12; if(left+190 > cb.width) left = rb.left-cb.left+rb.width/2-202; left = Math.max(0,left);
     tip.style.left = left+'px'; tip.style.top = '8px'; tip.style.opacity=1;
@@ -458,7 +458,7 @@ function render(dados, fonte){
       const ch = ds.filter(ehChuva).map(d=>gdia[d]), se = ds.filter(d=>!ehChuva(d)).map(d=>gdia[d]);
       if(ch.length<2||se.length<2) return `<span><b>${nome}:</b> poucos dias para comparar (${ch.length} com chuva, ${se.length} sem)</span>`;
       const dif = (md(ch)/md(se)-1)*100;
-      return `<span><b>${nome}:</b> com chuva <b class="${dif<0?'vdn':'vup'}">${dif<0?'▼':'▲'} ${Math.abs(dif).toFixed(0)}% ${dif<0?'menos':'mais'}</b> que sem chuva · ${fk(md(ch))} × ${fk(md(se))} por dia (${ch.length} × ${se.length} dias)</span>`; };
+      return `<span><b>${nome}:</b> com chuva ${Math.abs(dif)<0.5?'<b>praticamente igual</b> a':`<b class="${dif<0?'vdn':'vup'}">${dif<0?'▼':'▲'} ${Math.abs(dif).toFixed(0)}% ${dif<0?'menos':'mais'}</b> que`} sem chuva · ${fk(md(ch))} × ${fk(md(se))} por dia (${ch.length} × ${se.length} dias)</span>`; };
     el('tv').innerHTML = `<b>🌧️ Tempo × venda (grupo)</b>${parte('Segunda a sexta', false)}${parte('Fim de semana', true)}`; }
 
 
@@ -558,7 +558,7 @@ function render(dados, fonte){
   CASAS.forEach(c=>{ if(extras[c.id] && extras[c.id].p>=8) olhar.push(`<b>${c.nome}</b>: extras = <b>${extras[c.id].p.toFixed(0)}%</b> da venda desde ${dd(extrasIni)}`); });
   const medalha = ['🥇','🥈','🥉'];
   el('resumo').innerHTML = `<div class="rz-top"><h2>⚡ Em 10 segundos</h2><div class="modo"><button data-m="lori">⚡ Só o essencial</button><button data-m="completo">📊 Painel completo</button></div></div><div class="rz">
-    <div class="rz-c"><span>Ontem · ${wd(ontemC)} ${dd(ontemC)}</span><b>${fm(gOntem)}</b><small>${gSP?seta(gOntem,gSP)+` vs ${wd(ontemC)} passado`:''}</small>
+    <div class="rz-c"><span>${(()=>{const t=new Date(HOJE_SP+'T12:00');t.setDate(t.getDate()-1);return t.toISOString().slice(0,10)===ontemC?'Ontem':'Último dia completo';})()} · ${wd(ontemC)} ${dd(ontemC)}</span><b>${fm(gOntem)}</b><small>${gSP?seta(gOntem,gSP)+` vs ${wd(ontemC)} passado`:''}</small>
       <ul>${CASAS.map(c=>`<li><i style="background:${c.hex}"></i>${c.nome} ${fk(somaDia(c,ontemC)||0)} ${seta(somaDia(c,ontemC), somaDia(c,menos7(ontemC)))}</li>`).join('')}</ul>
       ${turnosOntem.length?`<p class="rz-t">🔝 ${turnosOntem[0].c.nome} ${turnosOntem[0].t.toLowerCase()} ${fk(turnosOntem[0].v)}<br>🔻 ${turnosOntem[turnosOntem.length-1].c.nome} ${turnosOntem[turnosOntem.length-1].t.toLowerCase()} ${fk(turnosOntem[turnosOntem.length-1].v)}</p>`:''}</div>
     <div class="rz-c"><span>Ranking da semana · desde ${dd(iniSem)}</span>
@@ -663,7 +663,7 @@ carregar().then(d=>esperaCaixa().then(()=>render(d,'vivo'))).catch(err=>{ consol
 const I = window.IND_GARDEN, box = document.getElementById('indg'); if(!I || !box) return;
 const R = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const D = iso => iso.slice(8,10)+'/'+iso.slice(5,7);
-const T = I.taxa, u = T.dias[T.dias.length-1];
+const T = I.taxa, u = (()=>{ const L=T.dias, z=L[L.length-1]; /* o dia em que o relatório foi gerado é parcial: mostra o anterior */ return (L.length>1 && I.fonte && I.fonte.includes(z.d.slice(8,10)+'/'+z.d.slice(5,7))) ? L[L.length-2] : z; })();
 const CT = Object.entries(I.contas||{}).sort(), ctU = CT.length ? CT[CT.length-1] : null;
 const semAnt = (() => { const hj = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date()); const d = new Date(hj+'T12:00'); const dw = (d.getDay()+6)%7; d.setDate(d.getDate()-dw-7); const ini = d.toISOString().slice(0,10); d.setDate(d.getDate()+6); return {ini, fim:d.toISOString().slice(0,10)}; })();
 const semG = T.garcons.map(g => ({n:g.n, v:Object.entries(g.pd||{}).filter(([d])=>d>=semAnt.ini && d<=semAnt.fim).reduce((s,[,v])=>s+v,0)})).filter(g=>g.v>0).sort((a,b)=>b.v-a.v);
