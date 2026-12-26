@@ -157,6 +157,7 @@ body.modo-lori #indg{display:none!important}
 .dn-g h3 small{font-weight:500;color:var(--mut)}
 @media(max-width:600px){header h1{font-size:21px}}
 @media(max-width:819px){#mesviz .dn-g .dn:not(.dn-long),#semanas .dn-g .dn:not(.dn-long){flex-direction:row!important;align-items:center!important}#mesviz .dn-g .dn:not(.dn-long) svg,#semanas .dn-g .dn:not(.dn-long) svg{width:112px;height:112px;margin:0!important}.dn-g{gap:22px}}
+@media(min-width:1100px){.dest-f:not(.sm){grid-template-columns:repeat(6,1fr)}}
 </style>
 </head><body>
 <script>if(/[?&]radar/.test(location.search)) document.body.classList.add("so-radar");</script>
@@ -449,7 +450,7 @@ function render(dados, fonte){
     ['💵 Espécie', fm(M.esp), `${pct(M.esp,G)} da receita`]
   ];
   el('destaques').innerHTML = `<h2>Destaques do mês <small>· ${dd(dias[0])} a ${dd(ult)}</small></h2><div class="dest-f">${DEST.map(h=>`<div class="hl"><span>${h[0]}</span><b>${h[1]}</b><small>${h[2]}</small></div>`).join('')}</div>
-    <p class="note">Ticket médio do Costillas e da Masseria: só nos turnos em que a ficha traz o número de pessoas (venda + a receber ÷ pessoas). Maior venda: o dia de um restaurante, contando só dias com todos os caixas daquela casa lançados.</p>`;
+    <p class="note">Ticket médio do Costillas e da Masseria: só nos turnos em que a ficha traz o número de pessoas (venda + a receber ÷ pessoas). Maior venda: o dia de um restaurante, contando só dias com todos os caixas daquela casa lançados.</p>`; if(window.destaqueTaxa) window.destaqueTaxa();
 
   // tempo × venda: dias com chuva × dias secos, separando semana e fim de semana (só dias com todos os caixas)
   { const ehChuva = d => { const g=((dados.garden||{})[d]||[])[0]; const c=g&&g.clima&&g.clima[0]; if(!c||!c.cond||c.ic==='❔') return null; return /chuva|garoa|trovo|pancada/i.test(c.cond)||['🌧️','⛈️','🌦️'].includes(c.ic); };
@@ -669,6 +670,15 @@ const semAnt = (() => { const hj = new Intl.DateTimeFormat('en-CA',{timeZone:'Am
 const semG = T.garcons.map(g => ({n:g.n, v:Object.entries(g.pd||{}).filter(([d])=>d>=semAnt.ini && d<=semAnt.fim).reduce((s,[,v])=>s+v,0)})).filter(g=>g.v>0).sort((a,b)=>b.v-a.v);
 
 /* Ticket médio do Garden: valor em cartão/PIX ÷ nº de pagamentos (só linhas com contagem), mês e 7 dias × 7 anteriores; buffet por pessoa */
+/* 2% da taxa de serviço do Garden nos Destaques do mês (aparece também no Só o essencial) */
+window.destaqueTaxa = function(){
+  const df = document.querySelector('#destaques .dest-f'); if(!df || !window.IND_GARDEN || !IND_GARDEN.taxa || df.querySelector('.hl-taxa')) return;
+  const T = IND_GARDEN.taxa, L = T.dias||[], z = L[L.length-1], f = IND_GARDEN.fonte||'';
+  const parc = z && L.length>1 && f.includes(z.d.slice(8,10)+'/'+z.d.slice(5,7));
+  const dd2 = d=>d.slice(8,10)+'/'+d.slice(5,7), R2 = v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const ate = parc ? L[L.length-2].d : z.d;
+  df.insertAdjacentHTML('beforeend', `<div class="hl hl-taxa" title="2% do total da taxa de serviço de 12% sobre ${R2(T.base)} em vendas com taxa (sistema do Garden). Taxa total: ${R2(T.total)}."><span>🧾 2% da taxa de serviço · Garden</span><b>${R2(T.base*0.02)}</b><small>acumulado de ${dd2(IND_GARDEN.de)} a ${dd2(ate)}${parc?' + parcial de '+dd2(z.d):''} · taxa total ${R2(T.total)}</small></div>`);
+};
 window.desenharTicketGarden = function(dados){
   const box = document.getElementById('ig-tk'); if(!box || !dados || !dados.garden) return;
   const dias = Object.keys(dados.garden).filter(d=>d.startsWith(I.ate.slice(0,7))).sort(); if(!dias.length) return;
@@ -683,6 +693,7 @@ window.desenharTicketGarden = function(dados){
   box.innerHTML = `<span>Ticket médio (cartão/PIX)</span><b>${R(M.v/M.n)}</b><small>7 dias: ${tA?R(tA):'—'}${dif==null?'':` <b class="${dif<0?'vdn':'vup'}" style="font-size:inherit;display:inline">${dif<0?'▼':'▲'}${Math.abs(dif).toFixed(0)}%</b>`}<br>${M.n} pagamentos no mês${I.buffet&&I.buffet.pessoas?`<br>Buffet: ${R(I.buffet.medio)}/pessoa`:''}</small>`;
 };
 if(window.__DADOS) window.desenharTicketGarden(window.__DADOS);
+window.destaqueTaxa();
 const li = L => L.map(a=>`<li>${a.n} <em>· ${a.q} un.</em></li>`).join('');
 box.innerHTML = `<h2>🍹 Garden · indicadores do sistema <small>${D(I.de)} a ${D(I.ate)}</small></h2>
 <div class="ig">
