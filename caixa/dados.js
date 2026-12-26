@@ -29,13 +29,14 @@ window.CAIXA = {
     inicio: '2026-12-14',
     manualAte: '2026-12-20', // diárias pagas no caixa até esta data tiveram recibo manual (em papel), conferido pelo Robson em 20/12
     // Último dia com ficha de caixa lançada em cada painel: diárias até essa data já podem ser conferidas.
-    fichas: {garden:'2026-12-23', costillas:'2026-12-23', masseria:'2026-12-23'},
+    fichas: {garden:'2026-12-25', costillas:'2026-12-23', masseria:'2026-12-23'},
     // Recibos emitidos, copiados do texto "DIÁRIAS EXTRAS" enviado com o fechamento (sem CPF).
     // {n:'GAR-0001', casa:'garden', data:'2026-12-15', nome:'', funcao:'', ini:'09:00', fim:'18:00', horas:8, valor:120, pag:'Dinheiro'}
     recibos: [],
     // Diárias que aparecem na ficha do caixa (despesas ou anotações da lateral).
     // {casa:'garden', data:'2026-12-15', nome:'', valor:120, pag:'Dinheiro', o:'anotação da ficha'}
     caixa: [
+      {casa:'garden', data:'2026-12-25', nome:'', valor:120, pag:'Dinheiro', o:'Extra bartender (ficha)'},
       {casa:'garden', data:'2026-12-22', nome:'', valor:120, pag:'Dinheiro', o:'Extra bartender (ficha)'},
       {casa:'garden', data:'2026-12-21', nome:'', valor:120, pag:'Dinheiro', o:'Extra bartender (ficha)'},
       {casa:'garden', data:'2026-12-20', nome:'', valor:120, pag:'Dinheiro', o:'Teste de bartender (ficha)'},

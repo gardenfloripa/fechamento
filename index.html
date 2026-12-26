@@ -1221,6 +1221,42 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'⛈️', cond:'Nublado com pancadas de chuva e trovoadas isoladas', min:24, max:35, chuva:87}, {ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:25, max:36, chuva:'—'}],
+    alertas:[]},
+  {data:'2026-12-25', turno:'o dia todo', dinheiroBruto:true, operador:'Fernanda', vendaSistema:13419.80, ponto:false, despesasEnviadas:false,
+    // Ficha nova (turno anotado "Almoço"), fundo do dia R$ 499. Primeiro dia com a Glover Sicredi (relatório Clover "Resumo de vendas", 40 vendas, R$ 6.032,08).
+    // Sicredi (Garden): crédito 2.426,84 (13: Master 1.752,60 + Elo 543,20 + Visa 131,04) · débito 1.268,60 (10: Master 792,60 + Visa 476,00) · PIX 2.336,64 (17).
+    // PagBank (10:06 a 19:50, 37 transações): crédito 687,72 (Visa 384,88 + Master 302,84, 7) · débito 392,24 (Maestro 64,00 + Visa 234,24 + Master 94,00, 12) · PIX 1.626,52 (18) = 2.706,48.
+    // Athos Pay do Garden (relatório Confrapag, 21 transações): débito 1.129,84 (8) · crédito 1.286,32 (6) · PIX 537,56 (7) = 2.953,72. Sem Stone e sem Azulzinha no dia.
+    // Dinheiro (fórmula da ficha): contado R$ 1.620 + despesas R$ 120 (extra bartender) + reposição do fundo R$ 4 = R$ 1.744. Venda do dia R$ 13.436,28.
+    // Sistema SGBr (09:17 a 20:13): dinheiro 1.935,08 · débito 2.920,44 · crédito 3.971,56 · PIX 4.592,72 · total 13.419,80 (produtos 12.136,00 − 0,04 + 8,00 + taxa de serviço 1.275,84).
+    caixaGuardado:[{data:'25/12', v:1620.00}],
+    recebimentos:[
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:1268.60, trans:10, taxa:0.89, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:2426.84, trans:13, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'PIX', valor:2336.64, trans:17, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:392.24, trans:12, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:687.72, trans:7, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:1626.52, trans:18, taxa:0, prazo:0},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:1129.84, trans:8, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:1286.32, trans:6, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:537.56, trans:7, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:1744.00, trans:null, taxa:0, prazo:null}],
+    transCartao:98,
+    confirmar:[{t:'Fechamento de 24/12 não enviado', d:'O Garden tem os fechamentos de 23 e 25/12; falta o de 24/12 (ou confirmar se a casa fechou).'}],
+    despesas:[
+      {forn:'Extra bartender', o:'Diária de bartender paga com dinheiro do caixa', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:null, max:null, chuva:'—'}, {ic:'⛈️', cond:'Muitas nuvens com pancadas de chuva e trovoadas isoladas', min:26, max:39, chuva:'—'}],
     alertas:[]}
 ];
 
