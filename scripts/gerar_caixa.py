@@ -10,7 +10,7 @@ CASAS = {
     'masseria':  "{id:'masseria', nome:'Masseria', url:'../../masseria/', logo:'../img/masseria.png', cor:'#fffaf3'}",
 }
 # Reservas das ceias (Natal/Réveillon): cartão no Painel do Caixa com o PIN da casa. Masseria não participa.
-RESERVAS = {'costillas': ('2412', "Natal (24/12) e Réveillon (31/12)"), 'garden': ('3112', 'Réveillon pé na areia (31/12)')}
+RESERVAS = {'costillas': ('2412', "Réveillon (31/12)"), 'garden': ('3112', 'Réveillon pé na areia (31/12)')}
 def link_ficha(casa):
     return f'  <a class="ajuda" href="../fichas/{casa}.pdf" download>📄 <b>Baixar ficha de fechamento</b> (em branco, para imprimir)</a>\n'
 
