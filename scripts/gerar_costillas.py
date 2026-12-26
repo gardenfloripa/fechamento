@@ -155,6 +155,9 @@ dict(d="2026-12-24",t="Almoço",op="João Victor",maq=[("PagBank",1815.63,1720.6
 dict(d="2026-12-24",t="Jantar",op="João Victor",maq=[("PagBank",2280,4887,3993,0)],esp=(3590,240,0,0),
  rec=[],eq=[("Rafael Cunha",120),("Trindade",120)],comp=[],com=0,out=[],amaze=(0,0),
  grupos="Véspera de Natal",ficha=(14990,14990)),
+dict(d="2026-12-25",t="Jantar",op="João Victor",maq=[("PagBank",1013.11,2059,2443,0)],esp=(850,370,0,0),
+ rec=[("Voucher Costillas",6,330)],eq=[("Trindade",120),("Samuel",200),("Cláudio",50)],comp=[],com=0,out=[],amaze=(0,0),
+ grupos="Natal",ficha=(6735.11,7065.11)),
 ]
 
 # ---------- cálculos e conferência ----------
