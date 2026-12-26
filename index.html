@@ -1222,6 +1222,44 @@ const DAYS = [
     ],
     clima:[{ic:'⛈️', cond:'Nublado com pancadas de chuva e trovoadas isoladas', min:24, max:35, chuva:87}, {ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:25, max:36, chuva:'—'}],
     alertas:[]},
+  {data:'2026-12-24', turno:'o dia todo', dinheiroBruto:true, operador:'Fernanda', vendaSistema:9751.88, ponto:false, despesasEnviadas:false,
+    // Ficha nova (turno anotado "Almoço"), fundo do dia R$ 495. A ficha soma cartões R$ 8.615,92 e venda R$ 9.533,17, mas as 3 máquinas dão R$ 8.582,92 (diferença de R$ 33 na soma da ficha): venda corrigida R$ 9.500,17.
+    // PagBank (13:56 a 19:55, 17 transações): crédito 2.186,24 (Visa 1.179,36 + Master 1.006,88, 11) · débito 903,84 (Maestro 767,20 + Visa 136,64, 4) · PIX 154,40 (2) = 3.244,48.
+    // Athos Pay do Garden (Confrapag, 13 transações): débito 599,60 (5) · crédito 591,00 (5) · PIX 417,36 (3) = 1.607,96 (canceladas R$ 1,17).
+    // Sicredi (Garden): Clover "Vendas por funcionário" R$ 3.730,48 em 30 pagamentos, sem divisão por forma; formas da ficha (débito 1.447,36 · crédito 1.297,04 · PIX 986,08); nº de pagamentos por forma estimado (12/10/8) só para fechar os 30.
+    // Dinheiro (fórmula da ficha): contado R$ 750 + despesas R$ 158,25 + reposição do fundo R$ 9 = R$ 917,25.
+    // Sistema (09:15 a 20:21): dinheiro 1.191,76 · débito 2.615,72 · crédito 3.948,68 · PIX 1.995,72 · cortesia 112,00 · total 9.863,88 (9.751,88 sem a cortesia; produtos 8.931,00 + taxa de serviço 932,88).
+    caixaGuardado:[{data:'24/12', v:750.00}],
+    recebimentos:[
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:1447.36, trans:12, taxa:0.89, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:1297.04, trans:10, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'PIX', valor:986.08, trans:8, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:903.84, trans:4, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:2186.24, trans:11, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:154.40, trans:2, taxa:0, prazo:0},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:599.60, trans:5, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:591.00, trans:5, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:417.36, trans:3, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:917.25, trans:null, taxa:0, prazo:null}],
+    transCartao:60,
+    confirmar:[{t:'Soma da ficha com R$ 33 a mais', d:'Total cartões escrito R$ 8.615,92; as máquinas somam R$ 8.582,92. Venda lançada R$ 9.500,17 (ficha: R$ 9.533,17).'},
+      {t:'Venda R$ 251,71 abaixo do sistema', d:'Sistema sem cortesia R$ 9.751,88; dinheiro do sistema R$ 1.191,76 × espécie R$ 917,25.'}],
+    despesas:[
+      {forn:'Mamões', o:'Compra de mamões paga com dinheiro do caixa', valor:38.25, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'},
+      {forn:'Teste bartender', o:'Diária de teste de bartender paga com dinheiro do caixa', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:null, max:null, chuva:'—'}, {ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:null, max:null, chuva:'—'}],
+    alertas:[]},
   {data:'2026-12-25', turno:'o dia todo', dinheiroBruto:true, operador:'Fernanda', vendaSistema:13419.80, ponto:false, despesasEnviadas:false,
     // Ficha nova (turno anotado "Almoço"), fundo do dia R$ 499. Primeiro dia com a Glover Sicredi (relatório Clover "Resumo de vendas", 40 vendas, R$ 6.032,08).
     // Sicredi (Garden): crédito 2.426,84 (13: Master 1.752,60 + Elo 543,20 + Visa 131,04) · débito 1.268,60 (10: Master 792,60 + Visa 476,00) · PIX 2.336,64 (17).
@@ -1242,7 +1280,7 @@ const DAYS = [
       {maq:'Athos Pay (Garden)', forma:'PIX', valor:537.56, trans:7, taxa:0, prazo:0},
       {maq:'Caixa', forma:'Dinheiro', valor:1744.00, trans:null, taxa:0, prazo:null}],
     transCartao:98,
-    confirmar:[{t:'Fechamento de 24/12 não enviado', d:'O Garden tem os fechamentos de 23 e 25/12; falta o de 24/12 (ou confirmar se a casa fechou).'}],
+    confirmar:[],
     despesas:[
       {forn:'Extra bartender', o:'Diária de bartender paga com dinheiro do caixa', valor:120.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
     equipe:[
