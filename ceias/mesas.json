@@ -1,8 +1,8 @@
 {
-  "atualizado": "26/12/2026 22:11",
+  "atualizado": "27/12/2026 10:03",
   "mesas": [
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
-    {"numero": 101, "area": "Deck", "lugares": 4, "x": 195, "y": 125, "status": "reservada", "nome": "Robson"},
+    {"numero": 101, "area": "Deck", "lugares": 4, "x": 195, "y": 125, "status": "reservada", "nome": "Simonei"},
     {"numero": 102, "area": "Deck", "lugares": 4, "x": 294, "y": 125, "status": "reservada", "nome": "Julio"},
     {"numero": 103, "area": "Deck", "lugares": 4, "x": 393, "y": 125, "status": "reservada", "nome": "Valéria"},
     {"numero": 104, "area": "Deck", "lugares": 4, "x": 492, "y": 125, "status": "reservada", "nome": "Adriana"},
@@ -11,9 +11,9 @@
     {"numero": 107, "area": "Deck", "lugares": 4, "x": 690, "y": 240, "status": "reservada", "nome": "Lori"},
     {"numero": 108, "area": "Deck", "lugares": 4, "x": 591, "y": 240, "status": "livre"},
     {"numero": 109, "area": "Deck", "lugares": 4, "x": 492, "y": 240, "status": "reservada", "nome": "Adriana"},
-    {"numero": 110, "area": "Deck", "lugares": 4, "x": 393, "y": 240, "status": "livre"},
-    {"numero": 111, "area": "Deck", "lugares": 4, "x": 294, "y": 240, "status": "reservada"},
-    {"numero": 112, "area": "Deck", "lugares": 4, "x": 195, "y": 240, "status": "reservada"},
+    {"numero": 110, "area": "Deck", "lugares": 4, "x": 393, "y": 240, "status": "reservada", "nome": "Simonei"},
+    {"numero": 111, "area": "Deck", "lugares": 4, "x": 294, "y": 240, "status": "reservada", "nome": "Simonei"},
+    {"numero": 112, "area": "Deck", "lugares": 4, "x": 195, "y": 240, "status": "reservada", "nome": "Simonei"},
     {"numero": 113, "area": "Salão", "lugares": 4, "x": 195, "y": 345, "status": "livre"},
     {"numero": 114, "area": "Salão", "lugares": 4, "x": 319, "y": 345, "status": "livre"},
     {"numero": 115, "area": "Salão", "lugares": 4, "x": 443, "y": 345, "status": "livre"},
