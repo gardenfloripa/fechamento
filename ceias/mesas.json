@@ -1,5 +1,5 @@
 {
-  "atualizado": "26/12/2026 14:19",
+  "atualizado": "26/12/2026 22:11",
   "mesas": [
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
     {"numero": 101, "area": "Deck", "lugares": 4, "x": 195, "y": 125, "status": "reservada", "nome": "Robson"},
@@ -7,7 +7,7 @@
     {"numero": 103, "area": "Deck", "lugares": 4, "x": 393, "y": 125, "status": "reservada", "nome": "Valéria"},
     {"numero": 104, "area": "Deck", "lugares": 4, "x": 492, "y": 125, "status": "reservada", "nome": "Adriana"},
     {"numero": 105, "area": "Deck", "lugares": 4, "x": 591, "y": 125, "status": "reservada", "nome": "Rafaella"},
-    {"numero": 106, "area": "Deck", "lugares": 4, "x": 690, "y": 125, "status": "reservada", "nome": "Lori"},
+    {"numero": 106, "area": "Deck", "lugares": 4, "x": 690, "y": 125, "status": "reservada", "nome": "Ricardo"},
     {"numero": 107, "area": "Deck", "lugares": 4, "x": 690, "y": 240, "status": "reservada", "nome": "Lori"},
     {"numero": 108, "area": "Deck", "lugares": 4, "x": 591, "y": 240, "status": "livre"},
     {"numero": 109, "area": "Deck", "lugares": 4, "x": 492, "y": 240, "status": "reservada", "nome": "Adriana"},
