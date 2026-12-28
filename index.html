@@ -1329,13 +1329,15 @@ const DAYS = [
     ],
     clima:[{ic:'⛈️', cond:'Muitas nuvens com pancadas de chuva e trovoadas isoladas', min:26, max:39, chuva:'—'}, {ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:null, max:null, chuva:'—'}],
     alertas:[]},
-  {data:'2026-12-27', turno:'o dia todo', dinheiroBruto:true, operador:'Samara', vendaSistema:13335.20, ponto:false, despesasEnviadas:false,
+  {data:'2026-12-27', turno:'dia e noite', dinheiroBruto:true, operador:'Samara', vendaSistema:14900.64, ponto:false, despesasEnviadas:false,
     // Ficha nova (turno "Dia"), fundo do dia R$ 504. Athos Pay do Garden (Confrapag, 22 transações): débito 1.289,12 (12) · crédito 281,12 (1) · PIX 1.055,76 (9) = 2.626,00.
     // Sicredi (Garden) (Clover): crédito 3.236,70 (21: Master 1.640,78 + Visa 1.595,92) · débito 1.721,99 (15: Master 1.147,83 + Visa 574,16) · PIX 1.529,49 (8) = 6.488,18.
     // PagBank (12:43 a 17:00, 17 transações): crédito 42,00 (1) · débito 1.315,68 (6: Maestro 348,50 + Visa 771,68 + Elo 195,50) · PIX 1.960,00 (10) = 3.317,68.
     // Dinheiro: contado R$ 850 + despesas R$ 200 (diária de cozinheira, recibo do sistema GAR-0009) = R$ 1.050. Venda do dia R$ 13.481,86 (= ficha).
     // Sistema (09:26 a 18:45): dinheiro 1.305,25 · débito 3.933,39 · crédito 3.552,04 · PIX 4.544,51 · cortesia 6,24 · total 13.341,44 (13.335,20 sem a cortesia; produtos 12.071,00 + taxa de serviço 1.270,44).
-    caixaGuardado:[{data:'27/12', v:850.00}],
+    // Turno da NOITE (ficha separada, Samara, fundo R$ 500): Athos Pay do Garden (Confrapag 18:30 a 23:13, 10 transações) débito 190,40 · crédito 945,60 · PIX 46,00 = 1.182,00; Sicredi (Garden) débito 56,00 (1, Master); PagBank débito 16,00 (1, Maestro 20:59). Dinheiro contado R$ 315, sem despesas. Venda da noite R$ 1.569,00 (= ficha).
+    // Sistema da noite (18:46 a 23:09): dinheiro 264,40 · débito 309,44 · crédito 945,60 · PIX 46,00 · total 1.565,44. Dia + noite no sistema: R$ 14.900,64 (= relatório mensal sem cortesia). Nº de pagamentos da Athos Pay na noite por forma estimado (3/6/1).
+    caixaGuardado:[{data:'27/12', v:850.00}, {data:'27/12 noite', v:315.00}],
     recebimentos:[
       {maq:'Sicredi (Garden)', forma:'Débito', valor:1721.99, trans:15, taxa:0.89, prazo:1},
       {maq:'Sicredi (Garden)', forma:'Crédito', valor:3236.70, trans:21, taxa:3.54, prazo:1},
@@ -1346,8 +1348,13 @@ const DAYS = [
       {maq:'Athos Pay (Garden)', forma:'Débito', valor:1289.12, trans:12, taxa:0, prazo:1},
       {maq:'Athos Pay (Garden)', forma:'Crédito', valor:281.12, trans:1, taxa:0, prazo:1},
       {maq:'Athos Pay (Garden)', forma:'PIX', valor:1055.76, trans:9, taxa:0, prazo:0},
-      {maq:'Caixa', forma:'Dinheiro', valor:1050.00, trans:null, taxa:0, prazo:null}],
-    transCartao:83,
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:56.00, trans:1, taxa:0.89, prazo:1},
+      {maq:'PagBank', forma:'Débito', valor:16.00, trans:1, taxa:1.99, prazo:0},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:190.40, trans:3, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:945.60, trans:6, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:46.00, trans:1, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:1365.00, trans:null, taxa:0, prazo:null}],
+    transCartao:94,
     confirmar:[],
     despesas:[
       {forn:'Diária cozinheira', o:'Diária de cozinheira (7 h, recibo do sistema GAR-0009) paga com dinheiro do caixa', valor:200.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
