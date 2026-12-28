@@ -1356,8 +1356,8 @@ const DAYS = [
       {maq:'Caixa', forma:'Dinheiro', valor:1365.00, trans:null, taxa:0, prazo:null}],
     transCartao:94,
     // Conferência com os caixas do Comanda 10 (exportados em 28/12 09:43): dia 77 pagamentos (09:26 a 18:45, suprimento inicial R$ 537), noite 14 pagamentos (18:46 a 23:09, suprimento inicial R$ 504); nenhuma sangria lançada.
-    confirmar:[{t:'27/12 dia: R$ 392 lançado como dinheiro e pago no débito', d:'Pagamento das 15:49 no Comanda 10; com a troca o débito bate com as máquinas (diferença de R$ 1,40). Sobra de R$ 136,74 no dinheiro do dia.'},
-      {t:'27/12 noite: R$ 47,04 lançado no débito e pago em dinheiro', d:'Pagamento das 20:40 (47,04 + 22,40); só os 22,40 estão na Athos Pay. Dinheiro da noite: ficha R$ 315 × sistema R$ 264,40.'}],
+    confirmar:[{t:'Comanda 10 de 27/12 (dia): R$ 392 lançado como dinheiro, foi débito', d:'Vale a ficha e os comprovantes. O sistema lançou o pagamento das 15:49 na forma errada e registrou R$ 136,74 a menos em dinheiro do que o caixa.'},
+      {t:'Comanda 10 de 27/12 (noite): R$ 47,04 lançado no débito, foi dinheiro', d:'Vale a ficha (dinheiro R$ 315). O sistema lançou parte do pagamento das 20:40 na forma errada.'}],
     despesas:[
       {forn:'Diária cozinheira', o:'Diária de cozinheira (7 h, recibo do sistema GAR-0009) paga com dinheiro do caixa', valor:200.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'}],
     equipe:[

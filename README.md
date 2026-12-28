@@ -98,3 +98,6 @@ Nunca escreva sobrenome, telefone, valor, sinal ou observação de cliente nesse
 - `scripts/indicadores_garden.py` guarda em `historico` (em `scripts/dados/garden_relatorios.json`) cada relatório de produtos do mês (01 a 31) e compara os últimos dias (desde a foto que deixa pelo menos 4 dias para trás) com o resto do mês, pela participação no total de itens (desconta o movimento da casa).
 - Classes: 🚀 vendendo muito (≥ 8 un. e 1,5× a participação), 📉 caindo (≤ metade, vendia ≥ 1/dia), ⛔ parou (≥ 4 antes, 0 agora), 🆕 começou, 🎲 de vez em quando (≤ 6 no mês). Mostradas no Painel do Caixa do Garden e no bloco de indicadores do Painel Geral.
 - Quanto mais vezes o relatório de produtos do mês for enviado (ideal: todo dia), mais fina fica a tendência.
+
+### Ficha × sistema (definido pelo Robson em 28/12/2026)
+- A ficha de fechamento (foto) e os comprovantes das máquinas são o valor real. O caixa do sistema (Comanda 10 / relatórios do Garden Noah) serve só para comparar: diferenças viram pendência de lançamento no sistema, nunca correção da venda.
