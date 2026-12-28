@@ -36,7 +36,9 @@ def chave(nome):
 SINONIMOS = {
     'refrigerante coca-cola': 'coca-cola lata', 'refrigerante sprite': 'sprite lata', 'refrigerante fanta': 'fanta lata',
     'batatas fritas 500g': 'batata frita', 'batatas fritas com cheddar e bacon 500g': 'fritas cheddar e bacon',
-    'camarao a milanesa 500g': 'camarao a milanesa (porcao)', 'agua com gas': 'agua com gas', 'agua sem gas': 'agua sem gas',
+    'camarao a milanesa 500g': 'camarao a milanesa (porcao)',
+    # mesmo código no sistema, nome trocado em dez/2026
+    'caipirinha de cachaca 500 ml': 'caipirinha de limao 500ml', 'peixe grelhado': 'peixe grelhado ou a dore', 'peixe a dore': 'peixe grelhado ou a dore', 'agua com gas': 'agua com gas', 'agua sem gas': 'agua sem gas',
 }
 NOMES = {  # nome de exibição para a chave
     'original 600ml': 'Original 600 ml', 'caipirinha de limao 500ml': 'Caipirinha de limão 500 ml', 'agua sem gas': 'Água sem gás',
@@ -44,8 +46,60 @@ NOMES = {  # nome de exibição para a chave
     'agua de coco': 'Água de coco', 'caipiroska de fruta': 'Caipiroska de fruta', 'brahma 600ml': 'Brahma 600 ml',
     'fritas cheddar e bacon': 'Fritas cheddar e bacon', 'camarao a milanesa (porcao)': 'Camarão à milanesa (porção)',
     'tabua garden': 'Tábua Garden', 'tabua do mar': 'Tábua do Mar', 'tabua de carne': 'Tábua de Carne',
-    'iscas de peixe': 'Iscas de peixe', 'peixe molho de camarao': 'Peixe ao molho de camarão',
+    'iscas de peixe': 'Iscas de peixe', 'peixe grelhado ou a dore': 'Peixe grelhado ou à dorê', 'peixe molho de camarao': 'Peixe ao molho de camarão',
 }
+
+def chave_item(i):
+    k = chave(i['nome'])
+    if k == 'camarao a milanesa' and (i['cat'] or '').startswith('Porções'): k = 'camarao a milanesa (porcao)'
+    if k.startswith('suco natural de '): k = 'suco de ' + k[len('suco natural de '):]
+    if k == 'peixe molho camarao - meia porcao': k = 'peixe molho de camarao'
+    return SINONIMOS.get(k, k)
+
+def conta(lista):
+    a = {}
+    for i in lista:
+        if 'buffet' in i['nome'].lower() or i['cat'] == 'Diversos': continue
+        k = chave_item(i); x = a.setdefault(k, {'q': 0.0, 'v': 0.0, 'nome': NOMES.get(k, i['nome'].split('. ', 1)[-1].strip())})
+        x['q'] += i['qtd']; x['v'] += i['valor']
+    return a
+
+def ate_dia(g):  # último dia completo de um relatório gerado em g ('aaaa-mm-dd hh:mm'): à noite conta o próprio dia
+    import datetime as dt
+    d = dt.date.fromisoformat(g[:10])
+    return (d if int(g[11:13]) >= 19 else d - dt.timedelta(days=1)).isoformat()
+
+def tendencias(hist, inicio, minimo=4):
+    """Compara os últimos dias (desde a foto do mês que deixa pelo menos `minimo` dias para trás) com tudo o que veio antes.
+    Usa a participação de cada item no total de itens de cada período, para o movimento da casa não enganar."""
+    import datetime as dt
+    if len(hist) < 2: return None
+    D = dt.date.fromisoformat
+    fim = ate_dia(hist[-1]['gerado'])
+    base = [h for h in hist[:-1] if (D(fim) - D(ate_dia(h['gerado']))).days >= minimo]
+    if not base: return None
+    b = base[-1]; fb = ate_dia(b['gerado'])
+    A, L = conta(b['lista']), conta(hist[-1]['lista'])
+    da = (D(fb) - D(inicio)).days + 1; dr = (D(fim) - D(fb)).days
+    qa = {k: v['q'] for k, v in A.items()}; qr = {k: max(0.0, v['q'] - qa.get(k, 0)) for k, v in L.items()}
+    ta, tr = sum(qa.values()) or 1, sum(qr.values()) or 1
+    r1 = lambda x: round(x, 1)
+    out = {'recente': {'de': (D(fb) + dt.timedelta(days=1)).isoformat(), 'ate': fim, 'dias': dr},
+           'antes': {'de': inicio, 'ate': fb, 'dias': da}, 'alta': [], 'queda': [], 'parou': [], 'novo': [], 'raro': []}
+    for k, it in L.items():
+        a, r = qa.get(k, 0), qr.get(k, 0); pa, pr = a / da, r / dr
+        x = {'n': it['nome'], 'antes': r1(pa), 'agora': r1(pr), 'qa': int(a), 'qr': int(r), 'total': int(it['q'])}
+        f = (r / tr) / (a / ta) if a else None
+        if a >= 4 and r == 0: out['parou'].append(x)
+        elif a == 0 and r >= 3: out['novo'].append(x)
+        elif f and r >= 8 and f >= 1.5 and pr > pa: x['f'] = r1(f); out['alta'].append(x)
+        elif f is not None and pa >= 1 and r > 0 and f <= 0.5 and pr < pa: x['f'] = r1(f); out['queda'].append(x)
+        elif it['q'] <= 6: out['raro'].append(x)
+    out['alta'].sort(key=lambda x: -x['f']); out['queda'].sort(key=lambda x: x['f'])
+    out['parou'].sort(key=lambda x: -x['qa']); out['novo'].sort(key=lambda x: -x['qr']); out['raro'].sort(key=lambda x: (-x['total'], x['n']))
+    for c in ('alta', 'queda', 'parou', 'novo'): out[c] = out[c][:6]
+    out['raro'] = out['raro'][:8]
+    return out
 
 def produtos(texto):
     cat, itens = None, []
@@ -101,6 +155,9 @@ def guardar(pdfs):
             for k in [k for k, r in st['produtos'].items() if k >= ini and r['gerado'] <= gerado]:
                 del st['produtos'][k]
             st['produtos'][ini] = {'gerado': gerado, 'total': tot, 'itens': qt, 'lista': itens}
+            if ini.endswith('-01 00:00'):  # relatório do mês: guarda a foto para as tendências (vendas entre uma foto e outra)
+                h = [x for x in st.setdefault('historico', []) if x['gerado'] != gerado]
+                h.append({'ini': ini, 'gerado': gerado, 'lista': itens}); st['historico'] = sorted(h, key=lambda x: x['gerado'])
         elif 'TAXAS' in t:
             _, gar = taxas(t)
             tot = num(re.search(r'Total geral:\s+([\d.]+,\d\d)', t).group(1))
@@ -137,11 +194,7 @@ def main(pdfs):
     vend = [i for i in itens if i not in buffet and i not in fora]
     agg = {}
     for i in vend:
-        k = chave(i['nome'])
-        if k == 'camarao a milanesa' and i['cat'].startswith('Porções'): k = 'camarao a milanesa (porcao)'
-        if k.startswith('suco natural de '): k = 'suco de ' + k[len('suco natural de '):]
-        if k == 'peixe molho camarao - meia porcao': k = 'peixe molho de camarao'
-        k = SINONIMOS.get(k, k)
+        k = chave_item(i)
         a = agg.setdefault(k, {'nome': NOMES.get(k, i['nome'].split('. ', 1)[-1].strip()), 'qtd': 0.0, 'valor': 0.0, 'cat': i['cat']})
         a['qtd'] += i['qtd']; a['valor'] += i['valor']
     lista = list(agg.values())
@@ -176,6 +229,7 @@ def main(pdfs):
                  'sobreVendas': r2(tot_taxa / tot_geral * 100),
                  'garcons': sorted([{'n': k, 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias'], 'pd': g['pd']} for k, g in gar.items() if k != 'Garden Noah'], key=lambda g: -g['taxa'])},  # sem a linha da casa (sem garçom), a pedido do Robson
         'contas': CONTAS,
+        'tendencias': tendencias(st.get('historico', []), dias[0]['d']),
     }
     js = ('/* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */\n'
           'window.IND_GARDEN = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')

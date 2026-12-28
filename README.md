@@ -93,3 +93,8 @@ Nunca escreva sobrenome, telefone, valor, sinal ou observação de cliente nesse
 
 ## Ticket médio no Painel do Caixa do Garden
 `scripts/gerar_garden.js` gera `caixa/ticket-garden.js` a cada fechamento (ticket do dia = cartão/PIX ÷ nº de pagamentos, só recebimentos com `trans`). O Painel do Caixa do Garden mostra o gráfico de evolução do mês, o último dia e a média do mês. Depois rode `python3 scripts/gerar_caixa.py`.
+
+### Tendências dos produtos do Garden (28/12/2026)
+- `scripts/indicadores_garden.py` guarda em `historico` (em `scripts/dados/garden_relatorios.json`) cada relatório de produtos do mês (01 a 31) e compara os últimos dias (desde a foto que deixa pelo menos 4 dias para trás) com o resto do mês, pela participação no total de itens (desconta o movimento da casa).
+- Classes: 🚀 vendendo muito (≥ 8 un. e 1,5× a participação), 📉 caindo (≤ metade, vendia ≥ 1/dia), ⛔ parou (≥ 4 antes, 0 agora), 🆕 começou, 🎲 de vez em quando (≤ 6 no mês). Mostradas no Painel do Caixa do Garden e no bloco de indicadores do Painel Geral.
+- Quanto mais vezes o relatório de produtos do mês for enviado (ideal: todo dia), mais fina fica a tendência.

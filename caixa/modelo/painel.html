@@ -341,6 +341,14 @@ ${dias.map(d=>`<div style="display:flex;justify-content:space-between;font-size:
 <h3>🍹 Top 5 bebidas</h3>${lista(I.topBebidas)}
 <h3>🍽️ Top 5 comidas</h3>${lista(I.topComidas)}
 <h3>💎 Top 5 itens mais caros</h3><ol>${I.topCaros.map(a=>`<li><span>${a.n}</span><em>${R(a.p)}</em><small>${a.q} vend.</small></li>`).join('')}</ol>
+${(()=>{const T=I.tendencias; if(!T) return ''; const n1=v=>String(v).replace('.',','); const per=x=>`${D(x.de)} a ${D(x.ate)}`;
+const bl=(ic,t,L,vazio,fx)=>L.length?`<div style="margin:8px 0 2px;font-weight:700">${ic} ${t}</div><ol>${L.map(x=>`<li><span>${x.n}</span><em>${fx(x)}</em></li>`).join('')}</ol>`:(vazio?`<div class="mini" style="margin:6px 0">${ic} ${vazio}</div>`:'');
+const ritmo=x=>`${n1(x.antes)} → <b>${n1(x.agora)}</b>/dia`;
+return `<h3>📈 Tendências</h3><p class="mini" style="margin-top:0">Últimos ${T.recente.dias} dias (${per(T.recente)}) × antes (${per(T.antes)}), em unidades por dia. Alta e queda já descontam o movimento da casa.</p>`
++bl('🚀','Vendendo muito',T.alta,'',ritmo)+bl('📉','Caindo',T.queda,'Nada caindo',ritmo)
++bl('⛔','Parou de vender',T.parou,'Nenhum item parou de vender',x=>`vendia ${n1(x.antes)}/dia · 0 agora`)
++bl('🆕','Começou a vender',T.novo,'',x=>`${x.qr} un. nos últimos dias`)
++bl('🎲','Vende de vez em quando',T.raro,'',x=>`${x.total} no mês`)})()}
 <p class="mini">Fonte: ${I.fonte}. Buffet fora dos rankings.</p>`;
 box.hidden = false;
 })();

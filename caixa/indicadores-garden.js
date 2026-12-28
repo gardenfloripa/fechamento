@@ -34,8 +34,8 @@ window.IND_GARDEN = {
   },
   {
    "n": "Caipirinha de limão 500 ml",
-   "q": 110,
-   "v": 3300.0
+   "q": 153,
+   "v": 4630.0
   },
   {
    "n": "Água com gás",
@@ -119,14 +119,14 @@ window.IND_GARDEN = {
    "v": 1770.0
   },
   {
+   "n": "Caipirinha de limão 500 ml",
+   "q": 153,
+   "v": 4630.0
+  },
+  {
    "n": "Batata frita",
    "q": 121,
    "v": 5082.0
-  },
-  {
-   "n": "Caipirinha de limão 500 ml",
-   "q": 110,
-   "v": 3300.0
   },
   {
    "n": "Água com gás",
@@ -176,14 +176,14 @@ window.IND_GARDEN = {
    "v": 5082.0
   },
   {
+   "n": "Caipirinha de limão 500 ml",
+   "q": 153,
+   "v": 4630.0
+  },
+  {
    "n": "Camarão à milanesa (porção)",
    "q": 31,
    "v": 4340.0
-  },
-  {
-   "n": "Caipirinha de limão 500 ml",
-   "q": 110,
-   "v": 3300.0
   },
   {
    "n": "Tábua do Mar",
@@ -196,14 +196,14 @@ window.IND_GARDEN = {
    "v": 2760.0
   },
   {
+   "n": "Peixe grelhado ou à dorê",
+   "q": 16,
+   "v": 2688.0
+  },
+  {
    "n": "Tábua de Carne",
    "q": 14,
    "v": 2660.0
-  },
-  {
-   "n": "Peixe ao molho de camarão",
-   "q": 12,
-   "v": 2316.0
   }
  ],
  "taxa": {
@@ -474,5 +474,161 @@ window.IND_GARDEN = {
    "contas": 11,
    "venda": 1257.41
   }
+ },
+ "tendencias": {
+  "recente": {
+   "de": "2026-12-24",
+   "ate": "2026-12-27",
+   "dias": 4
+  },
+  "antes": {
+   "de": "2026-12-11",
+   "ate": "2026-12-23",
+   "dias": 13
+  },
+  "alta": [
+   {
+    "n": "Hambúrguer de Cordeiro",
+    "antes": 0.4,
+    "agora": 3.2,
+    "qa": 5,
+    "qr": 13,
+    "total": 18,
+    "f": 3.6
+   },
+   {
+    "n": "Mojito 500ml",
+    "antes": 0.3,
+    "agora": 2.2,
+    "qa": 4,
+    "qr": 9,
+    "total": 13,
+    "f": 3.1
+   },
+   {
+    "n": "Fanta Laranja Lata",
+    "antes": 0.3,
+    "agora": 2.0,
+    "qa": 4,
+    "qr": 8,
+    "total": 12,
+    "f": 2.8
+   },
+   {
+    "n": "Tábua Garden",
+    "antes": 0.5,
+    "agora": 3.0,
+    "qa": 6,
+    "qr": 12,
+    "total": 18,
+    "f": 2.8
+   },
+   {
+    "n": "Sprite Lata",
+    "antes": 0.8,
+    "agora": 4.0,
+    "qa": 11,
+    "qr": 16,
+    "total": 27,
+    "f": 2.0
+   },
+   {
+    "n": "Choripán da Casa",
+    "antes": 0.5,
+    "agora": 2.5,
+    "qa": 7,
+    "qr": 10,
+    "total": 17,
+    "f": 2.0
+   }
+  ],
+  "queda": [
+   {
+    "n": "Fernet Coca 500ml",
+    "antes": 1.3,
+    "agora": 0.5,
+    "qa": 17,
+    "qr": 2,
+    "total": 19,
+    "f": 0.2
+   },
+   {
+    "n": "Peixe grelhado ou à dorê",
+    "antes": 1.1,
+    "agora": 0.5,
+    "qa": 14,
+    "qr": 2,
+    "total": 16,
+    "f": 0.2
+   }
+  ],
+  "parou": [],
+  "novo": [],
+  "raro": [
+   {
+    "n": "Daiquiri de Fruta",
+    "antes": 0.3,
+    "agora": 0.5,
+    "qa": 4,
+    "qr": 2,
+    "total": 6
+   },
+   {
+    "n": "Iscas de Carne",
+    "antes": 0.2,
+    "agora": 1.0,
+    "qa": 2,
+    "qr": 4,
+    "total": 6
+   },
+   {
+    "n": "Misto Quente",
+    "antes": 0.2,
+    "agora": 0.8,
+    "qa": 2,
+    "qr": 3,
+    "total": 5
+   },
+   {
+    "n": "Pastel Camarão",
+    "antes": 0.3,
+    "agora": 0.2,
+    "qa": 4,
+    "qr": 1,
+    "total": 5
+   },
+   {
+    "n": "Pirão (Porção)",
+    "antes": 0.2,
+    "agora": 0.5,
+    "qa": 3,
+    "qr": 2,
+    "total": 5
+   },
+   {
+    "n": "Prato Kids Peixe",
+    "antes": 0.2,
+    "agora": 0.8,
+    "qa": 2,
+    "qr": 3,
+    "total": 5
+   },
+   {
+    "n": "Balde Heineken",
+    "antes": 0.2,
+    "agora": 0.5,
+    "qa": 2,
+    "qr": 2,
+    "total": 4
+   },
+   {
+    "n": "Frango Milanesa",
+    "antes": 0.1,
+    "agora": 0.8,
+    "qa": 1,
+    "qr": 3,
+    "total": 4
+   }
+  ]
  }
 };

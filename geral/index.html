@@ -671,7 +671,7 @@ carregar().then(d=>esperaCaixa().then(()=>render(d,'vivo'))).catch(err=>{ consol
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("tempo.js",function(){if(window.__TEMPO_PENDENTE!==undefined)window.desenharTempoVivo(window.__TEMPO_PENDENTE)});L("radar.js")})()</script>
 <script src="resumo.js?v=2026122701"></script>
-<script src="../caixa/indicadores-garden.js?v=202612271"></script>
+<script src="../caixa/indicadores-garden.js?v=202612281"></script>
 <script>
 /* Indicadores do Garden (relatórios do sistema): resumo. Completo no Painel do Caixa do Garden. */
 (function(){
@@ -720,7 +720,7 @@ box.innerHTML = `<h2>🍹 Garden · indicadores do sistema <small>${D(I.de)} a $
 </div>
 <details><summary>Top 5 bebidas, comidas e itens mais caros · taxa por garçom</summary>
 <div class="ig3"><div><b>🍹 Bebidas</b><ol>${li(I.topBebidas)}</ol></div><div><b>🍽️ Comidas</b><ol>${li(I.topComidas)}</ol></div>
-<div><b>💎 Mais caros</b><ol>${I.topCaros.map(a=>`<li>${a.n} <em>· ${R(a.p)} · ${a.q} vend.</em></li>`).join('')}</ol></div>
+<div><b>💎 Mais caros</b><ol>${I.topCaros.map(a=>`<li>${a.n} <em>· ${R(a.p)} · ${a.q} vend.</em></li>`).join('')}</ol></div>${I.tendencias?(()=>{const T=I.tendencias,n1=v=>String(v).replace('.',','),it=L=>L.map(x=>`<li>${x.n} <em>· ${n1(x.antes)} → ${n1(x.agora)}/dia</em></li>`).join('');return `<div><b>📈 Tendências <em style="font-weight:400">(últimos ${T.recente.dias} dias × antes)</em></b><ol style="list-style:none;padding-left:0">${T.alta.length?`<li>🚀 <b>Vendendo muito:</b> ${T.alta.map(x=>x.n).join(', ')}</li>`:''}${T.queda.length?`<li>📉 <b>Caindo:</b> ${T.queda.map(x=>x.n).join(', ')}</li>`:''}<li>⛔ <b>Parou de vender:</b> ${T.parou.length?T.parou.map(x=>x.n).join(', '):'nenhum'}</li>${T.novo.length?`<li>🆕 <b>Começou a vender:</b> ${T.novo.map(x=>x.n).join(', ')}</li>`:''}${T.raro.length?`<li>🎲 <b>De vez em quando:</b> ${T.raro.map(x=>x.n).join(', ')}</li>`:''}</ol></div>`})():''}
 <div><b>🏆 Semana ${D(semAnt.ini)} a ${D(semAnt.fim)}</b><ol>${semG.length ? semG.map((g,i)=>`<li>${i?'':'🏆 '}${g.n} <em>· ${R(g.v)}</em></li>`).join('') : '<li><em>sem taxa lançada</em></li>'}</ol></div>
 <div><b>💁 Taxa por garçom (acumulada)</b><ol>${T.garcons.map(g=>`<li>${g.n} <em>· ${R(g.taxa)}</em></li>`).join('')}</ol></div></div></details>`;
 box.hidden = false;

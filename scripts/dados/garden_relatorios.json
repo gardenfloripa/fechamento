@@ -1,5 +1,2395 @@
 {
  "geradoTaxas": "2026-12-27 23:23",
+ "historico": [
+  {
+   "gerado": "2026-12-20 20:37",
+   "ini": "2026-12-01 00:00",
+   "lista": [
+    {
+     "cat": "Acompanhamentos",
+     "nome": "217. Porção de Arroz",
+     "qtd": 3.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "218. Porção de Feijão",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "219. Ovo Frito (1 unidade)",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701-1. Água sem Gás",
+     "qtd": 45.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701-2. Água com Gás",
+     "qtd": 24.0,
+     "valor": 197.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701.2 - Água com Gás",
+     "qtd": 3.0,
+     "valor": 24.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-1. Coca-Cola Lata",
+     "qtd": 34.0,
+     "valor": 342.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-1. Coca Zero Lata",
+     "qtd": 16.0,
+     "valor": 164.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-3. Sprite Lata",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-4. Guaraná Lata",
+     "qtd": 3.0,
+     "valor": 30.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-4. Guaraná Zero",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-5. Tônica Lata",
+     "qtd": 3.0,
+     "valor": 30.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "704. Água de Coco",
+     "qtd": 19.0,
+     "valor": 380.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Abacaxi",
+     "qtd": 3.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Laranja",
+     "qtd": 9.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Limão",
+     "qtd": 3.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Manga",
+     "qtd": 5.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Maracujá",
+     "qtd": 6.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Morango",
+     "qtd": 4.0,
+     "valor": 85.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "706. Vitamina de banana",
+     "qtd": 1.0,
+     "valor": 25.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água com Gás",
+     "qtd": 10.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água de Coco",
+     "qtd": 11.0,
+     "valor": 220.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água sem Gás",
+     "qtd": 24.0,
+     "valor": 192.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "H2OH!",
+     "qtd": 1.0,
+     "valor": 12.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Coca-Cola",
+     "qtd": 33.0,
+     "valor": 330.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Fanta",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Sprite",
+     "qtd": 3.0,
+     "valor": 30.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Abacaxi",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Laranja",
+     "qtd": 7.0,
+     "valor": 140.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Limão",
+     "qtd": 4.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Manga",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Maracujá",
+     "qtd": 6.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Morango",
+     "qtd": 5.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Corona Long Neck 330ml",
+     "qtd": 12.0,
+     "valor": 240.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Heineken Long Neck 330ml",
+     "qtd": 9.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Stella Artois Long Neck 330ml",
+     "qtd": 5.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "602. Brahma 600ml",
+     "qtd": 21.0,
+     "valor": 525.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "602. Original 600ml",
+     "qtd": 101.0,
+     "valor": 2525.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "603. Heineken 600ml",
+     "qtd": 36.0,
+     "valor": 1080.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Brahma 600ml",
+     "qtd": 4.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Heineken 600ml",
+     "qtd": 4.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Original 600ml",
+     "qtd": 5.0,
+     "valor": 125.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "Banheiro",
+     "qtd": 7.0,
+     "valor": 70.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "Gelo",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "Dose cachaça",
+     "qtd": 3.0,
+     "valor": 45.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "Dose vodka",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "501. Aperol Spritz 500ml",
+     "qtd": 9.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "502. Caipirinha de Limão 500ml",
+     "qtd": 68.0,
+     "valor": 2040.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "503. Fernet Coca 500ml",
+     "qtd": 7.0,
+     "valor": 315.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "504. Caipiroska de Fruta",
+     "qtd": 26.0,
+     "valor": 1040.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "505. Capeta de Fruta",
+     "qtd": 3.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "506. Daiquiri de Fruta",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "507. Piña Colada Frozen 500ml",
+     "qtd": 7.0,
+     "valor": 315.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "509. Mojito 500ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "511. Caipiroska de Limão 500ml",
+     "qtd": 2.0,
+     "valor": 70.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "512. Cuba Libre 500ml",
+     "qtd": 1.0,
+     "valor": 35.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "513. Caipivinho 500ml",
+     "qtd": 2.0,
+     "valor": 70.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipirinha de Limão 500ml",
+     "qtd": 6.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipiroska de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipivinho 500ml",
+     "qtd": 8.0,
+     "valor": 280.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Campari com Laranja 500ml",
+     "qtd": 4.0,
+     "valor": 140.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Capeta de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Espanhola 500ml",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Drinks de Fruta",
+     "nome": "Capeta de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks de Fruta",
+     "nome": "Daiquiri de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "401. Hambúrguer de Cordeiro",
+     "qtd": 3.0,
+     "valor": 204.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "402. X Bacon",
+     "qtd": 3.0,
+     "valor": 204.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "403. X Burguer",
+     "qtd": 1.0,
+     "valor": 64.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Campari com Laranja 500ml",
+     "qtd": 1.0,
+     "valor": 35.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Espanhola 500ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Mojito 500ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Massas",
+     "nome": "302. Espaguete",
+     "qtd": 1.0,
+     "valor": 64.9
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "201. Peixe Molho Camarão - Meia Porção",
+     "qtd": 1.0,
+     "valor": 138.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "205. Peixe Molho Alcaparras - Meia Porção",
+     "qtd": 1.0,
+     "valor": 131.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "207. Salmão Grelhado - Meia Porção",
+     "qtd": 1.0,
+     "valor": 182.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "211. Bife à Milanesa - Meia Porção",
+     "qtd": 1.0,
+     "valor": 126.0
+    },
+    {
+     "cat": "Molhos Avulsos",
+     "nome": "215. Molho Frutos do Mar 200 ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "806. Pastel Presunto e Queijo",
+     "qtd": 1.0,
+     "valor": 25.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "807. Pastel Frango",
+     "qtd": 2.0,
+     "valor": 50.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "808. Pastel Carne",
+     "qtd": 1.0,
+     "valor": 28.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "201. Peixe Molho de Camarão",
+     "qtd": 5.0,
+     "valor": 990.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "202. Peixe Belle Meunière",
+     "qtd": 2.0,
+     "valor": 390.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "203. Anchova Grelhada",
+     "qtd": 2.0,
+     "valor": 316.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "204. Peixe a Dorê",
+     "qtd": 3.0,
+     "valor": 504.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "204. Peixe Grelhado",
+     "qtd": 2.0,
+     "valor": 336.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "206. Camarão à Milanesa",
+     "qtd": 1.0,
+     "valor": 240.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "207. Salmão Grelhado",
+     "qtd": 1.0,
+     "valor": 260.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "Peixe Grelhado ou à Dorê",
+     "qtd": 1.0,
+     "valor": 168.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar - Pratos para Compartilhar",
+     "nome": "Peixe Grelhado ou à Dorê",
+     "qtd": 1.0,
+     "valor": 168.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "104. Batata Frita",
+     "qtd": 37.0,
+     "valor": 1554.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "105. Fritas Cheddar e Bacon",
+     "qtd": 14.0,
+     "valor": 840.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "106. Iscas Frango Milanesa",
+     "qtd": 10.0,
+     "valor": 720.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "108. Iscas de Peixe",
+     "qtd": 14.0,
+     "valor": 1190.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "110. Lula à Milanesa",
+     "qtd": 5.0,
+     "valor": 490.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "111. Camarão Alho e Óleo",
+     "qtd": 1.0,
+     "valor": 110.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "112. Iscas de Carne",
+     "qtd": 2.0,
+     "valor": 278.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "113. Camarão à Milanesa",
+     "qtd": 6.0,
+     "valor": 840.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "114. Camarão Alho Óleo sem Casca",
+     "qtd": 1.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Batatas Fritas 500g",
+     "qtd": 5.0,
+     "valor": 210.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Batatas Fritas com Cheddar e Bacon 500g",
+     "qtd": 2.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Camarão à Milanesa 500g",
+     "qtd": 2.0,
+     "valor": 280.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Frango",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Peixe",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "208. Picanha",
+     "qtd": 3.0,
+     "valor": 780.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "210. Frango Grelhado",
+     "qtd": 1.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "211. Bife à Milanesa",
+     "qtd": 4.0,
+     "valor": 720.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "212. Bife Acebolado",
+     "qtd": 2.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "Bife à Milanesa",
+     "qtd": 1.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "BUFFET LIVRE 40",
+     "qtd": 2.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "BUFFET LIVRE 60",
+     "qtd": 118.0,
+     "valor": 7080.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "BUFFET LIVRE COM BEBIDA",
+     "qtd": 185.0,
+     "valor": 10175.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "801. Misto Quente",
+     "qtd": 1.0,
+     "valor": 25.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "802. Choripán da Casa",
+     "qtd": 1.0,
+     "valor": 30.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "803. Bauru Presunto, Queijo e Tomate",
+     "qtd": 2.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "804. Bauru com Ovo",
+     "qtd": 1.0,
+     "valor": 35.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "101. Tábua Garden",
+     "qtd": 2.0,
+     "valor": 640.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "102. Tábua de Carne",
+     "qtd": 3.0,
+     "valor": 570.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "103. Tábua do Mar",
+     "qtd": 6.0,
+     "valor": 1440.0
+    },
+    {
+     "cat": "Tábuas e Petiscos",
+     "nome": "Tábua de Carne",
+     "qtd": 1.0,
+     "valor": 190.0
+    },
+    {
+     "cat": "Tábuas e Petiscos",
+     "nome": "Tábua Garden",
+     "qtd": 3.0,
+     "valor": 960.0
+    }
+   ]
+  },
+  {
+   "gerado": "2026-12-24 11:33",
+   "ini": "2026-12-01 00:00",
+   "lista": [
+    {
+     "cat": "Acompanhamentos",
+     "nome": "216. Salada",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "217. Porção de Arroz",
+     "qtd": 11.0,
+     "valor": 220.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "218. Porção de Feijão",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "219. Ovo Frito (1 unidade)",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "221. Pirão (Porção)",
+     "qtd": 3.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701-1. Água sem Gás",
+     "qtd": 85.0,
+     "valor": 681.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701-2. Água com Gás",
+     "qtd": 49.0,
+     "valor": 401.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701.2 - Água com Gás",
+     "qtd": 3.0,
+     "valor": 24.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-1. Coca-Cola Lata",
+     "qtd": 77.0,
+     "valor": 774.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-1. Coca Zero Lata",
+     "qtd": 53.0,
+     "valor": 540.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-2. Fanta Laranja Lata",
+     "qtd": 4.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-3. Sprite Lata",
+     "qtd": 8.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-4. Guaraná Lata",
+     "qtd": 12.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-4. Guaraná Zero",
+     "qtd": 4.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-5. Tônica Lata",
+     "qtd": 8.0,
+     "valor": 82.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "704. Água de Coco",
+     "qtd": 56.0,
+     "valor": 1120.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Abacaxi",
+     "qtd": 7.0,
+     "valor": 140.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Laranja",
+     "qtd": 21.0,
+     "valor": 420.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Limão",
+     "qtd": 15.0,
+     "valor": 300.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Manga",
+     "qtd": 6.0,
+     "valor": 125.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Maracujá",
+     "qtd": 13.0,
+     "valor": 260.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Morango",
+     "qtd": 11.0,
+     "valor": 250.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "706. Vitamina de banana",
+     "qtd": 1.0,
+     "valor": 25.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água com Gás",
+     "qtd": 10.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água de Coco",
+     "qtd": 11.0,
+     "valor": 220.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água sem Gás",
+     "qtd": 24.0,
+     "valor": 192.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "H2OH!",
+     "qtd": 1.0,
+     "valor": 12.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Coca-Cola",
+     "qtd": 33.0,
+     "valor": 330.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Fanta",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Sprite",
+     "qtd": 3.0,
+     "valor": 30.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Abacaxi",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Laranja",
+     "qtd": 7.0,
+     "valor": 140.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Limão",
+     "qtd": 4.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Manga",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Maracujá",
+     "qtd": 6.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Morango",
+     "qtd": 5.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Corona Long Neck 330ml",
+     "qtd": 28.0,
+     "valor": 560.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Heineken Long Neck 330ml",
+     "qtd": 31.0,
+     "valor": 620.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Stella Artois Long Neck 330ml",
+     "qtd": 9.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "602. Brahma 600ml",
+     "qtd": 27.0,
+     "valor": 675.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "602. Original 600ml",
+     "qtd": 154.0,
+     "valor": 3850.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "603. Heineken 600ml",
+     "qtd": 43.0,
+     "valor": 1290.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "604. Balde Heineken",
+     "qtd": 2.0,
+     "valor": 200.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Brahma 600ml",
+     "qtd": 4.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Heineken 600ml",
+     "qtd": 4.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Original 600ml",
+     "qtd": 5.0,
+     "valor": 125.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "1001. Banheiro",
+     "qtd": 5.0,
+     "valor": 50.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "1002. Pacote de Gelo 3kg",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "Banheiro",
+     "qtd": 7.0,
+     "valor": 70.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "Gelo",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "1003. Dose Cachaça",
+     "qtd": 6.0,
+     "valor": 90.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "Dose cachaça",
+     "qtd": 3.0,
+     "valor": 45.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "Dose vodka",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "501. Aperol Spritz 500ml",
+     "qtd": 19.0,
+     "valor": 760.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "502. Caipirinha de Limão 500ml",
+     "qtd": 102.0,
+     "valor": 3060.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "503. Fernet Coca 500ml",
+     "qtd": 17.0,
+     "valor": 765.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "504. Caipiroska de Fruta",
+     "qtd": 38.0,
+     "valor": 1520.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "505. Capeta de Fruta",
+     "qtd": 7.0,
+     "valor": 280.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "506. Daiquiri de Fruta",
+     "qtd": 3.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "507. Piña Colada Frozen 500ml",
+     "qtd": 11.0,
+     "valor": 495.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "509. Mojito 500ml",
+     "qtd": 3.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "510. Gin Tônica 500ml",
+     "qtd": 4.0,
+     "valor": 160.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "511. Caipiroska de Limão 500ml",
+     "qtd": 12.0,
+     "valor": 420.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "512. Cuba Libre 500ml",
+     "qtd": 2.0,
+     "valor": 70.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "513. Caipivinho 500ml",
+     "qtd": 3.0,
+     "valor": 105.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "514. Campari com Laranja 500ml",
+     "qtd": 3.0,
+     "valor": 105.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipirinha de Limão 500ml",
+     "qtd": 6.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipiroska de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipivinho 500ml",
+     "qtd": 8.0,
+     "valor": 280.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Campari com Laranja 500ml",
+     "qtd": 4.0,
+     "valor": 140.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Capeta de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Espanhola 500ml",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Drinks de Fruta",
+     "nome": "Capeta de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks de Fruta",
+     "nome": "Daiquiri de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "401. Hambúrguer de Cordeiro",
+     "qtd": 5.0,
+     "valor": 340.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "402. X Bacon",
+     "qtd": 3.0,
+     "valor": 204.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "403. X Burguer",
+     "qtd": 1.0,
+     "valor": 64.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Campari com Laranja 500ml",
+     "qtd": 1.0,
+     "valor": 35.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Espanhola 500ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Mojito 500ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Massas",
+     "nome": "302. Espaguete",
+     "qtd": 1.0,
+     "valor": 64.9
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "201. Peixe Molho Camarão - Meia Porção",
+     "qtd": 1.0,
+     "valor": 138.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "204. Peixe Grelhado - Meia Porção",
+     "qtd": 1.0,
+     "valor": 118.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "205. Peixe Molho Alcaparras - Meia Porção",
+     "qtd": 1.0,
+     "valor": 131.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "207. Salmão Grelhado - Meia Porção",
+     "qtd": 1.0,
+     "valor": 182.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "211. Bife à Milanesa - Meia Porção",
+     "qtd": 1.0,
+     "valor": 126.0
+    },
+    {
+     "cat": "Molhos Avulsos",
+     "nome": "215. Molho Frutos do Mar 200 ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "805. Pastel Queijo",
+     "qtd": 1.0,
+     "valor": 25.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "806. Pastel Presunto e Queijo",
+     "qtd": 6.0,
+     "valor": 150.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "807. Pastel Frango",
+     "qtd": 3.0,
+     "valor": 75.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "808. Pastel Carne",
+     "qtd": 1.0,
+     "valor": 28.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "809. Pastel Camarão",
+     "qtd": 4.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "201. Peixe Molho de Camarão",
+     "qtd": 7.0,
+     "valor": 1386.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "202. Peixe Belle Meunière",
+     "qtd": 3.0,
+     "valor": 585.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "203. Anchova Grelhada",
+     "qtd": 3.0,
+     "valor": 474.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "204. Peixe a Dorê",
+     "qtd": 7.0,
+     "valor": 1176.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "204. Peixe Grelhado",
+     "qtd": 5.0,
+     "valor": 840.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "206. Camarão à Milanesa",
+     "qtd": 2.0,
+     "valor": 480.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "207. Salmão Grelhado",
+     "qtd": 1.0,
+     "valor": 260.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "Peixe Grelhado ou à Dorê",
+     "qtd": 1.0,
+     "valor": 168.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar - Pratos para Compartilhar",
+     "nome": "Peixe Grelhado ou à Dorê",
+     "qtd": 1.0,
+     "valor": 168.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "104. Batata Frita",
+     "qtd": 64.0,
+     "valor": 2688.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "105. Fritas Cheddar e Bacon",
+     "qtd": 22.0,
+     "valor": 1320.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "106. Iscas Frango Milanesa",
+     "qtd": 16.0,
+     "valor": 1152.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "108. Iscas de Peixe",
+     "qtd": 31.0,
+     "valor": 2635.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "109. Ostras Gratinadas",
+     "qtd": 1.0,
+     "valor": 89.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "110. Lula à Milanesa",
+     "qtd": 8.0,
+     "valor": 784.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "111. Camarão Alho e Óleo",
+     "qtd": 1.0,
+     "valor": 110.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "112. Iscas de Carne",
+     "qtd": 2.0,
+     "valor": 278.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "113. Camarão à Milanesa",
+     "qtd": 13.0,
+     "valor": 1820.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "114. Camarão Alho Óleo sem Casca",
+     "qtd": 4.0,
+     "valor": 720.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Batatas Fritas 500g",
+     "qtd": 5.0,
+     "valor": 210.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Batatas Fritas com Cheddar e Bacon 500g",
+     "qtd": 2.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Camarão à Milanesa 500g",
+     "qtd": 2.0,
+     "valor": 280.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Carne",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Frango",
+     "qtd": 3.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Peixe",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "208. Picanha",
+     "qtd": 4.0,
+     "valor": 1040.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "210. Frango Grelhado",
+     "qtd": 1.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "210. Frango Milanesa",
+     "qtd": 1.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "211. Bife à Milanesa",
+     "qtd": 5.0,
+     "valor": 900.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "212. Bife Acebolado",
+     "qtd": 5.0,
+     "valor": 900.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "Bife à Milanesa",
+     "qtd": 1.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "BUFFET LIVRE 40",
+     "qtd": 1.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "BUFFET LIVRE 60",
+     "qtd": 33.0,
+     "valor": 1980.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "801. Misto Quente",
+     "qtd": 2.0,
+     "valor": 50.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "802. Choripán da Casa",
+     "qtd": 7.0,
+     "valor": 210.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "803. Bauru Presunto, Queijo e Tomate",
+     "qtd": 2.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "804. Bauru com Ovo",
+     "qtd": 2.0,
+     "valor": 70.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "101. Tábua Garden",
+     "qtd": 4.0,
+     "valor": 1280.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "102. Tábua de Carne",
+     "qtd": 6.0,
+     "valor": 1140.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "103. Tábua do Mar",
+     "qtd": 8.0,
+     "valor": 1920.0
+    },
+    {
+     "cat": "Tábuas e Petiscos",
+     "nome": "Tábua de Carne",
+     "qtd": 1.0,
+     "valor": 190.0
+    },
+    {
+     "cat": "Tábuas e Petiscos",
+     "nome": "Tábua Garden",
+     "qtd": 2.0,
+     "valor": 640.0
+    }
+   ]
+  },
+  {
+   "gerado": "2026-12-27 23:25",
+   "ini": "2026-12-01 00:00",
+   "lista": [
+    {
+     "cat": "Acompanhamentos",
+     "nome": "216. Salada",
+     "qtd": 7.0,
+     "valor": 140.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "217. Porção de Arroz",
+     "qtd": 23.0,
+     "valor": 460.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "218. Porção de Feijão",
+     "qtd": 4.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "219. Ovo Frito (1 unidade)",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Acompanhamentos",
+     "nome": "221. Pirão (Porção)",
+     "qtd": 5.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701-1. Água sem Gás",
+     "qtd": 176.0,
+     "valor": 1423.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701-2. Água com Gás",
+     "qtd": 93.0,
+     "valor": 762.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701.2 - Água com Gás",
+     "qtd": 3.0,
+     "valor": 24.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701. H2OH!",
+     "qtd": 3.0,
+     "valor": 36.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-1. Coca-Cola Lata",
+     "qtd": 143.0,
+     "valor": 1440.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-1. Coca Zero Lata",
+     "qtd": 101.0,
+     "valor": 1030.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-2. Fanta Laranja Lata",
+     "qtd": 12.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-3. Sprite Lata",
+     "qtd": 24.0,
+     "valor": 245.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-4. Guaraná Lata",
+     "qtd": 21.0,
+     "valor": 210.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-4. Guaraná Zero",
+     "qtd": 8.0,
+     "valor": 81.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-5. Tônica Lata",
+     "qtd": 15.0,
+     "valor": 153.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "704. Água de Coco",
+     "qtd": 89.0,
+     "valor": 1780.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Abacaxi",
+     "qtd": 18.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Laranja",
+     "qtd": 45.0,
+     "valor": 900.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Limão",
+     "qtd": 26.0,
+     "valor": 520.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Manga",
+     "qtd": 11.0,
+     "valor": 225.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Maracujá",
+     "qtd": 25.0,
+     "valor": 500.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Morango",
+     "qtd": 27.0,
+     "valor": 580.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "706. Vitamina de banana",
+     "qtd": 2.0,
+     "valor": 55.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água com Gás",
+     "qtd": 10.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água de Coco",
+     "qtd": 11.0,
+     "valor": 220.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Água sem Gás",
+     "qtd": 24.0,
+     "valor": 192.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "H2OH!",
+     "qtd": 1.0,
+     "valor": 12.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Coca-Cola",
+     "qtd": 33.0,
+     "valor": 330.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Fanta",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Refrigerante Sprite",
+     "qtd": 3.0,
+     "valor": 30.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Abacaxi",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Laranja",
+     "qtd": 7.0,
+     "valor": 140.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Limão",
+     "qtd": 4.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Manga",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Maracujá",
+     "qtd": 6.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "Suco Natural de Morango",
+     "qtd": 5.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Corona Long Neck 330ml",
+     "qtd": 60.0,
+     "valor": 1200.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Heineken Long Neck 330ml",
+     "qtd": 42.0,
+     "valor": 840.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Stella Artois Long Neck 330ml",
+     "qtd": 16.0,
+     "valor": 320.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "602. Brahma 600ml",
+     "qtd": 57.0,
+     "valor": 1425.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "602. Original 600ml",
+     "qtd": 219.0,
+     "valor": 5475.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "603. Heineken 600ml",
+     "qtd": 88.0,
+     "valor": 2640.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "604. Balde Corona",
+     "qtd": 2.0,
+     "valor": 200.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "604. Balde de Stella Artois",
+     "qtd": 1.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "604. Balde Heineken",
+     "qtd": 4.0,
+     "valor": 400.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Brahma 600ml",
+     "qtd": 4.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Heineken 600ml",
+     "qtd": 4.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "Original 600ml",
+     "qtd": 5.0,
+     "valor": 125.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "1000. Água Quente",
+     "qtd": 2.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "1001. Banheiro",
+     "qtd": 20.0,
+     "valor": 200.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "1002. Pacote de Gelo 3kg",
+     "qtd": 4.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "Banheiro",
+     "qtd": 7.0,
+     "valor": 70.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "Gelo",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "1003. Dose Cachaça",
+     "qtd": 7.0,
+     "valor": 105.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "1004. Dose Vodka",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "Dose cachaça",
+     "qtd": 3.0,
+     "valor": 45.0
+    },
+    {
+     "cat": "Doses",
+     "nome": "Dose vodka",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "501. Aperol Spritz 500ml",
+     "qtd": 27.0,
+     "valor": 1080.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "502. Caipirinha de Cachaça 500 ml",
+     "qtd": 43.0,
+     "valor": 1330.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "502. Caipirinha de Limão 500ml",
+     "qtd": 104.0,
+     "valor": 3120.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "503. Fernet Coca 500ml",
+     "qtd": 19.0,
+     "valor": 855.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "504. Caipiroska de Fruta",
+     "qtd": 55.0,
+     "valor": 2200.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "505. Capeta de Fruta",
+     "qtd": 10.0,
+     "valor": 400.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "506. Daiquiri de Fruta",
+     "qtd": 5.0,
+     "valor": 200.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "507. Piña Colada Frozen 500ml",
+     "qtd": 24.0,
+     "valor": 1080.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "509. Mojito 500ml",
+     "qtd": 12.0,
+     "valor": 480.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "510. Gin Tônica 500ml",
+     "qtd": 7.0,
+     "valor": 280.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "511. Caipiroska de Limão 500ml",
+     "qtd": 24.0,
+     "valor": 840.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "512. Cuba Libre 500ml",
+     "qtd": 3.0,
+     "valor": 105.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "513. Caipivinho 500ml",
+     "qtd": 7.0,
+     "valor": 245.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "514. Campari com Laranja 500ml",
+     "qtd": 5.0,
+     "valor": 175.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipirinha de Limão 500ml",
+     "qtd": 6.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipiroska de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Caipivinho 500ml",
+     "qtd": 8.0,
+     "valor": 280.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Campari com Laranja 500ml",
+     "qtd": 4.0,
+     "valor": 140.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Capeta de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "Espanhola 500ml",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Drinks de Fruta",
+     "nome": "Capeta de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks de Fruta",
+     "nome": "Daiquiri de Fruta",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "401. Hambúrguer de Cordeiro",
+     "qtd": 18.0,
+     "valor": 1224.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "402. X Bacon",
+     "qtd": 8.0,
+     "valor": 544.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "403. X Burguer",
+     "qtd": 8.0,
+     "valor": 512.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Campari com Laranja 500ml",
+     "qtd": 1.0,
+     "valor": 35.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Espanhola 500ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Mais Drinks",
+     "nome": "Mojito 500ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Massas",
+     "nome": "302. Espaguete",
+     "qtd": 2.0,
+     "valor": 129.8
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "201. Peixe Molho Camarão - Meia Porção",
+     "qtd": 1.0,
+     "valor": 138.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "204. Peixe Grelhado - Meia Porção",
+     "qtd": 1.0,
+     "valor": 118.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "205. Peixe Molho Alcaparras - Meia Porção",
+     "qtd": 1.0,
+     "valor": 131.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "207. Salmão Grelhado - Meia Porção",
+     "qtd": 1.0,
+     "valor": 182.0
+    },
+    {
+     "cat": "Meia Porção",
+     "nome": "211. Bife à Milanesa - Meia Porção",
+     "qtd": 2.0,
+     "valor": 252.0
+    },
+    {
+     "cat": "Molhos Avulsos",
+     "nome": "215. Molho Frutos do Mar 200 ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "805. Pastel Queijo",
+     "qtd": 2.0,
+     "valor": 50.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "806. Pastel Presunto e Queijo",
+     "qtd": 9.0,
+     "valor": 225.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "807. Pastel Frango",
+     "qtd": 3.0,
+     "valor": 75.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "808. Pastel Carne",
+     "qtd": 1.0,
+     "valor": 28.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "809. Pastel Camarão",
+     "qtd": 5.0,
+     "valor": 150.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "201. Peixe Molho de Camarão",
+     "qtd": 11.0,
+     "valor": 2178.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "202. Peixe Belle Meunière",
+     "qtd": 7.0,
+     "valor": 1365.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "203. Anchova Grelhada",
+     "qtd": 9.0,
+     "valor": 1422.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "204. Peixe a Dorê",
+     "qtd": 9.0,
+     "valor": 1512.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "204. Peixe Grelhado",
+     "qtd": 5.0,
+     "valor": 840.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "206. Camarão à Milanesa",
+     "qtd": 3.0,
+     "valor": 720.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "207. Salmão Grelhado",
+     "qtd": 2.0,
+     "valor": 520.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "Peixe Grelhado ou à Dorê",
+     "qtd": 1.0,
+     "valor": 168.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar - Pratos para Compartilhar",
+     "nome": "Peixe Grelhado ou à Dorê",
+     "qtd": 1.0,
+     "valor": 168.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "104. Batata Frita",
+     "qtd": 116.0,
+     "valor": 4872.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "105. Fritas Cheddar e Bacon",
+     "qtd": 35.0,
+     "valor": 2100.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "106. Iscas Frango Milanesa",
+     "qtd": 26.0,
+     "valor": 1872.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "108. Iscas de Peixe",
+     "qtd": 72.0,
+     "valor": 6120.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "109. Ostras Gratinadas",
+     "qtd": 3.0,
+     "valor": 267.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "110. Lula à Milanesa",
+     "qtd": 12.0,
+     "valor": 1176.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "111. Camarão Alho e Óleo",
+     "qtd": 2.0,
+     "valor": 220.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "112. Iscas de Carne",
+     "qtd": 6.0,
+     "valor": 834.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "113. Camarão à Milanesa",
+     "qtd": 29.0,
+     "valor": 4060.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "114. Camarão Alho Óleo sem Casca",
+     "qtd": 7.0,
+     "valor": 1260.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Batatas Fritas 500g",
+     "qtd": 5.0,
+     "valor": 210.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Batatas Fritas com Cheddar e Bacon 500g",
+     "qtd": 2.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "Camarão à Milanesa 500g",
+     "qtd": 2.0,
+     "valor": 280.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Carne",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Frango",
+     "qtd": 9.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Peixe",
+     "qtd": 5.0,
+     "valor": 200.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "208. Picanha",
+     "qtd": 8.0,
+     "valor": 2080.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "209. Entrecôte",
+     "qtd": 2.0,
+     "valor": 440.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "210. Frango Grelhado",
+     "qtd": 2.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "210. Frango Milanesa",
+     "qtd": 4.0,
+     "valor": 720.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "211. Bife à Milanesa",
+     "qtd": 11.0,
+     "valor": 1980.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "212. Bife Acebolado",
+     "qtd": 10.0,
+     "valor": 1800.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "Bife à Milanesa",
+     "qtd": 1.0,
+     "valor": 180.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "BUFFET LIVRE 40",
+     "qtd": 1.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "BUFFET LIVRE 60",
+     "qtd": 33.0,
+     "valor": 1980.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "801. Misto Quente",
+     "qtd": 5.0,
+     "valor": 125.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "802. Choripán da Casa",
+     "qtd": 17.0,
+     "valor": 510.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "803. Bauru Presunto, Queijo e Tomate",
+     "qtd": 2.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "804. Bauru com Ovo",
+     "qtd": 3.0,
+     "valor": 105.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "101. Tábua Garden",
+     "qtd": 16.0,
+     "valor": 5120.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "102. Tábua de Carne",
+     "qtd": 13.0,
+     "valor": 2470.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "103. Tábua do Mar",
+     "qtd": 12.0,
+     "valor": 2880.0
+    },
+    {
+     "cat": "Tábuas e Petiscos",
+     "nome": "Tábua de Carne",
+     "qtd": 1.0,
+     "valor": 190.0
+    },
+    {
+     "cat": "Tábuas e Petiscos",
+     "nome": "Tábua Garden",
+     "qtd": 2.0,
+     "valor": 640.0
+    }
+   ]
+  }
+ ],
  "produtos": {
   "2026-12-01 00:00": {
    "gerado": "2026-12-27 23:25",
