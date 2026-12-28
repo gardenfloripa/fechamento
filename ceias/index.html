@@ -172,7 +172,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 <!-- MAPA DE MESAS (Réveillon do Garden): só leitura. Os status ficam em ceias/mesas.json -->
 <style>
-#mapa{--livre:#f6dc9c;--reservada:#8f1d33;--bloqueada:#4a4853;--comp:#7fd6c4;border-top:1px solid var(--line);background:radial-gradient(ellipse 60% 45% at 50% 0%,#0f2c22,transparent 70%),var(--bg)}
+#mapa{--livre:#f6dc9c;--reservada:#8f1d33;--bloqueada:#4a4853;--comp:#7fd6c4;--passantes:#b9c8e0;border-top:1px solid var(--line);background:radial-gradient(ellipse 60% 45% at 50% 0%,#0f2c22,transparent 70%),var(--bg)}
 .mm{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
 .mm-map{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .mm-map svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
@@ -203,6 +203,7 @@ button,input,textarea{font:inherit;color:inherit}
 <path id="mmPl" stroke="#5d432e" stroke-width="1.5" fill="none"/>
 <rect x="110" y="66" width="37" height="712" fill="#b99b69"/><path d="M14 77H110M147 77H746M746 290V515M14 290V778" stroke="#2f1d11" stroke-width="6" fill="none"/><path d="M14 290H110M147 290H746" stroke="#bfe6ec" stroke-width="5"/>
 <rect x="245" y="515" width="190" height="46" rx="4" fill="#2a1a10"/><text class="mm-z" x="340" y="547">Bar</text>
+<rect x="153" y="520" width="84" height="160" rx="6" fill="#2a1a10"/><text class="mm-z" transform="translate(203 600) rotate(-90)">Buffet</text>
 <text class="mm-z" x="442" y="191">Deck</text><text class="mm-z" x="442" y="411">Salão</text><g style="fill:#1d1407"><text class="mm-z" style="fill:inherit" transform="translate(137 645) rotate(-90)">Entrada</text><text class="mm-z" style="fill:inherit" transform="translate(137 300) rotate(-90)">Acesso à praia</text><path d="M128 100V190M116 116L128 100L140 116M128 415V560M116 431L128 415L140 431" stroke="#1d1407" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g class="mm-leg" id="mmLeg"></g><g id="mmMs"></g></svg></div>
 <p class="mm-up" id="mmUp" role="status">Carregando o mapa…</p></div>
@@ -213,7 +214,7 @@ button,input,textarea{font:inherit;color:inherit}
 <script>
 {
 const WA='5548984636247';
-const ST={livre:['Livre','Livres','#1d1407','var(--livre)'],comp:['Compartilhada','Compartilhadas','#062a24','var(--comp)'],reservada:['Reservada','Reservadas','#fff','var(--reservada)'],bloqueada:['Bloqueada','Bloqueadas','#fff','url(#mmHa)']};
+const ST={livre:['Livre','Livres','#1d1407','var(--livre)'],comp:['Compartilhada','Compartilhadas','#062a24','var(--comp)'],passantes:['Sem reserva · por ordem de chegada','Sem reserva','#14233b','var(--passantes)'],reservada:['Reservada','Reservadas','#fff','var(--reservada)'],bloqueada:['Bloqueada','Bloqueadas','#fff','url(#mmHa)']};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* status escrito errado nunca aparece como livre */
@@ -232,7 +233,7 @@ function draw(){
  $('mmMs').innerHTML=M.map(m=>{const s=st(m),nome=nm(m),l=Math.max(0,+m.lugares||0),a=Math.min(5,Math.ceil(l/2)),b=Math.min(5,Math.floor(l/2));
   const ch=(k,y)=>Array.from({length:k},(_,i)=>`<rect x="${-43+86*(i+.5)/k-Math.min(11,34/k)}" y="${y}" width="${Math.min(22,68/k)}" height="9" rx="3" fill="#24150c"/>`).join('');
   return `<g class="mm-t${sel===m.numero?' on':''}" data-mesa="${esc(m.numero)}" transform="translate(${+m.x||0} ${+m.y||0})" tabindex="0" role="button" aria-pressed="${sel===m.numero}" aria-label="${esc(`Mesa ${m.numero}, ${m.area}, ${l} lugares, ${ST[s][0].toLowerCase()}${s==='comp'?`, ${livres(m)} lugares livres`:''}${nome?' para '+nome:''}`)}"><rect x="-49" y="-42" width="98" height="84" fill="transparent"/>${ch(a,-37)}${ch(b,28)}<rect class="mm-p" x="-44" y="-29" width="88" height="58" rx="8" fill="${ST[s][3]}" stroke="#0006" stroke-width="1.5"/><text class="mm-n" y="${nome||s==='comp'?0:11}" fill="${ST[s][2]}"${s==='bloqueada'?' stroke="#2b2932" stroke-width="7" paint-order="stroke" stroke-linejoin="round"':''}>${esc(m.numero)}</text>${s==='comp'?`<text y="21" fill="#062a24" style="font-size:17px;font-weight:700">${livres(m)} livre${livres(m)>1?'s':''}</text>`:nome?`<text y="20" fill="#fff" style="font-size:20px;font-weight:600">${esc(nome.length>9?nome.slice(0,8)+'…':nome)}</text>`:s==='reservada'?'<path d="M-36 17H36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}</g>`}).join('');
- $('mmLeg').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>st(m)===k).length;return `<g transform="translate(320 ${582+i*50})"><rect width="50" height="34" rx="6" fill="${ST[k][3]}" stroke="#ffffff59" stroke-width="1.5"/>${k==='reservada'?'<path d="M10 24H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}<text x="68" y="27">${ST[k][1]}: ${n}</text></g>`}).join('');
+ $('mmLeg').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>st(m)===k).length;return `<g transform="translate(320 ${572+i*43})"><rect width="50" height="34" rx="6" fill="${ST[k][3]}" stroke="#ffffff59" stroke-width="1.5"/>${k==='reservada'?'<path d="M10 24H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}<text x="68" y="27">${ST[k][1]}: ${n}</text></g>`}).join('');
  if(f)document.querySelector(`#mmMs [data-mesa="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
 }
 function box(){
@@ -240,7 +241,7 @@ function box(){
  const s=st(m),t=`Olá! Quero reservar a mesa ${m.numero} (${m.area}, ${m.lugares} lugares) no Réveillon do Garden Floripa, em 31/12/2026. Ela ainda está disponível?`;
  $('mmBox').innerHTML=`<h3>Mesa ${esc(m.numero)}</h3><dl><div><dt>Área</dt><dd>${esc(m.area)}</dd></div><div><dt>Lugares</dt><dd>${esc(m.lugares)}</dd></div><div><dt>Status</dt><dd><i style="background:${s==='comp'?'var(--comp)':`var(--${s})`}"></i>${m.compartilhada===true?(s==='comp'?`Compartilhada · ${livres(m)} de ${esc(m.lugares)} livres`:'Compartilhada · lotada'):ST[s][0]}</dd></div>${nm(m)?`<div><dt>Reserva</dt><dd>${esc(nm(m))}</dd></div>`:''}${nms(m).length?`<div><dt>Já reservaram</dt><dd>${esc(nms(m).join(', '))}</dd></div>`:''}</dl>`+
  (s==='comp'?`<p>Mesa de ${esc(m.lugares)} lugares dividida entre grupos de 1 a 3 pessoas, a R$ 250 por pessoa.</p><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Quero reservar lugar na mesa compartilhada ${m.numero} (${m.area}) no Réveillon do Garden Floripa, em 31/12/2026. Ainda tem lugar?`)}" target="_blank" rel="noopener">Reservar lugar pelo WhatsApp</a><a class="btn o" href="#reservar" data-comp="1" style="margin-top:10px">Montar pedido nesta página</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:
- s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
+ s==='passantes'?`<p>Mesa sem reserva antecipada: no dia, ela é liberada por ordem de chegada.</p>`:s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
 }
 function pick(n){sel=M.find(m=>String(m.numero)===n)?.numero??null;draw();box();
  if(innerWidth<=920)$('mmBox').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -384,7 +385,7 @@ const EV=[
   cats:[['m','Mesas para 4 pessoas',1000]],def:{m:1},
   hint:'Grupo maior que 4 ou com crianças? Escreva nas observações ou chame no WhatsApp que a equipe monta a sua mesa.',
   comp:{cats:[['a','A partir de 11 anos',250],['k','De 6 a 10 anos',100],['c','Até 5 anos (cortesia)',0]],def:{a:1,k:0,c:0},max:3,
-   hint:'Mesa compartilhada: você divide uma mesa de 4 lugares com outro grupo. De 1 a 3 pessoas por reserva.'},
+   hint:'Mesa compartilhada: você divide uma mesa de 6 lugares com outros grupos. De 1 a 3 pessoas por reserva.'},
   menu:[['Cardápio',['Salmão assado','Pernil à pururuca','Caldeirada de frutos do mar','Cascata de camarão com casca','Filé ao molho madeira','Risoto de bacalhau','Batatas rústicas','Lentilha']],['Sobremesas',['Fondue de chocolate','Salada de frutas','Pudim com doce de leite','Mousse de maracujá']],['Exclusivo do Garden',['Mesa de frutas','1 espumante por mesa']]],
   nota:'Demais bebidas à parte.'}
 ];
@@ -392,7 +393,7 @@ const FAQ=[
  ['Como faço para confirmar a minha reserva?','Monte o pedido nesta página e envie pelo WhatsApp. A equipe responde com a chave Pix: a reserva fica confirmada quando você envia o comprovante do sinal de 50%. O restante é pago no dia, na casa.'],
  ['Vão crianças. E agora?','Na mesa para 4, avise nas observações. No lugar em mesa compartilhada, de 6 a 10 anos pagam R$ 100 e até 5 anos é cortesia.'],
  ['As bebidas estão incluídas?','Cada mesa para 4 inclui 1 espumante; as demais bebidas são à parte.'],
- ['Somos só 1, 2 ou 3 pessoas. Tem opção?','Sim: as mesas compartilhadas da entrada (125, 126 e 127) vendem lugar avulso, a R$ 250 por pessoa a partir de 11 anos, R$ 100 de 6 a 10 anos e cortesia até 5 anos. Você divide a mesa de 4 lugares com outro grupo. Escolha “Lugar em mesa compartilhada” na reserva.'],
+ ['Somos só 1, 2 ou 3 pessoas. Tem opção?','Sim: as mesas compartilhadas do salão (117 e 118) vendem lugar avulso, a R$ 250 por pessoa a partir de 11 anos, R$ 100 de 6 a 10 anos e cortesia até 5 anos. Você divide a mesa de 6 lugares com outros grupos. Escolha “Lugar em mesa compartilhada” na reserva.'],
  ['Somos mais de 4 pessoas. E agora?','Sem problema: escreva nas observações ou chame no WhatsApp (48) 98463-6247 que a equipe monta a melhor opção para o seu grupo.'],
  ['Que horas começa e termina?','A ceia é servida das 19h30 às 23h. Das 23h à 01h, só o bar funciona. Chegue com antecedência para se acomodar com calma.'],
  ['Tem estacionamento?','Não temos estacionamento. Programe a sua chegada com antecedência.'],
