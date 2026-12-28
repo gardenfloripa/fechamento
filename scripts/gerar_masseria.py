@@ -83,7 +83,7 @@ for x in sorted(TS,key=lambda x:(x['data'],ORD.get(x['t'],9)),reverse=True):
         continue
     if x['rec']: ob.append('A receber: '+', '.join(f'{o} {q} = {m(q*p)}' for o,q,p in x['rec']))
     if x['lori']: ob.append(f'Campo LORI: {m(x["lori"])}')
-    if any(k in x['notas'] for k in ('ficha não somou','Retirada','Dólar:','como PIX','sem o detalhe','Dinheiro contado zerado','Ficha nova')): ob.insert(0,x['notas'])
+    if any(k in x['notas'] for k in ('ficha não somou','Retirada','Dólar:','como PIX','sem o detalhe','Dinheiro contado zerado','Ficha nova','Ticket médio','espelho','Ficha marcada','resumo;')): ob.insert(0,x['notas'])
     if x['amaze']: ob.append('Amaze: '+lab(x['amaze'])+' (voucher ou pagantes? a confirmar)')
     if ob: rows+=f'<tr class="obs"><td colspan="6"><div>{" · ".join(ob)}</div></td></tr>'
 P.append(rows+f'''</table></div>
