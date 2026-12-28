@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voucher de mesa · Garden Floripa</title>
+<style>
+:root{--bg:#0d1411;--card:#15201b;--line:#2a3a32;--ink:#f3eee2;--mut:#a9b3ab;--gold:#e2c27a;--green:#1f6b4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 48px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+h1{font:600 26px/1.2 Georgia,serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 20px;font-size:14px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+input,textarea{width:100%;background:#0b110e;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+textarea{min-height:76px;resize:vertical}
+.f{margin-bottom:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;border:0;border-radius:999px;padding:14px;font:600 16px system-ui,sans-serif;cursor:pointer;background:linear-gradient(#ecd08f,#cfa957);color:#2a1d05;margin-top:6px}
+button:disabled{opacity:.5;cursor:default}
+.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);margin-top:10px}
+.msg{font-size:13px;color:var(--mut);margin:10px 0 0;min-height:1em}
+/* prévia */
+.v{background:#fbf8f1;color:#1d2a23;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px #0008;aspect-ratio:105/160;display:flex;flex-direction:column}
+.v-top{background:var(--green);color:#fff;padding:18px 20px 16px;text-align:center}
+.v-top small{display:block;letter-spacing:.22em;font-size:11px;opacity:.85}
+.v-top b{display:block;font:600 24px/1.15 Georgia,serif;margin:4px 0 2px}
+.v-top span{font-size:13px;color:#f1dca6}
+.v-body{padding:16px 20px;flex:1;display:flex;flex-direction:column}
+.v-nome{text-align:center;font:600 18px Georgia,serif;margin:2px 0 12px;min-height:1.2em}
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e3dccb;border-radius:10px}
+.v-grid div{text-align:center;padding:10px 4px}
+.v-grid div+div{border-left:1px solid #e3dccb}
+.v-grid small{display:block;font-size:10px;letter-spacing:.14em;color:#7a7462}
+.v-grid b{font:700 22px Georgia,serif}
+.v-obs{font-size:12.5px;margin:12px 0 0;color:#3d4a42;white-space:pre-wrap}
+.v-obs:empty{display:none}
+.v-qr{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:12px;border-top:1px dashed #d9d1bd}
+.v-qr canvas{width:84px;height:84px;flex:none}
+.v-qr p{margin:0;font-size:12px;color:#3d4a42}
+.v-qr p b{display:block;font-size:13px;color:#1d2a23}
+.v-foot{text-align:center;font-size:11px;color:#7a7462;padding:0 20px 14px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}.prev{order:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div>
+<h1>Voucher de mesa</h1>
+<p class="sub">Garden Floripa · preencha e baixe o PDF para enviar ao cliente.</p>
+<form id="f" autocomplete="off">
+ <div class="f"><label for="nome">Nome do cliente</label><input id="nome" placeholder="Ex.: Emanuelle"></div>
+ <div class="row">
+  <div class="f"><label for="mesa">Mesa</label><input id="mesa" inputmode="numeric" placeholder="Ex.: 114" required></div>
+  <div class="f"><label for="pax">Pessoas</label><input id="pax" type="number" min="1" max="30" value="4" required></div>
+ </div>
+ <div class="row">
+  <div class="f"><label for="data">Data</label><input id="data" value="31/12/2026"></div>
+  <div class="f"><label for="hora">Horário</label><input id="hora" value="19h30"></div>
+ </div>
+ <div class="f"><label for="evento">Evento</label><input id="evento" value="Réveillon 2026/27"></div>
+ <div class="f"><label for="obs">Observações (se precisar)</label><textarea id="obs" placeholder="Ex.: 1 criança de 6 anos · aniversário"></textarea></div>
+ <button type="submit" id="btn" disabled>Baixar voucher em PDF</button>
+ <button type="button" class="ghost" id="limpar">Limpar para o próximo</button>
+ <p class="msg" id="msg">Carregando…</p>
+</form>
+</div>
+<div class="prev">
+ <div class="v" aria-label="Prévia do voucher">
+  <div class="v-top"><small>GARDEN FLORIPA</small><b id="pEv">Réveillon 2026/27</b><span id="pData">31/12/2026</span></div>
+  <div class="v-body">
+   <div class="v-nome" id="pNome"></div>
+   <div class="v-grid"><div><small>MESA</small><b id="pMesa">—</b></div><div><small>HORÁRIO</small><b id="pHora">19h30</b></div><div><small>PESSOAS</small><b id="pPax">4</b></div></div>
+   <p class="v-obs" id="pObs"></p>
+   <div class="v-qr"><canvas id="qr" width="168" height="168"></canvas><p><b>Como chegar</b>Rua Antenor Borges, 351 · Canasvieiras · Florianópolis. Aponte a câmera para abrir no mapa.</p></div>
+  </div>
+  <div class="v-foot">Apresente este voucher na entrada.</div>
+ </div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const MAPA='https://www.google.com/maps/search/?api=1&query=Garden%20Floripa%2C%20Rua%20Antenor%20Borges%2C%20351%2C%20Canasvieiras%2C%20Florian%C3%B3polis';
+const END1='Rua Antenor Borges, 351 · Canasvieiras',END2='Florianópolis · SC';
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
+let Q=null;
+function qr(){if(Q)return Q;const q=qrcode(0,'M');q.addData(MAPA);q.make();return Q=q}
+function prev(){
+ $('pEv').textContent=v('evento')||'Garden Floripa';$('pData').textContent=v('data');
+ $('pNome').textContent=v('nome');$('pMesa').textContent=v('mesa')||'—';
+ $('pHora').textContent=v('hora')||'—';$('pPax').textContent=v('pax')||'—';$('pObs').textContent=v('obs')?'Obs.: '+v('obs'):'';
+}
+function drawQr(){
+ const q=qr(),n=q.getModuleCount(),c=$('qr').getContext('2d'),s=168/(n+2);
+ c.fillStyle='#fff';c.fillRect(0,0,168,168);c.fillStyle='#1d2a23';
+ for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect((k+1)*s,(r+1)*s,s+.3,s+.3);
+}
+function pdf(){
+ const {jsPDF}=window.jspdf,W=105,H=160,d=new jsPDF({unit:'mm',format:[W,H]});
+ const G=[31,107,74],INK=[29,42,35],MUT=[122,116,98],GOLD=[241,220,166];
+ d.setFillColor(251,248,241);d.rect(0,0,W,H,'F');
+ d.setFillColor(...G);d.rect(0,0,W,34,'F');
+ d.setTextColor(255,255,255);d.setFont('helvetica','normal');d.setFontSize(8);d.setCharSpace(1.2);d.text('GARDEN FLORIPA',W/2,10,{align:'center'});d.setCharSpace(0);
+ d.setFont('times','bold');d.setFontSize(19);d.text(v('evento')||'Voucher',W/2,20,{align:'center',maxWidth:W-16});
+ d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(...GOLD);d.text(v('data'),W/2,28,{align:'center'});
+ let y=46;
+ if(v('nome')){d.setTextColor(...INK);d.setFont('times','bold');d.setFontSize(15);d.text(v('nome'),W/2,y,{align:'center',maxWidth:W-16});y+=8}
+ const bx=8,bw=W-16,bh=22,cw=bw/3;
+ d.setDrawColor(227,220,203);d.setLineWidth(.3);d.roundedRect(bx,y,bw,bh,2.5,2.5);d.line(bx+cw,y,bx+cw,y+bh);d.line(bx+2*cw,y,bx+2*cw,y+bh);
+ [['MESA',v('mesa')],['HORÁRIO',v('hora')],['PESSOAS',v('pax')]].forEach(([l,t],i)=>{const cx=bx+cw*i+cw/2;
+  d.setFont('helvetica','normal');d.setFontSize(6.5);d.setTextColor(...MUT);d.setCharSpace(.6);d.text(l,cx,y+7,{align:'center'});d.setCharSpace(0);
+  d.setFont('times','bold');d.setFontSize(t.length>6?12:17);d.setTextColor(...INK);d.text(t||'—',cx,y+16.5,{align:'center',maxWidth:cw-3})});
+ y+=bh+8;
+ if(v('obs')){d.setFont('helvetica','bold');d.setFontSize(8.5);d.setTextColor(...INK);d.text('Observações',bx,y);y+=4.5;
+  d.setFont('helvetica','normal');d.setTextColor(61,74,66);const ls=d.splitTextToSize(v('obs'),bw).slice(0,6);d.text(ls,bx,y);y+=ls.length*3.9}
+ // QR
+ const qs=30,qy=H-qs-20,q=qr(),n=q.getModuleCount(),m=qs/n;
+ d.setDrawColor(217,209,189);d.setLineDashPattern([1,1],0);d.line(bx,qy-5,bx+bw,qy-5);d.setLineDashPattern([],0);
+ d.setFillColor(255,255,255);d.rect(bx-1.5,qy-1.5,qs+3,qs+3,'F');d.setFillColor(...INK);for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))d.rect(bx+k*m,qy+r*m,m+.02,m+.02,'F');
+ d.link(bx,qy,qs,qs,{url:MAPA});
+ const tx=bx+qs+5;d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(...INK);d.text('Como chegar',tx,qy+6);
+ d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(61,74,66);
+ d.text(d.splitTextToSize(END1,W-tx-8).concat([END2,'','Aponte a câmera para','abrir no mapa.']),tx,qy+11);
+ d.setFontSize(7.5);d.setTextColor(...MUT);d.text('Apresente este voucher na entrada.',W/2,H-7,{align:'center'});
+ const nome=(v('nome')||'').split(/\s+/)[0].normalize('NFD').replace(/[^\w-]/g,'');
+ d.save(`Voucher-Mesa-${v('mesa').replace(/[^\w-]/g,'')}${nome?'-'+nome:''}.pdf`);
+}
+document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',prev));
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!v('mesa')){$('mesa').focus();return}
+ try{pdf();$('msg').textContent='PDF baixado. Confira na pasta de downloads.'}catch(err){$('msg').textContent='Não consegui gerar o PDF: '+err.message}});
+$('limpar').addEventListener('click',()=>{['nome','mesa','obs'].forEach(i=>$(i).value='');$('pax').value='4';prev();$('msg').textContent='';$('nome').focus()});
+function ready(){if(window.qrcode&&window.jspdf){drawQr();prev();$('btn').disabled=false;$('msg').textContent=''}else setTimeout(ready,150)}
+ready();
+</script>
+</body>
+</html>
