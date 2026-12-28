@@ -1,5 +1,5 @@
 {
-  "atualizado": "28/12/2026 15:49",
+  "atualizado": "28/12/2026 16:10",
   "mesas": [
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
     {"numero": 101, "area": "Deck", "lugares": 4, "x": 195, "y": 125, "status": "reservada", "nome": "Simonei"},
@@ -16,20 +16,20 @@
     {"numero": 112, "area": "Deck", "lugares": 4, "x": 195, "y": 240, "status": "reservada", "nome": "Simonei"},
     {"numero": 113, "area": "Salão", "lugares": 4, "x": 195, "y": 345, "status": "livre"},
     {"numero": 114, "area": "Salão", "lugares": 4, "x": 319, "y": 345, "status": "reservada", "nome": "Emanuelle"},
-    {"numero": 115, "area": "Salão", "lugares": 4, "x": 443, "y": 345, "status": "livre"},
-    {"numero": 116, "area": "Salão", "lugares": 4, "x": 566, "y": 345, "status": "livre"},
+    {"numero": 115, "area": "Salão", "lugares": 4, "x": 443, "y": 345, "status": "bloqueada"},
+    {"numero": 116, "area": "Salão", "lugares": 4, "x": 566, "y": 345, "status": "bloqueada"},
     {"numero": 117, "area": "Salão", "lugares": 6, "x": 690, "y": 345, "status": "livre"},
     {"numero": 118, "area": "Salão", "lugares": 6, "x": 690, "y": 460, "status": "livre"},
-    {"numero": 119, "area": "Salão", "lugares": 4, "x": 566, "y": 460, "status": "livre"},
-    {"numero": 120, "area": "Salão", "lugares": 4, "x": 443, "y": 460, "status": "livre"},
-    {"numero": 121, "area": "Salão", "lugares": 4, "x": 319, "y": 460, "status": "livre"},
-    {"numero": 122, "area": "Salão", "lugares": 4, "x": 195, "y": 460, "status": "livre"},
+    {"numero": 119, "area": "Salão", "lugares": 4, "x": 566, "y": 460, "status": "bloqueada"},
+    {"numero": 120, "area": "Salão", "lugares": 4, "x": 443, "y": 460, "status": "bloqueada"},
+    {"numero": 121, "area": "Salão", "lugares": 4, "x": 319, "y": 460, "status": "bloqueada"},
+    {"numero": 122, "area": "Salão", "lugares": 4, "x": 195, "y": 460, "status": "bloqueada"},
     {"numero": 123, "area": "Salão", "lugares": 4, "x": 62, "y": 345, "status": "reservada", "nome": "Simona"},
     {"numero": 124, "area": "Salão", "lugares": 4, "x": 62, "y": 460, "status": "reservada", "nome": "Simona"},
     {"numero": 125, "area": "Entrada", "lugares": 4, "x": 62, "y": 555, "status": "livre", "compartilhada": true, "ocupados": 2, "nomes": ["Thaynara"]},
     {"numero": 126, "area": "Entrada", "lugares": 4, "x": 62, "y": 640, "status": "livre", "compartilhada": true, "ocupados": 0, "nomes": []},
     {"numero": 127, "area": "Entrada", "lugares": 4, "x": 62, "y": 725, "status": "livre", "compartilhada": true, "ocupados": 0, "nomes": []},
-    {"numero": 128, "area": "Entrada", "lugares": 4, "x": 195, "y": 555, "status": "livre"},
-    {"numero": 129, "area": "Entrada", "lugares": 4, "x": 195, "y": 640, "status": "livre"}
+    {"numero": 128, "area": "Entrada", "lugares": 4, "x": 195, "y": 555, "status": "bloqueada"},
+    {"numero": 129, "area": "Entrada", "lugares": 4, "x": 195, "y": 640, "status": "bloqueada"}
   ]
 }
