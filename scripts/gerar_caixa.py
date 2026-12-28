@@ -43,7 +43,8 @@ recibos = (cx / 'modelo' / 'recibos.html').read_text(encoding='utf-8')
 tutorial = (cx / 'modelo' / 'tutorial.html').read_text(encoding='utf-8')
 
 def bloco_escala(casa):
-    """Escala do Garden (somente consulta): imagens com marca d'água em caixa/escala-garden/."""
+    """Escala do Garden: retirada do Painel do Caixa em 28/12/2026 a pedido do Robson (imagens apagadas)."""
+    return ''
     if casa != 'garden':
         return ''
     semanas = [('semana-1.jpg', '21 a 27/12'), ('semana-2.jpg', '28/12 a 03/01'), ('semana-3.jpg', '04 a 10/01')]

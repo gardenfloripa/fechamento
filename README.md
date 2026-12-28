@@ -60,8 +60,8 @@ Venda em dinheiro do dia = dinheiro que sobra no caixa (linha DINHEIRO da ficha)
 ## Indicadores do Garden (relatórios do sistema)
 Com o "Relatório de produtos vendidos" e o "Relatório de taxas" do sistema do Garden (PDF), rode `python3 scripts/indicadores_garden.py RELATORIO.pdf [...]` (soma ao histórico em `scripts/dados/garden_relatorios.json`; mande os relatórios do dia ou do período). Ele gera `caixa/indicadores-garden.js` (top 5 bebidas e top 5 comidas sem buffet, ticket médio = venda do dia ÷ contas do dia — preencher CONTAS no script — e taxa de serviço por dia, acumulada e por garçom, com o fechamento da semana anterior de segunda a domingo e o campeão). Aparece completo no Painel do Caixa do Garden e resumido no Painel Geral. Depois rode `python3 scripts/gerar_caixa.py` e `python3 scripts/garantir_caixa.py`.
 
-## Escala do Garden no Painel do Caixa (somente consulta)
-Imagens com marca d'água em `caixa/escala-garden/semana-N.jpg`, geradas do PDF da escala (`pdftoppm -r 160`), e o bloco `bloco_escala()` em `scripts/gerar_caixa.py` (só no caixa do Garden). Aviso de "não compartilhar, não tirar print e não imprimir"; o bloco some na impressão. Para trocar a escala, gere as imagens de novo e rode `python3 scripts/gerar_caixa.py`.
+## Escala do Garden no Painel do Caixa
+Retirada em 28/12/2026 a pedido do Robson: as imagens de `caixa/escala-garden/` foram apagadas e `bloco_escala()` em `scripts/gerar_caixa.py` não mostra nada. Não recolocar sem pedido.
 
 ## Glover Sicredi (a partir de 22/12/2026)
 Taxas informadas pelo Robson: débito 0,89% D+1; crédito nacional 1,99% + 1,55% = 3,54% D+1; crédito internacional 1,99% D+2; PIX isento (D+0). Ficam em `geral/radar.js` (`TAXAS_FORMA` e `PRAZOS_FORMA`, por forma de pagamento). No Garden, lance a máquina como `maq:'Sicredi (Garden)'` com `taxa`/`prazo` por forma (débito 0.89/1, crédito 3.54/1, crédito internacional 1.99/2, PIX 0/0); ela entra na conta Sicredi do CNPJ do Garden no painel completo. As Glover são só do Garden (confirmado em 21/12); a 'Sicredi' do Costillas não usa essas taxas.
