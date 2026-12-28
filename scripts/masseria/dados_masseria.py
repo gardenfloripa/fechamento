@@ -89,6 +89,10 @@ def sem(d): return SEM[datetime.date.fromisoformat(d).weekday()]
 #      alunos anotados como "pagantes" pagam na hora e ficam fora (07/12 jantar e 08/12 almoço, a confirmar)
 # pessoas atendidas por turno (para o ticket médio = (venda + a receber) ÷ pessoas). 20/12 jantar: só as 125 pessoas anotadas na ficha, provisório
 PESSOAS={('2026-12-20','Jantar'):125,('2026-12-26','Almoço'):103,('2026-12-26','Jantar'):191,('2026-12-27','Almoço'):108}
+# espelho do sistema (Comanda 10) ou contagem por turno: (valor, de onde veio, detalhe) — comparado com a venda da ficha
+ESPELHO={('2026-12-26','Almoço'):(6389.80,'espelho do sistema 11h–15h (Kellen)','102 × R$ 59,90 + 1 meia R$ 30,00 + 4 marmitas R$ 25,00 + 5 marmitas R$ 30,00'),
+ ('2026-12-26','Jantar'):(12662.30,'espelho do sistema 18h–23h (Kellen)','177 × R$ 69,90 + 6 meias R$ 35,00 + 8 vouchers Costillas R$ 10,00'),
+ ('2026-12-27','Almoço'):(7210.00,'contagem do Anderson','98 × R$ 70,00 + 5 × R$ 60,00 + 5 vouchers R$ 10,00')}
 PESSOAS_ORIG={('2026-12-26','Almoço'):'do espelho do sistema (102 pagantes + 1 meia; marmitas fora)',('2026-12-26','Jantar'):'do espelho do sistema (177 pagantes + 6 meias + 8 vouchers)',('2026-12-27','Almoço'):'da contagem do Anderson (98 + 5 pagantes + 5 vouchers)'}
 AMAZE=40        # 21/12: Robson definiu voucher Amaze a R$ 40 (antes R$ 45)
 AMAZE_STAFF=35  # 21/12: staff Amaze a R$ 35 (demais vouchers seguem R$ 55)
