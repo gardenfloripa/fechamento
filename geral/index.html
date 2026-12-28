@@ -158,13 +158,15 @@ body.modo-lori #indg{display:none!important}
 @media(max-width:600px){header h1{font-size:21px}}
 @media(max-width:819px){#mesviz .dn-g .dn:not(.dn-long),#semanas .dn-g .dn:not(.dn-long){flex-direction:row!important;align-items:center!important}#mesviz .dn-g .dn:not(.dn-long) svg,#semanas .dn-g .dn:not(.dn-long) svg{width:112px;height:112px;margin:0!important}.dn-g{gap:22px}}
 @media(min-width:1100px){.dest-f:not(.sm){grid-template-columns:repeat(6,1fr)}}
+.ac .ac-zap{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;background:#e8b64c;font-style:normal;font-size:20px}
+@media(max-width:860px){.acessos{grid-template-columns:repeat(4,1fr)!important}.ac .ac-zap{width:32px;height:32px;font-size:17px}}
 </style>
 </head><body>
 <script>if(/[?&]radar/.test(location.search)) document.body.classList.add("so-radar");</script>
 <header><div class="hw">
 <div class="sig">NOAH | Método GPS · Operação Blindada</div>
 <h1>Painel Geral · <span id="mes">Dezembro 2026</span></h1>
-<nav class="acessos" aria-label="Acessos rápidos"><a class="ac" href="https://gestao.comanda10.com.br" target="_blank" rel="noopener"><img src="img/c10-icone.png" alt=""><span><b>Comanda 10</b><small>Gestão</small></span></a><a class="ac" href="https://ponto.oppitech.com.br/" target="_blank" rel="noopener"><img src="img/oppi-icone.png" alt=""><span><b>Oppi</b><small>Ponto</small></span></a><a class="ac" href="https://www.youtube.com/playlist?list=PLbE_5tBxDsA5HiTVnGiISIR9qA2pAcp8x" target="_blank" rel="noopener"><i class="ac-play" aria-hidden="true"></i><span><b>Treinamento</b><small>Comanda 10</small></span></a></nav><p id="periodo">Garden · Costillas · Masseria</p>
+<nav class="acessos" aria-label="Acessos rápidos"><a class="ac ac-rs" href="?resumo"><i class="ac-zap" aria-hidden="true">⚡</i><span><b>Resumo</b><small>1 minuto</small></span></a><a class="ac" href="https://gestao.comanda10.com.br" target="_blank" rel="noopener"><img src="img/c10-icone.png" alt=""><span><b>Comanda 10</b><small>Gestão</small></span></a><a class="ac" href="https://ponto.oppitech.com.br/" target="_blank" rel="noopener"><img src="img/oppi-icone.png" alt=""><span><b>Oppi</b><small>Ponto</small></span></a><a class="ac" href="https://www.youtube.com/playlist?list=PLbE_5tBxDsA5HiTVnGiISIR9qA2pAcp8x" target="_blank" rel="noopener"><i class="ac-play" aria-hidden="true"></i><span><b>Treinamento</b><small>Comanda 10</small></span></a></nav><p id="periodo">Garden · Costillas · Masseria</p>
 <div class="hero" hidden>
  <div class="big"><span>Faturamento do grupo</span><b id="h-tot">—</b><small id="h-tot-s"></small></div>
  <div><span>Média por dia</span><b id="h-med">—</b><small id="h-med-s"></small></div>
@@ -174,6 +176,7 @@ body.modo-lori #indg{display:none!important}
 <nav class="menu" id="menu" aria-label="Seções do painel"><a href="#resumo">⚡ Resumo</a><a href="#destaques">⭐ Destaques</a><a href="#mesviz">🥧 Mês</a><a href="#casas">🏠 Casas</a><a href="#indg">🍹 Garden</a><a href="#evol">📈 Evolução</a><a href="#calor">🗓️ Dia da semana</a><a href="#semanas">📆 Semanas</a><a href="#diarias">🧾 Diárias</a></nav>
 <main>
 <a class="r-back" href="./">← Dashboard Geral</a>
+<section id="lori" class="lori" hidden></section>
 <section id="resumo" class="resumo"></section>
 <section id="destaques" class="dest"></section>
 <section id="mesviz"></section>
@@ -575,6 +578,14 @@ function render(dados, fonte){
       <small class="rz-n">+ ${fk(espOntem)} em espécie nos caixas</small></div>
     <div class="rz-c al"><span>⚠️ Olhar hoje</span>${olhar.length?`<ul class="rz-o">${olhar.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul>`:'<b class="vup">Tudo em dia ✓</b>'}</div>
   </div>`;
+
+  // dados para o resumo rápido (geral/?resumo, em geral/resumo.js)
+  window.__RES = { hoje:HOJE_SP, ontemC, ehOntem: ontemReal===ontemC, gOntem, gSP, mes:MESES[+ym.slice(5)-1], G, proj, recT, medDia, diaConta, entraT, espOntem,
+    casas: CASAS.map(c=>({nome:c.nome, hex:c.hex, v:somaDia(c,ontemC)||0, ant:somaDia(c,menos7(ontemC))})),
+    rank: rank.map(r=>({nome:r.c.nome, hex:r.c.hex, t:r.t, p:r.p})), iniSem,
+    entra: entraL.slice(0,4).map(([k,o])=>({k, v:o.v})), olhar: olhar.filter(t=>!/olhar-dx/.test(t)), dxTxt,
+    turnos: turnosOntem.length ? {top:turnosOntem[0], low:turnosOntem[turnosOntem.length-1]} : null, fk, fm, dd, wd, curto };
+  if(window.montaResumo) window.montaResumo();
   const atualizaDx = () => { const sp = document.getElementById('olhar-dx'); if(!sp) return; const t = dxTxt(); const li = sp.closest('li'); if(t){ sp.outerHTML = t; } else if(window.__DIARIAS && li){ const ul = li.parentElement; li.remove(); if(ul && !ul.children.length) ul.outerHTML = '<b class="vup">Tudo em dia ✓</b>'; } };
   document.addEventListener('diarias-prontas', atualizaDx); atualizaDx();
   // modo "só o essencial" (padrão) × painel completo
@@ -659,6 +670,7 @@ carregar().then(d=>esperaCaixa().then(()=>render(d,'vivo'))).catch(err=>{ consol
 </script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
 <script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("tempo.js",function(){if(window.__TEMPO_PENDENTE!==undefined)window.desenharTempoVivo(window.__TEMPO_PENDENTE)});L("radar.js")})()</script>
+<script src="resumo.js?v=2026122701"></script>
 <script src="../caixa/indicadores-garden.js?v=202612271"></script>
 <script>
 /* Indicadores do Garden (relatórios do sistema): resumo. Completo no Painel do Caixa do Garden. */

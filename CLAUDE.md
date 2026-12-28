@@ -29,6 +29,10 @@ Mais detalhes no README.md.
 ## Relatório do dia para o Lori (APAGADO em 22/12/2026 a pedido do Robson)
 - A página `relatorio/` e o link nos cartões do Painel Geral foram excluídos. Não recriar nem salvar textos de relatório no repositório.
 
+## Resumo do Lori (`geral/?resumo`, criado em 27/12/2026 a pedido do Robson)
+- Uma tela só, para TDAH: último dia fechado (grupo e casas com ▲▼ vs mesmo dia da semana anterior), até 3 itens de "Decidir / olhar hoje" (ou "Nada fora do normal"), cai na conta + espécie, a receber, mês e projeção, ranking da semana e botão para o painel completo.
+- Código em `geral/resumo.js`; os números vêm de `window.__RES`, montado no fim do bloco "Em 10 segundos" de `geral/index.html` com os mesmos cálculos do painel. Nada de texto salvo. Atalho "⚡ Resumo · 1 minuto" é o primeiro bloco do topo do Painel Geral. Fichas faltando do próprio dia (ainda aberto) não entram no resumo.
+
 ## Radar do dia (EXCLUÍDO do Painel Geral em 22/12/2026 a pedido do Robson)
 - Não há mais link nem tela do radar no Painel Geral; `geral/radar.js` continua só por causa dos prazos e taxas das adquirentes usados no "Entra na conta". O texto abaixo fica como histórico.
 - Tela própria em `geral/?radar` (link "Radar do dia" no topo do Painel Geral; o dashboard normal não mostra o radar), código em `geral/radar-ui.js`, montado com o último dia com os 5 caixas: dinheiro na conta hoje por casa e adquirente (prazos e taxas em `geral/radar.js`), espécie de ontem, pagamentos, cobranças automáticas, tempo, casas e link do Dashboard Geral.
