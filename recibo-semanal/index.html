@@ -110,7 +110,7 @@ table.pt tr.tot td{font-weight:700;height:7mm}
       <div><label for="funcao">Função</label><input id="funcao" list="funcoes" placeholder="Garçom"></div>
     </div>
     <datalist id="funcoes"><option>Garçom</option><option>Cumim</option><option>Barman</option><option>Caixa</option><option>Cozinheiro</option><option>Auxiliar de cozinha</option><option>Churrasqueiro</option><option>Pizzaiolo</option><option>Copeiro</option><option>Lavador de louça</option><option>Auxiliar de limpeza</option><option>Recepção/Hostess</option></datalist>
-    <p class="hint">Nome, CPF e função ficam guardados só neste computador para a próxima semana.</p>
+    <p class="hint">Nome, CPF e função ficam guardados só neste computador, separados por casa.</p>
   </fieldset>
 
   <fieldset><legend>Semana</legend>
@@ -181,11 +181,20 @@ function extenso(v){ const re = Math.floor(v+1e-9), ce = Math.round((v-re)*100),
   return p.join(' e ') || 'zero reais'; }
 
 /* estado */
-let st = Object.assign({casa:'garden', ini:segunda(hoje), pag:hoje, nome:'', cpf:'', funcao:'Garçom', branco:false, dias:[]}, ld('rs_estado', {}));
-st.ini = st.ini || segunda(hoje);
-let cad = ld('rs_cadastro', {});  // nome normalizado -> {nome,cpf,funcao}
 const novoDia = () => ({on:false, ini:'09:00', fim:'18:00', intv:60, valor:120});
-if(!Array.isArray(st.dias) || st.dias.length !== 7) st.dias = Array.from({length:7}, novoDia);
+// cada casa tem o seu rascunho e o seu cadastro: trocar de casa nunca leva o extra de uma para a outra
+const antigo = ld('rs_estado', {}), cadAntigo = ld('rs_cadastro', {});  // de antes da separação (as casas juntas)
+let st, cad;  // cad: nome normalizado -> {nome,cpf,funcao}
+function abrirCasa(id){
+  const guardado = ld('rs_estado__' + id, null) || (antigo.casa === id ? antigo : {});
+  st = Object.assign({ini:segunda(hoje), pag:hoje, nome:'', cpf:'', funcao:'Garçom', branco:false, dias:[]}, guardado, {casa:id});
+  st.ini = st.ini || segunda(hoje);
+  if(!Array.isArray(st.dias) || st.dias.length !== 7) st.dias = Array.from({length:7}, novoDia);
+  cad = ld('rs_cadastro__' + id, {});
+  sv('rs_casa', id);
+}
+const casa0 = ld('rs_casa', antigo.casa);
+abrirCasa(CASAS.some(c => c.id === casa0) ? casa0 : 'garden');
 
 /* composição (mesma regra do recibo diário): total = (horas + DSR) + férias 1/12 + 1/3 + 13º 1/12 */
 function compor(T){ const R = T*36/43, fer = r2(R/12), ter = r2(R/36), dec = r2(R/12), rem = r2(T-fer-ter-dec), dsr = r2(rem/7), hrs = r2(rem-dsr); return {hrs,dsr,rem,fer,ter,dec}; }
@@ -204,9 +213,9 @@ function montar(){
       <td><input type="number" data-k="intv" value="${d.intv}" min="0" step="5" style="width:52px"></td>
       <td><select data-k="valor">${DIARIAS.map(v => `<option value="${v}" ${v==d.valor?'selected':''}>${v}</option>`).join('')}</select></td></tr>`; }).join('');
 }
-function salvar(){ sv('rs_estado', st); }
-$('casaSeg').onclick = e => { const b = e.target.closest('button'); if(!b) return; st.casa = b.dataset.c; salvar(); montar(); render(); };
-$('nome').addEventListener('change', () => { const c = cad[norm($('nome').value)]; if(c){ $('cpf').value = cpfFmt(c.cpf); $('funcao').value = c.funcao || $('funcao').value; } ler(); });
+function salvar(){ sv('rs_estado__' + st.casa, st); }
+$('casaSeg').onclick = e => { const b = e.target.closest('button'); if(!b) return; salvar(); abrirCasa(b.dataset.c); $('msg').style.display = 'none'; montar(); render(); };
+$('nome').addEventListener('change', () => { const c = cad[norm($('nome').value)] || cadAntigo[norm($('nome').value)]; if(c){ $('cpf').value = cpfFmt(c.cpf); $('funcao').value = c.funcao || $('funcao').value; } ler(); });
 ['nome','cpf','funcao','ini','pag'].forEach(id => $(id).addEventListener('input', ler));
 $('cpf').addEventListener('blur', () => { $('cpf').value = cpfFmt($('cpf').value); });
 $('pontoBranco').onchange = ler;
@@ -216,7 +225,7 @@ $('tDias').addEventListener('input', e => { const tr = e.target.closest('tr[data
 function ler(){
   st.nome = $('nome').value.trim().replace(/\s+/g,' '); st.cpf = $('cpf').value.replace(/\D/g,''); st.funcao = $('funcao').value.trim();
   st.ini = $('ini').value || st.ini; st.pag = $('pag').value || hoje; st.branco = $('pontoBranco').checked;
-  if(st.nome.split(' ').length >= 2){ cad[norm(st.nome)] = {nome:st.nome, cpf:st.cpf, funcao:st.funcao}; sv('rs_cadastro', cad); }
+  if(st.nome.split(' ').length >= 2){ cad[norm(st.nome)] = {nome:st.nome, cpf:st.cpf, funcao:st.funcao}; sv('rs_cadastro__' + st.casa, cad); }
   salvar(); render();
 }
 

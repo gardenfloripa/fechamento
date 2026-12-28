@@ -58,11 +58,12 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 </head><body>
 <header><div class="hw">
 <div class="htop"><div><a href="../" id="voltar" style="color:#d3c9bd;font-size:13px;text-decoration:none">← Painel do Caixa</a>
-<h1>Recibo de diária</h1></div><img id="rlogo" src="../../img/garden.png" alt=""></div>
+<h1>Recibo de diária <span id="hCasa"></span></h1></div><img id="rlogo" src="../../img/garden.png" alt=""></div>
 <p id="sub">Extras · pagamento em dinheiro · os recibos ficam salvos neste aparelho · <a href="../como-usar/" style="color:inherit;font-weight:700">❓ Como usar</a></p>
 <div class="tabs"><button data-t="novo" class="on">Novo recibo</button><button data-t="hist">Recibos e alertas</button><button data-t="sem">Semana (fixos)</button><button data-t="caixa">Enviar ao caixa</button><button data-t="cad">Cadastro</button></div>
 </div></header>
 <main>
+<div id="semCasaAviso"></div>
 
 <!-- NOVO -->
 <div id="t-novo" class="lay">
@@ -135,6 +136,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 
 <!-- CADASTRO -->
 <div id="t-cad" class="hid">
+<div id="semCasa"></div>
 <section>
 <h2>Colaboradores</h2>
 <div class="row"><div><label for="nNome">Nome completo</label><input id="nNome" autocomplete="off"></div><div><label for="nCpf">CPF</label><input id="nCpf" inputmode="numeric" placeholder="000.000.000-00"></div></div>
@@ -163,13 +165,16 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <div id="printArea"></div>
 <script src="../../dados.js"></script>
 <script src="../../casas.js"></script>
-<script src="../../a4semanal.js?v=202612281644"></script>
+<script src="../../gaveta.js?v=202612281824"></script>
+<script src="../../a4semanal.js?v=202612281824"></script>
 <script>
-const CASAS = window.CASAS_RECIBO;
+const CASA_FIXA = 'garden'; // cada página é de uma casa só (trocado por scripts/gerar_caixa.py)
+const CASAS = window.CASAS_RECIBO.filter(c => c.id === CASA_FIXA);
+const GAV = window.GAVETA(CASA_FIXA); // cadastro e recibos guardados separados por casa
 const DIARIAS = [80,100,120,150,180,200];
 const PAGS = ['Dinheiro']; // extras recebem sempre em dinheiro
 const FUNC_PADRAO = ['Garçom','Cumim','Barman','Bartender','Caixa','Recepção/Hostess','Cozinheiro','Auxiliar de cozinha','Churrasqueiro','Pizzaiolo','Copeiro','Lavador de louça','Auxiliar de limpeza'];
-const K = {colab:'rd_colab', func:'rd_func', hist:'rd_hist', seq:'rd_seq', pref:'rd_pref'};
+const K = GAV.K;
 const ld = (k,d) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ alert('Não consegui salvar neste navegador.'); } };
 let colabs = ld(K.colab, []), funcs = ld(K.func, FUNC_PADRAO.slice()), hist = ld(K.hist, []), seq = ld(K.seq, {}), pref = ld(K.pref, {casa:'garden', larg:'80'});
@@ -446,6 +451,19 @@ $('cData').onchange = renderCaixa;
 $('bCopiar').onclick = async () => { try{ await navigator.clipboard.writeText($('cTxt').value); $('bCopiar').textContent = 'Copiado ✓'; }catch(e){ $('cTxt').select(); document.execCommand('copy'); $('bCopiar').textContent = 'Copiado ✓'; } setTimeout(() => $('bCopiar').textContent = 'Copiar texto', 1800); };
 
 /* ---------- cadastro ---------- */
+const DE = {garden:'do Garden', costillas:'do Costillas', masseria:'da Masseria'};
+$('hCasa').textContent = '· ' + casa(CASA_FIXA).nome; document.title = 'Recibos · ' + casa(CASA_FIXA).nome;
+function renderSemCasa(){
+  const L = GAV.semCasa().filter(c => !colabs.some(x => x.id === c.id || norm(x.nome) === norm(c.nome)));
+  $('semCasaAviso').innerHTML = L.length ? `<div class="warn"><b>${L.length} ${L.length>1?'cadastros antigos estão':'cadastro antigo está'} sem casa definida.</b> Na aba <b>Cadastro</b>, confirme quem é ${DE[CASA_FIXA]}.</div>` : '';
+  $('semCasa').innerHTML = L.length ? `<section><h2>Quem é ${DE[CASA_FIXA]}?</h2><p class="hint" style="margin-top:0">Cadastros de antes da separação das casas, ainda sem recibo. Só quem você confirmar entra aqui.</p>
+    <table>${L.map(c => `<tr><td><b>${esc(c.nome)}</b><br>${esc(c.funcao||'')}${c.fixo?' · fixo':''}</td><td class="n"><button class="btn small" data-sim="${esc(c.id)}">É ${DE[CASA_FIXA]}</button> <button class="btn sec small" data-nao="${esc(c.id)}">Não é</button></td></tr>`).join('')}</table></section>` : '';
+}
+$('semCasa').onclick = e => {
+  const s = e.target.dataset.sim, n = e.target.dataset.nao; if(!s && !n) return;
+  if(s){ colabs.push(GAV.semCasa().find(c => c.id === s)); sv(K.colab, colabs); GAV.ehDaqui(s); renderCad(); } else GAV.naoEhDaqui(n);
+  renderSemCasa();
+};
 let editando = null;
 function renderCad(){
   opcoesColab();
@@ -481,13 +499,19 @@ $('nCpf').addEventListener('blur', () => { $('nCpf').value = cpfFmt($('nCpf').va
 $('bAddFunc').onclick = () => { const f = $('nFunc').value.trim(); if(!f) return; if(!funcs.some(x => norm(x) === norm(f))){ funcs.push(f); sv(K.func, funcs); } $('nFunc').value = ''; renderCad(); };
 $('listaFunc').onclick = e => { const f = e.target.dataset.del; if(!f) return; e.preventDefault(); if(confirm(`Remover a função "${f}"?`)){ funcs = funcs.filter(x => x !== f); sv(K.func, funcs); renderCad(); } };
 $('bBackup').onclick = () => {
-  const blob = new Blob([JSON.stringify({versao:1, gerado:new Date().toISOString(), colabs, funcs, hist, seq}, null, 1)], {type:'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `recibos-copia-${hoje()}.json`; a.click();
+  const blob = new Blob([JSON.stringify({versao:2, casa:CASA_FIXA, gerado:new Date().toISOString(), colabs, funcs, hist, seq}, null, 1)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `recibos-copia-${CASA_FIXA}-${hoje()}.json`; a.click();
 };
 $('fRest').onchange = async e => {
   const f = e.target.files[0]; if(!f) return;
   try{ const d = JSON.parse(await f.text());
     if(!Array.isArray(d.colabs) || !Array.isArray(d.hist)) throw 0;
+    if(d.casa && d.casa !== CASA_FIXA){ alert(`Esta cópia é de outra casa. Aqui só entra cópia ${DE[CASA_FIXA]}.`); e.target.value = ''; return; }
+    if(!d.casa){ // cópia antiga, com as casas juntas: aproveita só o que é desta casa
+      d.hist = d.hist.filter(h => h.casa === CASA_FIXA);
+      d.colabs = d.colabs.filter(c => d.hist.some(h => !h.cancelado && (h.colabId === c.id || norm(h.nome) === norm(c.nome))));
+      d.seq = Object.fromEntries(Object.entries(d.seq||{}).filter(([k]) => k === CASA_FIXA || k === CASA_FIXA + '_S'));
+    }
     if(!confirm(`Restaurar ${d.colabs.length} colaboradores e ${d.hist.length} recibos? O que estiver neste aparelho será juntado com a cópia.`)) return;
     d.colabs.forEach(c => { if(!colabs.some(x => x.id === c.id)) colabs.push(c); });
     d.hist.forEach(h => { if(!hist.some(x => x.n === h.n && x.criado === h.criado)) hist.push(h); });
@@ -613,6 +637,6 @@ document.querySelector('.tabs').onclick = e => { const b = e.target.closest('but
 
 $('voltar').href = '../';
 $('data').value = hoje(); $('largura').value = pref.larg || '80';
-montarSegs(); opcoesColab(); atualizar(); sincronizar();
+montarSegs(); opcoesColab(); atualizar(); renderSemCasa(); sincronizar();
 </script>
 </body></html>

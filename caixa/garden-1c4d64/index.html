@@ -120,7 +120,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
     <div id="ceias"></div>
     <a class="lnd" href="https://gardenfloripa.github.io/fechamento/ceias/" target="_blank" rel="noopener"><span>Página das ceias para o cliente<small>Envie este link: cardápio, valores e reserva pelo WhatsApp</small><b>gardenfloripa.github.io/fechamento/ceias</b></span><span class="go">›</span></a>
   </section>
-  <script src="../ceias.js?v=202612281644"></script>
+  <script src="../ceias.js?v=202612281824"></script>
   <script>(function(){var E=window.CEIAS;if(!E)return;var L=E.garden||[],x=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};document.getElementById("ceiaAt").textContent=E.atualizado?"atualizado em "+E.atualizado:"";document.getElementById("ceias").innerHTML=L.map(function(e,i){return "<details"+(i===0?" open":"")+"><summary><span><b>"+x(e.nome)+"</b><small>"+x(e.quando)+"</small></span><span class=\"chev\">›</span></summary><ul>"+e.valores.map(function(v){return "<li>"+x(v)+"</li>"}).join("")+"</ul>"+e.cardapio.map(function(c){return "<div class=\"cd\"><b>"+x(c[0])+"</b>"+x(c[1])+"</div>"}).join("")+((e.obs||[]).length?"<ul>"+e.obs.map(function(o){return "<li>"+x(o)+"</li>"}).join("")+"</ul>":"")+"</details>"}).join("")+((E.regras||[]).length?"<div class=\"rg\"><b>Para todas as ceias</b><ul>"+E.regras.map(function(r){return "<li>"+x(r)+"</li>"}).join("")+"</ul></div>":"");})();</script>
   <section class="card esp" id="sEsp" hidden aria-label="Caixa × sistema">
     <p class="lbl">🔎 Caixa × sistema <span>ficha × espelho</span></p>
@@ -160,8 +160,9 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
   <div id="foot"></div>
 </footer>
 <script src="../dados.js"></script>
-<script src="../indicadores-garden.js?v=202612281644"></script>
-<script src="../ticket-garden.js?v=202612281644"></script>
+<script src="../gaveta.js?v=202612281824"></script>
+<script src="../indicadores-garden.js?v=202612281824"></script>
+<script src="../ticket-garden.js?v=202612281824"></script>
 <script>
 (() => {
 const C = window.CAIXA || {recados:[], operadores:{}};
@@ -191,7 +192,7 @@ const h = +new Date().toLocaleString('en-US',{hour:'numeric',hour12:false,timeZo
 el('sub').innerHTML = `${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'} · <b>${dataLonga}</b>`;
 
 /* recibos de hoje neste aparelho */
-let hist = []; try{ hist = JSON.parse(localStorage.getItem('rd_hist')) || []; }catch(e){}
+let hist = []; try{ hist = window.GAVETA(casaId).hist(); }catch(e){}
 const hj = hist.filter(x => x.casa === casaId && x.data === hoje && !x.cancelado);
 if(hj.length) el('ctaTxt').textContent = `Hoje: ${hj.length} ${hj.length>1?'recibos':'recibo'} · ${fm(hj.reduce((a,x)=>a+x.valor,0))}`;
 
@@ -200,7 +201,7 @@ async function emitidos(){
   const box = el('emitidos'), hj = new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}), ini = desloca(hj,-7), P = C.planilha || {};
   const soma = l => l.filter(r => !r.cancelado).reduce((a,r) => a + r.valor, 0), qt = l => { const n = l.filter(r => !r.cancelado).length; return `${n} ${n===1?'recibo':'recibos'}`; };
   const item = r => `<div class="it${r.cancelado?' x':''}"><span><b>${esc(r.nome)}</b><small>${esc(r.n)} · ${esc(r.funcao)} · ${esc(r.ini)}–${esc(r.fim)}${r.cancelado?' · cancelado':''}</small></span><em>${fm(r.valor)}</em></div>`;
-  let meus = []; try{ meus = JSON.parse(localStorage.getItem('rd_hist')) || []; }catch(e){}
+  let meus = []; try{ meus = window.GAVETA(casaId).hist(); }catch(e){}
   const pend = meus.filter(r => r.casa === casaId && !r.enviado).length;
   const aviso = pend ? `<div class="av">${pend} ${pend>1?'recibos deste aparelho ainda não foram':'recibo deste aparelho ainda não foi'} para a planilha. Abra "Recibo de diária" com internet para enviar.</div>` : '';
   el('emAt').disabled = true; el('emAt').textContent = 'Atualizando…';

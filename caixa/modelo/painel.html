@@ -147,6 +147,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px calc(28px + env(safe-area-
   <div id="foot"></div>
 </footer>
 <script src="dados.js"></script>
+<script src="gaveta.js"></script>
 <script src="indicadores-garden.js"></script>
 <script src="ticket-garden.js"></script>
 <script>
@@ -187,7 +188,7 @@ el('cta').href = 'recibos/?casa=' + casaId;
 el('trocar').innerHTML = CASAS.map(c => `<a href="?casa=${c.id}" class="${c.id===casaId?'on':''}">${c.curto||c.nome}</a>`).join('');
 
 /* recibos de hoje neste aparelho */
-let hist = []; try{ hist = JSON.parse(localStorage.getItem('rd_hist')) || []; }catch(e){}
+let hist = []; try{ hist = window.GAVETA(casaId).hist(); }catch(e){}
 const hj = hist.filter(x => x.casa === casaId && x.data === hoje && !x.cancelado);
 if(hj.length) el('ctaTxt').textContent = `Hoje: ${hj.length} ${hj.length>1?'recibos':'recibo'} · ${fm(hj.reduce((a,x)=>a+x.valor,0))}`;
 
@@ -196,7 +197,7 @@ async function emitidos(){
   const box = el('emitidos'), hj = new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}), ini = desloca(hj,-7), P = C.planilha || {};
   const soma = l => l.filter(r => !r.cancelado).reduce((a,r) => a + r.valor, 0), qt = l => { const n = l.filter(r => !r.cancelado).length; return `${n} ${n===1?'recibo':'recibos'}`; };
   const item = r => `<div class="it${r.cancelado?' x':''}"><span><b>${esc(r.nome)}</b><small>${esc(r.n)} · ${esc(r.funcao)} · ${esc(r.ini)}–${esc(r.fim)}${r.cancelado?' · cancelado':''}</small></span><em>${fm(r.valor)}</em></div>`;
-  let meus = []; try{ meus = JSON.parse(localStorage.getItem('rd_hist')) || []; }catch(e){}
+  let meus = []; try{ meus = window.GAVETA(casaId).hist(); }catch(e){}
   const pend = meus.filter(r => r.casa === casaId && !r.enviado).length;
   const aviso = pend ? `<div class="av">${pend} ${pend>1?'recibos deste aparelho ainda não foram':'recibo deste aparelho ainda não foi'} para a planilha. Abra "Recibo de diária" com internet para enviar.</div>` : '';
   el('emAt').disabled = true; el('emAt').textContent = 'Atualizando…';

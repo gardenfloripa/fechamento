@@ -105,6 +105,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, r"let casaId = new URLSearchParams.*?history\.replaceState\(null,'','\?casa='\+casaId\);",
               "const casaId = '" + casa + "';\nconst CASA = CASAS[0];", regex=True)
     p = troca(p, '<script src="dados.js"></script>', '<script src="../dados.js"></script>')
+    p = troca(p, '<script src="gaveta.js"></script>', '<script src="../gaveta.js?v=' + V + '"></script>')
     p = troca(p, '<script src="ticket-garden.js"></script>', ('<script src="../ticket-garden.js?v=' + V + '"></script>') if casa == 'garden' else '')
     p = troca(p, '<script src="indicadores-garden.js"></script>', ('<script src="../indicadores-garden.js?v=' + V + '"></script>') if casa == 'garden' else '')
     p = troca(p, 'src="img/garden.png"', f'src="../img/{casa}.png"')
@@ -130,6 +131,8 @@ for casa, pasta in LINKS.items():
     # ----- recibos -----
     r = recibos
     r = troca(r, '<script src="../dados.js"></script>\n<script src="casas.js"></script>', '<script src="../../dados.js"></script>\n<script src="../../casas.js"></script>')
+    r = troca(r, '<script src="gaveta.js"></script>', '<script src="../../gaveta.js?v=' + V + '"></script>')
+    r = troca(r, "const CASA_FIXA = 'garden';", f"const CASA_FIXA = '{casa}';")
     r = troca(r, 'src="../img/garden.png"', f'src="../../img/{casa}.png"')
     r = troca(r, '<script src="../a4semanal.js"></script>', '<script src="../../a4semanal.js?v=' + V + '"></script>')
     r = troca(r, "const IMG_BASE = '../img/';", "const IMG_BASE = '../../img/';")
