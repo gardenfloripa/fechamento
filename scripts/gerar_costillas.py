@@ -158,6 +158,15 @@ dict(d="2026-12-24",t="Jantar",op="João Victor",maq=[("PagBank",2280,4887,3993,
 dict(d="2026-12-25",t="Jantar",op="João Victor",maq=[("PagBank",1013.11,2059,2443,0)],esp=(850,370,0,0),
  rec=[("Voucher Costillas",6,330)],eq=[("Trindade",120),("Samuel",200),("Cláudio",50)],comp=[],com=0,out=[],amaze=(0,0),
  grupos="Natal",ficha=(6735.11,7065.11)),
+dict(d="2026-12-26",t="Almoço",op="Daniel",maq=[("PagBank",1148.68,2821.67,1939.59,0)],esp=(750,165,0,0),
+ rec=[("Voucher Costillas",3,165)],eq=[("Ryan Santos",150)],comp=[],com=0,out=[("Estacionamento",15)],amaze=(0,0),
+ grupos="",ficha=(6824.94,6989.94)),
+dict(d="2026-12-26",t="Jantar",op="Genésio",maq=[("PagBank",462,2690,1381,0)],esp=(250,377.97,0,0),
+ rec=[("Voucher Costillas",10,550)],eq=[("Trindade",120),("Jhenifer",120),("Selenis",120)],comp=[("Padaria",17.97)],com=0,out=[],amaze=(0,0),
+ grupos="",ficha=(5160.97,5710.97),comprovante="PagBank R$ 4.533,00 ✓"),
+dict(d="2026-12-27",t="Almoço",op="João Victor",maq=[("PagBank",2884.48,3132.71,1421.77,0)],esp=(450,140,25,0),
+ rec=[("Voucher Costillas",4,220)],eq=[("Roy Ezequiel",120)],comp=[],com=0,out=[("Estacionamento",20)],amaze=(0,0),
+ grupos="R$ 25 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 25)",ficha=(8053.96,8273.96)),
 ]
 
 # ---------- cálculos e conferência ----------
