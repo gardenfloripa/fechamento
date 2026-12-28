@@ -26,9 +26,9 @@ def cartao_reservas(casa):
 FATURAS = {'costillas'}
 def cartao_faturas(casa):
     if casa not in FATURAS: return ''
-    return ('  <a class="cta fat" href="faturas/">\n'
+    return (f'  <a class="cta fat" href="faturas/?v={V}">\n'  # ?v= para não abrir versão antiga guardada no navegador
       '    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>\n'
-      '    <span><b>Fatura para clientes</b><small>Escolher o cliente, informar o valor e baixar o PDF</small></span>\n'
+      '    <span><b>Fatura para clientes · Garden Floripa</b><small>Escolher o cliente, informar o valor e baixar o PDF</small></span>\n'
       '    <span class="go">›</span>\n  </a>\n')
 
 def bloco_ceias(casa):
