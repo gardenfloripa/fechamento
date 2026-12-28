@@ -172,7 +172,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 <!-- MAPA DE MESAS (Réveillon do Garden): só leitura. Os status ficam em ceias/mesas.json -->
 <style>
-#mapa{--livre:#f6dc9c;--reservada:#8f1d33;--bloqueada:#4a4853;border-top:1px solid var(--line);background:radial-gradient(ellipse 60% 45% at 50% 0%,#0f2c22,transparent 70%),var(--bg)}
+#mapa{--livre:#f6dc9c;--reservada:#8f1d33;--bloqueada:#4a4853;--comp:#7fd6c4;border-top:1px solid var(--line);background:radial-gradient(ellipse 60% 45% at 50% 0%,#0f2c22,transparent 70%),var(--bg)}
 .mm{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
 .mm-map{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .mm-map svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
@@ -213,13 +213,16 @@ button,input,textarea{font:inherit;color:inherit}
 <script>
 {
 const WA='5548984636247';
-const ST={livre:['Livre','Livres','#1d1407','var(--livre)'],reservada:['Reservada','Reservadas','#fff','var(--reservada)'],bloqueada:['Bloqueada','Bloqueadas','#fff','url(#mmHa)']};
+const ST={livre:['Livre','Livres','#1d1407','var(--livre)'],comp:['Compartilhada','Compartilhadas','#062a24','var(--comp)'],reservada:['Reservada','Reservadas','#fff','var(--reservada)'],bloqueada:['Bloqueada','Bloqueadas','#fff','url(#mmHa)']};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* status escrito errado nunca aparece como livre */
-const st=m=>{const s=String(m.status??'').trim().toLowerCase();return Object.hasOwn(ST,s)?s:'bloqueada'};
+const st=m=>{const s=String(m.status??'').trim().toLowerCase();if(s==='comp')return 'bloqueada';if(s==='livre'&&m.compartilhada===true)return livres(m)>0?'comp':'reservada';return Object.hasOwn(ST,s)?s:'bloqueada'};
+/* mesa compartilhada: lugares livres = lugares − ocupados */
+const livres=m=>Math.max(0,(+m.lugares||0)-Math.max(0,+m.ocupados||0));
+const nms=m=>Array.isArray(m.nomes)?m.nomes.map(n=>String(n??'').trim().split(/\s+/)[0]).filter(Boolean):[];
 /* primeiro nome, só em mesa reservada */
-const nm=m=>st(m)==='reservada'?String(m.nome??'').trim().split(/\s+/)[0]:'';
+const nm=m=>m.compartilhada===true?'':st(m)==='reservada'?String(m.nome??'').trim().split(/\s+/)[0]:'';
 let M=[],sel=null,last='';
 
 let d='';for(let y=92;y<290;y+=16)d+=`M14 ${y}H746`;for(let y=306;y<515;y+=16)d+=`M14 ${y}H746`;for(let y=530;y<778;y+=16)d+=`M14 ${y}H245`;$('mmPl').setAttribute('d',d);
@@ -228,15 +231,16 @@ function draw(){
  const f=document.activeElement?.dataset?.mesa;
  $('mmMs').innerHTML=M.map(m=>{const s=st(m),nome=nm(m),l=Math.max(0,+m.lugares||0),a=Math.min(5,Math.ceil(l/2)),b=Math.min(5,Math.floor(l/2));
   const ch=(k,y)=>Array.from({length:k},(_,i)=>`<rect x="${-43+86*(i+.5)/k-Math.min(11,34/k)}" y="${y}" width="${Math.min(22,68/k)}" height="9" rx="3" fill="#24150c"/>`).join('');
-  return `<g class="mm-t${sel===m.numero?' on':''}" data-mesa="${esc(m.numero)}" transform="translate(${+m.x||0} ${+m.y||0})" tabindex="0" role="button" aria-pressed="${sel===m.numero}" aria-label="${esc(`Mesa ${m.numero}, ${m.area}, ${l} lugares, ${ST[s][0].toLowerCase()}${nome?' para '+nome:''}`)}"><rect x="-49" y="-42" width="98" height="84" fill="transparent"/>${ch(a,-37)}${ch(b,28)}<rect class="mm-p" x="-44" y="-29" width="88" height="58" rx="8" fill="${ST[s][3]}" stroke="#0006" stroke-width="1.5"/><text class="mm-n" y="${nome?0:11}" fill="${ST[s][2]}"${s==='bloqueada'?' stroke="#2b2932" stroke-width="7" paint-order="stroke" stroke-linejoin="round"':''}>${esc(m.numero)}</text>${nome?`<text y="20" fill="#fff" style="font-size:20px;font-weight:600">${esc(nome.length>9?nome.slice(0,8)+'…':nome)}</text>`:s==='reservada'?'<path d="M-36 17H36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}</g>`}).join('');
- $('mmLeg').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>st(m)===k).length;return `<g transform="translate(320 ${620+i*54})"><rect width="50" height="34" rx="6" fill="${ST[k][3]}" stroke="#ffffff59" stroke-width="1.5"/>${k==='reservada'?'<path d="M10 24H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}<text x="68" y="27">${ST[k][1]}: ${n}</text></g>`}).join('');
+  return `<g class="mm-t${sel===m.numero?' on':''}" data-mesa="${esc(m.numero)}" transform="translate(${+m.x||0} ${+m.y||0})" tabindex="0" role="button" aria-pressed="${sel===m.numero}" aria-label="${esc(`Mesa ${m.numero}, ${m.area}, ${l} lugares, ${ST[s][0].toLowerCase()}${s==='comp'?`, ${livres(m)} lugares livres`:''}${nome?' para '+nome:''}`)}"><rect x="-49" y="-42" width="98" height="84" fill="transparent"/>${ch(a,-37)}${ch(b,28)}<rect class="mm-p" x="-44" y="-29" width="88" height="58" rx="8" fill="${ST[s][3]}" stroke="#0006" stroke-width="1.5"/><text class="mm-n" y="${nome||s==='comp'?0:11}" fill="${ST[s][2]}"${s==='bloqueada'?' stroke="#2b2932" stroke-width="7" paint-order="stroke" stroke-linejoin="round"':''}>${esc(m.numero)}</text>${s==='comp'?`<text y="21" fill="#062a24" style="font-size:17px;font-weight:700">${livres(m)} livre${livres(m)>1?'s':''}</text>`:nome?`<text y="20" fill="#fff" style="font-size:20px;font-weight:600">${esc(nome.length>9?nome.slice(0,8)+'…':nome)}</text>`:s==='reservada'?'<path d="M-36 17H36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}</g>`}).join('');
+ $('mmLeg').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>st(m)===k).length;return `<g transform="translate(320 ${582+i*50})"><rect width="50" height="34" rx="6" fill="${ST[k][3]}" stroke="#ffffff59" stroke-width="1.5"/>${k==='reservada'?'<path d="M10 24H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}<text x="68" y="27">${ST[k][1]}: ${n}</text></g>`}).join('');
  if(f)document.querySelector(`#mmMs [data-mesa="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
 }
 function box(){
  const m=M.find(x=>x.numero===sel);if(!m)return;
  const s=st(m),t=`Olá! Quero reservar a mesa ${m.numero} (${m.area}, ${m.lugares} lugares) no Réveillon do Garden Floripa, em 31/12/2026. Ela ainda está disponível?`;
- $('mmBox').innerHTML=`<h3>Mesa ${esc(m.numero)}</h3><dl><div><dt>Área</dt><dd>${esc(m.area)}</dd></div><div><dt>Lugares</dt><dd>${esc(m.lugares)}</dd></div><div><dt>Status</dt><dd><i style="background:var(--${s})"></i>${ST[s][0]}</dd></div>${nm(m)?`<div><dt>Reserva</dt><dd>${esc(nm(m))}</dd></div>`:''}</dl>`+
- (s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
+ $('mmBox').innerHTML=`<h3>Mesa ${esc(m.numero)}</h3><dl><div><dt>Área</dt><dd>${esc(m.area)}</dd></div><div><dt>Lugares</dt><dd>${esc(m.lugares)}</dd></div><div><dt>Status</dt><dd><i style="background:${s==='comp'?'var(--comp)':`var(--${s})`}"></i>${m.compartilhada===true?(s==='comp'?`Compartilhada · ${livres(m)} de ${esc(m.lugares)} livres`:'Compartilhada · lotada'):ST[s][0]}</dd></div>${nm(m)?`<div><dt>Reserva</dt><dd>${esc(nm(m))}</dd></div>`:''}${nms(m).length?`<div><dt>Já reservaram</dt><dd>${esc(nms(m).join(', '))}</dd></div>`:''}</dl>`+
+ (s==='comp'?`<p>Mesa de ${esc(m.lugares)} lugares dividida entre grupos de 1 a 3 pessoas, a R$ 250 por pessoa.</p><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Quero reservar lugar na mesa compartilhada ${m.numero} (${m.area}) no Réveillon do Garden Floripa, em 31/12/2026. Ainda tem lugar?`)}" target="_blank" rel="noopener">Reservar lugar pelo WhatsApp</a><a class="btn o" href="#reservar" data-comp="1" style="margin-top:10px">Montar pedido nesta página</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:
+ s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
 }
 function pick(n){sel=M.find(m=>String(m.numero)===n)?.numero??null;draw();box();
  if(innerWidth<=920)$('mmBox').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -275,6 +279,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 .stp button:disabled{opacity:.3;cursor:default}
 .stp output{min-width:32px;text-align:center;font-family:"Playfair Display",serif;font-size:24px;font-weight:700}
 .hint{font-size:14px;color:var(--mute);margin:-14px 0 22px}
+.modo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.modo button{min-height:72px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#111118;text-align:left;cursor:pointer;line-height:1.3}
+.modo button b{display:block;font-size:15px}.modo button span{font-size:13px;color:var(--mute)}
+.modo button[aria-pressed=true]{border-color:var(--gold);background:#e3bf6b1a}
+@media(max-width:520px){.modo{grid-template-columns:minmax(0,1fr)}}
 .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .f2 .full{grid-column:1/-1}
 label.f{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
@@ -296,13 +305,15 @@ textarea.inp{min-height:84px;resize:vertical}
 <section class="sec res" id="reservar">
 <div class="wrap">
 <div class="sh"><h2>Reserve em 1 minuto</h2><p>Monte seu pedido aqui e envie pelo WhatsApp. Nossa equipe confirma e passa a chave Pix do sinal.</p></div>
-<div class="steps"><div><b>1</b><p>Escolha quantas mesas você quer. O total aparece na hora.</p></div><div><b>2</b><p>Envie o pedido pelo WhatsApp, já preenchido.</p></div><div><b>3</b><p>Pague 50% de sinal via Pix e receba a confirmação. O restante é pago no dia.</p></div></div>
+<div class="steps"><div><b>1</b><p>Escolha mesa para 4 ou lugar em mesa compartilhada. O total aparece na hora.</p></div><div><b>2</b><p>Envie o pedido pelo WhatsApp, já preenchido.</p></div><div><b>3</b><p>Pague 50% de sinal via Pix e receba a confirmação. O restante é pago no dia.</p></div></div>
 <div class="rg">
 <form class="panel" id="f" novalidate>
-<p class="lbl">1 · Quantas mesas?</p>
+<p class="lbl">1 · Como você vai?</p>
+<div class="modo" role="group" aria-label="Tipo de reserva"><button type="button" id="mdMesa" aria-pressed="true"><b>Mesa para 4</b><span>R$ 1.000 com espumante</span></button><button type="button" id="mdComp" aria-pressed="false"><b>Lugar em mesa compartilhada</b><span>1 a 3 pessoas · R$ 250 por pessoa</span></button></div>
+<p class="lbl" id="lblQ">2 · Quantas mesas?</p>
 <div class="rows" id="rows"></div>
 <p class="hint" id="hint" hidden></p>
-<p class="lbl">2 · Seus dados</p>
+<p class="lbl">3 · Seus dados</p>
 <div class="f2">
 <div><label class="f" for="nome">Nome completo</label><input class="inp" id="nome" autocomplete="name"></div>
 <div><label class="f" for="tel">WhatsApp com DDD</label><input class="inp" id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 9 0000-0000"></div>
@@ -369,17 +380,20 @@ const PIX='';   // chave Pix (deixe vazio para a casa enviar no WhatsApp)
 const EV=[
  {id:'garden-reveillon',casa:'Garden Floripa',nome:'Réveillon pé na areia',curto:'Réveillon · Garden',data:new Date(2026,11,31,19,30),dia:'Quinta, 31/12',hora:'19h30 às 23h',cor:'#0f6a47',img:'img/garden/mesa-106.webp',
   preco:'R$ 1.000',precoTxt:'mesa para 4 pessoas',
-  info:['1 espumante incluído por mesa','Mesa de frutas exclusiva','Na areia da Praia de Canasvieiras','Demais bebidas à parte','Das 23h à 01h, só o bar funciona','Não temos estacionamento'],
+  info:['1 espumante incluído por mesa','Vai em 1, 2 ou 3 pessoas? Lugar em mesa compartilhada a R$ 250 por pessoa','Mesa de frutas exclusiva','Na areia da Praia de Canasvieiras','Demais bebidas à parte','Das 23h à 01h, só o bar funciona','Não temos estacionamento'],
   cats:[['m','Mesas para 4 pessoas',1000]],def:{m:1},
-  hint:'Grupo com mais ou menos de 4 pessoas, ou com crianças? Escreva nas observações ou chame no WhatsApp que a equipe monta a sua mesa.',
+  hint:'Grupo maior que 4 ou com crianças? Escreva nas observações ou chame no WhatsApp que a equipe monta a sua mesa.',
+  comp:{cats:[['a','A partir de 11 anos',250],['k','De 6 a 10 anos',100],['c','Até 5 anos (cortesia)',0]],def:{a:1,k:0,c:0},max:3,
+   hint:'Mesa compartilhada: você divide uma mesa de 4 lugares com outro grupo. De 1 a 3 pessoas por reserva.'},
   menu:[['Cardápio',['Salmão assado','Pernil à pururuca','Caldeirada de frutos do mar','Cascata de camarão com casca','Filé ao molho madeira','Risoto de bacalhau','Batatas rústicas','Lentilha']],['Sobremesas',['Fondue de chocolate','Salada de frutas','Pudim com doce de leite','Mousse de maracujá']],['Exclusivo do Garden',['Mesa de frutas','1 espumante por mesa']]],
   nota:'Demais bebidas à parte.'}
 ];
 const FAQ=[
  ['Como faço para confirmar a minha reserva?','Monte o pedido nesta página e envie pelo WhatsApp. A equipe responde com a chave Pix: a reserva fica confirmada quando você envia o comprovante do sinal de 50%. O restante é pago no dia, na casa.'],
- ['Vão crianças. E agora?','A reserva é por mesa para 4: se houver crianças, avise nas observações.'],
+ ['Vão crianças. E agora?','Na mesa para 4, avise nas observações. No lugar em mesa compartilhada, de 6 a 10 anos pagam R$ 100 e até 5 anos é cortesia.'],
  ['As bebidas estão incluídas?','Cada mesa para 4 inclui 1 espumante; as demais bebidas são à parte.'],
- ['Somos mais ou menos de 4 pessoas. E agora?','Sem problema: escreva nas observações ou chame no WhatsApp (48) 98463-6247 que a equipe monta a melhor opção para o seu grupo.'],
+ ['Somos só 1, 2 ou 3 pessoas. Tem opção?','Sim: as mesas compartilhadas da entrada (125, 126 e 127) vendem lugar avulso, a R$ 250 por pessoa a partir de 11 anos, R$ 100 de 6 a 10 anos e cortesia até 5 anos. Você divide a mesa de 4 lugares com outro grupo. Escolha “Lugar em mesa compartilhada” na reserva.'],
+ ['Somos mais de 4 pessoas. E agora?','Sem problema: escreva nas observações ou chame no WhatsApp (48) 98463-6247 que a equipe monta a melhor opção para o seu grupo.'],
  ['Que horas começa e termina?','A ceia é servida das 19h30 às 23h. Das 23h à 01h, só o bar funciona. Chegue com antecedência para se acomodar com calma.'],
  ['Tem estacionamento?','Não temos estacionamento. Programe a sua chegada com antecedência.'],
  ['Alguém da mesa é cadeirante, vai com criança pequena ou é aniversário?','Conte no campo de observações da reserva. Assim a equipe prepara a sua mesa e o atendimento.'],
@@ -412,22 +426,28 @@ function setMenu(id){mid=id;const e=EV.find(x=>x.id===id);
 setMenu(mid);
 
 /* reserva */
-let cur=EV[0],Q={};
-function setEv(id){cur=EV.find(e=>e.id===id);Q={...cur.def};
- $('rows').innerHTML=cur.cats.map(([k,l,p])=>`<div class="row"><div><b>${esc(l)}</b><span>${p?brl(p):'cortesia'}</span></div><div class="stp"><button type="button" data-k="${k}" data-d="-1" aria-label="Menos: ${esc(l)}">−</button><output id="o-${k}">${Q[k]}</output><button type="button" data-k="${k}" data-d="1" aria-label="Mais: ${esc(l)}">+</button></div></div>`).join('');
- $('hint').hidden=!cur.hint;$('hint').textContent=cur.hint||'';upd()}
-$('rows').addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,min=k==='m'?1:0;Q[k]=Math.max(min,Math.min(40,Q[k]+(+b.dataset.d)));$('o-'+k).textContent=Q[k];upd()});
+let cur=EV[0],Q={},comp=false;
+const cats=()=>comp?cur.comp.cats:cur.cats,maxP=()=>comp?cur.comp.max:40;
+function setEv(id){cur=EV.find(e=>e.id===id);Q={...(comp?cur.comp.def:cur.def)};
+ $('mdMesa').setAttribute('aria-pressed',!comp);$('mdComp').setAttribute('aria-pressed',comp);$('lblQ').textContent=comp?'2 · Quantas pessoas? (até 3)':'2 · Quantas mesas?';
+ $('rows').innerHTML=cats().map(([k,l,p])=>`<div class="row"><div><b>${esc(l)}</b><span>${p?brl(p):'cortesia'}</span></div><div class="stp"><button type="button" data-k="${k}" data-d="-1" aria-label="Menos: ${esc(l)}">−</button><output id="o-${k}">${Q[k]}</output><button type="button" data-k="${k}" data-d="1" aria-label="Mais: ${esc(l)}">+</button></div></div>`).join('');
+ const h=comp?cur.comp.hint:cur.hint;$('hint').hidden=!h;$('hint').textContent=h||'';upd()}
+function setModo(c){comp=c;setEv(cur.id)}
+$('mdMesa').addEventListener('click',()=>setModo(false));$('mdComp').addEventListener('click',()=>setModo(true));
+document.addEventListener('click',e=>{if(e.target.closest('[data-comp]'))setModo(true)});
+const minK=k=>k==='m'||(comp&&k==='a')?1:0,soma=()=>Object.values(Q).reduce((s,v)=>s+v,0);
+$('rows').addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;if(d>0&&comp&&soma()>=maxP())return;Q[k]=Math.max(minK(k),Math.min(40,Q[k]+d));$('o-'+k).textContent=Q[k];upd()});
 let msg='';
 function upd(){
- document.querySelectorAll('#rows button').forEach(b=>{if(b.dataset.d==='-1')b.disabled=Q[b.dataset.k]<=(b.dataset.k==='m'?1:0)});
- const L=cur.cats.filter(([k])=>Q[k]).map(([k,l,p])=>[`${Q[k]} × ${l.replace(/ \(.*\)/,'').toLowerCase()}`,Q[k]*p]);
+ document.querySelectorAll('#rows button').forEach(b=>{b.disabled=b.dataset.d==='-1'?Q[b.dataset.k]<=minK(b.dataset.k):(comp&&soma()>=maxP())});
+ const L=cats().filter(([k])=>Q[k]).map(([k,l,p])=>[`${Q[k]} × ${l.replace(/ \(.*\)/,'').toLowerCase()}`,Q[k]*p]);
  const tot=L.reduce((s,[,v])=>s+v,0),sin=Math.round(tot*50)/100;
  $('sT').textContent=`${cur.nome} · ${cur.casa}`;$('sW').textContent=`${cur.dia} · ${cur.hora}`;
- $('lines').innerHTML=L.map(([t,v])=>`<div class="ln"><span>${esc(t)}</span><span>${v?brl(v):'cortesia'}</span></div>`).join('')+(cur.id==='garden-reveillon'?'<div class="ln"><span>Espumante e mesa de frutas</span><span>incluso</span></div>':'');
+ $('lines').innerHTML=L.map(([t,v])=>`<div class="ln"><span>${esc(t)}</span><span>${v?brl(v):'cortesia'}</span></div>`).join('')+(comp?'<div class="ln"><span>Lugar em mesa compartilhada e mesa de frutas</span><span>incluso</span></div>':'<div class="ln"><span>Espumante e mesa de frutas</span><span>incluso</span></div>');
  $('tot').textContent=brl(tot);$('sin').textContent=brl(sin);
  $('pix').textContent=PIX?`Chave Pix para o sinal: ${PIX}`:'A chave Pix do sinal é enviada pela equipe no WhatsApp, junto com a confirmação.';
  const nome=$('nome').value.trim(),tel=$('tel').value.trim(),obs=$('obs').value.trim();
- msg=[`Olá! Quero reservar: *${cur.nome} — ${cur.casa}*`,`${cur.dia}, ${cur.hora}`,'',...L.map(([t,v])=>`• ${t}${v?` (${brl(v)})`:''}`),`Total: ${brl(tot)}`,`Sinal 50%: ${brl(sin)}`,'',`Nome: ${nome||'—'}`,`WhatsApp: ${tel||'—'}`,obs?`Observações: ${obs}`:null,'','Aguardo a chave Pix para o sinal.'].filter(x=>x!==null).join('\n');
+ msg=[`Olá! Quero reservar: *${cur.nome} — ${cur.casa}*`,`${cur.dia}, ${cur.hora}`,comp?'Lugar em mesa compartilhada':'Mesa para 4','',...L.map(([t,v])=>`• ${t}${v?` (${brl(v)})`:''}`),`Total: ${brl(tot)}`,`Sinal 50%: ${brl(sin)}`,'',`Nome: ${nome||'—'}`,`WhatsApp: ${tel||'—'}`,obs?`Observações: ${obs}`:null,'','Aguardo a chave Pix para o sinal.'].filter(x=>x!==null).join('\n');
  $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;return tot}
 $('f').addEventListener('input',upd);$('f').addEventListener('submit',e=>e.preventDefault());
 $('wa').addEventListener('click',e=>{const ok=$('nome').value.trim()&&$('tel').value.replace(/\D/g,'').length>=10;

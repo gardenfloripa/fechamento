@@ -1,5 +1,5 @@
 {
-  "atualizado": "28/12/2026 12:25",
+  "atualizado": "28/12/2026 12:28",
   "mesas": [
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
     {"numero": 101, "area": "Deck", "lugares": 4, "x": 195, "y": 125, "status": "reservada", "nome": "Simonei"},
@@ -26,9 +26,9 @@
     {"numero": 122, "area": "Salão", "lugares": 4, "x": 195, "y": 460, "status": "livre"},
     {"numero": 123, "area": "Salão", "lugares": 4, "x": 62, "y": 345, "status": "livre"},
     {"numero": 124, "area": "Salão", "lugares": 4, "x": 62, "y": 460, "status": "livre"},
-    {"numero": 125, "area": "Entrada", "lugares": 4, "x": 62, "y": 555, "status": "livre"},
-    {"numero": 126, "area": "Entrada", "lugares": 4, "x": 62, "y": 640, "status": "livre"},
-    {"numero": 127, "area": "Entrada", "lugares": 4, "x": 62, "y": 725, "status": "livre"},
+    {"numero": 125, "area": "Entrada", "lugares": 4, "x": 62, "y": 555, "status": "livre", "compartilhada": true, "ocupados": 2, "nomes": ["Thaynara"]},
+    {"numero": 126, "area": "Entrada", "lugares": 4, "x": 62, "y": 640, "status": "livre", "compartilhada": true, "ocupados": 0, "nomes": []},
+    {"numero": 127, "area": "Entrada", "lugares": 4, "x": 62, "y": 725, "status": "livre", "compartilhada": true, "ocupados": 0, "nomes": []},
     {"numero": 128, "area": "Entrada", "lugares": 4, "x": 195, "y": 555, "status": "livre"},
     {"numero": 129, "area": "Entrada", "lugares": 4, "x": 195, "y": 640, "status": "livre"}
   ]
