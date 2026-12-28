@@ -169,11 +169,12 @@ function draw(ctx,k){const d=dados(),P=pt=>pt*.3528;
  if(d.pago>0){const ref=d.saldo<=0?'pagamento integral':'sinal';
   const s=`Recebemos de ${d.nome||'—'} a quantia de ${brl(d.pago)} (${extenso(d.pago)}), via ${d.forma==='Pix'?'Pix':d.forma.toLowerCase()}, em ${d.quando}, referente ao ${ref} da reserva da mesa ${d.mesa||'—'} para ${d.evento}${d.data?', em '+d.data:''}, no Garden Floripa.`;
   wrap(s,CW,{s:8}).slice(0,4).forEach(l=>{T(l,M,y,{s:8,c:C.txt});y+=4});y+=2}
- if(d.obs){T('Observações',M,y,{s:7.8,w:700});y+=4.4;wrap(d.obs,CW-44,{s:7.8}).slice(0,3).forEach(l=>{T(l,M,y,{s:7.8,c:C.txt});y+=3.9})}
- // assinatura
- const by=H-18;ctx.strokeStyle=C.ink;ctx.lineWidth=.3;ctx.beginPath();ctx.moveTo(W-M-40,by-5);ctx.lineTo(W-M,by-5);ctx.stroke();
- T('Garden Floripa',W-M-20,by-1,{s:7.8,w:600,a:'center'});
- if(d.atend)T('Atendido por '+d.atend,W-M-20,by+3,{s:6.6,c:C.mut,a:'center'});
+ if(d.obs){T('Observações',M,y,{s:7.8,w:700});y+=4.4;wrap(d.obs,CW-60,{s:7.8}).slice(0,3).forEach(l=>{T(l,M,y,{s:7.8,c:C.txt});y+=3.9})}
+ // assinatura / emitente
+ const by=H-21,sx=W-M-27;ctx.strokeStyle=C.ink;ctx.lineWidth=.3;ctx.beginPath();ctx.moveTo(W-M-54,by-4);ctx.lineTo(W-M,by-4);ctx.stroke();
+ T('Garden Floripa Restaurante e Café Ltda',sx,by,{s:7.2,w:700,a:'center'});
+ T('CNPJ 57.595.211/0001-31',sx,by+3.8,{s:6.6,c:C.txt,a:'center'});
+ T((d.atend?'Atendido por '+d.atend+'  ·  ':'')+'CEP 88054-070',sx,by+7.4,{s:6.2,c:C.mut,a:'center'});
  ctx.fillStyle=C.gd;ctx.fillRect(0,H-9,W,9);
  T('Apresente este voucher na entrada  ·  A reserva vale para a data e a mesa indicadas',W/2,H-3.6,{s:6.4,c:'#e8efe9',a:'center'});
  ctx.restore()}
