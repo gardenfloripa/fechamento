@@ -204,7 +204,7 @@ async function emitidos(){
     const L = j.recibos.filter(r => r.casa === casaId && r.data >= ini).reverse(), H = L.filter(r => r.data === hj), O = L.filter(r => r.data < hj);
     const dias = [...new Set(O.map(r => r.data))].sort().reverse(), aberto = box.querySelector('details')?.open;
     box.innerHTML = `<div class="big">${fm(soma(H))}</div><div class="mini" style="margin-bottom:8px">hoje · ${qt(H)}</div>` + H.map(item).join('')
-      + (dias.length ? `<details${aberto?' open':''}><summary>Últimos 7 dias · ${qt(O)}</summary>${dias.map(d => { const l = O.filter(r => r.data === d); return `<h3>${dd(d)} (${wd(d)}) · ${fm(soma(l))}</h3>${l.map(item).join('')}`; }).join('')}</details>` : '')
+      + (dias.length ? `<details${aberto?' open':''}><summary>Últimos 7 dias · ${qt(O)} · <b>${fm(soma(O))}</b></summary>${dias.map(d => { const l = O.filter(r => r.data === d); return `<h3>${dd(d)} (${wd(d)}) · ${fm(soma(l))}</h3>${l.map(item).join('')}`; }).join('')}</details>` : '')
       + aviso + `<div class="mini">Todos os aparelhos desta casa · lido às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}</div>`;
   }catch(e){ box.innerHTML = `<div class="av">Não consegui ler os recibos agora. Confira a internet e toque em Atualizar.</div>` + aviso; }
   el('emAt').disabled = false; el('emAt').textContent = 'Atualizar';
