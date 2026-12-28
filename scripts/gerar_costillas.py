@@ -166,8 +166,7 @@ dict(d="2026-12-26",t="Jantar",op="Genésio",maq=[("PagBank",462,2690,1381,0)],e
  grupos="",ficha=(5160.97,5710.97),comprovante="PagBank R$ 4.533,00 ✓"),
 dict(d="2026-12-27",t="Almoço",op="João Victor",maq=[("PagBank",2884.48,3132.71,1421.77,0)],esp=(450,140,25,0),
  rec=[("Voucher Costillas",4,220)],eq=[("Roy Ezequiel",120)],comp=[],com=0,out=[("Estacionamento",20)],amaze=(0,0),
- grupos="R$ 25 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 25)",ficha=(8053.96,8273.96),
- nota="Espelho do Comanda 10 (caixa 09:14–15:53, 104 pagamentos): R$ 9.252,67 — crédito R$ 3.867,46 · débito R$ 2.919,12 · PIX R$ 1.440,63 · dinheiro R$ 1.025,46; R$ 1.198,71 acima da ficha (vale a ficha)"),
+ grupos="R$ 25 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 25)",ficha=(8053.96,8273.96)),
 dict(d="2026-12-27",t="Jantar",op="João Victor",maq=[("PagBank",1353,1358,2089,0)],esp=(600,240,13,0),
  rec=[("Voucher Costillas",10,550)],eq=[("Rafael Cunha",120),("Trindade",120)],comp=[],com=0,out=[],amaze=(0,0),
  grupos="R$ 13 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 13)",ficha=(5653,6203)),
@@ -381,6 +380,26 @@ tr.obs td{white-space:normal;font-size:11.5px;color:var(--mut);padding-top:0;bor
 .note{font-size:12px;color:var(--mut);margin:10px 0 0}
 footer{text-align:center;font-size:11.5px;color:var(--mut);padding:8px 16px 30px}
 </style>'''
+# ---------- caixa × sistema (espelho do Comanda 10) ----------
+# (data, turno): (valor do sistema, detalhe por forma)
+ESPELHO={("2026-12-27","Almoço"):(9252.67,"Comanda 10, caixa 09:14–15:53, 104 pagamentos: crédito R$ 3.867,46 · débito R$ 2.919,12 · PIX R$ 1.440,63 · dinheiro R$ 1.025,46"),
+ ("2026-12-27","Jantar"):(6181.00,"Comanda 10, caixa 15:53–23:32, 36 pagamentos: crédito R$ 2.242,00 · débito R$ 406,00 · PIX R$ 2.524,00 · dinheiro R$ 1.009,00"),
+}
+def _sd(v): return ("+" if v>0.004 else "−" if v<-0.004 else "")+brl(abs(v))
+_es=sorted([r for r in T if (r["d"],r["t"]) in ESPELHO],key=lambda r:(r["d"],r["t"]!="Almoço"),reverse=True)
+ESP_HTML=""
+if _es:
+    _r=""
+    for r in _es:
+        v,de=ESPELHO[(r["d"],r["t"])]; dd=r["venda"]-v
+        cor="#2e7d32" if abs(dd)<0.005 else ("#c62828" if dd<0 else "#e65100")
+        _r+=f'<tr><td>{dm(r["d"])} <em>{sem(r["d"])}</em></td><td>{r["t"]}</td><td>{brl(r["venda"])}</td><td>{brl(v)}</td><td><b style="color:{cor}">{_sd(dd)}</b></td></tr><tr class="obs"><td colspan="5"><div>{de}</div></td></tr>'
+    _tf=sum(r["venda"] for r in _es); _tv=sum(ESPELHO[(r["d"],r["t"])][0] for r in _es)
+    ESP_HTML=f'''<section id="espelho"><h2>Caixa × sistema <small>· ficha × espelho</small></h2><div class="scroll"><table>
+<tr><th>Data</th><th>Turno</th><th>Ficha (venda)</th><th>Sistema</th><th>Diferença</th></tr>{_r}
+<tr><td colspan="2"><b>Total</b></td><td><b>{brl(_tf)}</b></td><td><b>{brl(_tv)}</b></td><td><b>{_sd(_tf-_tv)}</b></td></tr></table></div>
+<p class="note">Ficha = máquinas + espécie, sem o a receber. Sistema = espelho de caixa do Comanda 10. Diferença positiva: a ficha tem mais que o sistema; negativa: o sistema tem mais que a ficha. Vale a ficha. Só os turnos com espelho enviado.</p></section>
+'''
 H=f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Painel Costillas · Dezembro 2026</title>
@@ -419,7 +438,7 @@ STYLE
 <section><h2>Último dia · {dm(ult)} <small>({sem(ult)}) · {brl(sum(r["total"] for r in oT))}</small></h2>
 <div class="turnos">{"".join(tb(r) for r in oT)}</div>{"".join(f'<p class="note">Ficha do {k.lower()} ainda não chegou.</p>' for k in ("Almoço","Jantar") if k not in ontem)}</section>
 
-<section><h2>Por turno</h2><div class="scroll"><table>
+{ESP_HTML}<section><h2>Por turno</h2><div class="scroll"><table>
 <tr><th>Data</th><th>Turno</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
 {linhas}</table></div>
 <p class="note">Total = só o que entrou: máquinas + espécie. A receber (vouchers e grupos; Amaze a R$ 40 e staff Amaze a R$ 35, demais a R$ 55) e o campo LORI de {brl(lori)} (05/12) ficam fora da receita até entrarem.</p></section>
