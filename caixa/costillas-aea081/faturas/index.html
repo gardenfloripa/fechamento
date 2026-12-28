@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatura para clientes · Costillas</title>
+<style>
+:root{--bg:#f5f1ec;--card:#fff;--ink:#1f1b17;--mut:#70675d;--line:#e7dfd5;--alta:#b42318;--ok:#1f7a52}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:#141110;color:#fff;padding:14px 14px 12px;position:relative}header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#f2b705,#e3641c)}
+.hw,main{max-width:1080px;margin:0 auto}.htop{display:flex;align-items:center;justify-content:space-between;gap:10px}.htop img{height:40px}.htop a{color:#d3c9bd;font-size:13px;text-decoration:none}
+header h1{margin:0;font-size:21px}header p{margin:3px 0 0;color:#d3c9bd;font-size:12.5px}
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tabs button{font:inherit;font-size:13.5px;color:#fff;background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:8px 14px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);font-weight:700}
+main{padding:12px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:16px}h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}@media(min-width:860px){.lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+label{display:block;font-size:12.5px;color:var(--mut);margin:9px 0 3px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:9px 10px;border:1px solid #cfc5b9;border-radius:9px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid #e3641c;outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 8px}
+.btn{font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border-color:#cfc5b9}.btn.small{padding:7px 11px;font-size:13px;font-weight:600}.btn.red{background:#fff;color:var(--alta);border-color:#e9b8b3}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.hint{font-size:12.5px;color:var(--mut);margin:6px 0 0}.hid{display:none!important}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px;background:#fbe9e7;color:#7a1d14}.msg.ok{background:#e7f4ee;color:#14533a}
+.pv{background:#e9e4de;border-radius:12px;padding:10px}.pv svg{display:block;width:100%;height:auto;background:#fff}
+.it{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0}.it>div:first-child{flex:1 1 240px}
+.it b{display:block}.it small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}.it .acts{margin:0}.it.x b{text-decoration:line-through;color:var(--mut)}
+.ck{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}.ck input{width:20px;height:20px}
+</style></head><body>
+<header><div class="hw"><div class="htop"><div><a href="../">← Painel do Caixa</a><h1>Fatura para clientes</h1></div><img src="../../img/costillas.png" alt="Costillas Grill"></div>
+<p>Clientes, contas e faturas ficam salvos só neste aparelho</p>
+<div class="tabs"><button data-t="nova" class="on">Nova fatura</button><button data-t="hist">Emitidas</button><button data-t="cli">Clientes</button><button data-t="conta">Dados da conta</button></div></div></header>
+<main>
+<div id="t-nova" class="lay">
+<section><h2>Nova fatura</h2>
+<label for="fCli">Cliente</label><select id="fCli"></select>
+<div class="row"><div><label for="fVal">Valor (R$)</label><input id="fVal" inputmode="decimal" placeholder="0,00" autocomplete="off"></div><div><label for="fNum">Nº da ordem</label><input id="fNum" inputmode="numeric" autocomplete="off"></div></div>
+<label for="fDes">Descrição</label><textarea id="fDes" maxlength="300" placeholder="Ex.: Referente ao pagamento de refeições"></textarea>
+<label for="fCon">Conta para pagamento</label><select id="fCon"></select>
+<p class="hint">Data e vencimento: <b id="fDat"></b>, sempre o dia da emissão.</p>
+<div class="acts"><button class="btn" id="bEmi">Emitir e baixar PDF</button></div>
+<div id="fMsg" role="status"></div>
+</section>
+<section><h2>Prévia <small>· como sai no PDF</small></h2><div class="pv" id="pv"></div></section>
+</div>
+
+<div id="t-hist" class="hid"><section><h2>Faturas emitidas</h2><input id="hBus" placeholder="Buscar por cliente ou número" aria-label="Buscar fatura"><div id="hLis"></div></section></div>
+
+<div id="t-cli" class="hid lay">
+<section><h2 id="cTit">Novo cliente</h2><form id="cFor">
+<label for="cEmp">Empresa</label><input id="cEmp" maxlength="80" required autocomplete="off">
+<label for="cSac">Nome do sacado (razão social)</label><input id="cSac" maxlength="80" placeholder="Igual à empresa, se vazio" autocomplete="off">
+<div class="row"><div><label for="cDoc">CNPJ, CPF ou CUIT</label><input id="cDoc" maxlength="30" autocomplete="off"></div><div><label for="cIe">Inscrição estadual</label><input id="cIe" maxlength="30" autocomplete="off"></div></div>
+<label for="cEnd">Endereço</label><input id="cEnd" maxlength="100" autocomplete="off">
+<div class="row"><div><label for="cMun">Município</label><input id="cMun" maxlength="50" autocomplete="off"></div><div><label for="cEst">Estado ou país</label><input id="cEst" maxlength="30" autocomplete="off"></div><div><label for="cCep">CEP</label><input id="cCep" maxlength="15" autocomplete="off"></div></div>
+<label for="cDes">Descrição habitual (opcional)</label><input id="cDes" maxlength="300" autocomplete="off">
+<div class="acts"><button class="btn">Salvar cliente</button><button type="button" class="btn sec" id="cCan">Limpar</button></div></form></section>
+<section><h2>Clientes cadastrados</h2><div id="cLis"></div></section>
+</div>
+
+<div id="t-conta" class="hid"><div class="lay">
+<section><h2 id="kTit">Nova conta</h2><form id="kFor">
+<label for="kNom">Apelido da conta</label><input id="kNom" maxlength="40" required placeholder="Ex.: Pix Nubank" autocomplete="off">
+<label for="kFav">Favorecido (titular)</label><input id="kFav" maxlength="80" autocomplete="off">
+<div class="row"><div><label for="kBan">Banco ou instituição</label><input id="kBan" maxlength="60" autocomplete="off"></div><div><label for="kAge">Agência</label><input id="kAge" maxlength="20" autocomplete="off"></div><div><label for="kCon">Conta</label><input id="kCon" maxlength="30" autocomplete="off"></div></div>
+<label for="kPix">Chave Pix</label><input id="kPix" maxlength="77" autocomplete="off">
+<p class="hint">Com a chave, o QR code é gerado sozinho, já com o valor da fatura. Celular: escreva com +55.</p>
+<label for="kQr">Imagem de QR code (só se não usar a chave Pix)</label><input id="kQr" type="file" accept="image/*"><p class="hint" id="kQrs"></p>
+<label class="ck"><input type="checkbox" id="kBrl"> Conta padrão das faturas</label>
+<div id="kMsg" role="status"></div>
+<div class="acts"><button class="btn">Salvar conta</button><button type="button" class="btn sec" id="kCan">Limpar</button></div></form></section>
+<div><section><h2>Contas cadastradas</h2><div id="kLis"></div></section>
+<section><h2>Cópia de segurança</h2><p class="hint" style="margin-top:0">Baixe a cópia para não perder os dados ou para usar em outro aparelho.</p><div class="acts"><button class="btn sec" id="bBak">Baixar cópia</button><label class="btn sec" style="margin:0">Restaurar cópia<input type="file" id="bRes" accept=".json,application/json" class="hid"></label></div><div id="bMsg" role="status"></div></section></div>
+</div></div>
+</main>
+<script src="../../lib/jspdf.umd.min.js"></script>
+<script src="../../lib/qrcode.js"></script>
+<script>
+const EMP={l1:'ALVES COMERCIO',l2:'DE ALIMENTOS LTDA',e1:'Av. Prof. Milton Leite da Costa - Canasvieiras',e2:'Florianópolis - SC - CEP: 88054-230',cnpj:'CNPJ: 04.691.228/0001-26',cid:'FLORIANÓPOLIS'};
+const LOGO='../../img/costillas-fatura.png';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* Dados: só neste navegador. Nunca colocar clientes ou contas no repositório, que é público. */
+const KEY='faturas_costillas_v1',vazio=()=>({cli:[],conta:[],fat:[]});
+let D=(()=>{try{return{...vazio(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return vazio()}})();
+const grava=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch{alert('Não consegui salvar neste navegador.');return false}};
+/* Conta padrão (Pix com QR code) autorizada pelo Robson em 28/12/2026. Clientes nunca ficam aqui: entram por "Restaurar cópia". */
+const INICIAL={cli:[],conta:[{id:'pixgarden',nom:'Pix Garden (Nubank)',fav:'GARDEN FLORIPA RESTAURANTE E CAFE LTDA',ban:'NU PAGAMENTOS - IP',age:'',con:'',pix:'f0dcabb1-917f-47ff-a01e-579026e6325f',qr:'',brl:true}]};
+if(INICIAL&&D.ini!==1){const nm=c=>c.emp.trim().toLowerCase();D.cli.push(...INICIAL.cli.filter(c=>!D.cli.some(x=>x.id===c.id||nm(x)===nm(c))));if(!D.conta.length)D.conta.push(...INICIAL.conta);D.ini=1;grava()}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hoje=()=>new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'});
+const din=v=>'R$ '+(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=t=>{t=String(t).replace(/[^\d.,-]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return/^\d+(\.\d{1,2})?$/.test(t)?Math.round(t*100)/100:NaN};
+const limpo=s=>String(s??'').replace(/[\u00a0\u202f]/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').normalize('NFC');
+const alta=s=>limpo(s).toLocaleUpperCase('pt-BR');
+
+/* Valor por extenso */
+const UN='zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove'.split(' '),DZ=',,vinte,trinta,quarenta,cinquenta,sessenta,setenta,oitenta,noventa'.split(','),CT=',cento,duzentos,trezentos,quatrocentos,quinhentos,seiscentos,setecentos,oitocentos,novecentos'.split(',');
+const cem=n=>n===100?'cem':[CT[n/100|0],n%100<20?(n%100?UN[n%100]:''):[DZ[(n%100)/10|0],n%10?UN[n%10]:''].filter(Boolean).join(' e ')].filter(Boolean).join(' e ');
+function inteiro(n){
+  if(!n)return'zero';const g=[[n/1e6|0,x=>cem(x)+(x>1?' milhões':' milhão')],[(n/1e3|0)%1e3,x=>x===1?'mil':cem(x)+' mil'],[n%1e3,cem]].filter(a=>a[0]);
+  return g.map(([x,f],i)=>(i?(i===g.length-1&&(x<100||x%100===0)?' e ':' '):'')+f(x)).join('');
+}
+function extenso(v){
+  const c=Math.round(v*100),r=Math.floor(c/100),k=c%100,a='real',b='reais';
+  const p=[];if(r)p.push(inteiro(r)+(r>=1e6&&r%1e6===0?' de ':' ')+(r===1?a:b));if(k)p.push(inteiro(k)+(k===1?' centavo':' centavos'));return p.join(' e ');
+}
+
+/* Pix: código padrão do Banco Central (BR Code), já com o valor da fatura */
+const ascii=(s,n)=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').replace(/ +/g,' ').trim().toUpperCase().slice(0,n).trim();
+const chavePix=s=>{s=s.trim();if(s.includes('@'))return s.toLowerCase();if(/^[0-9a-f-]{36}$/i.test(s))return s.toLowerCase();if(s.startsWith('+'))return'+'+s.replace(/\D/g,'');return s.replace(/\D/g,'')};
+const chaveOk=k=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(k)||/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(k)||/^\+\d{12,14}$/.test(k)||/^(\d{11}|\d{14})$/.test(k);
+function brcode(k,valor,id){
+  const t=(i,v)=>i+String(v.length).padStart(2,'0')+v;
+  const s=t('00','01')+t('26',t('00','br.gov.bcb.pix')+t('01',chavePix(k.pix)))+t('52','0000')+t('53','986')+(valor?t('54',valor.toFixed(2)):'')+t('58','BR')+t('59',ascii(k.fav||EMP.l1+' '+EMP.l2,25))+t('60','FLORIANOPOLIS')+t('62',t('05',id||'***'))+'6304';
+  let c=0xffff;for(const h of s){c^=h.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xffff:c<<1&0xffff}
+  return s+c.toString(16).toUpperCase().padStart(4,'0');
+}
+
+/* Desenho único da fatura: o mesmo traçado gera a prévia (SVG) e o PDF */
+const {jsPDF}=window.jspdf,novoPdf=()=>new jsPDF({unit:'mm',format:'a4',compress:true}),med=novoPdf();
+const larg=(s,z,b)=>{med.setFont('helvetica',b?'bold':'normal');med.setFontSize(z);return med.getTextWidth(s)};
+const quebra=(s,z,b,w)=>{med.setFont('helvetica',b?'bold':'normal');med.setFontSize(z);return med.splitTextToSize(s,w)};
+function desenha(p,f){
+  const X=18,R=191,c=f.cli,k=f.conta,G='#cfcfcf';
+  const T=(s,x,y,z,o={})=>{s=limpo(s);if(!s)return;if(o.w)while(z>6&&larg(s,z,o.b)>o.w)z-=.25;p.text(s,x,y,z,o)};
+  const q=(x,y,w,h,g)=>p.rect(x,y,w,h,g);
+  const M=(X+R)/2,a=72,b=133;
+  q(X,25,a-X,40);q(a,25,R-a,40);p.img(LOGO,X+2,34,a-X-4,(a-X-4)*LR);
+  const m=(a+R)/2;T(EMP.l1,m,34,17,{b:1,a:'center'});T(EMP.l2,m,41,17,{b:1,a:'center'});T(EMP.e1,m,48.500,11,{a:'center'});T(EMP.e2,m,53.500,11,{a:'center'});T(EMP.cnpj,m,58.500,11,{a:'center'});
+  [[X,a,'Valor',din(f.valor)],[a,b,'Nº Ordem',f.num],[b,R,'Vencimento',f.data]].forEach(([x,z,t,v])=>{q(x,65,z-x,9,G);q(x,74,z-x,10);T(t,(x+z)/2,71,11.500,{b:1,a:'center'});T(v,(x+z)/2,80.500,12.500,{a:'center',w:z-x-4})});
+  const lin=(y,h,l,v,l2,v2)=>{q(X,y,R-X,h);const by=y+h/2+1.500;T(l,X+3,by,10.500,{b:1});const x=X+5+larg(l,10.500,1),x2=140;T(v,x,by,11,{w:(l2?x2-3:R-3)-x});if(l2){T(l2,x2,by,10.500,{b:1});const y2=x2+2+larg(l2,10.500,1);T(v2,y2,by,11,{w:R-3-y2})}};
+  lin(84,9,'Empresa:',alta(c.emp));lin(93,10,'Nome do Sacado:',alta(c.sac||c.emp),'Estado:',alta(c.est));lin(103,10,'Endereço:',alta(c.end),'CEP:',c.cep);lin(113,10,'Município:',alta(c.mun),'I.E:',c.ie);lin(123,9,'CNPJ/CPF/CUIT:',c.doc);
+  q(X,132,R-X,8,G);T('Valor por Extenso',M,137.500,11.500,{b:1,a:'center'});
+  const ex=quebra(alta(extenso(f.valor)),11,1,R-X-10);q(X,140,R-X,13);ex.forEach((s,i)=>T(s,M,147.700+(i-(ex.length-1)/2)*4.800,11,{b:1,a:'center'}));
+  q(X,153,R-X,46);
+  if(k){
+    const cod=k.pix?brcode(k,f.valor,'FAT'+f.num.replace(/\D/g,'')):'',tem=cod||k.qr;let y=157.600;
+    const w=tem?116:R-X-10,L=[['Favorecido',k.fav],['Banco',k.ban],['Agência e conta',[k.age&&'Ag. '+k.age,k.con&&'C/C '+k.con].filter(Boolean).join(' - ')],['Chave Pix',k.pix]].filter(l=>l[1]);
+    const h=Math.min(10,38/Math.max(1,L.length));
+    if(L.length>5)L.forEach(([n,v])=>{T(n+':',X+5,y,8,{b:1});T(v,X+6+larg(n+':',8,1),y,8,{w:w-larg(n+':',8,1)-2});y+=6});
+    else L.forEach(([n,v])=>{T(n+':',X+5,y,8.500,{b:1});T(v,X+5,y+4,10,{w});y+=Math.max(h,8.600)});
+    if(tem){const s=34,x=R-s-7;if(cod)p.qr(cod,x,155.500,s);else p.img(k.qr,x,155.500,s,s);T(cod?'Pix com o valor da fatura':'QR code para pagamento',x+s/2,194.500,8,{a:'center',w:50})}
+  }
+  const z=106;q(X,199,z-X,28);q(z,199,R-z,28);T(EMP.cid+', '+f.data,(X+z)/2,214,12,{b:1,a:'center'});p.line(z+10,214,R-10,214);T('Assinatura do Sacado',(z+R)/2,219.500,11,{b:1,a:'center'});
+  q(X,227,R-X,6,G);T('Fatura',M,231.300,11,{b:1,a:'center'});
+  const c1=46,c2=153,ds=quebra(alta(f.desc),10.500,1,c2-c1-6),H=Math.max(17,ds.length*4.800+7);
+  [[X,c1,'Data'],[c1,c2,'Descrição'],[c2,R,'Valor']].forEach(([x,e,t])=>{q(x,233,e-x,6,G);q(x,239,e-x,H);T(t,(x+e)/2,237.300,10.500,{b:1,a:'center'})});
+  const my=239+H/2+1.500;T(f.data,(X+c1)/2,my,11,{a:'center'});ds.forEach((s,i)=>T(s,(c1+c2)/2,my+(i-(ds.length-1)/2)*4.800,10.500,{b:1,a:'center'}));T(din(f.valor),(c2+R)/2,my,11,{a:'center',w:R-c2-3});
+  const ty=239+H;q(X,ty,c1-X,11);q(c1,ty,c2-c1,11);q(c2,ty,R-c2,11);T('Valor total',(c1+c2)/2,ty+7,11.500,{b:1,a:'center'});T(din(f.valor),(c2+R)/2,ty+7,12,{b:1,a:'center',w:R-c2-3});
+}
+function celulas(s){const g=qrcode(0,'M');g.addData(s);g.make();const n=g.getModuleCount(),l=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(g.isDark(r,c)){let e=c;while(e+1<n&&g.isDark(r,e+1))e++;l.push([r,c,e-c+1]);c=e}return{n,l}}
+let LR=.35,LD='';
+function svg(f){
+  let o='';const im=s=>s===LOGO?LD||LOGO:s;
+  desenha({rect:(x,y,w,h,g)=>o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${g||'none'}" stroke="#000" stroke-width=".25"/>`,line:(x,y,a,b)=>o+=`<path d="M${x} ${y}L${a} ${b}" stroke="#000" stroke-width=".3"/>`,
+    text:(s,x,y,z,a)=>o+=`<text x="${x}" y="${y}" font-size="${z*.3528}" ${a.b?'font-weight="700"':''} text-anchor="${a.a==='center'?'middle':'start'}">${esc(s)}</text>`,
+    img:(s,x,y,w,h)=>o+=`<image href="${esc(im(s))}" x="${x}" y="${y}" width="${w}" height="${h}"/>`,qr:(s,x,y,w)=>{const{n,l}=celulas(s),u=w/n;o+=`<path d="${l.map(([r,c,k])=>`M${(x+c*u).toFixed(3)} ${(y+r*u).toFixed(3)}h${(k*u).toFixed(3)}v${(u*1.01).toFixed(3)}h-${(k*u).toFixed(3)}z`).join('')}"/>`}},f);
+  return`<svg viewBox="0 0 210 297" role="img" aria-label="Prévia da fatura" font-family="Helvetica,Arial,sans-serif">${o}</svg>`;
+}
+function pdf(f){
+  const d=novoPdf();d.setProperties({title:'Fatura '+f.num,author:EMP.l1+' '+EMP.l2});d.setLineWidth(.25);
+  desenha({rect:(x,y,w,h,g)=>{if(g)d.setFillColor(g);d.rect(x,y,w,h,g?'FD':'S')},line:(x,y,a,b)=>d.line(x,y,a,b),text:(s,x,y,z,a)=>{d.setFont('helvetica',a.b?'bold':'normal');d.setFontSize(z);d.text(s,x,y,{align:a.a||'left'})},
+    img:(s,x,y,w,h)=>{const u=s===LOGO?LD:s;if(u)d.addImage(u,'PNG',x,y,w,h,undefined,'FAST')},qr:(s,x,y,w)=>{const{n,l}=celulas(s),u=w/n;d.setFillColor('#000000');for(const[r,c,k]of l)d.rect(x+c*u,y+r*u,k*u,u*1.01,'F')}},f);
+  return d;
+}
+const arq=f=>`Fatura ${f.num.replace('/','-')} ${ascii(f.cli.emp,40)}.pdf`;
+const baixa=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+const baixar=f=>baixa(pdf(f).output('blob'),arq(f));
+const podeEnviar=(()=>{try{return!!navigator.canShare?.({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]})}catch{return false}})();
+const enviar=f=>navigator.share({files:[new File([pdf(f).output('blob')],arq(f),{type:'application/pdf'})],title:'Fatura '+f.num}).catch(()=>{});
+
+/* Nova fatura */
+const PRIMEIRO=247; // primeira fatura emitida pelo sistema (definido pelo Robson em 28/12/2026)
+const ano=()=>hoje().slice(-2),proximo=()=>Math.max(PRIMEIRO-1,...D.fat.map(f=>parseInt(f.num)||0))+1;
+const padrao=()=>(D.conta.find(k=>k.brl)||D.conta[0])?.id||'';
+function rascunho(){
+  const c=D.cli.find(c=>c.id===$('fCli').value),k=D.conta.find(k=>k.id===$('fCon').value),n=num($('fVal').value);
+  return{num:($('fNum').value.replace(/\D/g,'')||'0')+'/'+ano(),data:hoje(),valor:n>0?n:0,desc:$('fDes').value.trim(),cli:c?{...c}:{emp:''},conta:k?{...k}:null};
+}
+const previa=()=>{$('fDat').textContent=hoje();$('pv').innerHTML=svg(rascunho())};
+const aviso=(id,t,ok)=>$(id).innerHTML=t?`<div class="msg ${ok?'ok':''}">${t}</div>`:'';
+function selects(){
+  const o=$('fCli').value,k=$('fCon').value;
+  $('fCli').innerHTML='<option value="">Escolha o cliente</option>'+[...D.cli].sort((a,b)=>a.emp.localeCompare(b.emp)).map(c=>`<option value="${c.id}">${esc(c.emp)}</option>`).join('')+'<option value="+">+ Cadastrar novo cliente</option>';$('fCli').value=D.cli.some(c=>c.id===o)?o:'';
+  $('fCon').innerHTML='<option value="">Sem dados de pagamento</option>'+D.conta.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('');$('fCon').value=D.conta.some(c=>c.id===k)?k:padrao();
+}
+$('fCli').onchange=()=>{aviso('fMsg','');if($('fCli').value==='+'){$('fCli').value='';aba('cli');limpaCli();$('cEmp').focus();return}const c=D.cli.find(c=>c.id===$('fCli').value);if(c){if(c.des&&!$('fDes').value.trim())$('fDes').value=c.des}previa()};
+for(const i of['fVal','fNum','fDes','fCon'])$(i).addEventListener('input',()=>{aviso('fMsg','');previa()});
+$('bEmi').onclick=()=>{
+  const f=rascunho(),e=!f.cli.id?['Escolha o cliente.','fCli']:!f.valor?['Informe um valor válido, como 6.000,00.','fVal']:f.valor>=1e9?['Valor alto demais.','fVal']:!f.desc?['Escreva a descrição.','fDes']:!parseInt(f.num)?['Informe o número da ordem.','fNum']:D.fat.some(x=>x.num===f.num)?[`Já existe a fatura ${esc(f.num)}. Use outro número.`,'fNum']:null;
+  if(e){aviso('fMsg',e[0]);$(e[1]).focus();return}
+  if(!f.cli.doc&&!confirm('O cadastro de '+f.cli.emp+' está sem CNPJ. Emitir assim mesmo?'))return;
+  if(!f.conta&&!confirm('Emitir sem os dados de pagamento?'))return;
+  f.id=uid();f.at=Date.now();let blob;try{blob=pdf(f).output('blob')}catch(x){aviso('fMsg','Não consegui gerar o PDF. Atualize a página e tente de novo.');return}
+  D.fat.unshift(f);if(!grava()){D.fat.shift();return}baixa(blob,arq(f));
+  $('fVal').value='';$('fNum').value=proximo();$('fDes').value='';$('fCli').value='';hist();previa();
+  aviso('fMsg',`Fatura ${esc(f.num)} emitida: ${esc(f.cli.emp)}, ${din(f.valor)}.${podeEnviar?`<div class="acts"><button class="btn small" data-env="${f.id}">Enviar o PDF</button></div>`:''}`,true);
+};
+/* Emitidas */
+function hist(){
+  const q=$('hBus').value.trim().toLowerCase(),l=D.fat.filter(f=>!q||(f.num+' '+f.cli.emp+' '+(f.cli.sac||'')).toLowerCase().includes(q));
+  $('hLis').innerHTML=l.map(f=>`<div class="it ${f.can?'x':''}"><div><b>${esc(f.num)} · ${esc(f.cli.emp)}</b><small>${esc(f.data)} · ${din(f.valor)}${f.can?' · cancelada':''}</small><small>${esc(f.desc)}</small></div><div class="acts">${f.can?'':`<button class="btn sec small" data-pdf="${f.id}">Baixar PDF</button>${podeEnviar?`<button class="btn sec small" data-env="${f.id}">Enviar</button>`:''}`}<button class="btn sec small" data-rep="${f.id}">Repetir</button>${f.can?'':`<button class="btn red small" data-can="${f.id}">Cancelar</button>`}</div></div>`).join('')||`<p class="hint">${D.fat.length?'Nenhuma fatura encontrada.':'Nenhuma fatura emitida ainda.'}</p>`;
+}
+$('hBus').oninput=hist;
+/* Clientes */
+const CC={emp:'cEmp',sac:'cSac',doc:'cDoc',ie:'cIe',end:'cEnd',mun:'cMun',est:'cEst',cep:'cCep',des:'cDes'};let edC=null;
+function limpaCli(c){edC=c?.id||null;$('cTit').textContent=c?'Editar cliente':'Novo cliente';for(const k in CC)$(CC[k]).value=c?.[k]||''}
+$('cCan').onclick=()=>limpaCli();
+$('cFor').onsubmit=e=>{e.preventDefault();const c={id:edC||uid()};for(const k in CC)c[k]=$(CC[k]).value.trim();if(!c.emp)return;const i=D.cli.findIndex(x=>x.id===c.id),novo=i<0;if(novo)D.cli.push(c);else D.cli[i]=c;if(!grava())return;limpaCli();tudo();if(novo){aba('nova');$('fCli').value=c.id;$('fCli').onchange();$('fVal').focus()}};
+/* Contas */
+const KC={nom:'kNom',fav:'kFav',ban:'kBan',age:'kAge',con:'kCon',pix:'kPix'};let edK=null,qrImg='';
+const qrs=()=>$('kQrs').innerHTML=qrImg?`<img src="${qrImg}" alt="QR code salvo" style="width:90px;vertical-align:middle"> <button type="button" class="btn sec small" id="kQrx">Tirar imagem</button>`:'';
+function limpaK(k){edK=k?.id||null;qrImg=k?.qr||'';$('kQr').value='';$('kTit').textContent=k?'Editar conta':'Nova conta';for(const n in KC)$(KC[n]).value=k?.[n]||'';$('kBrl').checked=k?!!k.brl:!D.conta.length;aviso('kMsg','');qrs()}
+$('kCan').onclick=()=>limpaK();$('kQrs').onclick=e=>{if(e.target.id==='kQrx'){qrImg='';$('kQr').value='';qrs()}};
+const imagem=(src,max)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const s=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*s;c.height=i.naturalHeight*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);try{ok({u:c.toDataURL('image/png'),r:c.height/c.width})}catch(e){no(e)}};i.onerror=no;i.src=src});
+$('kQr').onchange=async()=>{const a=$('kQr').files[0];if(!a)return;const u=URL.createObjectURL(a);try{const r=await imagem(u,600);if(Math.abs(r.r-1)>.08){aviso('kMsg','Recorte a imagem para ficar só o QR code, em formato quadrado.');$('kQr').value='';return}qrImg=r.u;aviso('kMsg','');qrs()}catch{aviso('kMsg','Não consegui ler essa imagem.')}finally{URL.revokeObjectURL(u)}};
+$('kFor').onsubmit=e=>{e.preventDefault();const k={id:edK||uid(),qr:qrImg,brl:$('kBrl').checked};for(const n in KC)k[n]=$(KC[n]).value.trim();if(!k.nom)return;
+  if(k.pix&&!chaveOk(chavePix(k.pix))){aviso('kMsg','Confira a chave Pix: CPF, CNPJ, e-mail, celular com +55 ou chave aleatória.');return}
+  if(k.pix&&!k.fav){aviso('kMsg','Informe o favorecido, que aparece no QR code do Pix.');return}
+  for(const x of D.conta)if(k.brl)x.brl=false;const i=D.conta.findIndex(x=>x.id===k.id);if(i<0)D.conta.push(k);else D.conta[i]=k;if(!grava())return;limpaK();tudo();$('fCon').value=padrao();previa();aviso('kMsg','Conta salva.',true)};
+function listas(){
+  $('cLis').innerHTML=[...D.cli].sort((a,b)=>a.emp.localeCompare(b.emp)).map(c=>`<div class="it"><div><b>${esc(c.emp)}</b><small>${esc([c.doc,c.mun,c.est].filter(Boolean).join(' · '))}${c.doc?'':'Falta completar o cadastro'}</small></div><div class="acts"><button class="btn small" data-fat="${c.id}">Faturar</button><button class="btn sec small" data-edc="${c.id}">Editar</button><button class="btn red small" data-delc="${c.id}">Excluir</button></div></div>`).join('')||'<p class="hint">Nenhum cliente cadastrado ainda.</p>';
+  $('kLis').innerHTML=D.conta.map(k=>`<div class="it"><div><b>${esc(k.nom)}</b><small>${esc([k.fav,k.ban].filter(Boolean).join(' · '))}</small><small>${k.brl?'Conta padrão':'Escolhida só na hora'}</small></div><div class="acts"><button class="btn sec small" data-edk="${k.id}">Editar</button><button class="btn red small" data-delk="${k.id}">Excluir</button></div></div>`).join('')||'<p class="hint">Nenhuma conta cadastrada ainda.</p>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset,F=i=>D.fat.find(f=>f.id===i),C=i=>D.cli.find(c=>c.id===i),K=i=>D.conta.find(c=>c.id===i);
+  if(s.t)aba(s.t);else if(s.pdf)baixar(F(s.pdf));else if(s.env)enviar(F(s.env));
+  else if(s.can){if(confirm('Cancelar a fatura '+F(s.can).num+'? O número não será usado de novo.')){F(s.can).can=true;grava();hist()}}
+  else if(s.rep){const f=F(s.rep);aba('nova');$('fCli').value=C(f.cli.id)?f.cli.id:'';$('fVal').value=f.valor.toLocaleString('pt-BR',{minimumFractionDigits:2});$('fDes').value=f.desc;aviso('fMsg','');previa()}
+  else if(s.fat){aba('nova');$('fCli').value=s.fat;$('fCli').onchange();$('fVal').focus()}
+  else if(s.edc){limpaCli(C(s.edc));$('cTit').scrollIntoView({block:'center'})}else if(s.edk){limpaK(K(s.edk));$('kTit').scrollIntoView({block:'center'})}
+  else if(s.delc){if(confirm('Excluir '+C(s.delc).emp+'? As faturas já emitidas continuam salvas.')){D.cli=D.cli.filter(c=>c.id!==s.delc);grava();tudo()}}
+  else if(s.delk){if(confirm('Excluir a conta '+K(s.delk).nom+'?')){D.conta=D.conta.filter(c=>c.id!==s.delk);grava();tudo()}}
+});
+$('bBak').onclick=()=>baixa(new Blob([JSON.stringify({tipo:'faturas-costillas',...D},null,1)],{type:'application/json'}),'faturas-costillas-copia-'+hoje().split('/').reverse().join('-')+'.json');
+$('bRes').onchange=async()=>{const a=$('bRes').files[0];$('bRes').value='';if(!a)return;try{const n=JSON.parse(await a.text());if(n.tipo!=='faturas-costillas')throw 0;const jun=(x,y)=>[...x,...(Array.isArray(y)?y:[]).filter(i=>i&&/^[\w-]+$/.test(i.id)&&!x.some(j=>j.id===i.id))];const novas=jun(D.conta,n.conta).map((k,i)=>i<D.conta.length?k:{...k,brl:k.brl&&!D.conta.some(x=>x.brl)});
+  D={...D,cli:jun(D.cli,n.cli),conta:novas,fat:jun(D.fat,n.fat).sort((p,q)=>(q.at||0)-(p.at||0))};grava();$('fCon').value='';tudo();$('fNum').value=proximo();previa();aviso('bMsg',`Cópia restaurada: ${D.cli.length} cliente(s), ${D.conta.length} conta(s) e ${D.fat.length} fatura(s).`,true)}catch{aviso('bMsg','Arquivo de cópia inválido.')}};
+function aba(t){for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.t===t);for(const i of['nova','hist','cli','conta'])$('t-'+i).classList.toggle('hid',i!==t);scrollTo(0,0)}
+const tudo=()=>{selects();listas();hist();previa()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)previa()});
+$('fNum').value=proximo();selects();tudo();
+imagem(LOGO,560).then(r=>{LR=r.r;LD=r.u;previa()}).catch(()=>{});
+</script></body></html>

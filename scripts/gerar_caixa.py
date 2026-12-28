@@ -22,6 +22,15 @@ def cartao_reservas(casa):
       f'    <span><b>Reservas das ceias</b><small>{ev}</small><span class="pin">PIN {pin}</span></span>\n'
       '    <span class="go">›</span>\n  </a>\n')
 
+# Fatura para clientes (PDF): só no Costillas. Clientes e contas ficam no aparelho, nunca no repositório.
+FATURAS = {'costillas'}
+def cartao_faturas(casa):
+    if casa not in FATURAS: return ''
+    return ('  <a class="cta fat" href="faturas/">\n'
+      '    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>\n'
+      '    <span><b>Fatura para clientes</b><small>Escolher o cliente, informar o valor e baixar o PDF</small></span>\n'
+      '    <span class="go">›</span>\n  </a>\n')
+
 def bloco_ceias(casa):
     if casa not in RESERVAS: return ''
     pag = 'gardenfloripa.github.io/fechamento/ceias' + ('/costillas' if casa == 'costillas' else '')
@@ -106,6 +115,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, '  <div class="trocar" id="trocar"></div>\n', '')
     p = troca(p, "get('../')", "get('../../')")
     p = troca(p, '  <!--FICHA-->\n', link_ficha(casa))
+    p = troca(p, '  <!--FATURAS-->\n', cartao_faturas(casa))
     p = troca(p, '  <!--RESERVAS-->\n', cartao_reservas(casa))
     p = troca(p, '  <!--CEIAS-->\n', bloco_ceias(casa).replace('{V}', V))
     p = troca(p, '  <!--ESCALA-->\n', bloco_escala(casa))
@@ -138,6 +148,11 @@ for casa, pasta in LINKS.items():
     (cx / pasta / 'recibos').mkdir(exist_ok=True)
     (cx / pasta / 'recibos' / 'index.html').write_text(r, encoding='utf-8')
     print(casa, '->', f'caixa/{pasta}/')
+
+    # ----- faturas (faturas/) -----
+    if casa in FATURAS:
+        (cx / pasta / 'faturas').mkdir(exist_ok=True)
+        (cx / pasta / 'faturas' / 'index.html').write_text((cx / 'modelo' / 'faturas.html').read_text(encoding='utf-8'), encoding='utf-8')
 
     # ----- tutorial (como-usar/) -----
     t = tutorial
