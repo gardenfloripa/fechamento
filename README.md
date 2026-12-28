@@ -51,6 +51,8 @@ A cada fechamento: copiar para `CAIXA.diarias.recibos` as linhas do texto "DIÁR
 Informações das ceias para os caixas (valores, cardápio, regras): `caixa/ceias.js`. Atualize lá e rode `python3 scripts/gerar_caixa.py` (troca o `?v=` para os caixas pegarem a versão nova).
 
 ## Recibo semanal do extra (A4)
+Desde 28/12/2026, no Garden, também sai na impressora térmica (80 ou 58 mm), com o mesmo conteúdo e os mesmos cálculos do A4 (`cupomSemanalTermico` em `caixa/a4semanal.js`): campo "Imprimir em" na aba "Semana (fixos)" e em `recibo-semanal/`. Nas outras casas, só A4 (`temTermica` em `caixa/modelo/recibos.html` e `fmtAtual` em `recibo-semanal/index.html`).
+
 `recibo-semanal/` e a aba "Freelas fixos" dos recibos do caixa usam o mesmo desenho (`caixa/a4semanal.js`). `recibo-semanal/` — página da gestão (não vai para os caixas) para imprimir em A4: holerite semanal em cima (proventos discriminados: horas, DSR, férias 1/12, 1/3, 13º 1/12; líquido e valor por extenso) e folha de ponto dos 7 dias embaixo, com assinatura por dia. Puxa da planilha os recibos diários do extra na semana (mesma casa e nome) ou aceita os dias marcados à mão; opção de ponto em branco. Nome, CPF e função ficam só no navegador de quem emite.
 - Taxa de serviço: a cada fechamento do Garden, lançar no dia `servico:{total, garcons:{nome:valor}}` com os valores do relatório do sistema (SGBr) que vem na foto. Aparece no painel completo (seção 8) e no Garden simples (do dia e acumulado do mês). É informativa: não muda o resultado nem a comissão de 5%.
 

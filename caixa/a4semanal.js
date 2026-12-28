@@ -1,5 +1,6 @@
 // Folha A4 do recibo semanal do extra: holerite em cima, folha de ponto embaixo.
 // Usado em recibo-semanal/ (gestão) e na aba "Freelas fixos" dos recibos do caixa.
+// Versão térmica (80 ou 58 mm), mesmo conteúdo e mesmos cálculos: cupomSemanalTermico(mesmos dados, '80'|'58') -> HTML
 // folhaSemanalA4({casa, logoBase, nome, cpf, funcao, ini, pag, dias:[7 x {on,ini,fim,intv,valor}], branco, num}) -> HTML
 (function(){
 const CSS = `/* ---------- folha A4 (econômica: sem fundos, só linhas finas) ---------- */
@@ -59,6 +60,16 @@ table.pt td.ass{width:46mm}table.pt tr.folga td{color:#555}
 table.pt tr.tot td{font-weight:700;height:7mm}
 .folha table.pt.q td{height:4.6mm;font-size:7.8pt}.folha table.pt.q th{padding:.8mm 1.2mm}.folha table.pt.q td.d span{font-size:6.8pt}
 .obs{margin-top:2.4mm;font-size:7.4pt;color:#333;border-bottom:.2mm solid #444;padding-bottom:6mm}
+/* ---------- cupom térmico (80 ou 58 mm): só preto, sem cinza ---------- */
+.ctm{box-sizing:border-box;width:80mm;background:#fff;color:#000;padding:3mm 4mm 8mm;font-family:Arial,Helvetica,sans-serif;font-size:8.6pt;line-height:1.28;text-align:left}
+.ctm.w58{width:58mm;padding:2mm 2.5mm 8mm;font-size:7.4pt}
+.ctm .c{text-align:center}.ctm .sm{font-size:.88em}.ctm .t1{font-size:1.4em;font-weight:800}.ctm .h{font-weight:700;margin-bottom:.6mm}
+.ctm .kv{display:flex;justify-content:space-between;gap:2mm}.ctm .kv span:last-child{text-align:right;white-space:nowrap}.ctm .kv.q span:last-child{white-space:normal}
+.ctm .hr{border-top:1px dashed #000;margin:1.8mm 0}.ctm .hrs{border-top:1.2px solid #000;margin:1.5mm 0}
+.ctm .liqt{font-size:1.35em;font-weight:800}
+.ctm .sg{margin-top:12mm;border-top:1px solid #000;padding-top:.8mm;text-align:center;font-size:.88em;break-inside:avoid}
+.ctm .dp{padding:1mm 0;break-inside:avoid}.ctm .dp .as{display:flex;align-items:flex-end;gap:1.5mm;height:7mm;font-size:.85em}.ctm .dp .as i{flex:1;border-bottom:1px solid #000}
+.ctm .ob{min-height:9mm;border-bottom:1px solid #000}
 `;
 if(!document.getElementById('css-a4semanal')){ const st = document.createElement('style'); st.id = 'css-a4semanal'; st.textContent = CSS; document.head.appendChild(st); }
 const WD = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
@@ -106,6 +117,33 @@ window.folhaSemanalA4 = function(o){
   const fim = somaDia(st.ini, N - 1), vals = [...new Set(on.map(d => d.valor))];
   const refDiarias = Q ? `${on.length} ${on.length===1?'dia':'dias'}` : on.length ? (vals.length === 1 ? `${on.length} × R$ ${fm(vals[0])}` : `${on.length} diárias`) : '—';
   const vh = base;
+  const obsTxt = (E ? ' Horas extras: ' + extrasSem.map(x => { const f = somaDia(x.s0, 6); return `semana ${dm(x.s0 < st.ini ? st.ini : x.s0)} a ${dm(f > fim ? fim : f)}: ${hTxt(x.m)} trabalhadas, ${hTxt(x.e)} extras`; }).join('; ') + '.' : '') + (dias.some(d => d.on && d.padrao) ? ' * horário sem marcação no ponto, lançado pela jornada padrão.' : '') + (st.obs ? ' ' + esc(st.obs) : '');
+  const declTxt = `${Q ? 'O valor pago' : 'O valor das diárias'} já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, ${st.forma && st.forma !== 'Dinheiro' ? 'via ' + esc(st.forma) : 'em dinheiro'}, pelos dias da folha de ponto abaixo, dando plena quitação deste período.`;
+  if(o.termica){
+    const kv = (a, b, cls = '') => `<div class="kv ${cls}"><span>${a}</span><span>${b}</span></div>`, pg = st.pag ? br(st.pag) : '____/____/______';
+    const cab = t => `<div class="c t1">${esc(c.fantasia)}</div><div class="c sm"><b>${esc(c.razao)}</b><br>CNPJ ${esc(c.cnpj)}${t ? '' : `<br>${esc(c.end1)}<br>${esc(c.end2)}`}</div><div class="hr"></div>`;
+    const ponto = dias.map(d => { const n = `<b>${d.wd.slice(0,3)} ${dm(d.iso)}</b>`, as = '<div class="as">Ass.:<i></i></div>';
+      if(st.branco) return `<div class="dp">${kv(n, 'Ent. ___:___ &nbsp; Saí. ___:___')}${kv('Intervalo: ______', 'Horas: ______')}${as}</div>`;
+      if(!d.on) return `<div class="dp">${kv(n, 'folga')}</div>`;
+      return `<div class="dp">${kv(`${n} · ${d.ini}${d.padrao ? '*' : ''} às ${d.fim}`, `<b>${hTxt(d.m)}</b>`)}<div class="sm">Intervalo: ${d.si && d.vi ? d.si + ' às ' + d.vi : d.intv ? d.intv + ' min' : 'sem intervalo'}</div>${as}</div>`; }).join('');
+    return `<div class="ctm${String(o.termica) === '58' ? ' w58' : ''}">${cab()}
+      <div class="c t1">RECIBO DE PAGAMENTO</div><div class="c sm">${Q ? 'Quinzena' : 'Extra semanal'} · ${dm(st.ini)} a ${br(fim)}<br>Nº ${esc(num.slice(3))}${Q ? '' : ` · Semana ${sem}/${ano}`}</div><div class="hr"></div>
+      ${kv('Colaborador:', `<b>${esc(st.nome || '')}</b>`, 'q')}${kv('CPF:', st.cpf ? esc(cpfFmt(st.cpf)) : '___.___.___-__')}${kv('Função:', esc(st.funcao || ''), 'q')}
+      ${kv('Dias trabalhados:', on.length)}${kv('Horas:', hTxt(M))}${Q ? kv('Folgas:', N - on.length) : kv('Valor da diária:', vals.length === 1 ? 'R$ ' + fm(vals[0]) : vals.length ? 'variado' : '—')}${kv('Valor-hora normal:', vh ? 'R$ ' + fm(r2(vh)) : '—')}
+      <div class="hr"></div><div class="h">VENCIMENTOS</div>
+      ${kv(`Horas normais ${hTxt(Nm)}<br><span class="sm">(${refDiarias})</span>`, fm(vHN))}${E ? kv(`Horas extras 50% ${hTxt(E)}<br><span class="sm">(acima de ${LIM/60} h na semana)</span>`, fm(vHE)) : ''}
+      ${kv('Descanso semanal rem. (1/6)', fm(k.dsr))}${kv('Férias proporcionais (1/12)', fm(k.fer))}${kv('1/3 constitucional de férias', fm(k.ter))}${kv('13º proporcional (1/12)', fm(k.dec))}
+      <div class="hrs"></div>${kv('Total vencimentos', fm(T))}${kv('Total descontos', '0,00')}${kv('LÍQUIDO', 'R$ ' + fm(T), 'liqt')}
+      <div class="sm">${(e => e.charAt(0).toUpperCase() + e.slice(1))(extenso(T))}</div>
+      <div class="hr"></div>${kv('Forma:', esc(st.forma || 'Dinheiro'))}${kv('Pagamento:', pg)}
+      <div class="sm" style="margin-top:1.5mm">${declTxt}</div><div class="sm" style="margin-top:1.5mm">${esc(c.cidade)}, ${pg}</div>
+      <div class="sg">Colaborador</div><div class="sg">Responsável · ${esc(c.fantasia)}</div><div class="c sm" style="margin-top:1.5mm">Via da empresa</div>
+      <div class="hr" style="margin:5mm 0"></div>
+      <div class="c t1">FOLHA DE PONTO ${Q ? 'QUINZENAL' : 'SEMANAL'}</div><div class="c sm">${esc(st.nome || 'Colaborador')} · ${esc(st.funcao || '')}<br>${br(st.ini)} a ${br(fim)}<br>${esc(c.razao)} · CNPJ ${esc(c.cnpj)}</div><div class="hr"></div>
+      ${ponto}<div class="hrs"></div>${st.branco ? kv('<b>Total</b>', '______') : kv(`<b>Total · ${on.length} ${on.length === 1 ? 'dia' : 'dias'}</b>`, `<b>${hTxt(M)}</b>`)}
+      <div class="ob sm" style="margin-top:1.5mm">Observações:${obsTxt}</div>
+      <div class="sg">${esc(st.nome || 'Colaborador')}<br>Confirmo os dias e horários</div><div class="sg">Gerente · ${esc(c.fantasia)}<br>Conferido por</div></div>`;
+  }
   const linha = (cod, desc, ref, prov) => `<tr><td class="c">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${prov}</td><td class="n"></td></tr>`;
 
   const it = (cod, desc, ref, v) => `<tr class="it"><td class="cod">${cod}</td><td>${desc}</td><td class="n">${ref}</td><td class="n">${v}</td><td class="n"></td></tr>`;
@@ -132,13 +170,13 @@ window.folhaSemanalA4 = function(o){
           <span><small>Valor-hora normal</small><b>${vh ? fm(r2(vh)) : '—'}</b></span><span><small>Forma</small><b>${esc(st.forma || 'Dinheiro')}</b></span></div></td>
         <td><small>Pagamento</small><b>${st.pag ? br(st.pag) : '____/____/______'}</b></td>
         <td class="n lq" colspan="2"><small>Valor líquido ⇒</small><b>R$ ${fm(T)}</b></td></tr>
-    <tr><td class="dec" colspan="2">${Q ? 'O valor pago' : 'O valor das diárias'} já inclui as horas trabalhadas e os encargos proporcionais (DSR, férias + 1/3 e 13º), discriminados acima. Declaro ter recebido a importância líquida deste recibo, ${st.forma && st.forma !== 'Dinheiro' ? 'via ' + esc(st.forma) : 'em dinheiro'}, pelos dias da folha de ponto abaixo, dando plena quitação deste período.</td>
+    <tr><td class="dec" colspan="2">${declTxt}</td>
         <td class="ass" colspan="3"><div class="hl-dt"><span>${esc(c.cidade)}</span><span>${st.pag ? br(st.pag) : '____/____/______'}</span></div><div class="hl-sg"><div class="hl-ln">Colaborador</div><div class="hl-ln">Responsável · ${esc(c.fantasia)}</div></div></td></tr>
   </table>
   <div class="via"><span>${Q ? `Quinzena ${+st.ini.slice(8,10) <= 15 ? 1 : 2} · ${st.ini.slice(5,7)}/${st.ini.slice(0,4)}` : `Semana ${sem}/${ano}`}</span><span>Via da empresa</span></div>
   </div>`;
 
-  const branco = st.branco, tem4 = dias.some(d => d.si && d.vi), pad = dias.some(d => d.on && d.padrao);
+  const branco = st.branco, tem4 = dias.some(d => d.si && d.vi);
   const intCel = d => tem4 ? `<td>${d.si || '—'}</td><td>${d.vi || '—'}</td>` : `<td>${d.intv ? d.intv + ' min' : '—'}</td>`;
   const linhasPonto = dias.map(d => {
     const dia = `<td class="d">${d.wd}<span>${dm(d.iso)}</span></td>`;
@@ -151,11 +189,14 @@ window.folhaSemanalA4 = function(o){
       ${linhasPonto}
       <tr class="tot"><td class="d">Total</td><td colspan="${tem4 ? 4 : 3}" style="text-align:left">${branco ? '' : on.length + (on.length===1?' dia':' dias')}</td><td>${branco ? '' : hTxt(M)}</td><td></td></tr>
     </table>
-    <div class="obs">Observações:${E ? ' Horas extras: ' + extrasSem.map(x => { const f = somaDia(x.s0, 6); return `semana ${dm(x.s0 < st.ini ? st.ini : x.s0)} a ${dm(f > fim ? fim : f)}: ${hTxt(x.m)} trabalhadas, ${hTxt(x.e)} extras`; }).join('; ') + '.' : ''}${pad ? ' * horário sem marcação no ponto, lançado pela jornada padrão.' : ''}${st.obs ? ' ' + esc(st.obs) : ''}</div>
+    <div class="obs">Observações:${obsTxt}</div>
     <div class="sigs"><div>${esc(st.nome || 'Colaborador')}<small>Confirmo os dias e horários</small></div><div>Gerente · ${esc(c.fantasia)}<small>Conferido por</small></div></div>
   </div>`;
 
 
   return `<div class="folha f-${c.id}">${hol}<div class="corte">✂</div>${ponto}</div>`;
 };
+window.cupomSemanalTermico = (o, larg) => window.folhaSemanalA4(Object.assign({}, o, {termica: String(larg) === '58' ? '58' : '80'}));
+// @page do tamanho exato do cupom já montado na tela (el = elemento .ctm visível, sem escala)
+window.paginaTermica = (el, larg) => `@page{size:${larg}mm ${Math.ceil(el.offsetHeight/3.7795) + 4}mm;margin:0}`;
 })();

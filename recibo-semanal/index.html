@@ -89,10 +89,11 @@ table.pt tr.tot td{font-weight:700;height:7mm}
   @page{size:A4;margin:0}
   body{background:#fff}
   aside{display:none}.app{display:block}main.prev{padding:0;display:block}
-  .zoom{transform:none!important}
+  .zoom{transform:none!important;height:auto!important}
   .folha{box-shadow:none;margin:0}
 }
 </style>
+<style id="pagecss"></style>
 </head><body>
 <div class="app">
 <aside>
@@ -130,13 +131,17 @@ table.pt tr.tot td{font-weight:700;height:7mm}
     <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600"><input type="checkbox" id="pontoBranco" style="width:auto"> Imprimir o ponto em branco (preencher à mão)</label>
   </fieldset>
 
+  <fieldset id="fmtBox"><legend>Imprimir em</legend>
+    <select id="fmt" aria-label="Imprimir em"><option value="a4">Folha A4</option><option value="80">Impressora térmica · 80 mm</option><option value="58">Impressora térmica · 58 mm</option></select>
+  </fieldset>
+
   <button class="btn" id="bPrint" type="button">Imprimir A4</button>
-  <p class="hint">Na impressão: papel A4, margens "Nenhuma" e escala 100%. Pode imprimir em preto e branco.</p>
+  <p class="hint" id="dica">Na impressão: papel A4, margens "Nenhuma" e escala 100%. Pode imprimir em preto e branco.</p>
 </aside>
 <main class="prev"><div class="zoom" id="zoom"><div id="folha"></div></div></main>
 </div>
 <script src="../caixa/casas.js"></script>
-<script src="../caixa/a4semanal.js"></script>
+<script src="../caixa/a4semanal.js?v=202612281400"></script>
 <script>
 (() => {
 const CASAS = window.CASAS_RECIBO;
@@ -236,15 +241,22 @@ $('bBuscar').onclick = async () => {
   }catch(e){ m.className = 'msg err'; m.textContent = 'Não consegui ler a planilha agora. Marque os dias à mão.'; }
 };
 
-/* ---------- folha A4 ---------- */
+/* ---------- folha A4 ou cupom térmico (térmica: por enquanto só no Garden) ---------- */
+const fmtAtual = () => st.casa === 'garden' && ['80','58'].includes(st.fmt) ? st.fmt : 'a4';
+$('fmt').onchange = () => { st.fmt = $('fmt').value; salvar(); render(); };
 function render(){
   const c = CASAS.find(x => x.id === st.casa);
-  $('folha').innerHTML = folhaSemanalA4(Object.assign({}, st, {casa:c, logoBase:'../caixa/img/'}));
+  const dados = Object.assign({}, st, {casa:c, logoBase:'../caixa/img/'}), fmt = fmtAtual();
+  $('fmtBox').style.display = st.casa === 'garden' ? '' : 'none'; $('fmt').value = fmt;
+  $('folha').innerHTML = fmt === 'a4' ? folhaSemanalA4(dados) : cupomSemanalTermico(dados, fmt);
+  $('pagecss').textContent = fmt === 'a4' ? '' : paginaTermica($('folha').firstElementChild, fmt);
+  $('bPrint').textContent = fmt === 'a4' ? 'Imprimir A4' : `Imprimir na térmica (${fmt} mm)`;
+  $('dica').textContent = fmt === 'a4' ? 'Na impressão: papel A4, margens "Nenhuma" e escala 100%. Pode imprimir em preto e branco.' : 'Na impressão: escolha a impressora de cupom, margens "Nenhuma" e escala 100%.';
   ajustar();
 }
 function ajustar(){
-  const z = $('zoom'), w = z.parentElement.clientWidth - 48, f = 210 * 3.7795;
-  const s = Math.min(1, w / f); z.style.transform = `scale(${s})`; z.style.height = (297*3.7795*s) + 'px';
+  const z = $('zoom'), w = z.parentElement.clientWidth - 48, el = $('folha').firstElementChild, f = el.offsetWidth;
+  const s = Math.min(1, w / f); z.style.transform = `scale(${s})`; z.style.height = (el.offsetHeight*s) + 'px';
 }
 window.addEventListener('resize', ajustar);
 $('bPrint').onclick = () => { ler(); window.print(); };

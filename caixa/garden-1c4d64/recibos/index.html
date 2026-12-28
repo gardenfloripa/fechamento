@@ -116,6 +116,8 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <h2>Freelas fixos · pagamento semanal <small>· semana de segunda a domingo, paga na segunda, em dinheiro</small></h2>
 <label for="sSem">Semana</label><select id="sSem"></select>
 <p class="hint">Marque os dias trabalhados conferindo com o <b>relatório do ponto</b> da semana. Cada freela recebe um recibo só, com todos os dias.</p>
+<div id="sFmtBox"><label for="sFmt">Imprimir em</label><select id="sFmt"><option value="a4">Folha A4</option><option value="80">Impressora térmica · 80 mm</option><option value="58">Impressora térmica · 58 mm</option></select>
+<p class="hint">Mesmo conteúdo nos dois. Na térmica, escolha a impressora de cupom e escala 100%.</p></div>
 </section>
 <div id="sLista"></div>
 </div>
@@ -161,7 +163,7 @@ textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-heig
 <div id="printArea"></div>
 <script src="../../dados.js"></script>
 <script src="../../casas.js"></script>
-<script src="../../a4semanal.js"></script>
+<script src="../../a4semanal.js?v=202612281403"></script>
 <script>
 const CASAS = window.CASAS_RECIBO;
 const DIARIAS = [80,100,120,150,180,200];
@@ -277,20 +279,29 @@ function cupomHTML(r, larg){
 }
 
 const IMG_BASE = '../../img/';
-function imprimirA4(r){
+// recibo semanal na térmica: por enquanto só no Garden (nas outras casas, sempre A4)
+const temTermica = cid => cid === 'garden';
+const fmtSem = cid => temTermica(cid) && ['80','58'].includes(pref.semFmt) ? pref.semFmt : 'a4';
+function imprimirSemanal(r, fmt){
   const ini = r.periodo[0], dias = Array.from({length:7}, (_,i) => { const iso = isoAdd(ini, i), d = r.dias.find(x => x.data === iso);
     return d ? {on:true, ini:d.ini, fim:d.fim, intv:d.intv, valor:d.valor} : {on:false, ini:'', fim:'', intv:0, valor:0}; });
-  $('printArea').innerHTML = folhaSemanalA4({casa: casa(r.casa), logoBase: IMG_BASE, nome: r.nome, cpf: r.cpf, funcao: r.funcBase || r.funcao,
-    ini, pag: r.data, num: r.n, branco: false, dias});
+  const dados = {casa: casa(r.casa), logoBase: IMG_BASE, nome: r.nome, cpf: r.cpf, funcao: r.funcBase || r.funcao,
+    ini, pag: r.data, num: r.n, branco: false, dias};
+  if(fmt !== 'a4'){
+    const pa = $('printArea'); pa.innerHTML = cupomSemanalTermico(dados, fmt);
+    pa.style.cssText = 'display:block;position:absolute;left:-9999px'; $('pagecss').textContent = paginaTermica(pa.firstElementChild, fmt); pa.style.cssText = '';
+    setTimeout(() => window.print(), 60); return;
+  }
+  $('printArea').innerHTML = folhaSemanalA4(dados);
   $('pagecss').textContent = '@page{size:A4;margin:0} @media print{.folha{box-shadow:none!important}}';
   setTimeout(() => window.print(), 300);
 }
-function imprimir(r){
-  if(ehSemanal(r)) return imprimirA4(r);
+function imprimir(r, fmt){
+  if(ehSemanal(r)) return imprimirSemanal(r, fmt || fmtSem(r.casa));
   const larg = $('largura').value, vias = $('duasVias').checked ? 2 : 1;
   const pa = $('printArea');
-  const TIT = ehSemanal(r) ? 'RECIBO SEMANAL' : 'RECIBO DE DIÁRIA', gera = ehSemanal(r) ? cupomSemanal : cupomHTML;
-  pa.innerHTML = Array.from({length:vias}, (_,i) => gera(r, larg).replace(TIT, vias>1 ? `${TIT}</div><div class="c xs">${i? 'via da empresa':'via do trabalhador'}` : TIT)).join('<div class="via">✂ corte aqui</div>');
+  const TIT = 'RECIBO DE DIÁRIA';
+  pa.innerHTML = Array.from({length:vias}, (_,i) => cupomHTML(r, larg).replace(TIT, vias>1 ? `${TIT}</div><div class="c xs">${i? 'via da empresa':'via do trabalhador'}` : TIT)).join('<div class="via">✂ corte aqui</div>');
   pa.style.display = 'block'; pa.style.position = 'absolute'; pa.style.left = '-9999px';
   const mm = Math.ceil(pa.offsetHeight / 3.7795) + 4;
   pa.style.display = ''; pa.style.position = ''; pa.style.left = '';
@@ -393,7 +404,7 @@ function renderHist(){
   $('tHist').innerHTML = L.length ? `<tr><th>Data</th><th>Nº</th><th>Colaborador</th><th>Função · horário</th><th>Valor</th><th></th></tr>` + L.map(h => `<tr>
     <td>${br(h.data).slice(0,5)}<br><span class="tag">${casa(h.casa).nome}</span></td><td>${esc(h.n)}${ehSemanal(h)?'<br><span class="tag">semanal</span>':''}${h.cancelado?'<br><span class="tag c">cancelado</span>':''}</td>
     <td>${esc(h.nome)}${PL.url ? `<br><span class="tag ${h.enviado?'':'c'}">${h.enviado?'na planilha ✓':'aguardando envio'}</span>` : ''}</td><td>${esc(h.funcao)}<br>${h.ini}–${h.fim} (${hTxt(h.min)})</td><td class="n">R$ ${fm(h.valor)}<br><span class="tag">${esc(h.pag)}</span></td>
-    <td><button class="btn sec small" data-re="${esc(h.n)}">Reimprimir</button> ${h.cancelado?'':`<button class="btn red small" data-cx="${esc(h.n)}">Cancelar</button>`}</td></tr>`).join('')
+    <td>${ehSemanal(h) && temTermica(h.casa) ? `<button class="btn sec small" data-re="${esc(h.n)}" data-fmt="a4">Reimprimir A4</button> <button class="btn sec small" data-re="${esc(h.n)}" data-fmt="${fmtSem(h.casa) === 'a4' ? $('largura').value : fmtSem(h.casa)}">Reimprimir térmica</button>` : `<button class="btn sec small" data-re="${esc(h.n)}">Reimprimir</button>`} ${h.cancelado?'':`<button class="btn red small" data-cx="${esc(h.n)}">Cancelar</button>`}</td></tr>`).join('')
     + `<tr><td colspan="4"><b>Total do mês (${L.filter(h=>!h.cancelado).length} ${L.filter(h=>!h.cancelado).length===1?'diária':'diárias'})</b></td><td class="n"><b>R$ ${fm(tot)}</b></td><td></td></tr>`
     : '<tr><td class="empty">Nenhum recibo neste mês.</td></tr>';
   // alertas gerais dos últimos 30 dias
@@ -412,7 +423,7 @@ $('fCasa').onchange = () => { $('fCasa').dataset.v = $('fCasa').value; renderHis
 $('fMes').onchange = renderHist;
 $('tHist').onclick = e => {
   const re = e.target.dataset.re, cx = e.target.dataset.cx;
-  if(re){ imprimir(hist.find(h => h.n === re)); }
+  if(re){ imprimir(hist.find(h => h.n === re), e.target.dataset.fmt); }
   if(cx && confirm(`Cancelar o recibo ${cx}? Ele continua na lista, marcado como cancelado.`)){ hist.find(h => h.n === cx).cancelado = new Date().toISOString(); sv(K.hist, hist); renderHist(); sincronizar(); }
 };
 
@@ -537,50 +548,11 @@ function alertasSemana(r, lista){
   else if(!cpfOk(r.cpf)) out.push({nv:'media', t:'O CPF cadastrado parece ter algum número errado.'});
   return out;
 }
-function cupomSemanal(r, larg){
-  const c = casa(r.casa), k = compor(r.valor, r.min/60);
-  const kv = (a,b,cls='') => `<div class="kv ${cls}"><span>${a}</span><span>${b}</span></div>`;
-  return `<div class="cupom ${larg==='58'?'w58':''}">
-  <div class="c t1" style="margin-top:0">${esc(c.fantasia)}</div>
-  <div class="c b sm">${esc(c.razao)}</div>
-  <div class="c sm">CNPJ ${esc(c.cnpj)}</div>
-  <div class="c xs">${esc(c.end1)}<br>${esc(c.end2)}</div>
-  <div class="hr"></div>
-  <div class="c t1">RECIBO SEMANAL</div>
-  <div class="c sm">Diárias de trabalho extra (freelancer) · Nº ${esc(r.n)}</div>
-  <div class="hr"></div>
-  ${kv('Trabalhador:', esc(r.nome))}
-  ${kv('CPF:', r.cpf ? esc(cpfFmt(r.cpf)) : '___.___.___-__')}
-  ${kv('Função:', esc(r.funcBase))}
-  ${kv('Período:', `${br(r.periodo[0])} a ${br(r.periodo[1])}`)}
-  ${kv('Diária:', 'R$ '+fm(r.diaria))}
-  <div class="hr"></div>
-  <div class="b">DIAS TRABALHADOS</div>
-  ${r.dias.map(d => kv(`${DSEM[(new Date(d.data+'T12:00').getDay()+6)%7]} ${br(d.data).slice(0,5)} · ${d.ini}–${d.fim} (${hTxt(d.min)})`, fm(d.valor))).join('')}
-  ${kv(`<b>${r.dias.length} ${r.dias.length===1?'dia':'dias'} · ${hTxt(r.min)}</b>`, '<b>'+fm(r.valor)+'</b>')}
-  <div class="hr"></div>
-  <div class="b">COMPOSIÇÃO DO TOTAL</div>
-  ${kv(`Horas trab. (${hTxt(r.min)} x ${k.vh.toFixed(3).replace('.',',')})`, fm(k.hrs))}
-  ${kv('DSR (1/6)', fm(k.dsr))}
-  ${kv('<b>Subtotal remuneração</b>', '<b>'+fm(k.rem)+'</b>')}
-  ${kv('Férias proporc. (1/12)', fm(k.fer))}
-  ${kv('1/3 de férias', fm(k.ter))}
-  ${kv('13º proporc. (1/12)', fm(k.dec))}
-  <div class="hrs"></div>
-  ${kv('TOTAL PAGO R$', fm(k.total), 'tot')}
-  <div style="text-align:right" class="sm">(${extenso(r.valor)})</div>
-  <div class="xs" style="margin-top:1.5mm">O valor engloba a remuneração das horas trabalhadas e os encargos trabalhistas proporcionais (DSR, férias + 1/3 e 13º), conforme discriminado acima.</div>
-  <div class="hr"></div>
-  ${kv('Pagamento:', 'Dinheiro')}
-  <div class="sm" style="margin-top:2mm">Declaro que recebi a quantia acima, referente às diárias de trabalho extra prestadas nos dias indicados, já incluídos os encargos discriminados neste recibo, dando plena quitação, nada mais tendo a reclamar referente a este período.</div>
-  <div style="margin-top:2mm">${esc(c.cidade)}, ${br(r.data)}</div>
-  <div class="sig">${esc(r.nome)} · Trabalhador</div>
-  <div class="sig">Responsável · ${esc(c.fantasia)}</div>
-  </div>`;
-}
 function renderSemana(){
   const ops = semanasOpc();
   if(!semIni) semIni = ops[1];
+  const fmt = fmtSem(sel.casa), fmtTxt = fmt === 'a4' ? 'A4' : 'térmica ' + fmt + ' mm';
+  $('sFmtBox').classList.toggle('hid', !temTermica(sel.casa)); $('sFmt').value = fmt;
   $('sSem').innerHTML = ops.map((s,i) => `<option value="${s}">${br(s).slice(0,5)} a ${br(isoAdd(s,6)).slice(0,5)}${i===0?' (esta semana)':i===1?' (semana passada)':''}</option>`).join('');
   $('sSem').value = semIni;
   const F = fixos();
@@ -590,7 +562,7 @@ function renderSemana(){
     const ja = semExistente(c.id, semIni);
     if(ja){ totSem += ja.valor; return `<section><h2>${esc(c.nome)} <small>· ${esc(c.funcao||'')}</small></h2>
       <ul class="al"><li class="ok">Recibo ${esc(ja.n)} emitido em ${br(ja.data)} · ${ja.dias.length} dias · <b>R$ ${fm(ja.valor)}</b></li></ul>
-      <div class="acts"><button class="btn sec small" data-re="${esc(ja.n)}">Reimprimir</button></div></section>`; }
+      <div class="acts"><button class="btn sec small" data-re="${esc(ja.n)}">Reimprimir (${fmtTxt})</button></div></section>`; }
     if(!c.diaria) return `<section><h2>${esc(c.nome)}</h2><p class="warn">Falta o valor da diária no cadastro.</p></section>`;
     const r = semRegistro(c), al = alertasSemana(r, hist);
     return `<section data-c="${c.id}"><h2>${esc(c.nome)} <small>· ${esc(c.funcao||'')} · R$ ${c.diaria}/dia</small></h2>
@@ -604,9 +576,10 @@ function renderSemana(){
       <div class="calc"><div><span>${r.dias.length} ${r.dias.length===1?'dia':'dias'} · ${hTxt(r.min)}</span><b>R$ ${fm(r.valor)}</b></div></div>
       <ul class="al">${al.filter(a => r.dias.length || a.t !== 'Nenhum dia marcado.').map(a => `<li class="${a.nv}">${a.nv==='alta'?'⚠️ ':''}${esc(a.t)}</li>`).join('')}</ul>
       <label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:10px"><input type="checkbox" class="conf" style="width:20px;height:20px"> Conferi os dias e horários com o relatório do ponto</label>
-      <div class="acts"><button class="btn" data-gerar="${c.id}" ${r.dias.length?'':'disabled'}>Salvar e imprimir recibo da semana (A4)</button></div></section>`;
+      <div class="acts"><button class="btn" data-gerar="${c.id}" ${r.dias.length?'':'disabled'}>Salvar e imprimir recibo da semana (${fmtTxt})</button></div></section>`;
   }).join('') + (totSem ? `<p class="hint">Já emitido nesta semana: R$ ${fm(totSem)}.</p>` : '');
 }
+$('sFmt').onchange = () => { pref.semFmt = $('sFmt').value; sv(K.pref, pref); renderSemana(); };
 $('sSem').onchange = () => { semIni = $('sSem').value; renderSemana(); };
 $('sLista').addEventListener('change', e => {
   const t = e.target, sec = t.closest('section[data-c]'); if(!sec || !t.dataset.k) return;
