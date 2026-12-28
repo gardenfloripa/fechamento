@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réveillon pé na areia · Garden Floripa</title>
-<meta name="claude:search" content="Landing page do Réveillon pé na areia do Garden Floripa, em Canasvieiras, Florianópolis: valores, cardápio, mapa de mesas com as mesas livres, dúvidas frequentes e endereço, com um formulário que calcula o total e o sinal de 50% e envia o pedido pelo WhatsApp. Visual noturno elegante com dourado.">
+<meta name="claude:search" content="Landing page do Réveillon pé na areia do Garden Floripa, em Canasvieiras, Florianópolis: valores, cardápio, mapa de mesas com as mesas livres, dúvidas frequentes e endereço, com um formulário que calcula o total e o sinal de 50% e envia o pedido pelo WhatsApp. Abre com uma foto do deck de frente para o mar, um vídeo vertical do restaurante à noite e uma galeria de fotos. Visual noturno elegante com dourado.">
 <meta name="description" content="Réveillon (31/12) pé na areia no Garden Floripa, em Canasvieiras. Veja o cardápio, o valor e o mapa de mesas e reserve pelo WhatsApp com sinal de 50% via Pix.">
 <meta property="og:title" content="Réveillon pé na areia · Garden Floripa">
 <meta property="og:description" content="Canasvieiras · cardápio, valor, mapa de mesas e reservas pelo WhatsApp.">
-<meta property="og:image" content="img/reveillon-garden-topo.webp">
+<meta property="og:image" content="img/garden/hero-praia.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,42 +49,87 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#topo">Réveillon <span>2026/27</span></a>
-<nav aria-label="Seções"><a href="#eventos">A ceia</a><a href="#cardapios">Cardápio</a><a href="#mapa">Mapa de mesas</a><a href="#reservar">Reservar</a><a href="#duvidas">Dúvidas</a><a href="#onde">Onde</a></nav>
+<nav aria-label="Seções"><a href="#lugar">O lugar</a><a href="#eventos">A ceia</a><a href="#cardapios">Cardápio</a><a href="#mapa">Mapa de mesas</a><a href="#reservar">Reservar</a><a href="#duvidas">Dúvidas</a><a href="#onde">Onde</a></nav>
 <a class="btn g" href="#reservar">Reservar</a>
 </div></header>
 
 <style>
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 70% at 75% 30%,#2a2113,transparent 70%),radial-gradient(ellipse 60% 60% at 10% 90%,#0f2c22,transparent 70%),var(--bg)}
-.hero .wrap{padding-top:70px;padding-bottom:80px;text-align:center}
-.kick{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid #e3bf6b55;border-radius:999px;color:var(--gold2);font-size:13px;font-weight:600}
-.hero h1{font-size:clamp(42px,6.4vw,74px);margin:18px 0 0}
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 64px);display:flex;align-items:center;background:#050507}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 60%;opacity:.9;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#050507eb 0%,#050507b8 36%,#05050722 66%,#05050766 100%),linear-gradient(0deg,#0b0b0f 0%,transparent 30%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.kick{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid #e3bf6b77;border-radius:999px;color:var(--gold2);font-size:13px;font-weight:600;background:#05050799;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(44px,6.6vw,82px);margin:18px 0 0;text-shadow:0 4px 30px #000}
 .hero h1 em{font-style:italic;color:var(--gold)}
-.hero p.lead{font-size:18px;color:#ded4c2;margin:18px 0 0;max-width:54ch}.hero p.lead{margin-left:auto;margin-right:auto}.hero .cta,.hero .cd{justify-content:center}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.cd{display:flex;gap:10px;margin-top:30px;align-items:stretch;flex-wrap:wrap}
-.cd .lab{display:flex;flex-direction:column;justify-content:center;font-size:13px;color:var(--mute);max-width:130px;line-height:1.3}
+.hero p.lead{font-size:19px;color:#ece3d2;margin:18px 0 0;max-width:46ch;text-shadow:0 2px 14px #000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{padding:8px 14px;border-radius:999px;background:#0b0b0fb3;border:1px solid #ffffff22;font-size:14px;font-weight:600;backdrop-filter:blur(6px)}
+.chips b{color:var(--gold2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cd{display:flex;gap:10px;margin-top:28px;align-items:stretch;flex-wrap:wrap}
+.cd .lab{display:flex;flex-direction:column;justify-content:center;font-size:13px;color:#cfc4b0;max-width:130px;line-height:1.3}
 .cd .lab b{color:var(--ink);font-size:14px}
-.cd .u{min-width:70px;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:#15151c;text-align:center}
+.cd .u{min-width:70px;padding:10px 8px;border:1px solid #ffffff22;border-radius:12px;background:#0b0b0fcc;text-align:center;backdrop-filter:blur(6px)}
 .cd .u b{display:block;font-family:"Playfair Display",serif;font-size:30px;line-height:1;color:var(--gold2)}
 .cd .u small{font-size:11px;letter-spacing:.08em;color:var(--mute)}
-@media(max-width:520px){.cd .u{min-width:62px}.cd .u b{font-size:24px}}
+.phone{justify-self:center;position:relative;width:min(300px,100%);aspect-ratio:1184/2104;border-radius:34px;padding:8px;background:linear-gradient(160deg,#3a3326,#0d0c0a);box-shadow:0 40px 90px #000c,0 0 0 1px #e3bf6b44}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:27px;display:block;background:#000}
+.phone .snd{position:absolute;right:18px;bottom:18px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#0b0b0fcc;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+@media(max-width:900px){.hero{min-height:0}.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:44px}.hero::before{background:linear-gradient(180deg,#05050799 0%,#050507bf 55%,#0b0b0f 100%)}.phone{width:min(260px,72vw)}}
+@media(max-width:520px){.cd .u{min-width:62px}.cd .u b{font-size:24px}.hero p.lead{font-size:17px}}
 </style>
 <section class="hero" id="topo">
+<img class="bg" src="img/garden/hero-praia.webp" alt="" width="2000" height="1333" fetchpriority="high">
 <div class="wrap">
 <div>
-<span class="kick">Canasvieiras · Florianópolis</span>
-<h1>Réveillon com a mesa <em>pronta</em> pra você</h1>
-<p class="lead">Réveillon pé na areia no <b>Garden Floripa</b>. Vagas limitadas: reserve pelo WhatsApp e garanta com sinal de 50% via Pix.</p>
-<div class="cta"><a class="btn g" href="#reservar">Reservar minha mesa</a><a class="btn o" href="#cardapios">Ver cardápio</a></div>
+<span class="kick">Praia de Canasvieiras · Florianópolis</span>
+<h1>Réveillon <em>pé na areia</em> no Garden</h1>
+<p class="lead">Ceia completa no deck de frente para o mar, luz de mesa e a virada a poucos passos da praia. Vagas limitadas: reserve pelo WhatsApp e garanta com sinal de 50% via Pix.</p>
+<div class="chips"><span>Quinta, <b>31/12</b> · 19h30</span><span><b>R$ 1.000</b> a mesa para 4</span><span>Espumante e mesa de frutas</span></div>
+<div class="cta"><a class="btn g" href="#mapa">Escolher minha mesa</a><a class="btn o" href="#cardapios">Ver cardápio</a></div>
 <div class="cd" aria-live="off"><div class="lab"><span>Faltam para o</span><b id="cdEv">Réveillon</b></div><div class="u"><b id="cdD">--</b><small>DIAS</small></div><div class="u"><b id="cdH">--</b><small>HORAS</small></div><div class="u"><b id="cdM">--</b><small>MIN</small></div></div>
 </div>
+<div class="phone"><video src="img/garden/video.mp4" poster="img/garden/video-capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do Garden Floripa à noite: deck, mesas e salão"></video></div>
+</div>
+</section>
+
+<style>
+.lugar{background:linear-gradient(180deg,#0b0b0f,#101016)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px}
+.gal figure{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#111}
+.gal figure.w{grid-column:span 2;grid-row:span 2}
+.gal figure.t{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(0deg,#000c,transparent);font-size:14px;font-weight:600}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.feat div{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.feat b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:var(--gold2)}
+.feat span{font-size:15px;color:#ddd3c1}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gal figure.t{grid-row:span 1}.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec lugar" id="lugar">
+<div class="wrap">
+<div class="sh"><h2>O Garden à noite</h2><p>Deck de frente para o mar, mesas iluminadas uma a uma e o salão envidraçado. É assim que a sua virada vai ser.</p></div>
+<div class="gal">
+<figure class="w"><img src="img/garden/deck-mar.webp" alt="Deck do Garden à noite, com as mesas ao lado da praia e as luzes da orla" loading="lazy" width="1200" height="800"><figcaption>Deck de frente para o mar</figcaption></figure>
+<figure><img src="img/garden/mesa-101.webp" alt="Mesa 101 posta, com luminária acesa" loading="lazy" width="1200" height="800"><figcaption>Luz de mesa em cada mesa</figcaption></figure>
+<figure><img src="img/garden/mesa-106.webp" alt="Mesa 106 no deck, com a areia ao fundo" loading="lazy" width="1200" height="800"><figcaption>A areia logo ali</figcaption></figure>
+<figure><img src="img/garden/salao-121.webp" alt="Salão do Garden com mesas de madeira e luminárias" loading="lazy" width="1200" height="800"><figcaption>Salão</figcaption></figure>
+<figure><img src="img/garden/cardapio-mesa.webp" alt="Cardápio do Réveillon sobre a mesa" loading="lazy" width="1200" height="800"><figcaption>O cardápio da noite</figcaption></figure>
+<figure class="w"><img src="img/garden/hero-praia.webp" alt="Vista do deck coberto com a Praia de Canasvieiras à esquerda" loading="lazy" width="2000" height="1333"><figcaption>Pé na areia, de verdade</figcaption></figure>
+<figure><img src="img/garden/deck-mesas.webp" alt="Mesas 101, 102 e 103 no deck com luminárias acesas" loading="lazy" width="1200" height="800"><figcaption>Mesas do deck</figcaption></figure>
+<figure><img src="img/garden/salao-vidro.webp" alt="Mesas 110, 111 e 112 junto às portas de vidro" loading="lazy" width="1200" height="800"><figcaption>Salão em frente ao bar</figcaption></figure>
+</div>
+<div class="feat"><div><b>Ceia completa</b><span>Das 19h30 às 23h, com cascata de camarão, caldeirada, salmão e mais.</span></div><div><b>Espumante na mesa</b><span>1 espumante por mesa para 4 e mesa de frutas exclusiva.</span></div><div><b>Bar até a 01h</b><span>Depois da ceia, o bar segue aberto para a virada.</span></div></div>
+<div class="cta" style="justify-content:center;margin-top:30px"><a class="btn g" href="#mapa">Ver as mesas livres</a></div>
 </div>
 </section>
 
 <style>
 .evs{display:grid;grid-template-columns:minmax(0,1fr);max-width:620px;margin:0 auto}
 .ev{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c)}
-.ev .top{aspect-ratio:900/369;overflow:hidden;background:#000}
+.ev .top{aspect-ratio:3/2;overflow:hidden;background:#000}
 .ev .top img{width:100%;height:100%;object-fit:cover}
 .ev .b{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
 .ev .casa{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
@@ -322,7 +367,7 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--mute);fo
 const WA='5548984636247';
 const PIX='';   // chave Pix (deixe vazio para a casa enviar no WhatsApp)
 const EV=[
- {id:'garden-reveillon',casa:'Garden Floripa',nome:'Réveillon pé na areia',curto:'Réveillon · Garden',data:new Date(2026,11,31,19,30),dia:'Quinta, 31/12',hora:'19h30 às 23h',cor:'#0f6a47',img:'img/reveillon-garden-topo.webp',
+ {id:'garden-reveillon',casa:'Garden Floripa',nome:'Réveillon pé na areia',curto:'Réveillon · Garden',data:new Date(2026,11,31,19,30),dia:'Quinta, 31/12',hora:'19h30 às 23h',cor:'#0f6a47',img:'img/garden/mesa-106.webp',
   preco:'R$ 1.000',precoTxt:'mesa para 4 pessoas',
   info:['1 espumante incluído por mesa','Mesa de frutas exclusiva','Na areia da Praia de Canasvieiras','Demais bebidas à parte','Das 23h à 01h, só o bar funciona','Não temos estacionamento'],
   cats:[['m','Mesas para 4 pessoas',1000]],def:{m:1},
@@ -352,7 +397,7 @@ function tick(){const now=new Date(),nx=EV.find(e=>e.data>now);if(!nx){$('cdEv')
 tick();setInterval(tick,30000);
 
 /* cartões dos eventos */
-$('evs').innerHTML=EV.map(e=>`<article class="ev" id="ev-${e.id}" style="--c:${e.cor}"><div class="top"><img src="${e.img}" alt="${esc(e.nome)} · ${esc(e.casa)}" loading="lazy" width="900" height="369"></div><div class="b">
+$('evs').innerHTML=EV.map(e=>`<article class="ev" id="ev-${e.id}" style="--c:${e.cor}"><div class="top"><img src="${e.img}" alt="${esc(e.nome)} · ${esc(e.casa)}" loading="lazy" width="1200" height="800"></div><div class="b">
 <div><div class="casa">${esc(e.casa.toUpperCase())}</div><h3>${esc(e.nome)}</h3></div>
 <div class="when"><span>${e.dia}</span><span>${e.hora}</span></div>
 <div class="price"><b>${e.preco}</b><span>${e.precoTxt}</span></div>
