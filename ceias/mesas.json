@@ -1,5 +1,5 @@
 {
-  "atualizado": "28/12/2026 15:48",
+  "atualizado": "28/12/2026 15:49",
   "mesas": [
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
     {"numero": 101, "area": "Deck", "lugares": 4, "x": 195, "y": 125, "status": "reservada", "nome": "Simonei"},
@@ -15,7 +15,7 @@
     {"numero": 111, "area": "Deck", "lugares": 4, "x": 294, "y": 240, "status": "reservada", "nome": "Simonei"},
     {"numero": 112, "area": "Deck", "lugares": 4, "x": 195, "y": 240, "status": "reservada", "nome": "Simonei"},
     {"numero": 113, "area": "Salão", "lugares": 4, "x": 195, "y": 345, "status": "livre"},
-    {"numero": 114, "area": "Salão", "lugares": 4, "x": 319, "y": 345, "status": "livre"},
+    {"numero": 114, "area": "Salão", "lugares": 4, "x": 319, "y": 345, "status": "reservada", "nome": "Emanuelle"},
     {"numero": 115, "area": "Salão", "lugares": 4, "x": 443, "y": 345, "status": "livre"},
     {"numero": 116, "area": "Salão", "lugares": 4, "x": 566, "y": 345, "status": "livre"},
     {"numero": 117, "area": "Salão", "lugares": 6, "x": 690, "y": 345, "status": "livre"},
