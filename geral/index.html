@@ -447,7 +447,6 @@ function render(dados, fonte){
   const DEST = [
     ['🏆 Maior venda (dia)', maxCD?fm(maxCD.v):'—', maxCD?`${maxCD.c.nome} · ${dd(maxCD.d)} ${wd(maxCD.d)}`:''],
     ['🔝 Maior turno', maxT?fm(maxT.v):'—', maxT?turnoTxt(maxT):''],
-    ['📅 Melhor dia da semana', bestWd?WDL[bestWd.w]:'—', bestWd?`média ${fk(bestWd.m)} · pior: ${WDL[worstWd.w].toLowerCase()} ${fk(worstWd.m)}`:''],
     ...CASAS.filter(c=>c.id!=='garden').map(c=>{ const l=Object.entries(dados[c.id]||{}).filter(([d])=>d.startsWith(ym)).flatMap(([d,ts])=>ts.filter(t=>t.tk).map(t=>({d,t}))).sort((x,y)=>x.d<y.d?-1:1); const u=l[l.length-1]; return u ? ['🎟️ Ticket médio · '+c.nome, fm(u.t.tk.v), `${u.t.t.toLowerCase()} ${dd(u.d)} · ${u.t.tk.n} pessoas · venda + a receber${u.t.tk.prov?' · provisório':''}`] : null; }).filter(Boolean),
     ...CASAS.map(c=>{ const l=(ESPELHO[c.id]||[]).filter(x=>x.d.startsWith(ym)); if(!l.length) return null; const dt=l.reduce((a,x)=>a+x.dif,0), u=l.slice().sort((x,y)=>x.d<y.d?1:-1)[0]; const sg=v=>(v>0.004?'+':v<-0.004?'−':'')+fm(Math.abs(v)); return ['🔎 Caixa × sistema · '+c.nome, `<span class="${dt<-0.004?'vdn':''}">${sg(dt)}</span>`, `${l.length} turno${l.length>1?'s':''} com espelho · último: ${u.t.toLowerCase()} ${dd(u.d)} ${sg(u.dif)} · + = ficha acima do sistema`]; }).filter(Boolean),
     ['💵 Espécie', fm(M.esp), `${pct(M.esp,G)} da receita`]
