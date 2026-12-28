@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fatura para clientes · Costillas</title>
+<title>Fatura para clientes · Garden Floripa</title>
 <style>
 :root{--bg:#f5f1ec;--card:#fff;--ink:#1f1b17;--mut:#70675d;--line:#e7dfd5;--alta:#b42318;--ok:#1f7a52}
 *{box-sizing:border-box;min-width:0}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
@@ -27,7 +27,7 @@ textarea{min-height:84px;resize:vertical}
 .it b{display:block}.it small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}.it .acts{margin:0}.it.x b{text-decoration:line-through;color:var(--mut)}
 .ck{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}.ck input{width:20px;height:20px}
 </style></head><body>
-<header><div class="hw"><div class="htop"><div><a href="../">← Painel do Caixa</a><h1>Fatura para clientes</h1></div><img src="../../img/costillas.png" alt="Costillas Grill"></div>
+<header><div class="hw"><div class="htop"><div><a href="../">← Painel do Caixa</a><h1>Fatura para clientes · Garden Floripa</h1></div><img src="../../img/costillas.png" alt="Costillas Grill"></div>
 <p>Clientes, contas e faturas ficam salvos só neste aparelho</p>
 <div class="tabs"><button data-t="nova" class="on">Nova fatura</button><button data-t="hist">Emitidas</button><button data-t="cli">Clientes</button><button data-t="conta">Dados da conta</button></div></div></header>
 <main>
@@ -81,8 +81,11 @@ textarea{min-height:84px;resize:vertical}
 <script src="../../lib/jspdf.umd.min.js"></script>
 <script src="../../lib/qrcode.js"></script>
 <script>
-const EMP={l1:'ALVES COMERCIO',l2:'DE ALIMENTOS LTDA',e1:'Av. Prof. Milton Leite da Costa - Canasvieiras',e2:'Florianópolis - SC - CEP: 88054-230',cnpj:'CNPJ: 04.691.228/0001-26',cid:'FLORIANÓPOLIS'};
-const LOGO='../../img/costillas-fatura.png';
+/* Emitente: Garden Floripa desde 28/12/2026 (definido pelo Robson), mesmo ficando no caixa do Costillas.
+   Fatura antiga, sem o campo "emi", continua saindo com os dados da Alves ao baixar de novo. */
+const EMPS={garden:{l1:'GARDEN FLORIPA',l2:'RESTAURANTE E CAFE LTDA',e1:'R. Antenor Borges, 351 - Canasvieiras',e2:'Florianópolis - SC - CEP: 88054-070',cnpj:'CNPJ: 57.595.211/0001-31',cid:'FLORIANÓPOLIS',logo:'../../img/garden-escuro.png'},
+alves:{l1:'ALVES COMERCIO',l2:'DE ALIMENTOS LTDA',e1:'Av. Prof. Milton Leite da Costa - Canasvieiras',e2:'Florianópolis - SC - CEP: 88054-230',cnpj:'CNPJ: 04.691.228/0001-26',cid:'FLORIANÓPOLIS',logo:'../../img/costillas-fatura.png'}};
+const emit=f=>EMPS[f.emi]||EMPS.alves,LG={};
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* Dados: só neste navegador. Nunca colocar clientes ou contas no repositório, que é público. */
 const KEY='faturas_costillas_v1',vazio=()=>({cli:[],conta:[],fat:[]});
@@ -116,7 +119,7 @@ const chavePix=s=>{s=s.trim();if(s.includes('@'))return s.toLowerCase();if(/^[0-
 const chaveOk=k=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(k)||/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(k)||/^\+\d{12,14}$/.test(k)||/^(\d{11}|\d{14})$/.test(k);
 function brcode(k,valor,id){
   const t=(i,v)=>i+String(v.length).padStart(2,'0')+v;
-  const s=t('00','01')+t('26',t('00','br.gov.bcb.pix')+t('01',chavePix(k.pix)))+t('52','0000')+t('53','986')+(valor?t('54',valor.toFixed(2)):'')+t('58','BR')+t('59',ascii(k.fav||EMP.l1+' '+EMP.l2,25))+t('60','FLORIANOPOLIS')+t('62',t('05',id||'***'))+'6304';
+  const s=t('00','01')+t('26',t('00','br.gov.bcb.pix')+t('01',chavePix(k.pix)))+t('52','0000')+t('53','986')+(valor?t('54',valor.toFixed(2)):'')+t('58','BR')+t('59',ascii(k.fav||EMPS.garden.l1,25))+t('60','FLORIANOPOLIS')+t('62',t('05',id||'***'))+'6304';
   let c=0xffff;for(const h of s){c^=h.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xffff:c<<1&0xffff}
   return s+c.toString(16).toUpperCase().padStart(4,'0');
 }
@@ -126,11 +129,12 @@ const {jsPDF}=window.jspdf,novoPdf=()=>new jsPDF({unit:'mm',format:'a4',compress
 const larg=(s,z,b)=>{med.setFont('helvetica',b?'bold':'normal');med.setFontSize(z);return med.getTextWidth(s)};
 const quebra=(s,z,b,w)=>{med.setFont('helvetica',b?'bold':'normal');med.setFontSize(z);return med.splitTextToSize(s,w)};
 function desenha(p,f){
+  const EMP=emit(f),LR=LG[EMP.logo]?.r||.23;
   const X=18,R=191,c=f.cli,k=f.conta,G='#cfcfcf';
   const T=(s,x,y,z,o={})=>{s=limpo(s);if(!s)return;if(o.w)while(z>6&&larg(s,z,o.b)>o.w)z-=.25;p.text(s,x,y,z,o)};
   const q=(x,y,w,h,g)=>p.rect(x,y,w,h,g);
   const M=(X+R)/2,a=72,b=133;
-  q(X,25,a-X,40);q(a,25,R-a,40);p.img(LOGO,X+2,34,a-X-4,(a-X-4)*LR);
+  q(X,25,a-X,40);q(a,25,R-a,40);p.img(EMP.logo,X+3,45-(a-X-6)*LR/2,a-X-6,(a-X-6)*LR);
   const m=(a+R)/2;T(EMP.l1,m,34,17,{b:1,a:'center'});T(EMP.l2,m,41,17,{b:1,a:'center'});T(EMP.e1,m,48.500,11,{a:'center'});T(EMP.e2,m,53.500,11,{a:'center'});T(EMP.cnpj,m,58.500,11,{a:'center'});
   [[X,a,'Valor',din(f.valor,f.moeda)],[a,b,'Nº Ordem',f.num],[b,R,'Vencimento',f.data]].forEach(([x,z,t,v])=>{q(x,65,z-x,9,G);q(x,74,z-x,10);T(t,(x+z)/2,71,11.500,{b:1,a:'center'});T(v,(x+z)/2,80.500,12.500,{a:'center',w:z-x-4})});
   const lin=(y,h,l,v,l2,v2)=>{q(X,y,R-X,h);const by=y+h/2+1.500;T(l,X+3,by,10.500,{b:1});const x=X+5+larg(l,10.500,1),x2=140;T(v,x,by,11,{w:(l2?x2-3:R-3)-x});if(l2){T(l2,x2,by,10.500,{b:1});const y2=x2+2+larg(l2,10.500,1);T(v2,y2,by,11,{w:R-3-y2})}};
@@ -154,18 +158,17 @@ function desenha(p,f){
   const ty=239+H;q(X,ty,c1-X,11);q(c1,ty,c2-c1,11);q(c2,ty,R-c2,11);T('Valor total',(c1+c2)/2,ty+7,11.500,{b:1,a:'center'});T(din(f.valor,f.moeda),(c2+R)/2,ty+7,12,{b:1,a:'center',w:R-c2-3});
 }
 function celulas(s){const g=qrcode(0,'M');g.addData(s);g.make();const n=g.getModuleCount(),l=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(g.isDark(r,c)){let e=c;while(e+1<n&&g.isDark(r,e+1))e++;l.push([r,c,e-c+1]);c=e}return{n,l}}
-let LR=.35,LD='';
 function svg(f){
-  let o='';const im=s=>s===LOGO?LD||LOGO:s;
+  let o='';const im=s=>LG[s]?.u||s;
   desenha({rect:(x,y,w,h,g)=>o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${g||'none'}" stroke="#000" stroke-width=".25"/>`,line:(x,y,a,b)=>o+=`<path d="M${x} ${y}L${a} ${b}" stroke="#000" stroke-width=".3"/>`,
     text:(s,x,y,z,a)=>o+=`<text x="${x}" y="${y}" font-size="${z*.3528}" ${a.b?'font-weight="700"':''} text-anchor="${a.a==='center'?'middle':'start'}">${esc(s)}</text>`,
     img:(s,x,y,w,h)=>o+=`<image href="${esc(im(s))}" x="${x}" y="${y}" width="${w}" height="${h}"/>`,qr:(s,x,y,w)=>{const{n,l}=celulas(s),u=w/n;o+=`<path d="${l.map(([r,c,k])=>`M${(x+c*u).toFixed(3)} ${(y+r*u).toFixed(3)}h${(k*u).toFixed(3)}v${(u*1.01).toFixed(3)}h-${(k*u).toFixed(3)}z`).join('')}"/>`}},f);
   return`<svg viewBox="0 0 210 297" role="img" aria-label="Prévia da fatura" font-family="Helvetica,Arial,sans-serif">${o}</svg>`;
 }
 function pdf(f){
-  const d=novoPdf();d.setProperties({title:'Fatura '+f.num,author:EMP.l1+' '+EMP.l2});d.setLineWidth(.25);
+  const d=novoPdf();d.setProperties({title:'Fatura '+f.num,author:emit(f).l1+' '+emit(f).l2});d.setLineWidth(.25);
   desenha({rect:(x,y,w,h,g)=>{if(g)d.setFillColor(g);d.rect(x,y,w,h,g?'FD':'S')},line:(x,y,a,b)=>d.line(x,y,a,b),text:(s,x,y,z,a)=>{d.setFont('helvetica',a.b?'bold':'normal');d.setFontSize(z);d.text(s,x,y,{align:a.a||'left'})},
-    img:(s,x,y,w,h)=>{const u=s===LOGO?LD:s;if(u)d.addImage(u,'PNG',x,y,w,h,undefined,'FAST')},qr:(s,x,y,w)=>{const{n,l}=celulas(s),u=w/n;d.setFillColor('#000000');for(const[r,c,k]of l)d.rect(x+c*u,y+r*u,k*u,u*1.01,'F')}},f);
+    img:(s,x,y,w,h)=>{const u=s.startsWith('data:')?s:LG[s]?.u;if(u)d.addImage(u,'PNG',x,y,w,h,undefined,'FAST')},qr:(s,x,y,w)=>{const{n,l}=celulas(s),u=w/n;d.setFillColor('#000000');for(const[r,c,k]of l)d.rect(x+c*u,y+r*u,k*u,u*1.01,'F')}},f);
   return d;
 }
 const arq=f=>`Fatura ${f.num.replace('/','-')} ${ascii(f.cli.emp,40)}.pdf`;
@@ -182,7 +185,7 @@ const padrao=()=>(contas().find(k=>k.brl)||contas()[0])?.id||'';
 function mudaMoeda(m){$('fMoe').value=m==='USD'?'USD':'BRL';$('fValL').textContent=m==='USD'?'Valor (US$)':'Valor (R$)';$('fCon').value='';selects()}
 function rascunho(){
   const c=D.cli.find(c=>c.id===$('fCli').value),k=D.conta.find(k=>k.id===$('fCon').value),n=num($('fVal').value);
-  return{moeda:moeda(),num:($('fNum').value.replace(/\D/g,'')||'0')+'/'+ano(),data:hoje(),valor:n>0?n:0,desc:$('fDes').value.trim(),cli:c?{...c}:{emp:''},conta:k?{...k}:null};
+  return{emi:'garden',moeda:moeda(),num:($('fNum').value.replace(/\D/g,'')||'0')+'/'+ano(),data:hoje(),valor:n>0?n:0,desc:$('fDes').value.trim(),cli:c?{...c}:{emp:''},conta:k?{...k}:null};
 }
 const previa=()=>{$('fDat').textContent=hoje();$('pv').innerHTML=svg(rascunho())};
 const aviso=(id,t,ok)=>$(id).innerHTML=t?`<div class="msg ${ok?'ok':''}">${t}</div>`:'';
@@ -255,5 +258,5 @@ function aba(t){for(const b of document.querySelectorAll('.tabs button'))b.class
 const tudo=()=>{selects();listas();hist();previa()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)previa()});
 $('fNum').value=proximo();selects();tudo();cliPadrao();
-imagem(LOGO,560).then(r=>{LR=r.r;LD=r.u;previa()}).catch(()=>{});
+for(const e of Object.values(EMPS))imagem(e.logo,600).then(r=>{LG[e.logo]=r;previa()}).catch(()=>{});
 </script></body></html>
