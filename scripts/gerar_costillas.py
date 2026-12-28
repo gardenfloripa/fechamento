@@ -166,7 +166,8 @@ dict(d="2026-12-26",t="Jantar",op="Genésio",maq=[("PagBank",462,2690,1381,0)],e
  grupos="",ficha=(5160.97,5710.97),comprovante="PagBank R$ 4.533,00 ✓"),
 dict(d="2026-12-27",t="Almoço",op="João Victor",maq=[("PagBank",2884.48,3132.71,1421.77,0)],esp=(450,140,25,0),
  rec=[("Voucher Costillas",4,220)],eq=[("Roy Ezequiel",120)],comp=[],com=0,out=[("Estacionamento",20)],amaze=(0,0),
- grupos="R$ 25 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 25)",ficha=(8053.96,8273.96)),
+ grupos="R$ 25 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 25)",ficha=(8053.96,8273.96),
+ nota="Espelho do Comanda 10 (caixa 09:14–15:53, 104 pagamentos): R$ 9.252,67 — crédito R$ 3.867,46 · débito R$ 2.919,12 · PIX R$ 1.440,63 · dinheiro R$ 1.025,46; R$ 1.198,71 acima da ficha (vale a ficha)"),
 ]
 
 # ---------- cálculos e conferência ----------
