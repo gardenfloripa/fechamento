@@ -63,6 +63,26 @@ def bloco_escala(casa):
             '@media print{#sEsc{display:none!important}body::after{content:"Escala: somente consulta no Painel do Caixa"}}</style>\n'
             '  <script>document.getElementById("sEsc").addEventListener("contextmenu",e=>e.preventDefault());</script>\n')
 
+
+def bloco_espelho(casa):
+    """Caixa × sistema: lê o quadro #espelho do painel da casa (ficha × espelho do Comanda 10); some se não houver."""
+    return ('  <section class="card esp" id="sEsp" hidden aria-label="Caixa × sistema">\n'
+            '    <p class="lbl">🔎 Caixa × sistema <span>ficha × espelho</span></p>\n'
+            '    <div id="espL"></div>\n'
+            '    <p class="mini">+ = a ficha tem mais que o sistema · − = o sistema tem mais que a ficha. Mande sempre o espelho do Comanda 10 junto com a ficha.</p>\n'
+            '  </section>\n'
+            '  <style>.esp .er{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}.esp .er:first-child{border-top:0;padding-top:0}'
+            '.esp .er b{font-size:15px}.esp .er .d{font-weight:800;font-size:16px;text-align:right}.esp .er small{grid-column:1/-1;font-size:13px;color:var(--mut)}'
+            '.esp .tot{display:flex;justify-content:space-between;gap:10px;padding-top:10px;border-top:2px solid var(--line);font-weight:800}</style>\n'
+            '  <script>(async()=>{try{const r=await fetch("../../' + casa + '/?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;'
+            'const d=new DOMParser().parseFromString(await r.text(),"text/html");const sec=d.getElementById("espelho");if(!sec)return;'
+            'const tr=[...sec.querySelectorAll("tr")];let h="",tot="";'
+            'for(let i=0;i<tr.length;i++){const td=[...tr[i].querySelectorAll("td")].map(t=>t.textContent.trim());'
+            'if(td.length===5){const ds=td[4],cor=ds.startsWith("+")?"#a15c07":(ds.startsWith("−")?"#b42318":"#17734d");'
+            'h+=`<div class="er"><b>${td[0]} · ${td[1]}</b><span class="d" style="color:${cor}">${ds}</span><small>Ficha ${td[2]} · Sistema ${td[3]}</small></div>`;}'
+            'else if(td.length===4&&/Total/.test(td[0]))tot=`<div class="tot"><span>Total · ficha ${td[1]} · sistema ${td[2]}</span><span style="white-space:nowrap">${td[3]}</span></div>`;}'
+            'if(!h)return;document.getElementById("espL").innerHTML=h+tot;document.getElementById("sEsp").hidden=false;}catch(e){}})();</script>\n')
+
 def troca(s, a, b, regex=False):
     n = len(re.findall(a, s, flags=re.S)) if regex else s.count(a)
     assert n >= 1, f'não achei: {a[:60]}'
@@ -88,6 +108,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, '  <!--RESERVAS-->\n', cartao_reservas(casa))
     p = troca(p, '  <!--CEIAS-->\n', bloco_ceias(casa).replace('{V}', V))
     p = troca(p, '  <!--ESCALA-->\n', bloco_escala(casa))
+    p = troca(p, '  <!--ESPELHO-->\n', bloco_espelho(casa))
     if casa != 'garden':   # previsão do tempo só no caixa do Garden
         p = troca(p, r'\n    <section class="card" aria-label="Tempo">.*?</section>', '', regex=True)
         p = troca(p, '<div class="duo">', '<div class="duo" style="grid-template-columns:1fr">')

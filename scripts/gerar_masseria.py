@@ -67,13 +67,8 @@ def tkm(x):
     return f'<div><span>Ticket médio</span><b>{m(v)}</b></div><div><span></span><span style="font-size:.8em;opacity:.7">venda + a receber ÷ {n} pessoas (provisório)</span></div>'
 ult=''.join(f'<div class="turno"><div class="th"><b>{x["t"]}</b><span>{x["op"]}</span></div><div><span>Máquinas</span><span>{mqs(x).replace("<br>"," · ")}</span></div><div><span>Espécie</span><span>{m(x["esp"])}</span></div><div><span>A receber</span><span>{m(x["areceber"]+x["lori"]) if x["areceber"]+x["lori"] else "—"}</span></div><div><span>Total</span><b>{m(x["total"])}</b></div>{espc(x)}{tkm(x)}</div>' for x in sorted(L,key=lambda x:x['t']!='Almoço'))
 ult+=''.join(f'<div class="turno"><div class="th"><b>{t}</b><span>—</span></div><div><span>{"Ainda não fechou" if last==HOJE else "Ficha não chegou"}</span></div></div>' for t in falt)
-P.append(f'''<section><h2>Último dia · {dm(last)} <small>({sem(last)}) · {m(lt)}</small></h2>
-<div class="turnos">{ult}</div></section>
-
-<section><h2>Por turno</h2><div class="scroll"><table>
-<tr><th>Data</th><th>Turno</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
-''')
 _es=sorted([x for x in TS if (x['data'],x['t']) in ESPELHO],key=lambda x:(x['data'],ORD.get(x['t'],9)),reverse=True)
+ESP_HTML=''
 if _es:
     _r=''
     for x in _es:
@@ -81,10 +76,17 @@ if _es:
         cor='#2e7d32' if abs(d)<0.005 else ('#c62828' if d<0 else '#e65100')
         _r+=f'<tr><td>{dm(x["data"])} <em>{sem(x["data"])}</em></td><td>{x["t"]}</td><td>{m(x["total"])}</td><td>{m(v)}</td><td><b style="color:{cor}">{sd(d)}</b></td></tr><tr class="obs"><td colspan="5"><div>{fo}: {de}</div></td></tr>'
     _tf=sum(x['total'] for x in _es); _tv=sum(ESPELHO[(x['data'],x['t'])][0] for x in _es); _td=_tf-_tv
-    P.append(f'''<section id="espelho"><h2>Caixa × sistema <small>· ficha × espelho</small></h2><div class="scroll"><table>
+    ESP_HTML=f'''<section id="espelho"><h2>Caixa × sistema <small>· ficha × espelho</small></h2><div class="scroll"><table>
 <tr><th>Data</th><th>Turno</th><th>Ficha (venda)</th><th>Sistema</th><th>Diferença</th></tr>{_r}
 <tr><td colspan="2"><b>Total</b></td><td><b>{m(_tf)}</b></td><td><b>{m(_tv)}</b></td><td><b>{sd(_td)}</b></td></tr></table></div>
-<p class="note">Ficha = máquinas + espécie, sem o a receber. Sistema = espelho de caixa do Comanda 10 (ou a contagem de pessoas do turno). Diferença positiva: a ficha tem mais que o sistema; negativa: o sistema tem mais que a ficha. No sistema, cada voucher entra a R$ 10,00. Só os turnos com espelho enviado.</p></section>''')
+<p class="note">Ficha = máquinas + espécie, sem o a receber. Sistema = espelho de caixa do Comanda 10 (ou a contagem de pessoas do turno). Diferença positiva: a ficha tem mais que o sistema; negativa: o sistema tem mais que a ficha. No sistema, cada voucher entra a R$ 10,00. Só os turnos com espelho enviado.</p></section>
+'''
+P.append(f'''<section><h2>Último dia · {dm(last)} <small>({sem(last)}) · {m(lt)}</small></h2>
+<div class="turnos">{ult}</div></section>
+
+{ESP_HTML}<section><h2>Por turno</h2><div class="scroll"><table>
+<tr><th>Data</th><th>Turno</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
+''')
 
 rows=''
 for x in sorted(TS,key=lambda x:(x['data'],ORD.get(x['t'],9)),reverse=True):
