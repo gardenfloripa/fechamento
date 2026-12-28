@@ -54,6 +54,7 @@ textarea{min-height:84px;resize:vertical}
 <label for="cEnd">Endereço</label><input id="cEnd" maxlength="100" autocomplete="off">
 <div class="row"><div><label for="cMun">Município</label><input id="cMun" maxlength="50" autocomplete="off"></div><div><label for="cEst">Estado ou país</label><input id="cEst" maxlength="30" autocomplete="off"></div><div><label for="cCep">CEP</label><input id="cCep" maxlength="15" autocomplete="off"></div></div>
 <label for="cDes">Descrição habitual (opcional)</label><input id="cDes" maxlength="300" autocomplete="off">
+<label class="ck"><input type="checkbox" id="cPad"> Cliente padrão das faturas</label>
 <div class="acts"><button class="btn">Salvar cliente</button><button type="button" class="btn sec" id="cCan">Limpar</button></div></form></section>
 <section><h2>Clientes cadastrados</h2><div id="cLis"></div></section>
 </div>
@@ -184,7 +185,10 @@ function selects(){
   $('fCli').innerHTML='<option value="">Escolha o cliente</option>'+[...D.cli].sort((a,b)=>a.emp.localeCompare(b.emp)).map(c=>`<option value="${c.id}">${esc(c.emp)}</option>`).join('')+'<option value="+">+ Cadastrar novo cliente</option>';$('fCli').value=D.cli.some(c=>c.id===o)?o:'';
   $('fCon').innerHTML='<option value="">Sem dados de pagamento</option>'+D.conta.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('');$('fCon').value=D.conta.some(c=>c.id===k)?k:padrao();
 }
-$('fCli').onchange=()=>{aviso('fMsg','');if($('fCli').value==='+'){$('fCli').value='';aba('cli');limpaCli();$('cEmp').focus();return}const c=D.cli.find(c=>c.id===$('fCli').value);if(c){if(c.des&&!$('fDes').value.trim())$('fDes').value=c.des}previa()};
+let desAuto='';
+$('fCli').onchange=()=>{aviso('fMsg','');if($('fCli').value==='+'){$('fCli').value='';aba('cli');limpaCli();$('cEmp').focus();return}const c=D.cli.find(c=>c.id===$('fCli').value);const d=$('fDes').value.trim();if(!d||d===desAuto){desAuto=c?.des||'';$('fDes').value=desAuto}previa()};
+/* Cliente padrão: só o id, salvo neste aparelho */
+const cliPadrao=()=>{if(!$('fCli').value&&D.cli.some(c=>c.id===D.pad)){$('fCli').value=D.pad;$('fCli').onchange()}};
 for(const i of['fVal','fNum','fDes','fCon'])$(i).addEventListener('input',()=>{aviso('fMsg','');previa()});
 $('bEmi').onclick=()=>{
   const f=rascunho(),e=!f.cli.id?['Escolha o cliente.','fCli']:!f.valor?['Informe um valor válido, como 6.000,00.','fVal']:f.valor>=1e9?['Valor alto demais.','fVal']:!f.desc?['Escreva a descrição.','fDes']:!parseInt(f.num)?['Informe o número da ordem.','fNum']:D.fat.some(x=>x.num===f.num)?[`Já existe a fatura ${esc(f.num)}. Use outro número.`,'fNum']:null;
@@ -193,7 +197,7 @@ $('bEmi').onclick=()=>{
   if(!f.conta&&!confirm('Emitir sem os dados de pagamento?'))return;
   f.id=uid();f.at=Date.now();let blob;try{blob=pdf(f).output('blob')}catch(x){aviso('fMsg','Não consegui gerar o PDF. Atualize a página e tente de novo.');return}
   D.fat.unshift(f);if(!grava()){D.fat.shift();return}baixa(blob,arq(f));
-  $('fVal').value='';$('fNum').value=proximo();$('fDes').value='';$('fCli').value='';hist();previa();
+  $('fVal').value='';$('fNum').value=proximo();$('fDes').value='';$('fCli').value='';cliPadrao();hist();previa();
   aviso('fMsg',`Fatura ${esc(f.num)} emitida: ${esc(f.cli.emp)}, ${din(f.valor)}.${podeEnviar?`<div class="acts"><button class="btn small" data-env="${f.id}">Enviar o PDF</button></div>`:''}`,true);
 };
 /* Emitidas */
@@ -204,9 +208,9 @@ function hist(){
 $('hBus').oninput=hist;
 /* Clientes */
 const CC={emp:'cEmp',sac:'cSac',doc:'cDoc',ie:'cIe',end:'cEnd',mun:'cMun',est:'cEst',cep:'cCep',des:'cDes'};let edC=null;
-function limpaCli(c){edC=c?.id||null;$('cTit').textContent=c?'Editar cliente':'Novo cliente';for(const k in CC)$(CC[k]).value=c?.[k]||''}
+function limpaCli(c){edC=c?.id||null;$('cTit').textContent=c?'Editar cliente':'Novo cliente';for(const k in CC)$(CC[k]).value=c?.[k]||'';$('cPad').checked=!!c&&c.id===D.pad}
 $('cCan').onclick=()=>limpaCli();
-$('cFor').onsubmit=e=>{e.preventDefault();const c={id:edC||uid()};for(const k in CC)c[k]=$(CC[k]).value.trim();if(!c.emp)return;const i=D.cli.findIndex(x=>x.id===c.id),novo=i<0;if(novo)D.cli.push(c);else D.cli[i]=c;if(!grava())return;limpaCli();tudo();if(novo){aba('nova');$('fCli').value=c.id;$('fCli').onchange();$('fVal').focus()}};
+$('cFor').onsubmit=e=>{e.preventDefault();const c={id:edC||uid()};for(const k in CC)c[k]=$(CC[k]).value.trim();if(!c.emp)return;const i=D.cli.findIndex(x=>x.id===c.id),novo=i<0;if(novo)D.cli.push(c);else D.cli[i]=c;if($('cPad').checked)D.pad=c.id;else if(D.pad===c.id)D.pad='';if(!grava())return;limpaCli();tudo();cliPadrao();if(novo){aba('nova');$('fCli').value=c.id;$('fCli').onchange();$('fVal').focus()}};
 /* Contas */
 const KC={nom:'kNom',fav:'kFav',ban:'kBan',age:'kAge',con:'kCon',pix:'kPix'};let edK=null,qrImg='';
 const qrs=()=>$('kQrs').innerHTML=qrImg?`<img src="${qrImg}" alt="QR code salvo" style="width:90px;vertical-align:middle"> <button type="button" class="btn sec small" id="kQrx">Tirar imagem</button>`:'';
@@ -219,7 +223,7 @@ $('kFor').onsubmit=e=>{e.preventDefault();const k={id:edK||uid(),qr:qrImg,brl:$(
   if(k.pix&&!k.fav){aviso('kMsg','Informe o favorecido, que aparece no QR code do Pix.');return}
   for(const x of D.conta)if(k.brl)x.brl=false;const i=D.conta.findIndex(x=>x.id===k.id);if(i<0)D.conta.push(k);else D.conta[i]=k;if(!grava())return;limpaK();tudo();$('fCon').value=padrao();previa();aviso('kMsg','Conta salva.',true)};
 function listas(){
-  $('cLis').innerHTML=[...D.cli].sort((a,b)=>a.emp.localeCompare(b.emp)).map(c=>`<div class="it"><div><b>${esc(c.emp)}</b><small>${esc([c.doc,c.mun,c.est].filter(Boolean).join(' · '))}${c.doc?'':'Falta completar o cadastro'}</small></div><div class="acts"><button class="btn small" data-fat="${c.id}">Faturar</button><button class="btn sec small" data-edc="${c.id}">Editar</button><button class="btn red small" data-delc="${c.id}">Excluir</button></div></div>`).join('')||'<p class="hint">Nenhum cliente cadastrado ainda.</p>';
+  $('cLis').innerHTML=[...D.cli].sort((a,b)=>a.emp.localeCompare(b.emp)).map(c=>`<div class="it"><div><b>${esc(c.emp)}</b><small>${esc([c.doc,c.mun,c.est].filter(Boolean).join(' · '))}${c.doc?'':'Falta completar o cadastro'}</small>${c.id===D.pad?'<small>Cliente padrão</small>':''}</div><div class="acts"><button class="btn small" data-fat="${c.id}">Faturar</button><button class="btn sec small" data-edc="${c.id}">Editar</button><button class="btn red small" data-delc="${c.id}">Excluir</button></div></div>`).join('')||'<p class="hint">Nenhum cliente cadastrado ainda.</p>';
   $('kLis').innerHTML=D.conta.map(k=>`<div class="it"><div><b>${esc(k.nom)}</b><small>${esc([k.fav,k.ban].filter(Boolean).join(' · '))}</small><small>${k.brl?'Conta padrão':'Escolhida só na hora'}</small></div><div class="acts"><button class="btn sec small" data-edk="${k.id}">Editar</button><button class="btn red small" data-delk="${k.id}">Excluir</button></div></div>`).join('')||'<p class="hint">Nenhuma conta cadastrada ainda.</p>';
 }
 document.addEventListener('click',e=>{
@@ -234,10 +238,10 @@ document.addEventListener('click',e=>{
 });
 $('bBak').onclick=()=>baixa(new Blob([JSON.stringify({tipo:'faturas-costillas',...D},null,1)],{type:'application/json'}),'faturas-costillas-copia-'+hoje().split('/').reverse().join('-')+'.json');
 $('bRes').onchange=async()=>{const a=$('bRes').files[0];$('bRes').value='';if(!a)return;try{const n=JSON.parse(await a.text());if(n.tipo!=='faturas-costillas')throw 0;const jun=(x,y)=>[...x,...(Array.isArray(y)?y:[]).filter(i=>i&&/^[\w-]+$/.test(i.id)&&!x.some(j=>j.id===i.id))];const novas=jun(D.conta,n.conta).map((k,i)=>i<D.conta.length?k:{...k,brl:k.brl&&!D.conta.some(x=>x.brl)});
-  D={...D,cli:jun(D.cli,n.cli),conta:novas,fat:jun(D.fat,n.fat).sort((p,q)=>(q.at||0)-(p.at||0))};grava();$('fCon').value='';tudo();$('fNum').value=proximo();previa();aviso('bMsg',`Cópia restaurada: ${D.cli.length} cliente(s), ${D.conta.length} conta(s) e ${D.fat.length} fatura(s).`,true)}catch{aviso('bMsg','Arquivo de cópia inválido.')}};
+  D={...D,pad:D.pad||(/^[\w-]+$/.test(n.pad)?n.pad:''),cli:jun(D.cli,n.cli),conta:novas,fat:jun(D.fat,n.fat).sort((p,q)=>(q.at||0)-(p.at||0))};grava();$('fCon').value='';tudo();$('fNum').value=proximo();cliPadrao();previa();aviso('bMsg',`Cópia restaurada: ${D.cli.length} cliente(s), ${D.conta.length} conta(s) e ${D.fat.length} fatura(s).`,true)}catch{aviso('bMsg','Arquivo de cópia inválido.')}};
 function aba(t){for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.t===t);for(const i of['nova','hist','cli','conta'])$('t-'+i).classList.toggle('hid',i!==t);scrollTo(0,0)}
 const tudo=()=>{selects();listas();hist();previa()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)previa()});
-$('fNum').value=proximo();selects();tudo();
+$('fNum').value=proximo();selects();tudo();cliPadrao();
 imagem(LOGO,560).then(r=>{LR=r.r;LD=r.u;previa()}).catch(()=>{});
 </script></body></html>
