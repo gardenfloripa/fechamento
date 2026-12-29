@@ -170,6 +170,13 @@ dict(d="2026-12-27",t="Almoço",op="João Victor",maq=[("PagBank",2884.48,3132.7
 dict(d="2026-12-27",t="Jantar",op="João Victor",maq=[("PagBank",1353,1358,2089,0)],esp=(600,240,13,0),
  rec=[("Voucher Costillas",10,550)],eq=[("Rafael Cunha",120),("Trindade",120)],comp=[],com=0,out=[],amaze=(0,0),
  grupos="R$ 13 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 13)",ficha=(5653,6203)),
+dict(d="2026-12-28",t="Almoço",op="João Victor",maq=[("Sicredi",2322.38,2795.28,3565.02,0)],esp=(1100,381,-36,0),
+ rec=[],eq=[("Roy Ezequiel",120)],comp=[("Store Beer",160),("Papelaria",53),("Das Meninas (utilidades)",48)],com=0,out=[],amaze=(0,0),
+ grupos="Fundo de caixa cobriu R$ 36 das despesas (reposição −R$ 36)",ficha=(10127.68,10127.68)),
+dict(d="2026-12-28",t="Jantar",op="João Victor",maq=[("Sicredi",1490,2334,3212.43,0),("PagBank",106,0,0,0)],esp=(1900,120,0,0),usd=400,
+ rec=[("Voucher Futsal",38,2090)],eq=[("Nicolas Grilo",120)],comp=[],com=0,out=[],amaze=(0,0),
+ grupos="EGA 44 pax (sem valor na ficha)",ficha=(9162.43,11252.43),
+ nota="Ficha escreveu subtotal Sicredi R$ 7.226,43 (débito + crédito + PIX = R$ 7.036,43) e venda R$ 9.352,43; dólar convertido R$ 2.064,00 (US$ 400) anotado e não somado; Food Voucher (FAB) lançado como Voucher Futsal"),
 ]
 
 # ---------- cálculos e conferência ----------
