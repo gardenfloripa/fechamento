@@ -69,6 +69,18 @@ def ate_dia(g):  # último dia completo de um relatório gerado em g ('aaaa-mm-d
     d = dt.date.fromisoformat(g[:10])
     return (d if int(g[11:13]) >= 19 else d - dt.timedelta(days=1)).isoformat()
 
+def fotos_mes(st):
+    """Fotos acumuladas do mês: os relatórios do mês inteiro (historico) e, depois da última, cada relatório
+    de um dia só somado à foto anterior (ex.: produtos de 28/12 enviado na manhã de 29/12)."""
+    hist = list(st.get('historico', []))
+    if not hist: return hist
+    fim = ate_dia(hist[-1]['gerado'])
+    for ini, r in sorted(st.get('produtos', {}).items()):
+        if ini.endswith('-01 00:00') or ini[:10] <= fim: continue
+        hist.append({'ini': hist[-1]['ini'], 'gerado': ini[:10] + ' 23:59', 'lista': hist[-1]['lista'] + r['lista']})
+        fim = ini[:10]
+    return hist
+
 def tendencias(hist, inicio, minimo=4):
     """Compara os últimos dias (desde a foto do mês que deixa pelo menos `minimo` dias para trás) com tudo o que veio antes.
     Usa a participação de cada item no total de itens de cada período, para o movimento da casa não enganar."""
@@ -229,7 +241,7 @@ def main(pdfs):
                  'sobreVendas': r2(tot_taxa / tot_geral * 100),
                  'garcons': sorted([{'n': k, 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias'], 'pd': g['pd']} for k, g in gar.items() if k != 'Garden Noah'], key=lambda g: -g['taxa'])},  # sem a linha da casa (sem garçom), a pedido do Robson
         'contas': CONTAS,
-        'tendencias': tendencias(st.get('historico', []), dias[0]['d']),
+        'tendencias': tendencias(fotos_mes(st), dias[0]['d']),
     }
     js = ('/* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */\n'
           'window.IND_GARDEN = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
