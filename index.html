@@ -1372,6 +1372,42 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'🌦️', cond:'Muitas nuvens com pancadas isoladas', min:null, max:null, chuva:'—'}, {ic:'⛈️', cond:'Pancadas de chuva com trovoadas', min:null, max:null, chuva:'—'}],
+    alertas:[]},
+  {data:'2026-12-28', turno:'dia e noite', dinheiroBruto:true, operador:'Samara', vendaSistema:11289.29, ponto:false, despesasEnviadas:false,
+    // DIA (fundo R$ 500): Athos Pay do Garden (Confrapag, 24 transações) débito 676,64 (7) · crédito 1.168,56 · PIX 1.399,92 = 3.245,12.
+    // Sicredi (Garden) (Clover): crédito 1.805,96 (11: Master 1.195,88 + Visa 567,08 + Elo 42,00) · débito 965,88 (7: Visa 504,44 + Master 461,44) · PIX 406,76 (4) = 3.178,60.
+    // PagBank (10 transações, total R$ 1.445,20 = subtotal da ficha): crédito Visa 285,20 + Master 336,36 = 621,56 · débito 135,00 (Maestro 10,00 e outros) · PIX 688,64. A ficha anotou só débito 10,00 e crédito 285,20 nas linhas, mas o subtotal certo.
+    // Dinheiro do dia R$ 1.610, sem despesas. Venda do dia R$ 9.478,92 (= ficha). Sistema do dia (09:13 a 18:40): total 9.453,37.
+    // NOITE (fundo R$ 501): Athos Pay débito 234,32 (3) · crédito 435,68 (4) · PIX 734,72 (3) = 1.404,72 (1 cancelada de R$ 10); Sicredi crédito 288,96 (1, Master). Dinheiro R$ 430. Venda da noite R$ 2.123,68 (= ficha).
+    // Sistema da noite (18:54 a 22:48): dinheiro 431,20 · débito 234,32 · crédito 435,68 · PIX 734,72 · total 1.835,92. Nº de pagamentos por forma estimado onde o comprovante não mostra.
+    caixaGuardado:[{data:'28/12', v:1610.00}, {data:'28/12 noite', v:430.00}],
+    recebimentos:[
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:965.88, trans:7, taxa:0.89, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:2094.92, trans:12, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'PIX', valor:406.76, trans:4, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:135.00, trans:2, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:621.56, trans:2, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:688.64, trans:6, taxa:0, prazo:0},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:910.96, trans:10, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:1604.24, trans:10, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:2134.64, trans:14, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:2040.00, trans:null, taxa:0, prazo:null}],
+    transCartao:67,
+    confirmar:[{t:'Comanda 10 de 28/12 (noite): crédito Sicredi de R$ 288,96 não lançado', d:'Vale a ficha e o comprovante da Clover. O caixa da noite no sistema só tem o crédito da Athos Pay (R$ 435,68).'},
+      {t:'Ficha de 28/12 (dia): linhas do PagBank incompletas', d:'Subtotal R$ 1.445,20 certo; lançado pelo comprovante: crédito R$ 621,56 (Visa 285,20 + Master 336,36), débito R$ 135,00, PIX R$ 688,64.'}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'☁️', cond:'Encoberto durante o dia, chuvisco à noite', min:null, max:27, chuva:'—'}, {ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}],
     alertas:[]}
 ];
 
