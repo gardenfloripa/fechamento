@@ -391,6 +391,7 @@ footer{text-align:center;font-size:11.5px;color:var(--mut);padding:8px 16px 30px
 # (data, turno): (valor do sistema, detalhe por forma)
 ESPELHO={("2026-12-27","Almoço"):(9252.67,"Comanda 10, caixa 09:14–15:53, 104 pagamentos: crédito R$ 3.867,46 · débito R$ 2.919,12 · PIX R$ 1.440,63 · dinheiro R$ 1.025,46"),
  ("2026-12-27","Jantar"):(6181.00,"Comanda 10, caixa 15:53–23:32, 36 pagamentos: crédito R$ 2.242,00 · débito R$ 406,00 · PIX R$ 2.524,00 · dinheiro R$ 1.009,00"),
+ ("2026-12-28","Almoço"):(7422.09,"Comanda 10, caixa 10:32–16:13, 118 pagamentos: crédito R$ 3.553,22 · débito R$ 1.456,17 · PIX R$ 2.236,70 · dinheiro R$ 176,00; sem suprimento (fundo) lançado"),
 }
 def _sd(v): return ("+" if v>0.004 else "−" if v<-0.004 else "")+brl(abs(v))
 _es=sorted([r for r in T if (r["d"],r["t"]) in ESPELHO],key=lambda r:(r["d"],r["t"]!="Almoço"),reverse=True)
