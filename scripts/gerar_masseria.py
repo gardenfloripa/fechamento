@@ -55,11 +55,12 @@ P.append(f'''<header><div class="hw"><nav class="nav"><a href="../geral/">← Pa
 </section>
 ''')
 def sd(d): return ('+' if d>0 else '−')+m(abs(d)) if abs(d)>=0.005 else 'bate'
+def _cor(d): return '#2e7d32' if abs(d)<0.005 else ('#c62828' if d<0 else '#e65100')
 def espc(x):
-    e=ESPELHO.get((x['data'],x['t']))
-    if not e: return ''
-    d=x['total']-e[0]; cor='#2e7d32' if abs(d)<0.005 else ('#c62828' if d<0 else '#e65100')
-    return f'<div><span>Sistema</span><span>{m(e[0])} · <b style="color:{cor}">{sd(d)}</b></span></div>'
+    k=(x['data'],x['t']); o=''
+    if k in C10: d=x['total']-C10[k][0]; o+=f'<div><span>Comanda 10</span><span>{m(C10[k][0])} · <b style="color:{_cor(d)}">{sd(d)}</b></span></div>'
+    if k in CONT: d=x['total']-CONT[k][1]; o+=f'<div><span>{CONT[k][0]}</span><span>{m(CONT[k][1])} · <b style="color:{_cor(d)}">{sd(d)}</b></span></div>'
+    return o
 def tkm(x):
     n=PESSOAS.get((x['data'],x['t']))
     if not n: return ''
@@ -67,22 +68,23 @@ def tkm(x):
     return f'<div><span>Ticket médio</span><b>{m(v)}</b></div><div><span></span><span style="font-size:.8em;opacity:.7">venda + a receber ÷ {n} pessoas (provisório)</span></div>'
 ult=''.join(f'<div class="turno"><div class="th"><b>{x["t"]}</b><span>{x["op"]}</span></div><div><span>Máquinas</span><span>{mqs(x).replace("<br>"," · ")}</span></div><div><span>Espécie</span><span>{m(x["esp"])}</span></div><div><span>A receber</span><span>{m(x["areceber"]+x["lori"]) if x["areceber"]+x["lori"] else "—"}</span></div><div><span>Total</span><b>{m(x["total"])}</b></div>{espc(x)}{tkm(x)}</div>' for x in sorted(L,key=lambda x:x['t']!='Almoço'))
 ult+=''.join(f'<div class="turno"><div class="th"><b>{t}</b><span>—</span></div><div><span>{"Ainda não fechou" if last==HOJE else "Ficha não chegou"}</span></div></div>' for t in falt)
-_es=sorted([x for x in TS if (x['data'],x['t']) in ESPELHO],key=lambda x:(x['data'],ORD.get(x['t'],9)),reverse=True)
+_es=sorted([x for x in TS if (x['data'],x['t']) in C10 or (x['data'],x['t']) in CONT],key=lambda x:(x['data'],ORD.get(x['t'],9)),reverse=True)
 ESP_HTML=''
 if _es:
-    _r=''
+    _r=''; _tf=_tr=0
     for x in _es:
-        v,fo,de=ESPELHO[(x['data'],x['t'])]; d=x['total']-v
-        cor='#2e7d32' if abs(d)<0.005 else ('#c62828' if d<0 else '#e65100')
-        _r+=f'<tr><td>{dm(x["data"])} <em>{sem(x["data"])}</em></td><td>{x["t"]}</td><td>{m(x["total"])}</td><td>{m(v)}</td><td><b style="color:{cor}">{sd(d)}</b></td></tr><tr class="obs"><td colspan="5"><div>{fo}: {de}</div></td></tr>'
-        _c=CONTAGEM.get((x['data'],x['t']))
-        if _c:
-            _r+=f'<tr class="cont"><td></td><td colspan="2">↳ Contagem {_c[0]}</td><td>{m(_c[1])}</td><td>ficha {sd(x["total"]-_c[1])} · sistema {sd(v-_c[1])}</td></tr><tr class="obs"><td colspan="5"><div>Contagem {_c[0]}: {_c[2]}</div></td></tr>'
-    _tf=sum(x['total'] for x in _es); _tv=sum(ESPELHO[(x['data'],x['t'])][0] for x in _es); _td=_tf-_tv
-    ESP_HTML=f'''<section id="espelho"><h2>Caixa × sistema <small>· ficha × espelho</small></h2><div class="scroll"><table>
-<tr><th>Data</th><th>Turno</th><th>Ficha (venda)</th><th>Sistema</th><th>Diferença</th></tr>{_r}
-<tr><td colspan="2"><b>Total</b></td><td><b>{m(_tf)}</b></td><td><b>{m(_tv)}</b></td><td><b>{sd(_td)}</b></td></tr></table></div>
-<p class="note">Ficha = máquinas + espécie, sem o a receber. Sistema = espelho de caixa do Comanda 10 (ou a contagem de pessoas do turno). Diferença positiva: a ficha tem mais que o sistema; negativa: o sistema tem mais que a ficha. No sistema, cada voucher entra a R$ 10,00. Só os turnos com espelho enviado.</p></section>
+        k=(x['data'],x['t']); c=C10.get(k); n=CONT.get(k)
+        ref=c[0] if c else n[1]; dr=x['total']-ref; _tf+=x['total']; _tr+=ref
+        td=lambda v: f'<b style="color:{_cor(x["total"]-v)}">{sd(x["total"]-v)}</b>'
+        _r+=(f'<tr data-d="{x["data"]}" data-t="{x["t"]}" data-papel="{x["total"]:.2f}" data-c10="{c[0]:.2f}" ' if c else f'<tr data-d="{x["data"]}" data-t="{x["t"]}" data-papel="{x["total"]:.2f}" ')+(f'data-cont="{n[1]:.2f}" data-quem="{n[0]}" ' if n else '')+f'data-dif="{dr:.2f}">'
+        _r+=f'<td>{dm(x["data"])} <em>{sem(x["data"])}</em></td><td>{x["t"]}</td><td>{m(x["total"])}</td><td>{m(c[0]) if c else "—"}</td><td>{(m(n[1])+(" <small>("+n[0]+")</small>" if n[0]!="Kellen" else "")) if n else "—"}</td><td>{td(c[0]) if c else "—"}</td><td>{td(n[1]) if n else "—"}</td></tr>'
+        det=' · '.join(([f'Comanda 10: {c[1]}'] if c else [])+([f'Contagem {n[0]}: {n[2]}'] if n else []))
+        _r+=f'<tr class="obs"><td colspan="7"><div>{det}</div></td></tr>'
+    _td=_tf-_tr
+    ESP_HTML=f'''<section id="espelho"><h2>Caixa × sistema <small>· papel × Comanda 10 × Kellen</small></h2><div class="scroll"><table>
+<tr><th>Data</th><th>Turno</th><th>Papel</th><th>Comanda 10</th><th>Kellen</th><th>Papel − C10</th><th>Papel − Kellen</th></tr>{_r}
+<tr data-tot="1" data-papel="{_tf:.2f}" data-ref="{_tr:.2f}" data-dif="{_td:.2f}"><td colspan="2"><b>Total</b></td><td><b>{m(_tf)}</b></td><td colspan="2"><small>referência: Comanda 10 ou, sem ele, a contagem</small> <b>{m(_tr)}</b></td><td colspan="2"><b style="color:{_cor(_td)}">{sd(_td)}</b></td></tr></table></div>
+<p class="note">Papel = a ficha do caixa (máquinas + espécie, sem o a receber). Comanda 10 = relatório de pagamentos/produtos do sistema. Kellen = a contagem escrita pela equipe (Kellen; quando foi outra pessoa, o nome aparece ao lado). Diferença positiva: o papel tem mais que a outra fonte; negativa: tem menos. Na contagem, cada voucher entra a R$ 10,00.</p></section>
 '''
 P.append(f'''<section><h2>Último dia · {dm(last)} <small>({sem(last)}) · {m(lt)}</small></h2>
 <div class="turnos">{ult}</div></section>

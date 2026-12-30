@@ -95,13 +95,13 @@ def sem(d): return SEM[datetime.date.fromisoformat(d).weekday()]
 # pessoas atendidas por turno (para o ticket médio = (venda + a receber) ÷ pessoas). 20/12 jantar: só as 125 pessoas anotadas na ficha, provisório
 PESSOAS={('2026-12-20','Jantar'):125,('2026-12-26','Almoço'):103,('2026-12-26','Jantar'):191,('2026-12-27','Almoço'):108,('2026-12-27','Jantar'):257,('2026-12-29','Almoço'):137}
 # espelho do sistema (Comanda 10) ou contagem por turno: (valor, de onde veio, detalhe) — comparado com a venda da ficha
-ESPELHO={('2026-12-26','Almoço'):(6389.80,'espelho do sistema 11h–15h (Kellen)','102 × R$ 59,90 + 1 meia R$ 30,00 + 4 marmitas R$ 25,00 + 5 marmitas R$ 30,00'),
- ('2026-12-26','Jantar'):(12662.30,'espelho do sistema 18h–23h (Kellen)','177 × R$ 69,90 + 6 meias R$ 35,00 + 8 vouchers Costillas R$ 10,00'),
- ('2026-12-27','Almoço'):(7210.00,'contagem do Anderson','98 × R$ 70,00 + 5 × R$ 60,00 + 5 vouchers R$ 10,00'),
- ('2026-12-29','Almoço'):(9252.80,'relatório de pagamentos do Comanda 10 (13h41–18h26)','débito R$ 868,60 · crédito R$ 3.810,20 · PIX R$ 3.474,20 · dinheiro R$ 1.099,80 · produtos: 133 almoços R$ 9.008,80 (111 × R$ 69,90, 16 grupo × R$ 65,00, 1 morador R$ 49,90, 5 crianças), 6 marmitas R$ 170,00, bebidas R$ 74,00; contagem da Kellen 11h–18h: R$ 9.175,00'),
- ('2026-12-27','Jantar'):(16965.00,'contagem do Anderson','210 × R$ 70,00 + 38 × R$ 55,00 + 5 × R$ 35,00 + 4 vouchers')}
-# contagem da equipe por turno, quando vem junto com o relatório do sistema: (quem, valor, detalhe)
-CONTAGEM={('2026-12-29','Almoço'):('Kellen',9175.00,'110 × R$ 70,00 + 16 grupo × R$ 65,00 + 1 diária R$ 50,00 + 2 após 16h × R$ 80,00 + 1 marmita R$ 25,00 + 3 marmitas × R$ 30,00 + 4 vouchers × R$ 10,00 + 2 meias × R$ 35,00 (11h–18h)')}
+# Caixa × sistema: três referências por turno — Papel (a ficha: máquinas + espécie), Comanda 10 (relatório do sistema) e a contagem da equipe
+C10={('2026-12-29','Almoço'):(9252.80,'relatório de pagamentos do Comanda 10 (13h41–18h26): débito R$ 868,60 · crédito R$ 3.810,20 · PIX R$ 3.474,20 · dinheiro R$ 1.099,80 · produtos: 133 almoços R$ 9.008,80 (111 × R$ 69,90, 16 grupo × R$ 65,00, 1 morador R$ 49,90, 5 crianças), 6 marmitas R$ 170,00, bebidas R$ 74,00')}
+CONT={('2026-12-26','Almoço'):('Kellen',6389.80,'espelho escrito 11h–15h: 102 × R$ 59,90 + 1 meia R$ 30,00 + 4 marmitas R$ 25,00 + 5 marmitas R$ 30,00'),
+ ('2026-12-26','Jantar'):('Kellen',12662.30,'espelho escrito 18h–23h: 177 × R$ 69,90 + 6 meias R$ 35,00 + 8 vouchers Costillas R$ 10,00'),
+ ('2026-12-27','Almoço'):('Anderson',7210.00,'98 × R$ 70,00 + 5 × R$ 60,00 + 5 vouchers R$ 10,00'),
+ ('2026-12-27','Jantar'):('Anderson',16965.00,'210 × R$ 70,00 + 38 × R$ 55,00 + 5 × R$ 35,00 + 4 vouchers'),
+ ('2026-12-29','Almoço'):('Kellen',9175.00,'11h–18h: 110 × R$ 70,00 + 16 grupo × R$ 65,00 + 1 diária R$ 50,00 + 2 após 16h × R$ 80,00 + 1 marmita R$ 25,00 + 3 marmitas × R$ 30,00 + 4 vouchers × R$ 10,00 + 2 meias × R$ 35,00')}
 PESSOAS_ORIG={('2026-12-26','Almoço'):'do espelho do sistema (102 pagantes + 1 meia; marmitas fora)',('2026-12-26','Jantar'):'do espelho do sistema (177 pagantes + 6 meias + 8 vouchers)',('2026-12-27','Almoço'):'da contagem do Anderson (98 + 5 pagantes + 5 vouchers)',('2026-12-27','Jantar'):'da contagem do Anderson (210 + 38 + 5 pagantes + 4 vouchers)',('2026-12-29','Almoço'):'(133 almoços do relatório de produtos do Comanda 10 + 4 vouchers; marmitas fora)'}
 AMAZE=40        # 21/12: Robson definiu voucher Amaze a R$ 40 (antes R$ 45)
 AMAZE_STAFF=35  # 21/12: staff Amaze a R$ 35 (demais vouchers seguem R$ 55)

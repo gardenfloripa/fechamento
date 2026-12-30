@@ -78,21 +78,20 @@ def bloco_escala(casa):
 def bloco_espelho(casa):
     """Caixa × sistema: lê o quadro #espelho do painel da casa (ficha × espelho do Comanda 10); some se não houver."""
     return ('  <section class="card esp" id="sEsp" hidden aria-label="Caixa × sistema">\n'
-            '    <p class="lbl">🔎 Caixa × sistema <span>ficha × espelho</span></p>\n'
+            '    <p class="lbl">🔎 Caixa × sistema <span>papel × Comanda 10 × Kellen</span></p>\n'
             '    <div id="espL"></div>\n'
-            '    <p class="mini">+ = a ficha tem mais que o sistema · − = o sistema tem mais que a ficha. Mande sempre o espelho do Comanda 10 junto com a ficha.</p>\n'
+            '    <p class="mini">+ = o papel tem mais que a outra fonte · − = tem menos. Mande sempre o espelho do Comanda 10 junto com a ficha.</p>\n'
             '  </section>\n'
             '  <style>.esp .er{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}.esp .er:first-child{border-top:0;padding-top:0}'
             '.esp .er b{font-size:15px}.esp .er .d{font-weight:800;font-size:16px;text-align:right}.esp .er small{grid-column:1/-1;font-size:13px;color:var(--mut)}'
             '.esp .tot{display:flex;justify-content:space-between;gap:10px;padding-top:10px;border-top:2px solid var(--line);font-weight:800}</style>\n'
             '  <script>(async()=>{try{const r=await fetch("../../' + casa + '/?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;'
             'const d=new DOMParser().parseFromString(await r.text(),"text/html");const sec=d.getElementById("espelho");if(!sec)return;'
-            'const tr=[...sec.querySelectorAll("tr")];let h="",tot="";'
-            'for(let i=0;i<tr.length;i++){const td=[...tr[i].querySelectorAll("td")].map(t=>t.textContent.trim());'
-            'if(td.length===5){const ds=td[4],cor=ds.startsWith("+")?"#a15c07":(ds.startsWith("−")?"#b42318":"#17734d");'
-            'h+=`<div class="er"><b>${td[0]} · ${td[1]}</b><span class="d" style="color:${cor}">${ds}</span><small>Ficha ${td[2]} · Sistema ${td[3]}</small></div>`;}'
-            'else if(tr[i].classList.contains("cont"))h+=`<div class="er" style="border-top:0;padding-top:0"><small>${td[1]} ${td[2]} · ${td[3]}</small></div>`;'
-            'else if(td.length===4&&/Total/.test(td[0]))tot=`<div class="tot"><span>Total · ficha ${td[1]} · sistema ${td[2]}</span><span style="white-space:nowrap">${td[3]}</span></div>`;}'
+            'const fm=v=>"R$ "+(+v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}),sg=v=>Math.abs(v)<0.005?"bate":(v>0?"+":"−")+fm(Math.abs(v)),cr=v=>Math.abs(v)<0.005?"#17734d":(v>0?"#a15c07":"#b42318");let h="",tot="";'
+            'sec.querySelectorAll("tr[data-d]").forEach(r=>{const q=r.dataset,p=+q.papel,dd=q.d.slice(8)+"/"+q.d.slice(5,7);let l=[];'
+            'if(q.c10)l.push(`Comanda 10 ${fm(q.c10)} <b style="color:${cr(p-q.c10)}">${sg(p-q.c10)}</b>`);if(q.cont)l.push(`${q.quem} ${fm(q.cont)} <b style="color:${cr(p-q.cont)}">${sg(p-q.cont)}</b>`);'
+            'h+=`<div class="er"><b>${dd} · ${q.t}</b><span class="d">Papel ${fm(p)}</span><small>${l.join(" · ")}</small></div>`;});'
+            'const t=sec.querySelector("tr[data-tot]");if(t)tot=`<div class="tot"><span>Total · papel × referência</span><span style="white-space:nowrap;color:${cr(+t.dataset.dif)}">${sg(+t.dataset.dif)}</span></div>`;'
             'if(!h)return;document.getElementById("espL").innerHTML=h+tot;document.getElementById("sEsp").hidden=false;}catch(e){}})();</script>\n')
 
 def troca(s, a, b, regex=False):

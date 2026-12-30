@@ -247,8 +247,8 @@ function lerTurnos(html, id){
   const nota = [...doc.querySelectorAll('p.note')].map(p=>p.textContent).find(t=>/^\s*Máquinas:/.test(t));
   if(nota && id){ const f = {}; [['Crédito',/crédito\s+R\$\s*([\d.,]+)/i],['PIX',/PIX\s+R\$\s*([\d.,]+)/],['Débito',/débito\s+R\$\s*([\d.,]+)/i],['Voucher-refeição',/voucher-refeição\s+R\$\s*([\d.,]+)/i]].forEach(([k,re])=>{ const m=nota.match(re); if(m) f[k]=num(m[1]); }); FORMA_MES[id] = f; }
   const ano = (doc.title.match(/20\d\d/)||['2026'])[0];
-  // caixa × sistema (quadro #espelho do painel da casa): ficha × espelho do Comanda 10
-  { const es = doc.getElementById('espelho'); if(es && id){ const l=[]; es.querySelectorAll('tr').forEach(tr=>{ const td=[...tr.querySelectorAll('td')].map(t=>t.textContent.trim()); const m=td.length===5 && td[0].match(/(\d\d)\/(\d\d)/); if(m){ const sd=td[4].replace('−','-'); l.push({d:`${ano}-${m[2]}-${m[1]}`, t:td[1], ficha:num(td[2]), sis:num(td[3]), dif:(/^-/.test(sd)?-1:1)*num(sd.replace(/^[+-]/,''))}); } }); ESPELHO[id]=l; } }
+  // caixa × sistema (quadro #espelho do painel da casa): papel × Comanda 10 × contagem; dif = papel − (Comanda 10, ou a contagem sem ele)
+  { const es = doc.getElementById('espelho'); if(es && id){ ESPELHO[id]=[...es.querySelectorAll('tr[data-d]')].map(r=>({d:r.dataset.d, t:r.dataset.t, ficha:+r.dataset.papel, c10:r.dataset.c10?+r.dataset.c10:null, cont:r.dataset.cont?+r.dataset.cont:null, quem:r.dataset.quem||'', dif:+r.dataset.dif})); } }
   const tab = [...doc.querySelectorAll('section')].find(s=>/Por turno/.test(s.querySelector('h2')?.textContent||''));
   if(!tab) throw 'sem tabela por turno';
   const out = {};
@@ -451,7 +451,7 @@ function render(dados, fonte){
     ['🏆 Maior venda (dia)', maxCD?fm(maxCD.v):'—', maxCD?`${maxCD.c.nome} · ${dd(maxCD.d)} ${wd(maxCD.d)}`:''],
     ['🔝 Maior turno', maxT?fm(maxT.v):'—', maxT?turnoTxt(maxT):''],
     ...CASAS.filter(c=>c.id!=='garden').map(c=>{ const l=Object.entries(dados[c.id]||{}).filter(([d])=>d.startsWith(ym)).flatMap(([d,ts])=>ts.filter(t=>t.tk).map(t=>({d,t}))).sort((x,y)=>x.d<y.d?-1:1); const u=l[l.length-1]; return u ? ['🎟️ Ticket médio · '+c.nome, fm(u.t.tk.v), `${u.t.t.toLowerCase()} ${dd(u.d)} · ${u.t.tk.n} pessoas · venda + a receber${u.t.tk.prov?' · provisório':''}`] : null; }).filter(Boolean),
-    ...CASAS.map(c=>{ const l=(ESPELHO[c.id]||[]).filter(x=>x.d.startsWith(ym)); if(!l.length) return null; const dt=l.reduce((a,x)=>a+x.dif,0), u=l.slice().sort((x,y)=>x.d<y.d?1:-1)[0]; const sg=v=>(v>0.004?'+':v<-0.004?'−':'')+fm(Math.abs(v)); return ['🔎 Caixa × sistema · '+c.nome, `<span class="${dt<-0.004?'vdn':''}">${sg(dt)}</span>`, `${l.length} turno${l.length>1?'s':''} com espelho · último: ${u.t.toLowerCase()} ${dd(u.d)} ${sg(u.dif)} · + = ficha acima do sistema`]; }).filter(Boolean),
+    ...CASAS.map(c=>{ const l=(ESPELHO[c.id]||[]).filter(x=>x.d.startsWith(ym)); if(!l.length) return null; const dt=l.reduce((a,x)=>a+x.dif,0), u=l.slice().sort((x,y)=>x.d<y.d?1:-1)[0]; const sg=v=>(v>0.004?'+':v<-0.004?'−':'')+fm(Math.abs(v)); return ['🔎 Caixa × sistema · '+c.nome, `<span class="${dt<-0.004?'vdn':''}">${sg(dt)}</span>`, `${l.length} turno${l.length>1?'s':''} · último: ${u.t.toLowerCase()} ${dd(u.d)} papel ${u.c10!=null?`× Comanda 10 ${sg(u.ficha-u.c10)}`:''}${u.cont!=null?` × ${u.quem} ${sg(u.ficha-u.cont)}`:''} · + = papel acima`]; }).filter(Boolean),
     ['💵 Espécie', fm(M.esp), `${pct(M.esp,G)} da receita`]
   ];
   el('destaques').innerHTML = `<h2>Destaques do mês <small>· ${dd(dias[0])} a ${dd(ult)}</small></h2><div class="dest-f">${DEST.map(h=>`<div class="hl"><span>${h[0]}</span><b>${h[1]}</b><small>${h[2]}</small></div>`).join('')}</div>
