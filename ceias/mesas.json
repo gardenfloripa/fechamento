@@ -1,7 +1,7 @@
 {
-  "atualizado": "30/12/2026 09:30",
+  "atualizado": "30/12/2026 09:41",
   "mesas": [
-    {"numero": 99, "area": "Deck", "lugares": 3, "x": 62, "y": 240, "status": "reservada", "nome": "Gael"},
+    {"numero": 99, "area": "Deck", "lugares": 4, "x": 62, "y": 240, "status": "livre"},
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
     {"numero": 101, "area": "Deck", "lugares": 4, "x": 195, "y": 125, "status": "reservada", "nome": "Simonei"},
     {"numero": 102, "area": "Deck", "lugares": 4, "x": 294, "y": 125, "status": "reservada", "nome": "Julio"},
