@@ -1408,6 +1408,40 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'☁️', cond:'Encoberto durante o dia, chuvisco à noite', min:null, max:27, chuva:'—'}, {ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}],
+    alertas:[]},
+  {data:'2026-12-29', turno:'almoço e noite', dinheiroBruto:true, operador:'Fernanda', vendaSistema:13824.72, ponto:false, despesasEnviadas:false,
+    // Ficha única (almoço/noite), fundo R$ 475. Sicredi (Garden) (Clover): débito 1.932,00 (12: Visa 1.258,20 + Master 573,80 + Elo 100,00) · crédito 1.317,68 (9: Visa 909,52 + Master 408,16) · PIX 2.933,12 (14) = 6.182,80.
+    // Athos Pay do Garden (Confrapag, 27 transações, 3 canceladas): débito 118,20 (4) · crédito 986,24 (7) · PIX 1.744,36 = 2.848,80.
+    // PagBank (13:24 a 22:37, 23 transações): crédito 789,96 (5: Visa 652,20 + Master 137,76) · débito 774,48 (10) · PIX 456,72 (8) = 2.021,16.
+    // Dinheiro R$ 2.800, sem despesas. Venda do dia R$ 13.853,76 (= ficha).
+    // Comanda 10 (08:54 a 23:48, 95 pagamentos, suprimento R$ 501): dinheiro 2.590,96 · débito 3.010,68 · crédito 3.093,88 · PIX 5.129,20 · total 13.824,72. Origem Comanda R$ 8.945,04 · demais (mesa, balcão etc.) R$ 4.879,68.
+    caixaGuardado:[{data:'29/12', v:2800.00}],
+    recebimentos:[
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:1932.00, trans:12, taxa:0.89, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:1317.68, trans:9, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'PIX', valor:2933.12, trans:14, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:774.48, trans:10, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:789.96, trans:5, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:456.72, trans:8, taxa:0, prazo:0},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:118.20, trans:4, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:986.24, trans:7, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:1744.36, trans:13, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:2800.00, trans:null, taxa:0, prazo:null}],
+    transCartao:82,
+    confirmar:[{t:'Comanda 10 de 29/12: R$ 186 lançados no débito a mais', d:'Vale a ficha. Débito das máquinas R$ 2.824,68 × sistema R$ 3.010,68; dinheiro da ficha R$ 2.800 × sistema R$ 2.590,96. Crédito bate exato.'}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}, {ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}],
     alertas:[]}
 ];
 
