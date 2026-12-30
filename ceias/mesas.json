@@ -1,5 +1,5 @@
 {
-  "atualizado": "30/12/2026 09:36",
+  "atualizado": "30/12/2026 09:39",
   "mesas": [
     {"numero": 99, "area": "Deck", "lugares": 3, "x": 62, "y": 240, "status": "reservada", "nome": "Gael"},
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
@@ -24,10 +24,10 @@
     {"numero": 120, "area": "Salão", "lugares": 4, "x": 443, "y": 460, "status": "livre"},
     {"numero": 122, "area": "Salão", "lugares": 4, "x": 195, "y": 460, "status": "livre"},
     {"numero": 123, "rotulo": "123+124", "area": "Salão", "lugares": 8, "x": 62, "y": 373, "h": 150, "status": "reservada", "nome": "Simona"},
-    {"numero": 125, "area": "Entrada", "lugares": 4, "x": 62, "y": 502, "status": "livre"},
-    {"numero": 126, "area": "Entrada", "lugares": 4, "x": 62, "y": 578, "status": "livre"},
-    {"numero": 127, "area": "Entrada", "lugares": 4, "x": 62, "y": 654, "status": "passantes"},
-    {"numero": 128, "area": "Entrada", "lugares": 4, "x": 62, "y": 730, "status": "passantes"},
-    {"numero": 129, "area": "Salão", "lugares": 4, "x": 319, "y": 460, "status": "passantes"}
+    {"numero": 125, "area": "Entrada", "lugares": 4, "x": 62, "y": 492, "status": "livre"},
+    {"numero": 126, "area": "Entrada", "lugares": 4, "x": 62, "y": 570, "status": "livre"},
+    {"numero": 127, "area": "Entrada", "lugares": 4, "x": 62, "y": 648, "status": "passantes"},
+    {"numero": 128, "area": "Entrada", "lugares": 4, "x": 62, "y": 726, "status": "passantes"},
+    {"numero": 129, "area": "Entrada", "lugares": 4, "x": 62, "y": 804, "status": "passantes"}
   ]
 }
