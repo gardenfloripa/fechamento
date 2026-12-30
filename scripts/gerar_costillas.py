@@ -180,7 +180,7 @@ dict(d="2026-12-28",t="Jantar",op="João Victor",maq=[("Sicredi",1490,2334,3212.
 dict(d="2026-12-29",t="Almoço",op="João Victor",maq=[("Sicredi",1251.51,2502.40,2785.60,89.97)],esp=(7750,290,133,0),
  rec=[("Voucher Futsal",4,220)],eq=[("Genésio (garçom)",150),("Roy Bautista",120)],comp=[],com=0,out=[("Estacionamento",20)],amaze=(0,0),
  grupos="R$ 133 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 133)",ficha=(14802.48,15022.48),
- nota="Dinheiro contado R$ 7.750,00 na ficha, contra R$ 355,33 em dinheiro no Comanda 10: confirmar (se forem R$ 750,00, a venda cai para R$ 7.802,48); Food Voucher lançado como Voucher Futsal"),
+ nota="Dinheiro contado R$ 7.750,00 confirmado pelo Robson em 30/12 (Comanda 10 tem só R$ 355,33 em dinheiro); Food Voucher lançado como Voucher Futsal"),
 dict(d="2026-12-29",t="Jantar",op="João Victor",maq=[("Sicredi",771,2932,5085,0)],esp=(1250,600,-110,0),
  rec=[("Voucher Beggia",23,1265),("Voucher Futsal",37,2035),("Operadora 360",13,715)],eq=[("Paulo (cozinha)",120),("Agustín",120),("Juan",120),("Jonas",120),("Mateus",120)],comp=[],com=0,out=[],amaze=(0,0),
  grupos="Fundo de caixa cobriu R$ 110 das despesas (reposição −R$ 110)",ficha=(10528,14543),
