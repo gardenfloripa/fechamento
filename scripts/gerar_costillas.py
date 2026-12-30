@@ -181,6 +181,10 @@ dict(d="2026-12-29",t="Almoço",op="João Victor",maq=[("Sicredi",1251.51,2502.4
  rec=[("Voucher Futsal",4,220)],eq=[("Genésio (garçom)",150),("Roy Bautista",120)],comp=[],com=0,out=[("Estacionamento",20)],amaze=(0,0),
  grupos="R$ 133 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 133)",ficha=(14802.48,15022.48),
  nota="Dinheiro contado R$ 7.750,00 na ficha, contra R$ 355,33 em dinheiro no Comanda 10: confirmar (se forem R$ 750,00, a venda cai para R$ 7.802,48); Food Voucher lançado como Voucher Futsal"),
+dict(d="2026-12-29",t="Jantar",op="João Victor",maq=[("Sicredi",771,2932,5085,0)],esp=(1250,600,-110,0),
+ rec=[("Voucher Beggia",23,1265),("Voucher Futsal",37,2035),("Operadora 360",13,715)],eq=[("Paulo (cozinha)",120),("Agustín",120),("Juan",120),("Jonas",120),("Mateus",120)],comp=[],com=0,out=[],amaze=(0,0),
+ grupos="Fundo de caixa cobriu R$ 110 das despesas (reposição −R$ 110)",ficha=(10528,14543),
+ nota="Food Voucher lançado como Voucher Futsal; OP 360 lançado como Operadora 360"),
 ]
 
 # ---------- cálculos e conferência ----------
@@ -397,6 +401,7 @@ ESPELHO={("2026-12-27","Almoço"):(9252.67,"Comanda 10, caixa 09:14–15:53, 104
  ("2026-12-27","Jantar"):(6181.00,"Comanda 10, caixa 15:53–23:32, 36 pagamentos: crédito R$ 2.242,00 · débito R$ 406,00 · PIX R$ 2.524,00 · dinheiro R$ 1.009,00"),
  ("2026-12-28","Almoço"):(7422.09,"Comanda 10, caixa 10:32–16:13, 118 pagamentos: crédito R$ 3.553,22 · débito R$ 1.456,17 · PIX R$ 2.236,70 · dinheiro R$ 176,00; sem suprimento (fundo) lançado"),
  ("2026-12-29","Almoço"):(7331.01,"Comanda 10, caixa 10:47–15:45, 79 pagamentos: crédito R$ 3.429,96 · débito R$ 1.509,10 · PIX R$ 2.036,62 · dinheiro R$ 355,33; relatório de produtos R$ 7.331,01 (62 buffet livre, 47 buffet kg)"),
+ ("2026-12-29","Jantar"):(12699.62,"Comanda 10, caixa 16:03–23:44, 64 pagamentos: crédito R$ 4.727,33 · débito R$ 2.480,10 · PIX R$ 4.191,14 · dinheiro R$ 1.301,05; 62 Voucher Costillas lançados a R$ 0,01"),
 }
 def _sd(v): return ("+" if v>0.004 else "−" if v<-0.004 else "")+brl(abs(v))
 _es=sorted([r for r in T if (r["d"],r["t"]) in ESPELHO],key=lambda r:(r["d"],r["t"]!="Almoço"),reverse=True)
