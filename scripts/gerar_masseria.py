@@ -84,7 +84,7 @@ if _es:
     ESP_HTML=f'''<section id="espelho"><h2>Caixa × sistema <small>· ficha × Comanda 10 × Kellen</small></h2><div class="scroll"><table>
 <tr><th>Data</th><th>Turno</th><th>Ficha</th><th>Comanda 10</th><th>Kellen</th><th>Ficha − C10</th><th>Ficha − Kellen</th></tr>{_r}
 <tr data-tot="1" data-papel="{_tf:.2f}" data-ref="{_tr:.2f}" data-dif="{_td:.2f}"><td colspan="2"><b>Total</b></td><td><b>{m(_tf)}</b></td><td colspan="2"><small>referência: Comanda 10 ou, sem ele, a contagem</small> <b>{m(_tr)}</b></td><td colspan="2"><b style="color:{_cor(_td)}">{sd(_td)}</b></td></tr></table></div>
-<p class="note">Ficha = o papel do caixa (máquinas + espécie, sem o a receber). Comanda 10 = relatório de pagamentos/produtos do sistema. Kellen = a contagem escrita pela equipe (Kellen; quando foi outra pessoa, o nome aparece ao lado). Diferença positiva: a ficha tem mais que a outra fonte; negativa: tem menos. Na contagem, cada voucher entra a R$ 10,00.</p></section>
+<p class="note">Ficha = o papel do caixa (máquinas + espécie, sem o a receber). Comanda 10 = total do relatório de pagamentos do sistema. Kellen = a contagem escrita pela equipe (Kellen; quando foi outra pessoa, o nome aparece ao lado). Diferença positiva: a ficha tem mais que a outra fonte; negativa: tem menos. Na contagem, cada voucher entra a R$ 10,00.</p></section>
 '''
 P.append(f'''<section><h2>Último dia · {dm(last)} <small>({sem(last)}) · {m(lt)}</small></h2>
 <div class="turnos">{ult}</div></section>

@@ -97,8 +97,8 @@ def sem(d): return SEM[datetime.date.fromisoformat(d).weekday()]
 PESSOAS={('2026-12-20','Jantar'):125,('2026-12-26','Almoço'):103,('2026-12-26','Jantar'):191,('2026-12-27','Almoço'):108,('2026-12-27','Jantar'):257,('2026-12-29','Almoço'):137,('2026-12-29','Jantar'):227}
 # espelho do sistema (Comanda 10) ou contagem por turno: (valor, de onde veio, detalhe) — comparado com a venda da ficha
 # Caixa × sistema: três referências por turno — Papel (a ficha: máquinas + espécie), Comanda 10 (relatório do sistema) e a contagem da equipe
-C10={('2026-12-29','Jantar'):(17476.70,'relatório de pagamentos do Comanda 10 (18h27–23h30, 82 pagamentos): débito R$ 2.692,70 · crédito R$ 4.481,60 · PIX R$ 8.100,00 · dinheiro R$ 2.202,40 · nenhum pagamento em dólar · produtos (a partir de 18h30): 217 jantares R$ 17.173,50 (210 × R$ 79,90, 4 × R$ 69,90, 1 × R$ 49,90, 2 crianças), banheiro 16 × R$ 10,00, bebidas R$ 243,00, 2 marmitas R$ 60,00 = R$ 17.636,50 (R$ 159,80 acima dos pagamentos)'),
- ('2026-12-29','Almoço'):(9252.80,'relatório de pagamentos do Comanda 10 (13h41–18h26): débito R$ 868,60 · crédito R$ 3.810,20 · PIX R$ 3.474,20 · dinheiro R$ 1.099,80 · produtos: 133 almoços R$ 9.008,80 (111 × R$ 69,90, 16 grupo × R$ 65,00, 1 morador R$ 49,90, 5 crianças), 6 marmitas R$ 170,00, bebidas R$ 74,00')}
+C10={('2026-12-29','Jantar'):(17476.70,'pagamentos (caixa das 18h27 às 23h30, 82 pagamentos): débito R$ 2.692,70 · crédito R$ 4.481,60 · PIX R$ 8.100,00 · dinheiro R$ 2.202,40 · nenhum pagamento em dólar'),
+ ('2026-12-29','Almoço'):(9252.80,'pagamentos (caixa das 13h41 às 18h26, 54 pagamentos): débito R$ 868,60 · crédito R$ 3.810,20 · PIX R$ 3.474,20 · dinheiro R$ 1.099,80')}
 CONT={('2026-12-26','Almoço'):('Kellen',6389.80,'espelho escrito 11h–15h: 102 × R$ 59,90 + 1 meia R$ 30,00 + 4 marmitas R$ 25,00 + 5 marmitas R$ 30,00'),
  ('2026-12-26','Jantar'):('Kellen',12662.30,'espelho escrito 18h–23h: 177 × R$ 69,90 + 6 meias R$ 35,00 + 8 vouchers Costillas R$ 10,00'),
  ('2026-12-27','Almoço'):('Anderson',7210.00,'98 × R$ 70,00 + 5 × R$ 60,00 + 5 vouchers R$ 10,00'),
