@@ -75,6 +75,9 @@ if _es:
         v,fo,de=ESPELHO[(x['data'],x['t'])]; d=x['total']-v
         cor='#2e7d32' if abs(d)<0.005 else ('#c62828' if d<0 else '#e65100')
         _r+=f'<tr><td>{dm(x["data"])} <em>{sem(x["data"])}</em></td><td>{x["t"]}</td><td>{m(x["total"])}</td><td>{m(v)}</td><td><b style="color:{cor}">{sd(d)}</b></td></tr><tr class="obs"><td colspan="5"><div>{fo}: {de}</div></td></tr>'
+        _c=CONTAGEM.get((x['data'],x['t']))
+        if _c:
+            _r+=f'<tr class="cont"><td></td><td colspan="2">↳ Contagem {_c[0]}</td><td>{m(_c[1])}</td><td>ficha {sd(x["total"]-_c[1])} · sistema {sd(v-_c[1])}</td></tr><tr class="obs"><td colspan="5"><div>Contagem {_c[0]}: {_c[2]}</div></td></tr>'
     _tf=sum(x['total'] for x in _es); _tv=sum(ESPELHO[(x['data'],x['t'])][0] for x in _es); _td=_tf-_tv
     ESP_HTML=f'''<section id="espelho"><h2>Caixa × sistema <small>· ficha × espelho</small></h2><div class="scroll"><table>
 <tr><th>Data</th><th>Turno</th><th>Ficha (venda)</th><th>Sistema</th><th>Diferença</th></tr>{_r}

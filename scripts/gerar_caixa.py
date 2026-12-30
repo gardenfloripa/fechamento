@@ -91,6 +91,7 @@ def bloco_espelho(casa):
             'for(let i=0;i<tr.length;i++){const td=[...tr[i].querySelectorAll("td")].map(t=>t.textContent.trim());'
             'if(td.length===5){const ds=td[4],cor=ds.startsWith("+")?"#a15c07":(ds.startsWith("−")?"#b42318":"#17734d");'
             'h+=`<div class="er"><b>${td[0]} · ${td[1]}</b><span class="d" style="color:${cor}">${ds}</span><small>Ficha ${td[2]} · Sistema ${td[3]}</small></div>`;}'
+            'else if(tr[i].classList.contains("cont"))h+=`<div class="er" style="border-top:0;padding-top:0"><small>${td[1]} ${td[2]} · ${td[3]}</small></div>`;'
             'else if(td.length===4&&/Total/.test(td[0]))tot=`<div class="tot"><span>Total · ficha ${td[1]} · sistema ${td[2]}</span><span style="white-space:nowrap">${td[3]}</span></div>`;}'
             'if(!h)return;document.getElementById("espL").innerHTML=h+tot;document.getElementById("sEsp").hidden=false;}catch(e){}})();</script>\n')
 
