@@ -1,5 +1,5 @@
 {
-  "atualizado": "30/12/2026 09:30",
+  "atualizado": "30/12/2026 09:32",
   "mesas": [
     {"numero": 99, "area": "Deck", "lugares": 3, "x": 62, "y": 240, "status": "reservada", "nome": "Gael"},
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
@@ -19,8 +19,7 @@
     {"numero": 114, "area": "Salão", "lugares": 4, "x": 443, "y": 345, "status": "reservada", "nome": "Jane"},
     {"numero": 115, "area": "Salão", "lugares": 4, "x": 319, "y": 345, "status": "reservada", "nome": "Emanuelle"},
     {"numero": 116, "area": "Salão", "lugares": 4, "x": 566, "y": 345, "status": "livre"},
-    {"numero": 117, "area": "Salão", "lugares": 6, "x": 690, "y": 345, "status": "livre", "compartilhada": true, "ocupados": 6, "nomes": ["Thaynara", "Giovanna", "Henrique"]},
-    {"numero": 118, "area": "Salão", "lugares": 6, "x": 690, "y": 460, "status": "livre", "compartilhada": true, "ocupados": 5, "nomes": ["Cristian", "Florencia"]},
+    {"numero": 117, "rotulo": "117+118", "area": "Salão", "lugares": 12, "x": 690, "y": 402, "h": 173, "status": "livre", "compartilhada": true, "ocupados": 11, "nomes": ["Thaynara", "Giovanna", "Henrique", "Cristian", "Florencia"]},
     {"numero": 119, "area": "Salão", "lugares": 4, "x": 566, "y": 460, "status": "livre"},
     {"numero": 120, "area": "Salão", "lugares": 4, "x": 443, "y": 460, "status": "livre"},
     {"numero": 122, "area": "Salão", "lugares": 4, "x": 195, "y": 460, "status": "livre"},
