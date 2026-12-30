@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voucher de café · Garden Floripa</title>
+<style id="pagecss"></style>
+<style>
+:root{--bg:#f5f1ec;--card:#fff;--ink:#1f1b17;--mut:#70675d;--line:#e7dfd5;--ok:#1f7a52;--alta:#b42318}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:#163f35;color:#fff;padding:14px 14px 12px}.hw,main{max-width:980px;margin:0 auto}
+.htop{display:flex;align-items:center;justify-content:space-between;gap:10px}.htop img{height:40px;max-width:46%;object-fit:contain}.htop a{color:#cfe3db;font-size:13px;text-decoration:none}
+header h1{margin:0;font-size:21px}header p{margin:3px 0 0;color:#cfe3db;font-size:12.5px}
+.tabs{display:flex;gap:6px;margin-top:12px}.tabs button{font:inherit;font-size:13.5px;color:#fff;background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:8px 14px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);font-weight:700}
+main{padding:12px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:16px}h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}@media(min-width:820px){.lay{grid-template-columns:minmax(0,1fr) 350px}}
+label{display:block;font-size:12.5px;color:var(--mut);margin:9px 0 3px;font-weight:600}
+input,select{font:inherit;font-size:16px;width:100%;padding:9px 10px;border:1px solid #cfc5b9;border-radius:9px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #1f7a5c;outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.btn{font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border-color:#cfc5b9}.btn.small{padding:8px 11px;font-size:13px;font-weight:600}.btn.red{background:#fff;color:var(--alta);border-color:#e9b8b3}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.acts select{width:auto}
+.ck{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-size:14px}.ck input{width:20px;height:20px}
+.hint{font-size:12.5px;color:var(--mut);margin:6px 0 0}.hid{display:none!important}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px;background:#fbe9e7;color:#7a1d14}.msg.ok{background:#e7f4ee;color:#14533a}
+.pv{background:#e9e4de;border-radius:12px;padding:12px;display:flex;justify-content:center;overflow:auto}
+.big{font-size:30px;font-weight:800;line-height:1.1}
+.ag{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.ag>b:last-child{white-space:nowrap;flex:none}
+.it{padding:12px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0}.it .l{display:flex;justify-content:space-between;gap:10px}.it .l b:last-child{white-space:nowrap;flex:none}
+.it small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}.it .acts{margin-top:8px}.it.x .l b{text-decoration:line-through;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;background:#fdf3e1;color:#7a4504}.tag.ok{background:#e7f4ee;color:#14533a}.tag.c{background:#fbe9e7;color:var(--alta)}
+.cupom{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;width:80mm;padding:3mm 4mm 6mm;font-size:9.4pt;line-height:1.3}
+.cupom.w58{width:58mm;padding:2mm 2.5mm 5mm;font-size:8pt}
+.cupom .c{text-align:center}.cupom .b{font-weight:700}.cupom .t1{font-size:1.45em;font-weight:800;margin-top:1mm}.cupom .sm{font-size:.86em}
+.cupom .kv{display:flex;justify-content:space-between;gap:2mm;margin:.6mm 0}.cupom .kv span:first-child{flex:none}.cupom .kv span:last-child{text-align:right;font-weight:700;overflow-wrap:anywhere}
+.cupom .hr{border-top:1px dashed #000;margin:1.8mm 0}.cupom .tot{font-size:1.25em;font-weight:800}
+.cupom .sig{margin-top:14mm;border-top:1px solid #000;padding-top:.8mm;text-align:center}
+.via{border-top:1px dashed #000;margin:5mm 0 4mm;text-align:center;font:8pt Arial,sans-serif}
+#printArea{display:none}
+@media print{body{background:#fff}header,main{display:none!important}#printArea{display:block!important}}
+</style></head><body>
+<header><div class="hw"><div class="htop"><div><a href="../">← Painel do Caixa</a><h1>Voucher de café</h1></div><img src="../../img/garden.png" alt="Garden Floripa"></div>
+<p>Grupos de agência · consumo a receber · histórico salvo só neste aparelho</p>
+<div class="tabs"><button data-t="novo" class="on">Novo voucher</button><button data-t="hist">A receber e histórico</button></div></div></header>
+<main>
+<div id="t-novo" class="lay">
+<section><h2>Novo voucher <small>· consumo de café</small></h2>
+<label for="ag">Agência</label><input id="ag" list="lAg" maxlength="60" autocomplete="off" placeholder="Nome da agência"><datalist id="lAg"></datalist>
+<label for="guia">Guia responsável</label><input id="guia" list="lGu" maxlength="60" autocomplete="off" placeholder="Quem vai assinar"><datalist id="lGu"></datalist>
+<div class="row"><div><label for="pax">Pessoas (a cobrar)</label><input id="pax" type="number" inputmode="numeric" min="1" max="999" step="1"></div>
+<div><label for="cor">Guias sem cobrança</label><input id="cor" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="0"></div></div>
+<div class="row"><div><label for="data">Data</label><input id="data" type="date"></div>
+<div><label for="val">Valor por pessoa (R$)</label><input id="val" inputmode="decimal" autocomplete="off" placeholder="Pode deixar vazio"></div></div>
+<p class="hint">Sem o valor, o voucher sai só com as pessoas e fica como "valor a definir". Dá para informar depois.</p>
+<label for="obs">Observação (opcional)</label><input id="obs" maxlength="120" autocomplete="off">
+<div class="acts"><button class="btn" id="bEmi">Salvar e imprimir</button>
+<label class="ck"><input type="checkbox" id="vias" checked> 2 vias</label>
+<select id="larg" aria-label="Largura do papel"><option value="80">Papel 80 mm</option><option value="58">Papel 58 mm</option></select></div>
+<p class="hint">Peça a assinatura do guia na via do Garden e guarde junto com o caixa.</p>
+<div id="msg" role="status"></div></section>
+<section><h2>Prévia <small>· como sai na impressora</small></h2><div class="pv" id="pv"></div></section>
+</div>
+<div id="t-hist" class="hid">
+<section><h2>A receber</h2><div class="big" id="tot"></div><p class="hint" id="totS"></p><div id="porAg" style="margin-top:8px"></div>
+<div class="acts"><button class="btn sec small" id="bCop">Copiar resumo para o WhatsApp</button></div><div id="msgC" role="status"></div></section>
+<section><h2>Histórico</h2><div class="row"><div><label for="fAg">Agência</label><select id="fAg"></select></div><div><label for="fSt">Situação</label><select id="fSt"><option value="">Todas</option><option value="ab">A receber</option><option value="pg">Recebidos</option><option value="ca">Cancelados</option></select></div></div><div id="lis" style="margin-top:10px"></div></section>
+<section><h2>Cópia de segurança</h2><p class="hint" style="margin-top:0">O histórico fica só neste aparelho e neste navegador. Baixe a cópia para não perder ou para levar a outro aparelho.</p>
+<div class="acts"><button class="btn sec" id="bBak">Baixar cópia</button><label class="btn sec" style="margin:0;font-size:15px">Restaurar cópia<input type="file" id="bRes" accept=".json,application/json" class="hid"></label></div><div id="msgB" role="status"></div></section>
+</div>
+</main>
+<div id="printArea"></div>
+<script src="../../casas.js"></script>
+<script>
+/* Vouchers de café do Garden. Agência, guia e valores ficam só neste navegador: nunca colocar no repositório, que é público. */
+const KEY='vc_hist__garden',C=window.CASAS_RECIBO.find(c=>c.id==='garden');
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const le=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch{return[]}};
+let H=le();
+const grava=()=>{try{localStorage.setItem(KEY,JSON.stringify(H));return true}catch{alert('Não consegui salvar neste navegador.');return false}};
+const hoje=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),br=d=>d.split('-').reverse().join('/');
+const fm=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=t=>{t=String(t).replace(/[R$\s]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return/^\d+(\.\d{1,2})?$/.test(t)?Math.round(t*100)/100:NaN};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const total=v=>Math.round(v.pax*v.valor*100)/100,aberto=v=>!v.cancelado&&!v.pago;
+const prox=()=>'CAF-'+String(Math.max(0,...H.map(v=>+v.n.slice(4)||0))+1).padStart(4,'0');
+const pes=n=>n+(n===1?' pessoa':' pessoas');
+const aviso=(i,t,ok)=>$(i).innerHTML=t?`<div class="msg ${ok?'ok':''}">${esc(t)}</div>`:'';
+
+function cupom(v,larg,via){
+  const kv=(a,b,k='')=>`<div class="kv ${k}"><span>${a}</span><span>${b}</span></div>`;
+  return `<div class="cupom ${larg==='58'?'w58':''}"><div class="c t1" style="margin-top:0">${esc(C.fantasia)}</div><div class="c sm">${esc(C.razao)}<br>CNPJ ${esc(C.cnpj)}<br>${esc(C.end1)}<br>${esc(C.end2)}</div>
+  <div class="hr"></div><div class="c t1">VOUCHER DE CONSUMO</div><div class="c t1">CAFÉ</div><div class="c sm">Nº ${esc(v.n)}${via?' · '+via:''}</div><div class="hr"></div>
+  ${kv('Data:',v.data?br(v.data):'—')}${kv('Agência:',esc(v.ag)||'—')}${kv('Guia responsável:',esc(v.guia)||'—')}${kv('Consumo:','Café')}
+  ${kv('Nº de pessoas:',v.pax||'—','tot')}${v.cor?kv('Guias sem cobrança:',v.cor):''}
+  ${v.valor?kv('Valor por pessoa:',fm(v.valor))+kv('TOTAL',fm(total(v)),'tot'):''}
+  ${v.obs?`<div class="sm" style="margin-top:1mm">Obs.: ${esc(v.obs)}</div>`:''}
+  <div class="hr"></div><div class="sm">Confirmo o consumo de café do grupo acima, para cobrança da agência${v.valor?' no valor indicado':', conforme valor combinado'}.</div>
+  <div class="sig"><b>${esc(v.guia)||'Guia responsável'}</b><br>Assinatura do guia responsável</div></div>`;
+}
+function imprimir(v){
+  const l=$('larg').value,pa=$('printArea');
+  pa.innerHTML=$('vias').checked?cupom(v,l,'via do Garden')+'<div class="via">corte aqui</div>'+cupom(v,l,'via do guia'):cupom(v,l,'');
+  pa.style.cssText='display:block;position:absolute;left:-9999px;width:'+l+'mm';const mm=Math.ceil(pa.offsetHeight/3.7795)+4;pa.style.cssText='';
+  $('pagecss').textContent=`@page{size:${l}mm ${mm}mm;margin:0}`;setTimeout(()=>window.print(),60);
+}
+const rasc=()=>({n:prox(),ag:$('ag').value.trim(),guia:$('guia').value.trim(),pax:parseInt($('pax').value)||0,cor:parseInt($('cor').value)||0,data:$('data').value,valor:num($('val').value)||0,obs:$('obs').value.trim()});
+const previa=()=>$('pv').innerHTML=cupom(rasc(),$('larg').value,$('vias').checked?'via do Garden':'');
+for(const i of['ag','guia','pax','cor','data','val','obs','vias','larg'])$(i).addEventListener('input',()=>{aviso('msg','');previa()});
+/* repete o último valor usado com a mesma agência */
+$('ag').addEventListener('change',()=>{const a=norm($('ag').value),u=H.filter(v=>!v.cancelado&&v.valor&&norm(v.ag)===a).pop();if(u&&!$('val').value){$('val').value=u.valor.toFixed(2).replace('.',',');previa()}});
+$('bEmi').onclick=()=>{
+  H=le();const v=rasc(),t=$('val').value.trim(),px=+$('pax').value,co=+$('cor').value;
+  const e=!v.ag?['Informe a agência.','ag']:!v.guia?['Informe o guia responsável.','guia']:!(Number.isInteger(px)&&px>0)?['Informe o número de pessoas.','pax']:!(Number.isInteger(co)&&co>=0)?['Confira o número de guias.','cor']:!v.data?['Informe a data.','data']:t&&!(num(t)>0)?['Confira o valor por pessoa, como 35,00.','val']:null;
+  if(e){aviso('msg',e[0]);$(e[1]).focus();return}
+  const d=H.find(x=>!x.cancelado&&x.data===v.data&&norm(x.ag)===norm(v.ag)&&norm(x.guia)===norm(v.guia)&&x.pax===v.pax);
+  if(d&&!confirm(`Já existe o voucher ${d.n} igual a este (${d.ag}, ${pes(d.pax)}, ${br(d.data)}). Emitir outro?`))return;
+  v.criado=new Date().toISOString();H.push(v);if(!grava()){H.pop();return}
+  imprimir(v);for(const i of['ag','guia','pax','cor','val','obs'])$(i).value='';$('data').value=hoje();tudo();
+  aviso('msg',`Voucher ${v.n} salvo no histórico: ${v.ag}, ${pes(v.pax)}${v.valor?', '+fm(total(v)):', valor a definir'}.`,true);
+};
+function resumo(){const m=new Map();for(const v of H.filter(aberto)){const k=norm(v.ag),g=m.get(k)||{ag:v.ag,q:0,p:0,t:0,sv:0};g.q++;g.p+=v.pax;if(v.valor)g.t+=total(v);else g.sv++;m.set(k,g)}return[...m.values()].sort((a,b)=>b.t-a.t)}
+const vq=n=>n+(n===1?' voucher':' vouchers');
+function hist(){
+  const R=resumo(),s=k=>R.reduce((a,g)=>a+g[k],0);
+  $('tot').textContent=fm(s('t'));$('totS').textContent=`${vq(s('q'))} · ${pes(s('p'))}${s('sv')?` · ${s('sv')} com valor a definir`:''}`;
+  $('porAg').innerHTML=R.map(g=>`<div class="ag"><span><b>${esc(g.ag)}</b> · ${vq(g.q)} · ${pes(g.p)}${g.sv?` · ${g.sv} sem valor`:''}</span><b>${fm(g.t)}</b></div>`).join('');$('bCop').disabled=!R.length;
+  const o=$('fAg').value,A=new Map(H.map(v=>[norm(v.ag),v.ag]));$('fAg').innerHTML='<option value="">Todas</option>'+[...A].sort().map(([k,a])=>`<option value="${esc(k)}">${esc(a)}</option>`).join('');$('fAg').value=A.has(o)?o:'';
+  const fa=$('fAg').value,fs=$('fSt').value,L=H.filter(v=>(!fa||norm(v.ag)===fa)&&(!fs||(fs==='ab'?aberto(v):fs==='pg'?v.pago&&!v.cancelado:v.cancelado))).sort((a,b)=>(b.data+b.n).localeCompare(a.data+a.n));
+  $('lis').innerHTML=L.map(v=>`<div class="it ${v.cancelado?'x':''}"><div class="l"><b>${br(v.data)} · ${esc(v.ag)}</b><b>${v.valor?fm(total(v)):'valor a definir'}</b></div>
+  <small>${esc(v.n)} · café · ${pes(v.pax)}${v.valor?' × '+fm(v.valor):''}${v.cor?` + ${v.cor} sem cobrança`:''} · guia ${esc(v.guia)}</small>${v.obs?`<small>${esc(v.obs)}</small>`:''}
+  <span class="tag ${v.cancelado?'c':v.pago?'ok':''}">${v.cancelado?'Cancelado':v.pago?'Recebido em '+br(v.pago):'A receber'}</span>
+  ${v.cancelado?'':`<div class="acts">${v.pago?`<button class="btn sec small" data-a="volta" data-n="${esc(v.n)}">Voltar para a receber</button>`:`<button class="btn small" data-a="pago" data-n="${esc(v.n)}">Marcar recebido</button><button class="btn sec small" data-a="valor" data-n="${esc(v.n)}">${v.valor?'Mudar valor':'Informar valor'}</button>`}<button class="btn sec small" data-a="imp" data-n="${esc(v.n)}">Reimprimir</button>${v.pago?'':`<button class="btn red small" data-a="canc" data-n="${esc(v.n)}">Cancelar</button>`}</div>`}</div>`).join('')||`<p class="hint">${H.length?'Nenhum voucher neste filtro.':'Nenhum voucher emitido ainda.'}</p>`;
+}
+$('fAg').onchange=$('fSt').onchange=hist;
+$('lis').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;H=le();const v=H.find(x=>x.n===b.dataset.n),a=b.dataset.a;if(!v)return;
+  if(a==='imp')return imprimir(v);
+  if(a==='pago'){if(!v.valor)return alert('Informe o valor por pessoa antes de marcar como recebido.');if(!confirm(`Confirmar que ${v.ag} pagou ${fm(total(v))} do voucher ${v.n}?`))return;v.pago=hoje()}
+  if(a==='volta')delete v.pago;
+  if(a==='valor'){const t=prompt(`Valor por pessoa do voucher ${v.n} (${pes(v.pax)}):`,v.valor?v.valor.toFixed(2).replace('.',','):'');if(t===null)return;const n=num(t);if(!(n>0))return alert('Valor inválido. Escreva como 35,00.');v.valor=n}
+  if(a==='canc'){if(!confirm(`Cancelar o voucher ${v.n}? Ele sai do total a receber e continua no histórico.`))return;v.cancelado=new Date().toISOString()}
+  grava();hist();
+};
+$('bCop').onclick=async()=>{
+  const L=H.filter(aberto).sort((a,b)=>(a.data+a.n).localeCompare(b.data+b.n)),R=resumo(),sv=L.filter(v=>!v.valor).length;
+  const t=`*Garden · Café a receber de agências*\n`+R.map(g=>`\n*${g.ag}* · ${fm(g.t)}\n`+L.filter(v=>norm(v.ag)===norm(g.ag)).map(v=>`${br(v.data).slice(0,5)} · ${v.n} · ${pes(v.pax)} · guia ${v.guia} · ${v.valor?fm(total(v)):'valor a definir'}`).join('\n')).join('\n')+`\n\n*Total a receber: ${fm(R.reduce((a,g)=>a+g.t,0))}*${sv?` (+ ${sv} com valor a definir)`:''}`;
+  try{await navigator.clipboard.writeText(t);aviso('msgC','Resumo copiado. É só colar no WhatsApp.',true)}catch{window.prompt('Copie o texto:',t)}
+};
+$('bBak').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({tipo:'voucher-cafe-garden',vouchers:H})],{type:'application/json'}));a.download=`vouchers-cafe-garden-${hoje()}.json`;document.body.append(a);a.click();a.remove()};
+const vale=v=>v&&/^CAF-\d+$/.test(v.n)&&typeof v.ag==='string'&&typeof v.guia==='string'&&Number.isInteger(v.pax)&&v.pax>0&&/^\d{4}-\d\d-\d\d$/.test(v.data)&&typeof v.valor==='number'&&typeof v.criado==='string';
+$('bRes').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());if(j.tipo!=='voucher-cafe-garden'||!Array.isArray(j.vouchers)||!j.vouchers.every(vale))throw 0;
+    H=le();const novos=j.vouchers.filter(v=>!H.some(x=>x.criado===v.criado)),ch=novos.filter(v=>H.some(x=>x.n===v.n));
+    if(ch.length){aviso('msgB',`Nada foi restaurado: ${ch.map(v=>v.n).join(', ')} já existe neste aparelho com outros dados.`);return}
+    H.push(...novos);if(grava()){tudo();aviso('msgB',novos.length?`${vq(novos.length)} restaurado(s).`:'Tudo dessa cópia já estava aqui.',true)}
+  }catch{aviso('msgB','Este arquivo não é uma cópia dos vouchers de café.')}finally{e.target.value=''}
+};
+document.querySelector('.tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.t===t);$('t-novo').classList.toggle('hid',t!=='novo');$('t-hist').classList.toggle('hid',t!=='hist');H=le();tudo()};
+function tudo(){const u=k=>[...new Map(H.map(v=>[norm(v[k]),v[k]])).values()].sort().map(x=>`<option value="${esc(x)}">`).join('');$('lAg').innerHTML=u('ag');$('lGu').innerHTML=u('guia');hist();previa()}
+addEventListener('storage',e=>{if(e.key===KEY){H=le();tudo()}});
+$('data').value=hoje();tudo();
+</script></body></html>

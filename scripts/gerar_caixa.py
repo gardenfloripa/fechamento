@@ -31,6 +31,18 @@ def cartao_faturas(casa):
       '    <span><b>Fatura para clientes · Garden Floripa</b><small>Escolher o cliente, informar o valor e baixar o PDF</small></span>\n'
       '    <span class="go">›</span>\n  </a>\n')
 
+# Voucher de café para grupos de agência (assinado pelo guia, fica a receber): só no Garden. Histórico só no aparelho.
+VOUCHER_CAFE = {'garden'}
+def cartao_voucher_cafe(casa):
+    if casa not in VOUCHER_CAFE: return ''
+    return (f'  <a class="cta" style="background:#6b4226" href="voucher-cafe/?v={V}">\n'
+      '    <span class="ic" style="font-size:22px">☕</span>\n'
+      '    <span><b>Voucher de café · agências</b><small id="vcTxt">Emitir, imprimir para o guia assinar e ver o que há a receber</small></span>\n'
+      '    <span class="go">›</span>\n  </a>\n'
+      '  <script>(function(){function f(){try{var a=JSON.parse(localStorage.getItem("vc_hist__garden")||"[]").filter(function(v){return !v.cancelado&&!v.pago});if(!a.length)return;'
+      'var t=a.reduce(function(s,v){return s+v.pax*v.valor},0),d=a.filter(function(v){return !v.valor}).length;'
+      'document.getElementById("vcTxt").textContent="A receber: R$ "+t.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" · "+a.length+(a.length>1?" vouchers":" voucher")+(d?" ("+d+" sem valor)":"")}catch(e){}}f();addEventListener("pageshow",f)})();</script>\n')
+
 def bloco_ceias(casa):
     if casa not in RESERVAS: return ''
     pag = 'gardenfloripa.github.io/fechamento/ceias' + ('/costillas' if casa == 'costillas' else '')
@@ -117,7 +129,7 @@ for casa, pasta in LINKS.items():
     p = troca(p, '  <div class="trocar" id="trocar"></div>\n', '')
     p = troca(p, "get('../')", "get('../../')")
     p = troca(p, '  <!--FICHA-->\n', link_ficha(casa))
-    p = troca(p, '  <!--FATURAS-->\n', cartao_faturas(casa))
+    p = troca(p, '  <!--FATURAS-->\n', cartao_faturas(casa) + cartao_voucher_cafe(casa))
     p = troca(p, '  <!--RESERVAS-->\n', cartao_reservas(casa))
     p = troca(p, '  <!--CEIAS-->\n', bloco_ceias(casa).replace('{V}', V))
     p = troca(p, '  <!--ESCALA-->\n', bloco_escala(casa))
@@ -157,6 +169,11 @@ for casa, pasta in LINKS.items():
     if casa in FATURAS:
         (cx / pasta / 'faturas').mkdir(exist_ok=True)
         (cx / pasta / 'faturas' / 'index.html').write_text((cx / 'modelo' / 'faturas.html').read_text(encoding='utf-8'), encoding='utf-8')
+
+    # ----- voucher de café (voucher-cafe/) -----
+    if casa in VOUCHER_CAFE:
+        (cx / pasta / 'voucher-cafe').mkdir(exist_ok=True)
+        (cx / pasta / 'voucher-cafe' / 'index.html').write_text((cx / 'modelo' / 'voucher-cafe.html').read_text(encoding='utf-8'), encoding='utf-8')
 
     # ----- tutorial (como-usar/) -----
     t = tutorial
