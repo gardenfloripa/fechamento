@@ -33,6 +33,18 @@ textarea{min-height:70px;resize:vertical}
 .prev canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 18px 50px #000a;background:#fbf8f1;display:block}
 .prev p{font-size:12px;color:var(--mut);text-align:center;margin:10px 0 0}
 @media(max-width:820px){.wrap{grid-template-columns:1fr}.prev{position:static;order:2}}
+.tk-row{display:flex;gap:10px;margin-top:10px}.tk-row select{width:auto;flex:none}.tk-row .ghost{margin-top:0;flex:1;color:var(--ink);border-color:var(--gold)}
+#tk{display:none}
+@media print{@page{size:var(--tkw,80mm) auto;margin:0}html,body{background:#fff!important}body>*:not(#tk){display:none!important}
+#tk{display:block;width:var(--tkw,80mm);padding:3mm 4mm 6mm;color:#000;font:12px/1.3 Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#tk *{color:#000}#tk .c{text-align:center}#tk img.lg{width:62%;display:block;margin:0 auto 1mm}#tk .tg{font-size:9px;letter-spacing:.25em;font-weight:700}
+#tk h1{font:800 15px/1.2 Arial,Helvetica,sans-serif;margin:2mm 0 .5mm;letter-spacing:.04em}#tk .sm{font-size:10px}#tk hr{border:0;border-top:1.4px dashed #000;margin:2.2mm 0}
+#tk .ev{font-weight:700;font-size:13px}#tk .cl{font-size:15px;font-weight:700;margin:.6mm 0 1.4mm}#tk .lb{font-size:9px;letter-spacing:.18em;font-weight:700}
+#tk .mesa{border:2px solid #000;border-radius:2mm;padding:1.5mm 0 1mm;margin:1.5mm 0}#tk .mesa b{display:block;font-size:34px;line-height:1;font-weight:800}
+#tk .g2{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:1mm}#tk .g2 b{display:block;font-size:17px}
+#tk table{width:100%;border-collapse:collapse;font-size:12px}#tk td{padding:.7mm 0}#tk td+td{text-align:right;white-space:nowrap;font-weight:700}
+#tk .sd td{font-size:15px;font-weight:800;border-top:1.4px solid #000;padding-top:1.4mm}#tk .st{display:inline-block;border:2px solid #000;padding:1mm 3mm;font-weight:800;letter-spacing:.2em;font-size:12px;margin:1.5mm 0}
+#tk .dc{font-size:10.5px;text-align:justify}#tk img.qr{width:30mm;height:30mm;display:block;margin:1mm auto}#tk .cut{margin-top:5mm;border-top:1.4px dashed #000;font-size:8px;text-align:center;padding-top:.6mm}}
 </style>
 </head>
 <body>
@@ -77,6 +89,7 @@ textarea{min-height:70px;resize:vertical}
  </div>
  </fieldset>
  <button type="submit" class="go" id="btn" disabled>Baixar voucher em PDF</button>
+ <div class="tk-row"><select id="tkw" aria-label="Largura da bobina"><option value="80mm">80 mm</option><option value="58mm">58 mm</option></select><button type="button" class="ghost" id="tkb" disabled>🧾 Imprimir na térmica do caixa</button></div>
  <button type="button" class="ghost" id="limpar">Limpar para o próximo cliente</button>
  <p class="msg" id="msg" role="status">Carregando…</p>
 </form>
@@ -184,6 +197,33 @@ function pdf(){const k=12,c=document.createElement('canvas');c.width=W*k;c.heigh
  const R=window.__QR;if(R)doc.link(R.x,R.y,R.s,R.s,{url:MAPA});const d=dados();
  doc.setProperties({title:'Voucher '+(d.num||'')+' · Garden Floripa',creator:'Garden Floripa'});
  const nm=(d.nome.split(/\s+/)[0]||'').normalize('NFD').replace(/[^\w-]/g,'');doc.save(`Voucher-Mesa-${d.mesa.replace(/[^\w-]/g,'')||'x'}${nm?'-'+nm:''}.pdf`)}
+/* ---------- térmica ---------- */
+let LOGOP='';function logoPreto(){if(LOGOP||!logo.naturalWidth)return LOGOP;const c=document.createElement('canvas');c.width=logo.naturalWidth;c.height=logo.naturalHeight;const x=c.getContext('2d');x.drawImage(logo,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);return LOGOP=c.toDataURL('image/png')}
+function qrImg(){const n=Q.getModuleCount(),s=8,c=document.createElement('canvas');c.width=c.height=(n+4)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(Q.isDark(r,k))x.fillRect((k+2)*s,(r+2)*s,s,s);return c.toDataURL('image/png')}
+const H_=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function termica(){const d=dados(),st=d.total<=0?'RESERVA':d.saldo<=0?'PAGO':d.pago>0?'SINAL PAGO':'A PAGAR';
+ const fp=d.forma==='Pix'?'Pix':d.forma.toLowerCase(),ref=d.saldo<=0?'pagamento integral':'sinal';
+ $('tk').innerHTML=`<div class="c"><img class="lg" src="${logoPreto()}" alt=""><div class="tg">FLORIPA · PÉ NA AREIA</div>
+ <h1>VOUCHER DE RESERVA<br>E RECIBO</h1><div class="sm">Nº <b>${H_(d.num||'—')}</b><br>Emitido em ${H_(d.emit)}</div></div><hr>
+ <div class="c"><div class="ev">${H_(d.evento)}</div><div>${H_([d.data,d.hora].filter(Boolean).join(' · '))}</div></div><hr>
+ <div class="lb">CLIENTE</div><div class="cl">${H_(d.nome||'—')}</div>
+ <div class="mesa c"><span class="lb">MESA</span><b>${H_(d.mesa||'—')}</b></div>
+ <div class="g2"><div><span class="lb">PESSOAS</span><b>${H_(d.pax||'—')}</b></div><div><span class="lb">HORÁRIO</span><b>${H_(d.hora||'—')}</b></div></div><hr>
+ <div class="lb">PAGAMENTO</div><table><tr><td>Valor total</td><td>${brl(d.total)}</td></tr>
+ <tr><td>${d.saldo<=0&&d.pago?'Valor recebido':'Sinal recebido'}${d.pago?`<br><span class="sm">${H_(d.quando)} · ${H_(d.forma)}</span>`:''}</td><td>${brl(d.pago)}</td></tr>
+ <tr class="sd"><td>Saldo no dia</td><td>${d.saldo?brl(d.saldo):'Quitado'}</td></tr></table>
+ <div class="c"><span class="st">${st}</span></div>
+ ${d.pago>0?`<p class="dc">Recebemos de ${H_(d.nome||'—')} a quantia de ${brl(d.pago)} (${extenso(d.pago)}), via ${H_(fp)}, em ${H_(d.quando)}, referente ao ${ref} da reserva da mesa ${H_(d.mesa||'—')} para ${H_(d.evento)}${d.data?', em '+H_(d.data):''}, no Garden Floripa.</p>`:''}
+ ${d.obs?`<hr><div class="lb">OBSERVAÇÕES</div><div>${H_(d.obs).replace(/\n/g,'<br>')}</div>`:''}<hr>
+ <div class="c"><b>Como chegar</b><img class="qr" src="${qrImg()}" alt=""><div class="sm">Rua Antenor Borges, 351<br>Canasvieiras · Florianópolis/SC<br>CEP 88054-070</div></div><hr>
+ <div class="c sm"><b>Garden Floripa Restaurante e Café Ltda</b><br>CNPJ 57.595.211/0001-31${d.atend?'<br>Atendido por '+H_(d.atend):''}<br><br><b>Apresente este voucher na entrada.</b><br>A reserva vale para a data e a mesa indicadas.</div>
+ <div class="cut">✂ - - - - - - - - - - - - - - - - - - -</div>`}
+$('tkb').addEventListener('click',()=>{if(!v('mesa')){$('msg').textContent='Preencha a mesa.';$('mesa').focus();return}
+ if(num($('pago').value)>num($('total').value)){$('msg').textContent='O valor pago está maior que o total.';$('pago').focus();return}
+ document.documentElement.style.setProperty('--tkw',$('tkw').value);termica();
+ const imgs=[...$('tk').querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{window.print();$('msg').textContent='Na janela de impressão, escolha a impressora térmica do caixa.'})});
+try{const w=localStorage.getItem('vc_tkw');if(w)$('tkw').value=w}catch(_){}
+$('tkw').addEventListener('change',()=>{try{localStorage.setItem('vc_tkw',$('tkw').value)}catch(_){}});
 /* ---------- eventos ---------- */
 document.querySelectorAll('.tipos button').forEach(b=>b.addEventListener('click',()=>{tipo=b.dataset.t;document.querySelectorAll('.tipos button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  if(tipo==='comp'&&(+v('pax')>3||!v('pax')))$('pax').value='2';if(tipo==='mesa'&&!v('pax'))$('pax').value='4';sugerir();prev();if(tipo==='outro')$('total').focus()}));
@@ -204,9 +244,10 @@ const fontes=Promise.all(FONTES.map(([fam,pk,w,s])=>new FontFace(fam,`url(https:
 $('quando').value=hoje();
 function ready(){if(!(window.qrcode&&window.jspdf))return setTimeout(ready,150);
  Q=qrcode(0,'M');Q.addData(MAPA);Q.make();
- Promise.race([fontes,new Promise(r=>setTimeout(r,2500))]).then(()=>{logo.onload=prev;logo.src=LOGO;prev();$('btn').disabled=false;$('msg').textContent=''});
+ Promise.race([fontes,new Promise(r=>setTimeout(r,2500))]).then(()=>{logo.onload=prev;logo.src=LOGO;prev();$('btn').disabled=false;$('tkb').disabled=false;$('msg').textContent=''});
  fontes.then(prev)}
 ready();
 </script>
+<div id="tk" aria-hidden="true"></div>
 </body>
 </html>
