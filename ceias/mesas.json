@@ -1,5 +1,5 @@
 {
-  "atualizado": "31/12/2026 11:30",
+  "atualizado": "31/12/2026 11:32",
   "mesas": [
     {"numero": 99, "area": "Deck", "lugares": 4, "x": 62, "y": 240, "status": "reservada", "nome": "Eliton"},
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
@@ -17,7 +17,7 @@
     {"numero": 116, "area": "Salão", "lugares": 5, "x": 566, "y": 345, "status": "reservada", "nome": "Martin"},
     {"numero": 130, "area": "Salão", "lugares": 14, "x": 690, "y": 402, "h": 173, "status": "livre", "compartilhada": true, "ocupados": 13, "nomes": ["Thaynara", "Giovanna", "Henrique", "Cristian", "Florencia", "Verônica"]},
     {"numero": 119, "area": "Salão", "lugares": 4, "x": 566, "y": 460, "status": "livre"},
-    {"numero": 120, "area": "Salão", "lugares": 4, "x": 443, "y": 460, "status": "livre"},
+    {"numero": 120, "area": "Salão", "lugares": 4, "x": 443, "y": 460, "status": "reservada", "nome": "Nelson Jr."},
     {"numero": 121, "area": "Salão", "lugares": 4, "x": 319, "y": 460, "status": "livre", "compartilhada": true, "ocupados": 2, "nomes": ["Alcione"]},
     {"numero": 122, "area": "Salão", "lugares": 4, "x": 195, "y": 460, "status": "livre", "compartilhada": true, "ocupados": 4, "nomes": ["Maurício", "Aline"]},
     {"numero": 123, "rotulo": "123+124", "area": "Salão", "lugares": 8, "x": 62, "y": 373, "h": 150, "status": "reservada", "nome": "Simona"},
