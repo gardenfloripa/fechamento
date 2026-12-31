@@ -85,7 +85,7 @@ button,input,textarea{font:inherit;color:inherit}
 <span class="kick">Praia de Canasvieiras · Florianópolis</span>
 <h1>Réveillon <em>pé na areia</em> no Garden</h1>
 <p class="lead">Ceia completa no deck de frente para o mar, luz de mesa e a virada a poucos passos da praia. Vagas limitadas: reserve pelo WhatsApp e garanta com sinal de 50% via Pix.</p>
-<div class="chips"><span>Quinta, <b>31/12</b> · 19h30</span><span><b>R$ 1.000</b> a mesa para 4</span><span>Espumante e mesa de frutas</span></div>
+<div class="chips"><span>Quinta, <b>31/12</b> · 19h30</span><span><b>R$ 1.200</b> a mesa para 4</span><span>Espumante e mesa de frutas</span></div>
 <div class="cta"><a class="btn g" href="#mapa">Escolher minha mesa</a><a class="btn o" href="#cardapios">Ver cardápio</a></div>
 <div class="cd" aria-live="off"><div class="lab"><span>Faltam para o</span><b id="cdEv">Réveillon</b></div><div class="u"><b id="cdD">--</b><small>DIAS</small></div><div class="u"><b id="cdH">--</b><small>HORAS</small></div><div class="u"><b id="cdM">--</b><small>MIN</small></div></div>
 </div>
@@ -241,7 +241,7 @@ function box(){
  const m=M.find(x=>x.numero===sel);if(!m)return;
  const s=st(m),t=`Olá! Quero reservar a mesa ${m.rotulo||m.numero} (${m.area}, ${m.lugares} lugares) no Réveillon do Garden Floripa, em 31/12/2026. Ela ainda está disponível?`;
  $('mmBox').innerHTML=`<h3>Mesa ${esc(m.rotulo||m.numero)}</h3><dl><div><dt>Área</dt><dd>${esc(m.area)}</dd></div><div><dt>Lugares</dt><dd>${esc(m.lugares)}</dd></div><div><dt>Status</dt><dd><i style="background:${s==='comp'?'var(--comp)':`var(--${s})`}"></i>${m.compartilhada===true?(s==='comp'?`Compartilhada · ${livres(m)} de ${esc(m.lugares)} livres`:'Compartilhada · lotada'):ST[s][0]}</dd></div>${nm(m)?`<div><dt>Reserva</dt><dd>${esc(nm(m))}</dd></div>`:''}${nms(m).length?`<div><dt>Já reservaram</dt><dd>${esc(nms(m).join(', '))}</dd></div>`:''}</dl>`+
- (s==='comp'?`<p>Mesa de ${esc(m.lugares)} lugares dividida entre grupos de 1 a 3 pessoas, a R$ 250 por pessoa.</p><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Quero reservar lugar na mesa compartilhada ${m.numero} (${m.area}) no Réveillon do Garden Floripa, em 31/12/2026. Ainda tem lugar?`)}" target="_blank" rel="noopener">Reservar lugar pelo WhatsApp</a><a class="btn o" href="#reservar" data-comp="1" style="margin-top:10px">Montar pedido nesta página</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:
+ (s==='comp'?`<p>Mesa de ${esc(m.lugares)} lugares dividida entre grupos de 1 a 3 pessoas, a R$ 300 por pessoa.</p><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Quero reservar lugar na mesa compartilhada ${m.numero} (${m.area}) no Réveillon do Garden Floripa, em 31/12/2026. Ainda tem lugar?`)}" target="_blank" rel="noopener">Reservar lugar pelo WhatsApp</a><a class="btn o" href="#reservar" data-comp="1" style="margin-top:10px">Montar pedido nesta página</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:
  s==='passantes'?`<p>Mesa sem reserva antecipada: no dia, ela é liberada por ordem de chegada.</p>`:s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
 }
 function pick(n){sel=M.find(m=>String(m.numero)===n)?.numero??null;draw();box();
@@ -311,7 +311,7 @@ textarea.inp{min-height:84px;resize:vertical}
 <div class="rg">
 <form class="panel" id="f" novalidate>
 <p class="lbl">1 · Como você vai?</p>
-<div class="modo" role="group" aria-label="Tipo de reserva"><button type="button" id="mdMesa" aria-pressed="true"><b>Mesa para 4</b><span>R$ 1.000 com espumante</span></button><button type="button" id="mdComp" aria-pressed="false"><b>Lugar em mesa compartilhada</b><span>1 a 3 pessoas · R$ 250 por pessoa</span></button></div>
+<div class="modo" role="group" aria-label="Tipo de reserva"><button type="button" id="mdMesa" aria-pressed="true"><b>Mesa para 4</b><span>R$ 1.200 com espumante</span></button><button type="button" id="mdComp" aria-pressed="false"><b>Lugar em mesa compartilhada</b><span>1 a 3 pessoas · R$ 300 por pessoa</span></button></div>
 <p class="lbl" id="lblQ">2 · Quantas mesas?</p>
 <div class="rows" id="rows"></div>
 <p class="hint" id="hint" hidden></p>
@@ -381,11 +381,11 @@ const WA='5548984636247';
 const PIX='';   // chave Pix (deixe vazio para a casa enviar no WhatsApp)
 const EV=[
  {id:'garden-reveillon',casa:'Garden Floripa',nome:'Réveillon pé na areia',curto:'Réveillon · Garden',data:new Date(2026,11,31,19,30),dia:'Quinta, 31/12',hora:'19h30 às 23h',cor:'#0f6a47',img:'img/garden/mesa-106.webp',
-  preco:'R$ 1.000',precoTxt:'mesa para 4 pessoas',
-  info:['1 espumante incluído por mesa','Vai em 1, 2 ou 3 pessoas? Lugar em mesa compartilhada a R$ 250 por pessoa','Mesa de frutas exclusiva','Na areia da Praia de Canasvieiras','Demais bebidas à parte','Das 23h à 01h, só o bar funciona','Não temos estacionamento'],
-  cats:[['m','Mesas para 4 pessoas',1000]],def:{m:1},
+  preco:'R$ 1.200',precoTxt:'mesa para 4 pessoas',
+  info:['1 espumante incluído por mesa','Vai em 1, 2 ou 3 pessoas? Lugar em mesa compartilhada a R$ 300 por pessoa','Mesa de frutas exclusiva','Na areia da Praia de Canasvieiras','Demais bebidas à parte','Das 23h à 01h, só o bar funciona','Não temos estacionamento'],
+  cats:[['m','Mesas para 4 pessoas',1200]],def:{m:1},
   hint:'Grupo maior que 4 ou com crianças? Escreva nas observações ou chame no WhatsApp que a equipe monta a sua mesa.',
-  comp:{cats:[['a','A partir de 11 anos',250],['k','De 6 a 10 anos',100],['c','Até 5 anos (cortesia)',0]],def:{a:1,k:0,c:0},max:3,
+  comp:{cats:[['a','A partir de 11 anos',300],['k','De 6 a 10 anos',100],['c','Até 5 anos (cortesia)',0]],def:{a:1,k:0,c:0},max:3,
    hint:'Mesa compartilhada: você divide uma mesa de 6 lugares com outros grupos. De 1 a 3 pessoas por reserva.'},
   menu:[['Cardápio',['Salmão assado','Pernil à pururuca','Caldeirada de frutos do mar','Cascata de camarão com casca','Filé ao molho madeira','Risoto de bacalhau','Batatas rústicas','Lentilha']],['Sobremesas',['Fondue de chocolate','Salada de frutas','Pudim com doce de leite','Mousse de maracujá']],['Exclusivo do Garden',['Mesa de frutas','1 espumante por mesa']]],
   nota:'Demais bebidas à parte.'}
@@ -394,7 +394,7 @@ const FAQ=[
  ['Como faço para confirmar a minha reserva?','Monte o pedido nesta página e envie pelo WhatsApp. A equipe responde com a chave Pix: a reserva fica confirmada quando você envia o comprovante do sinal de 50%. O restante é pago no dia, na casa.'],
  ['Vão crianças. E agora?','Na mesa para 4, avise nas observações. No lugar em mesa compartilhada, de 6 a 10 anos pagam R$ 100 e até 5 anos é cortesia.'],
  ['As bebidas estão incluídas?','Cada mesa para 4 inclui 1 espumante; as demais bebidas são à parte.'],
- ['Somos só 1, 2 ou 3 pessoas. Tem opção?','Sim: as mesas compartilhadas do salão (117 e 118) vendem lugar avulso, a R$ 250 por pessoa a partir de 11 anos, R$ 100 de 6 a 10 anos e cortesia até 5 anos. Você divide a mesa de 6 lugares com outros grupos. Escolha “Lugar em mesa compartilhada” na reserva.'],
+ ['Somos só 1, 2 ou 3 pessoas. Tem opção?','Sim: as mesas compartilhadas do salão (130 e 122) vendem lugar avulso, a R$ 300 por pessoa a partir de 11 anos, R$ 100 de 6 a 10 anos e cortesia até 5 anos. Você divide a mesa de 6 lugares com outros grupos. Escolha “Lugar em mesa compartilhada” na reserva.'],
  ['Somos mais de 4 pessoas. E agora?','Sem problema: escreva nas observações ou chame no WhatsApp (48) 98463-6247 que a equipe monta a melhor opção para o seu grupo.'],
  ['Que horas começa e termina?','A ceia é servida das 19h30 às 23h. Das 23h à 01h, só o bar funciona. Chegue com antecedência para se acomodar com calma.'],
  ['Tem estacionamento?','Não temos estacionamento. Programe a sua chegada com antecedência.'],

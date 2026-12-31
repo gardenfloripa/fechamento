@@ -55,13 +55,13 @@ textarea{min-height:70px;resize:vertical}
  </fieldset>
  <fieldset><legend>Pagamento (recibo)</legend>
  <div class="tipos" role="group" aria-label="Tipo de reserva">
-  <button type="button" data-t="mesa" aria-pressed="true">Mesa para 4<small>R$ 1.000</small></button>
-  <button type="button" data-t="comp" aria-pressed="false">Mesa compartilhada<small>R$ 250 por pessoa</small></button>
+  <button type="button" data-t="mesa" aria-pressed="true">Mesa para 4<small>R$ 1.200</small></button>
+  <button type="button" data-t="comp" aria-pressed="false">Mesa compartilhada<small>R$ 300 por pessoa</small></button>
   <button type="button" data-t="outro" aria-pressed="false">Outro valor<small>digitar o total</small></button>
  </div>
  <div class="row">
-  <div class="f"><label for="total">Valor total (R$)</label><input id="total" inputmode="decimal" value="1.000,00"></div>
-  <div class="f"><label for="pago">Sinal recebido (R$)</label><input id="pago" inputmode="decimal" value="500,00"></div>
+  <div class="f"><label for="total">Valor total (R$)</label><input id="total" inputmode="decimal" value="1.200,00"></div>
+  <div class="f"><label for="pago">Sinal recebido (R$)</label><input id="pago" inputmode="decimal" value="600,00"></div>
  </div>
  <div class="row">
   <div class="f"><label for="forma">Forma de pagamento</label><select id="forma"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select></div>
@@ -108,7 +108,7 @@ function agora(){return new Date().toLocaleString('pt-BR',{timeZone:'America/Sao
 function novoNum(){const d=new Date(),p=x=>String(x).padStart(2,'0');return 'GF-'+p(d.getDate())+p(d.getMonth()+1)+'-'+(v('mesa')||'000')+'-'+Math.random().toString(36).slice(2,5).toUpperCase()}
 function dados(){const total=num($('total').value),pago=Math.min(num($('pago').value),total||Infinity);
  return {nome:v('nome'),mesa:v('mesa'),pax:v('pax'),hora:v('hora'),evento:v('evento')||'Reserva',data:v('data'),total,pago,saldo:Math.max(0,total-pago),forma:$('forma').value,quando:v('quando')||hoje(),obs:v('obs'),atend:v('atend'),num:v('num'),emit:agora()}}
-function sugerir(){if(tipo==='mesa')$('total').value='1.000,00';else if(tipo==='comp')$('total').value=brl(250*(+v('pax')||1)).slice(3);
+function sugerir(){if(tipo==='mesa')$('total').value='1.200,00';else if(tipo==='comp')$('total').value=brl(300*(+v('pax')||1)).slice(3);
  if(tipo!=='outro'){$('pago').value=brl(num($('total').value)/2).slice(3)}}
 /* ---------- desenho (mm) ---------- */
 function draw(ctx,k){const d=dados(),P=pt=>pt*.3528;
