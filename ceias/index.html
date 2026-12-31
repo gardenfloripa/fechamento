@@ -77,6 +77,7 @@ button,input,textarea{font:inherit;color:inherit}
 .phone .snd{position:absolute;right:18px;bottom:18px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#0b0b0fcc;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
 @media(max-width:900px){.hero{min-height:0}.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:44px;padding-bottom:20px;gap:28px}.lugar{padding-top:36px}.hero::before{background:linear-gradient(180deg,#05050799 0%,#050507bf 55%,#0b0b0f 100%)}.phone{width:min(260px,72vw)}}
 @media(max-width:520px){.cd .u{min-width:62px}.cd .u b{font-size:24px}.hero p.lead{font-size:17px}}
+.esc{display:inline-flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 18px 12px 14px;border-radius:14px;background:linear-gradient(90deg,#3a0d17,#5a1422);border:1px solid #c9a24e;color:#fff3d6;font-weight:600;font-size:15.5px;line-height:1.35;box-shadow:0 10px 30px #0006}.esc b{color:#f6dc9c;font-size:17px}.esc i{flex:none;width:11px;height:11px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 0 #ff4d5e99;animation:escP 1.6s infinite}@keyframes escP{70%{box-shadow:0 0 0 10px #ff4d5e00}100%{box-shadow:0 0 0 0 #ff4d5e00}}@media(prefers-reduced-motion:reduce){.esc i{animation:none}}.res .esc{margin:0 0 22px}
 </style>
 <section class="hero" id="topo">
 <img class="bg" src="img/garden/hero-praia.webp" alt="" width="2000" height="1333" fetchpriority="high">
@@ -86,6 +87,7 @@ button,input,textarea{font:inherit;color:inherit}
 <h1>Réveillon <em>pé na areia</em> no Garden</h1>
 <p class="lead">Ceia completa no deck de frente para o mar, luz de mesa e a virada a poucos passos da praia. Vagas limitadas: reserve pelo WhatsApp e garanta com sinal de 50% via Pix.</p>
 <div class="chips"><span>Quinta, <b>31/12</b> · 19h30</span><span><b>R$ 1.200</b> a mesa para 4</span><span>Espumante e mesa de frutas</span></div>
+<p class="esc" id="esc1" hidden></p>
 <div class="cta"><a class="btn g" href="#mapa">Escolher minha mesa</a><a class="btn o" href="#cardapios">Ver cardápio</a></div>
 <div class="cd" aria-live="off"><div class="lab"><span>Faltam para o</span><b id="cdEv">Réveillon</b></div><div class="u"><b id="cdD">--</b><small>DIAS</small></div><div class="u"><b id="cdH">--</b><small>HORAS</small></div><div class="u"><b id="cdM">--</b><small>MIN</small></div></div>
 </div>
@@ -249,12 +251,17 @@ function pick(n){sel=M.find(m=>String(m.numero)===n)?.numero??null;draw();box();
 $('mmMs').addEventListener('click',e=>{const g=e.target.closest('.mm-t');if(g)pick(g.dataset.mesa)});
 $('mmMs').addEventListener('keydown',e=>{const g=e.target.closest('.mm-t');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.mesa)}});
 
+function escassez(){const n=M.filter(m=>m.status==='livre'&&!m.compartilhada).length,c=M.filter(m=>m.compartilhada&&m.status==='livre').reduce((t,m)=>t+Math.max(0,(+m.lugares||0)-(+m.ocupados||0)),0);
+ let t='';if(n>1)t=`<b>Últimas mesas!</b> Restam só ${n} mesas para 4`;else if(n===1)t=`<b>Última mesa!</b> Resta só 1 mesa para 4`;else if(c)t=`<b>Mesas esgotadas.</b> Restam`;
+ if(c)t+=`${n?' e ':' '}${c} lugar${c>1?'es':''} em mesa compartilhada`;
+ if(!t)t='<b>Esgotado.</b> Chame no WhatsApp para entrar na lista de espera';
+ ['esc1','esc2'].forEach(id=>{const e=$(id);if(e){e.innerHTML='<i aria-hidden="true"></i><span>'+t+'.</span>';e.hidden=false}})}
 async function load(){
  try{
   const r=await fetch('mesas.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
   const j=await r.json();if(!Array.isArray(j.mesas))throw new Error('formato');
   $('mmUp').textContent=`Atualizado em ${j.atualizado}. Planta ilustrativa, fora de escala.`;
-  const k=JSON.stringify(j);if(k===last)return;last=k;M=j.mesas;draw();box();
+  const k=JSON.stringify(j);if(k===last)return;last=k;M=j.mesas;draw();box();escassez();
  }catch(_){
   $('mmUp').innerHTML=(M.length?'Não foi possível atualizar o mapa agora.':'Não foi possível carregar o mapa agora.')+` Consulte as mesas livres pelo <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a>.`;
  }
@@ -307,6 +314,7 @@ textarea.inp{min-height:84px;resize:vertical}
 <section class="sec res" id="reservar">
 <div class="wrap">
 <div class="sh"><h2>Reserve em 1 minuto</h2><p>Monte seu pedido aqui e envie pelo WhatsApp. Nossa equipe confirma e passa a chave Pix do sinal.</p></div>
+<p class="esc" id="esc2" hidden></p>
 <div class="steps"><div><b>1</b><p>Escolha mesa para 4 ou lugar em mesa compartilhada. O total aparece na hora.</p></div><div><b>2</b><p>Envie o pedido pelo WhatsApp, já preenchido.</p></div><div><b>3</b><p>Pague 50% de sinal via Pix e receba a confirmação. O restante é pago no dia.</p></div></div>
 <div class="rg">
 <form class="panel" id="f" novalidate>
