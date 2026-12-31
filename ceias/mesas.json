@@ -1,5 +1,5 @@
 {
-  "atualizado": "31/12/2026 16:31",
+  "atualizado": "31/12/2026 16:35",
   "mesas": [
     {"numero": 99, "area": "Deck", "lugares": 4, "x": 62, "y": 240, "status": "reservada", "nome": "Eliton"},
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
@@ -20,7 +20,7 @@
     {"numero": 119, "area": "Salão", "lugares": 4, "x": 497, "y": 460, "status": "passantes"},
     {"numero": 118, "area": "Salão", "lugares": 4, "x": 597, "y": 460, "status": "reservada", "nome": "Priscila"},
     {"numero": 120, "area": "Salão", "lugares": 4, "x": 397, "y": 460, "status": "passantes"},
-    {"numero": 121, "area": "Salão", "lugares": 4, "x": 297, "y": 460, "status": "livre", "compartilhada": true, "ocupados": 4, "nomes": ["Alcione", "Carol"]},
+    {"numero": 121, "area": "Salão", "lugares": 4, "x": 297, "y": 460, "status": "livre", "compartilhada": true, "ocupados": 4, "nomes": ["Alcione", "Carolina"]},
     {"numero": 122, "area": "Salão", "lugares": 4, "x": 197, "y": 460, "status": "livre", "compartilhada": true, "ocupados": 4, "nomes": ["Maurício", "Aline"]},
     {"numero": 123, "rotulo": "123+124", "area": "Salão", "lugares": 9, "x": 62, "y": 373, "h": 150, "status": "reservada", "nome": "Simona"},
     {"numero": 125, "area": "Entrada", "lugares": 4, "x": 62, "y": 492, "status": "reservada", "nome": "Nelson"},
