@@ -13,7 +13,7 @@ window.CEIAS = {
   ],
   garden: [
     {nome: 'Réveillon pé na areia', quando: 'Quinta, 31/12 · 19h30 às 23h · Praia de Canasvieiras',
-     valores: ['Mesa para 4 pessoas: R$ 1.000 (1 espumante incluído)', 'Avulso a partir de 11 anos: R$ 250', 'Avulso de 6 a 10 anos: R$ 100', 'Até 5 anos: cortesia', 'Demais bebidas à parte'],
+     valores: ['Mesa para 4 pessoas: R$ 1.200 (1 espumante incluído)', 'Avulso a partir de 11 anos: R$ 300', 'Avulso de 6 a 10 anos: R$ 100', 'Até 5 anos: cortesia', 'Demais bebidas à parte'],
      cardapio: [
        ['Cardápio', 'Salmão assado, Pernil à pururuca, Caldeirada de frutos do mar, Cascata de camarão com casca, Filé ao molho madeira, Risoto de bacalhau, Batatas rústicas, Lentilha'],
        ['Sobremesas', 'Fondue de chocolate, Salada de frutas, Pudim com doce de leite, Mousse de maracujá'],
