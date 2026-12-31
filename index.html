@@ -1442,6 +1442,41 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}, {ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}],
+    alertas:[]},
+  {data:'2026-12-30', turno:'dia', dinheiroBruto:true, operador:'Samara', vendaSistema:13444.57, ponto:false, despesasEnviadas:false,
+    // Ficha do dia (Samara), fundo R$ 500. Athos Pay do Garden (Confrapag, total R$ 5.417,76): débito 1.437,28 · crédito 1.955,32 · PIX 2.025,16 (a ficha escreveu débito 1.437,38, mas o subtotal certo).
+    // Sicredi (Garden) (Clover): crédito 2.706,25 (11: Master 2.008,78 + Visa 697,47) · débito 1.423,26 (12: Visa 827,40 + Master 595,86) · PIX 1.440,50 (9) = 5.570,01.
+    // PagBank (15 transações, subtotal R$ 1.171,28): débito 414,40 · crédito 622,48 · PIX 134,40.
+    // Cartões R$ 12.159,05 + dinheiro R$ 2.000 (sem despesas) = R$ 14.159,05. A ficha escreveu cartões 12.159,01 e venda R$ 13.159,01 (erro de R$ 1.000 na soma).
+    // Comanda 10, caixa das 11:13 às 17:58 (79 pagamentos, suprimento R$ 475): dinheiro 2.618,68 · débito 2.862,18 · crédito 4.286,57 · PIX 3.677,14 · total 13.444,57. Outro caixa das 10:47 às 15:49 (112 pagamentos sem taxa, R$ 6.806,26, parece buffet) não está nesta ficha.
+    caixaGuardado:[{data:'30/12', v:2000.00}],
+    recebimentos:[
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:1423.26, trans:12, taxa:0.89, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:2706.25, trans:11, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'PIX', valor:1440.50, trans:9, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:414.40, trans:7, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:622.48, trans:6, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:134.40, trans:2, taxa:0, prazo:0},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:1437.28, trans:14, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:1955.32, trans:15, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:2025.16, trans:14, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:2000.00, trans:null, taxa:0, prazo:null}],
+    transCartao:90,
+    confirmar:[{t:'Ficha de 30/12: soma da venda com R$ 1.000 a menos', d:'Máquinas R$ 12.159,05 + dinheiro R$ 2.000 = R$ 14.159,05; a ficha escreveu R$ 13.159,01.'},
+      {t:'Segundo caixa do Comanda 10 em 30/12 (10:47 a 15:49)', d:'112 pagamentos sem taxa de serviço, R$ 6.806,26 (parece buffet). Não está na ficha do dia: falta a ficha e os comprovantes desse caixa.'}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}, {ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}],
     alertas:[]}
 ];
 
