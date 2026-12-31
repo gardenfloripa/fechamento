@@ -32,6 +32,7 @@ button,input,textarea{font:inherit;color:inherit}
 .btn.o{border:1.5px solid var(--gold);color:var(--gold2);background:transparent}
 .btn.wa{background:var(--wa);color:#05290f}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#reservar .steps,#reservar .rg,.act .btn.res{display:none!important}
 </style>
 </head>
 <body>
@@ -49,8 +50,8 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#topo">Ceias <span>2026/27</span></a>
-<nav aria-label="Seções"><a href="#eventos">A ceia</a><a href="#cardapios">Cardápio</a><a href="#reservar">Reservar</a><a href="#duvidas">Dúvidas</a><a href="#onde">Onde</a></nav>
-<a class="btn g" href="#reservar">Reservar</a>
+<nav aria-label="Seções"><a href="#eventos">A ceia</a><a href="#cardapios">Cardápio</a><a href="#reservar">Na hora</a><a href="#duvidas">Dúvidas</a><a href="#onde">Onde</a></nav>
+<a class="btn g" href="#reservar">Na hora</a>
 </div></header>
 
 <style>
@@ -80,8 +81,8 @@ button,input,textarea{font:inherit;color:inherit}
 <div>
 <span class="kick">Canasvieiras · Florianópolis</span>
 <h1>Réveillon com a mesa <em>pronta</em> pra você</h1>
-<p class="lead">Ceia de Réveillon no <b>Costilla's Grill</b>, quinta-feira, 31/12. Vagas limitadas: reserve pelo WhatsApp e garanta com sinal de 50% via Pix.</p>
-<div class="cta"><a class="btn g" href="#reservar">Reservar minha mesa</a><a class="btn o" href="#cardapios">Ver cardápio</a></div>
+<p class="lead">Ceia de Réveillon no <b>Costilla's Grill</b>, quinta-feira, 31/12. Reservas antecipadas encerradas: hoje o atendimento é por ordem de chegada, a partir das 19h30, com pagamento no caixa.</p>
+<div class="cta"><a class="btn g" href="#reservar">Como funciona hoje</a><a class="btn o" href="#cardapios">Ver cardápio</a></div>
 <div class="cd" aria-live="off"><div class="lab"><span>Faltam para o</span><b id="cdEv">Réveillon</b></div><div class="u"><b id="cdD">--</b><small>DIAS</small></div><div class="u"><b id="cdH">--</b><small>HORAS</small></div><div class="u"><b id="cdM">--</b><small>MIN</small></div></div>
 </div>
 <div class="stack" aria-label="Cartaz da ceia">
@@ -180,7 +181,7 @@ textarea.inp{min-height:84px;resize:vertical}
 </style>
 <section class="sec res" id="reservar">
 <div class="wrap">
-<div class="sh"><h2>Reserve em 1 minuto</h2><p>Monte seu pedido aqui e envie pelo WhatsApp. Nossa equipe confirma e passa a chave Pix do sinal.</p></div>
+<div class="sh"><h2>Atendimento por ordem de chegada</h2><p>As reservas antecipadas estão encerradas. Hoje, 31/12, das 19h30 às 23h, é só chegar ao Costilla's Grill: R$ 200 a partir de 11 anos, R$ 100 de 5 a 10 anos e cortesia até 4 anos, pagamento direto no caixa.</p><p><b>Av. Prof. Milton Leite da Costa, Canasvieiras · Florianópolis</b></p><p><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Costilla%27s%20Grill%20Canasvieiras%20Florian%C3%B3polis" target="_blank" rel="noopener">Como chegar</a></p></div>
 <div class="steps"><div><b>1</b><p>Escolha quantas pessoas vão. O total aparece na hora.</p></div><div><b>2</b><p>Envie o pedido pelo WhatsApp, já preenchido.</p></div><div><b>3</b><p>Pague 50% de sinal via Pix e receba a confirmação. O restante é pago no dia.</p></div></div>
 <div class="rg">
 <form class="panel" id="f" novalidate>
