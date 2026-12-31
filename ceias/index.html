@@ -32,6 +32,7 @@ button,input,textarea{font:inherit;color:inherit}
 .btn.o{border:1.5px solid var(--gold);color:var(--gold2);background:transparent}
 .btn.wa{background:var(--wa);color:#05290f}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#reservar .steps,#reservar .rg,#mmBox .btn.wa,#mmBox [data-comp],.act .btn.res{display:none!important}
 </style>
 </head>
 <body>
@@ -49,8 +50,8 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#topo">Réveillon <span>2026/27</span></a>
-<nav aria-label="Seções"><a href="#lugar">O lugar</a><a href="#eventos">A ceia</a><a href="#cardapios">Cardápio</a><a href="#mapa">Mapa de mesas</a><a href="#reservar">Reservar</a><a href="#duvidas">Dúvidas</a><a href="#onde">Onde</a></nav>
-<a class="btn g" href="#reservar">Reservar</a>
+<nav aria-label="Seções"><a href="#lugar">O lugar</a><a href="#eventos">A ceia</a><a href="#cardapios">Cardápio</a><a href="#mapa">Mapa de mesas</a><a href="#reservar">Sem reserva</a><a href="#duvidas">Dúvidas</a><a href="#onde">Onde</a></nav>
+<a class="btn g" href="#reservar">Na hora</a>
 </div></header>
 
 <style>
@@ -85,10 +86,10 @@ button,input,textarea{font:inherit;color:inherit}
 <div>
 <span class="kick">Praia de Canasvieiras · Florianópolis</span>
 <h1>Réveillon <em>pé na areia</em> no Garden</h1>
-<p class="lead">Ceia completa no deck de frente para o mar, luz de mesa e a virada a poucos passos da praia. Vagas limitadas: reserve pelo WhatsApp e garanta com sinal de 50% via Pix.</p>
+<p class="lead">Ceia completa no deck de frente para o mar, luz de mesa e a virada a poucos passos da praia. Reservas antecipadas encerradas: as últimas mesas ficam para quem chegar primeiro, a partir das 19h30.</p>
 <div class="chips"><span>Quinta, <b>31/12</b> · 19h30</span><span><b>R$ 1.200</b> a mesa para 4</span><span>Espumante e mesa de frutas</span></div>
 <p class="esc" id="esc1" hidden></p>
-<div class="cta"><a class="btn g" href="#mapa">Escolher minha mesa</a><a class="btn o" href="#cardapios">Ver cardápio</a></div>
+<div class="cta"><a class="btn g" href="#reservar">Como garantir sua mesa</a><a class="btn o" href="#cardapios">Ver cardápio</a></div>
 <div class="cd" aria-live="off"><div class="lab"><span>Faltam para o</span><b id="cdEv">Réveillon</b></div><div class="u"><b id="cdD">--</b><small>DIAS</small></div><div class="u"><b id="cdH">--</b><small>HORAS</small></div><div class="u"><b id="cdM">--</b><small>MIN</small></div></div>
 </div>
 <div class="phone"><video src="img/garden/video.mp4" poster="img/garden/video-capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do Garden Floripa à noite: deck, mesas e salão"></video></div>
@@ -124,7 +125,7 @@ button,input,textarea{font:inherit;color:inherit}
 <figure><img src="img/garden/salao-vidro.webp" alt="Mesas 110, 111 e 112 junto às portas de vidro" loading="lazy" width="1200" height="800"><figcaption>Salão em frente ao bar</figcaption></figure>
 </div>
 <div class="feat"><div><b>Ceia completa</b><span>Das 19h30 às 23h, com cascata de camarão, caldeirada, salmão e mais.</span></div><div><b>Espumante na mesa</b><span>1 espumante por mesa para 4 e mesa de frutas exclusiva.</span></div><div><b>Bar até a 01h</b><span>Depois da ceia, o bar segue aberto para a virada.</span></div></div>
-<div class="cta" style="justify-content:center;margin-top:30px"><a class="btn g" href="#mapa">Ver as mesas livres</a></div>
+<div class="cta" style="justify-content:center;margin-top:30px"><a class="btn g" href="#mapa">Ver o mapa de mesas</a></div>
 </div>
 </section>
 
@@ -244,17 +245,15 @@ function box(){
  const s=st(m),t=`Olá! Quero reservar a mesa ${m.rotulo||m.numero} (${m.area}, ${m.lugares} lugares) no Réveillon do Garden Floripa, em 31/12/2026. Ela ainda está disponível?`;
  $('mmBox').innerHTML=`<h3>Mesa ${esc(m.rotulo||m.numero)}</h3><dl><div><dt>Área</dt><dd>${esc(m.area)}</dd></div><div><dt>Lugares</dt><dd>${esc(m.lugares)}</dd></div><div><dt>Status</dt><dd><i style="background:${s==='comp'?'var(--comp)':`var(--${s})`}"></i>${m.compartilhada===true?(s==='comp'?`Compartilhada · ${livres(m)} de ${esc(m.lugares)} livres`:'Compartilhada · lotada'):ST[s][0]}</dd></div>${nm(m)?`<div><dt>Reserva</dt><dd>${esc(nm(m))}</dd></div>`:''}${nms(m).length?`<div><dt>Já reservaram</dt><dd>${esc(nms(m).join(', '))}</dd></div>`:''}</dl>`+
  (s==='comp'?`<p>Mesa de ${esc(m.lugares)} lugares dividida entre grupos de 1 a 3 pessoas, a R$ 300 por pessoa.</p><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Quero reservar lugar na mesa compartilhada ${m.numero} (${m.area}) no Réveillon do Garden Floripa, em 31/12/2026. Ainda tem lugar?`)}" target="_blank" rel="noopener">Reservar lugar pelo WhatsApp</a><a class="btn o" href="#reservar" data-comp="1" style="margin-top:10px">Montar pedido nesta página</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:
- s==='passantes'?`<p>Mesa sem reserva antecipada: no dia, ela é liberada por ordem de chegada.</p>`:s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
+ s==='passantes'?`<p>Mesa sem reserva: liberada hoje por ordem de chegada, a partir das 19h30. Pagamento na hora, no caixa.</p>`:s==='livre'?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="mm-av">A reserva só vale depois da confirmação da equipe.</p>`:`<p>Esta mesa não está disponível. Escolha uma mesa livre no mapa.</p>`);
 }
 function pick(n){sel=M.find(m=>String(m.numero)===n)?.numero??null;draw();box();
  if(innerWidth<=920)$('mmBox').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 $('mmMs').addEventListener('click',e=>{const g=e.target.closest('.mm-t');if(g)pick(g.dataset.mesa)});
 $('mmMs').addEventListener('keydown',e=>{const g=e.target.closest('.mm-t');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.mesa)}});
 
-function escassez(){const n=M.filter(m=>m.status==='livre'&&!m.compartilhada).length,c=M.filter(m=>m.compartilhada&&m.status==='livre').reduce((t,m)=>t+Math.max(0,(+m.lugares||0)-(+m.ocupados||0)),0);
- let t='';if(n>1)t=`<b>Últimas mesas!</b> Restam só ${n} mesas para 4`;else if(n===1)t=`<b>Última mesa!</b> Resta só 1 mesa para 4`;else if(c)t=`<b>Mesas esgotadas.</b> Restam`;
- if(c)t+=`${n?' e ':' '}${c} lugar${c>1?'es':''} em mesa compartilhada`;
- if(!t)t='<b>Esgotado.</b> Chame no WhatsApp para entrar na lista de espera';
+function escassez(){const n=M.filter(m=>m.status==='passantes').length,c=M.filter(m=>m.compartilhada&&m.status==='livre').reduce((t,m)=>t+Math.max(0,(+m.lugares||0)-(+m.ocupados||0)),0);
+ let t=`<b>Reservas antecipadas encerradas.</b> ${n?`Restam ${n} mesa${n>1?'s':''} para quem chegar primeiro${c?` e ${c} lugar${c>1?'es':''} em mesa compartilhada`:''}, a partir das 19h30`:'Casa cheia! Chame no WhatsApp para saber se abriu alguma vaga'}`;
  ['esc1','esc2'].forEach(id=>{const e=$(id);if(e){e.innerHTML='<i aria-hidden="true"></i><span>'+t+'.</span>';e.hidden=false}})}
 async function load(){
  try{
@@ -313,7 +312,7 @@ textarea.inp{min-height:84px;resize:vertical}
 </style>
 <section class="sec res" id="reservar">
 <div class="wrap">
-<div class="sh"><h2>Reserve em 1 minuto</h2><p>Monte seu pedido aqui e envie pelo WhatsApp. Nossa equipe confirma e passa a chave Pix do sinal.</p></div>
+<div class="sh"><h2>Vendas antecipadas encerradas</h2><p>As últimas mesas ficam para quem chegar primeiro. É só vir ao Garden a partir das 19h30 e garantir a sua direto no caixa: mesa para 4 a R$ 1.200 (com espumante) ou lugar em mesa compartilhada a R$ 300 por pessoa.</p></div>
 <p class="esc" id="esc2" hidden></p>
 <div class="steps"><div><b>1</b><p>Escolha mesa para 4 ou lugar em mesa compartilhada. O total aparece na hora.</p></div><div><b>2</b><p>Envie o pedido pelo WhatsApp, já preenchido.</p></div><div><b>3</b><p>Pague 50% de sinal via Pix e receba a confirmação. O restante é pago no dia.</p></div></div>
 <div class="rg">

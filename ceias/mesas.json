@@ -1,5 +1,5 @@
 {
-  "atualizado": "31/12/2026 12:49",
+  "atualizado": "31/12/2026 13:01",
   "mesas": [
     {"numero": 99, "area": "Deck", "lugares": 4, "x": 62, "y": 240, "status": "reservada", "nome": "Eliton"},
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
@@ -17,13 +17,13 @@
     {"numero": 116, "area": "Salão", "lugares": 5, "x": 497, "y": 345, "status": "reservada", "nome": "Martin"},
     {"numero": 117, "area": "Salão", "lugares": 4, "x": 597, "y": 345, "status": "reservada", "nome": "Nelson Jr."},
     {"numero": 130, "area": "Salão", "lugares": 13, "x": 690, "y": 402, "h": 173, "status": "livre", "compartilhada": true, "ocupados": 13, "nomes": ["Thaynara", "Giovanna", "Henrique", "Cristian", "Florencia", "Verônica"]},
-    {"numero": 119, "area": "Salão", "lugares": 4, "x": 497, "y": 460, "status": "livre"},
+    {"numero": 119, "area": "Salão", "lugares": 4, "x": 497, "y": 460, "status": "passantes"},
     {"numero": 118, "area": "Salão", "lugares": 4, "x": 597, "y": 460, "status": "passantes"},
     {"numero": 120, "area": "Salão", "lugares": 4, "x": 397, "y": 460, "status": "passantes"},
     {"numero": 121, "area": "Salão", "lugares": 4, "x": 297, "y": 460, "status": "livre", "compartilhada": true, "ocupados": 2, "nomes": ["Alcione"]},
     {"numero": 122, "area": "Salão", "lugares": 4, "x": 197, "y": 460, "status": "livre", "compartilhada": true, "ocupados": 4, "nomes": ["Maurício", "Aline"]},
     {"numero": 123, "rotulo": "123+124", "area": "Salão", "lugares": 8, "x": 62, "y": 373, "h": 150, "status": "reservada", "nome": "Simona"},
     {"numero": 125, "area": "Entrada", "lugares": 4, "x": 62, "y": 492, "status": "reservada", "nome": "Nelson"},
-    {"numero": 126, "area": "Entrada", "lugares": 4, "x": 196, "y": 570, "status": "livre"}
+    {"numero": 126, "area": "Entrada", "lugares": 4, "x": 196, "y": 570, "status": "passantes"}
   ]
 }
