@@ -44,7 +44,7 @@ textarea{min-height:70px;resize:vertical}
 #tk .g2{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:1mm}#tk .g2 b{display:block;font-size:17px}
 #tk table{width:100%;border-collapse:collapse;font-size:12px}#tk td{padding:.7mm 0}#tk td+td{text-align:right;white-space:nowrap;font-weight:700}
 #tk .sd td{font-size:15px;font-weight:800;border-top:1.4px solid #000;padding-top:1.4mm}#tk .st{display:inline-block;border:2px solid #000;padding:1mm 3mm;font-weight:800;letter-spacing:.2em;font-size:12px;margin:1.5mm 0}
-#tk .dc{font-size:10.5px;text-align:justify}#tk img.qr{width:30mm;height:30mm;display:block;margin:1mm auto}#tk .cut{margin-top:5mm;border-top:1.4px dashed #000;font-size:8px;text-align:center;padding-top:.6mm}}
+#tk .dc{font-size:10.5px;text-align:justify}#tk img.qr{width:30mm;height:30mm;display:block;margin:1mm auto}#tk .sr{border:2px solid #000;border-radius:2mm;margin:2mm 0;padding:1.5mm 0}#tk .sr b{display:block;font-size:24px;font-weight:800;line-height:1.1}#tk .ck{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 2mm;margin:1.2mm 0 2mm;font-size:12.5px}#tk .ck2{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700}#tk .ln{display:flex;align-items:flex-end;gap:1.5mm;margin-top:3.2mm;font-size:12px}#tk .ln i{flex:1;border-bottom:1px solid #000;height:1px}#tk .g2.mesa b{font-size:30px}#tk .cut{margin-top:5mm;border-top:1.4px dashed #000;font-size:8px;text-align:center;padding-top:.6mm}}
 </style>
 </head>
 <body>
@@ -89,7 +89,7 @@ textarea{min-height:70px;resize:vertical}
  </div>
  </fieldset>
  <button type="submit" class="go" id="btn" disabled>Baixar voucher em PDF</button>
- <div class="tk-row"><select id="tkw" aria-label="Largura da bobina"><option value="80mm">80 mm</option><option value="58mm">58 mm</option></select><button type="button" class="ghost" id="tkb" disabled>🧾 Imprimir na térmica do caixa</button></div>
+ <div class="tk-row"><select id="tkw" aria-label="Largura da bobina"><option value="80mm">80 mm</option><option value="58mm">58 mm</option></select><button type="button" class="ghost" id="tkb" disabled>🧾 Imprimir controle na térmica</button></div>
  <button type="button" class="ghost" id="limpar">Limpar para o próximo cliente</button>
  <p class="msg" id="msg" role="status">Carregando…</p>
 </form>
@@ -203,20 +203,18 @@ function qrImg(){const n=Q.getModuleCount(),s=8,c=document.createElement('canvas
 const H_=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function termica(){const d=dados(),st=d.total<=0?'RESERVA':d.saldo<=0?'PAGO':d.pago>0?'SINAL PAGO':'A PAGAR';
  const fp=d.forma==='Pix'?'Pix':d.forma.toLowerCase(),ref=d.saldo<=0?'pagamento integral':'sinal';
- $('tk').innerHTML=`<div class="c"><img class="lg" src="${logoPreto()}" alt=""><div class="tg">FLORIPA · PÉ NA AREIA</div>
- <h1>VOUCHER DE RESERVA<br>E RECIBO</h1><div class="sm">Nº <b>${H_(d.num||'—')}</b><br>Emitido em ${H_(d.emit)}</div></div><hr>
+ $('tk').innerHTML=`<div class="c"><img class="lg" src="${logoPreto()}" alt=""><h1>CONTROLE DE RESERVA</h1><div class="sm">Nº <b>${H_(d.num||'—')}</b> · emitido em ${H_(d.emit)}</div></div><hr>
  <div class="c"><div class="ev">${H_(d.evento)}</div><div>${H_([d.data,d.hora].filter(Boolean).join(' · '))}</div></div><hr>
  <div class="lb">CLIENTE</div><div class="cl">${H_(d.nome||'—')}</div>
- <div class="mesa c"><span class="lb">MESA</span><b>${H_(d.mesa||'—')}</b></div>
- <div class="g2"><div><span class="lb">PESSOAS</span><b>${H_(d.pax||'—')}</b></div><div><span class="lb">HORÁRIO</span><b>${H_(d.hora||'—')}</b></div></div><hr>
- <div class="lb">PAGAMENTO</div><table><tr><td>Valor total</td><td>${brl(d.total)}</td></tr>
- <tr><td>${d.saldo<=0&&d.pago?'Valor recebido':'Sinal recebido'}${d.pago?`<br><span class="sm">${H_(d.quando)} · ${H_(d.forma)}</span>`:''}</td><td>${brl(d.pago)}</td></tr>
- <tr class="sd"><td>Saldo no dia</td><td>${d.saldo?brl(d.saldo):'Quitado'}</td></tr></table>
- <div class="c"><span class="st">${st}</span></div>
- ${d.pago>0?`<p class="dc">Recebemos de ${H_(d.nome||'—')} a quantia de ${brl(d.pago)} (${extenso(d.pago)}), via ${H_(fp)}, em ${H_(d.quando)}, referente ao ${ref} da reserva da mesa ${H_(d.mesa||'—')} para ${H_(d.evento)}${d.data?', em '+H_(d.data):''}, no Garden Floripa.</p>`:''}
+ <div class="g2 mesa"><div><span class="lb">MESA</span><b>${H_(d.mesa||'—')}</b></div><div><span class="lb">PESSOAS</span><b>${H_(d.pax||'—')}</b></div></div><hr>
+ <table><tr><td>Valor total da reserva</td><td>${brl(d.total)}</td></tr>
+ <tr><td>${d.saldo<=0&&d.pago?'Valor recebido':'Sinal recebido'}${d.pago?`<br><span class="sm">${H_(d.quando)} · ${H_(d.forma)}</span>`:''}</td><td>${brl(d.pago)}</td></tr></table>
+ <div class="sr c"><span class="lb">${d.saldo?'SALDO A RECEBER':'SITUAÇÃO'}</span><b>${d.saldo?brl(d.saldo):'QUITADO'}</b></div>
+ ${d.saldo?`<div class="lb">RECEBIMENTO DO SALDO</div><div class="ck"><span>☐ Pix</span><span>☐ Crédito</span><span>☐ Débito</span><span>☐ Dinheiro</span></div>
+ <div class="ln">Valor recebido: R$<i></i></div><div class="ln">Hora:<i></i>Caixa:<i></i></div>`:''}
  ${d.obs?`<hr><div class="lb">OBSERVAÇÕES</div><div>${H_(d.obs).replace(/\n/g,'<br>')}</div>`:''}<hr>
- <div class="c"><b>Como chegar</b><img class="qr" src="${qrImg()}" alt=""><div class="sm">Rua Antenor Borges, 351<br>Canasvieiras · Florianópolis/SC<br>CEP 88054-070</div></div><hr>
- <div class="c sm"><b>Garden Floripa Restaurante e Café Ltda</b><br>CNPJ 57.595.211/0001-31${d.atend?'<br>Atendido por '+H_(d.atend):''}<br><br><b>Apresente este voucher na entrada.</b><br>A reserva vale para a data e a mesa indicadas.</div>
+ <div class="ck2"><span>☐ Cliente chegou</span><span>☐ Saldo pago</span></div><hr>
+ <div class="c sm">Garden Floripa Restaurante e Café Ltda · CNPJ 57.595.211/0001-31${d.atend?'<br>Reserva feita por '+H_(d.atend):''}<br><b>Via do caixa</b></div>
  <div class="cut">✂ - - - - - - - - - - - - - - - - - - -</div>`}
 $('tkb').addEventListener('click',()=>{if(!v('mesa')){$('msg').textContent='Preencha a mesa.';$('mesa').focus();return}
  if(num($('pago').value)>num($('total').value)){$('msg').textContent='O valor pago está maior que o total.';$('pago').focus();return}
