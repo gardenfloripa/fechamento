@@ -185,6 +185,10 @@ dict(d="2026-12-29",t="Jantar",op="João Victor",maq=[("Sicredi",771,2932,5085,0
  rec=[("Voucher Beggia",23,1265),("Voucher Futsal",37,2035),("Operadora 360",13,715)],eq=[("Paulo (cozinha)",120),("Agustín",120),("Juan",120),("Jonas",120),("Mateus",120)],comp=[],com=0,out=[],amaze=(0,0),
  grupos="Fundo de caixa cobriu R$ 110 das despesas (reposição −R$ 110)",ficha=(10528,14543),
  nota="Food Voucher lançado como Voucher Futsal; OP 360 lançado como Operadora 360"),
+dict(d="2026-12-30",t="Jantar",op="João Victor",maq=[("PagBank",772,3850.50,4311.50,0)],esp=(3400,631,50,0),
+ rec=[("Voucher Costillas",2,110),("Voucher Beggia",20,1100),("Voucher Futsal",62,3410)],eq=[("Celenes (fogo)",240),("Mateus P.",240),("Juan",100)],comp=[("Padaria",51)],com=0,out=[],amaze=(0,0),
+ grupos="R$ 50 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 50)",ficha=(13015,17635),
+ nota="Food Voucher lançado como Voucher Futsal"),
 ]
 
 # ---------- cálculos e conferência ----------
