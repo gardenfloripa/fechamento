@@ -44,7 +44,7 @@ textarea{min-height:70px;resize:vertical}
 #tk .g2{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:1mm}#tk .g2 b{display:block;font-size:17px}
 #tk table{width:100%;border-collapse:collapse;font-size:12px}#tk td{padding:.7mm 0}#tk td+td{text-align:right;white-space:nowrap;font-weight:700}
 #tk .sd td{font-size:15px;font-weight:800;border-top:1.4px solid #000;padding-top:1.4mm}#tk .st{display:inline-block;border:2px solid #000;padding:1mm 3mm;font-weight:800;letter-spacing:.2em;font-size:12px;margin:1.5mm 0}
-#tk .dc{font-size:10.5px;text-align:justify}#tk img.qr{width:30mm;height:30mm;display:block;margin:1mm auto}#tk .sr{border:2px solid #000;border-radius:2mm;margin:2mm 0;padding:1.5mm 0}#tk .sr b{display:block;font-size:24px;font-weight:800;line-height:1.1}#tk .ck{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 2mm;margin:1.2mm 0 2mm;font-size:12.5px}#tk .ck2{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700}#tk .ln{display:flex;align-items:flex-end;gap:1.5mm;margin-top:3.2mm;font-size:12px}#tk .ln i{flex:1;border-bottom:1px solid #000;height:1px}#tk .g2.mesa b{font-size:30px}#tk .cut{margin-top:5mm;border-top:1.4px dashed #000;font-size:8px;text-align:center;padding-top:.6mm}}
+#tk .dc{font-size:10.5px;text-align:justify}#tk img.qr{width:30mm;height:30mm;display:block;margin:1mm auto}#tk .sr{border:2px solid #000;border-radius:2mm;margin:2mm 0;padding:1.5mm 0}#tk .sr b{display:block;font-size:24px;font-weight:800;line-height:1.1}#tk .ck{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 2mm;margin:1.2mm 0 2mm;font-size:12.5px}#tk .ax{border:1.4px dashed #000;border-radius:2mm;padding:2.5mm 1mm;font-size:11px;font-weight:700;margin:1mm 0}#tk .ck2{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700}#tk .ln{display:flex;align-items:flex-end;gap:1.5mm;margin-top:3.2mm;font-size:12px}#tk .ln i{flex:1;border-bottom:1px solid #000;height:1px}#tk .g2.mesa b{font-size:30px}#tk .cut{margin-top:5mm;border-top:1.4px dashed #000;font-size:8px;text-align:center;padding-top:.6mm}}
 </style>
 </head>
 <body>
@@ -210,8 +210,8 @@ function termica(){const d=dados(),st=d.total<=0?'RESERVA':d.saldo<=0?'PAGO':d.p
  <table><tr><td>Valor total da reserva</td><td>${brl(d.total)}</td></tr>
  <tr><td>${d.saldo<=0&&d.pago?'Valor recebido':'Sinal recebido'}${d.pago?`<br><span class="sm">${H_(d.quando)} · ${H_(d.forma)}</span>`:''}</td><td>${brl(d.pago)}</td></tr></table>
  <div class="sr c"><span class="lb">${d.saldo?'SALDO A RECEBER':'SITUAÇÃO'}</span><b>${d.saldo?brl(d.saldo):'QUITADO'}</b></div>
- ${d.saldo?`<div class="lb">RECEBIMENTO DO SALDO</div><div class="ck"><span>☐ Pix</span><span>☐ Crédito</span><span>☐ Débito</span><span>☐ Dinheiro</span></div>
- <div class="ln">Valor recebido: R$<i></i></div><div class="ln">Hora:<i></i>Caixa:<i></i></div>`:''}
+ ${d.saldo?`<div class="ax c">Anexar aqui o comprovante<br>da maquininha do saldo</div>`:''}
+
  ${d.obs?`<hr><div class="lb">OBSERVAÇÕES</div><div>${H_(d.obs).replace(/\n/g,'<br>')}</div>`:''}<hr>
  <div class="ck2"><span>☐ Cliente chegou</span><span>☐ Saldo pago</span></div><hr>
  <div class="c sm">Garden Floripa Restaurante e Café Ltda · CNPJ 57.595.211/0001-31${d.atend?'<br>Reserva feita por '+H_(d.atend):''}<br><b>Via do caixa</b></div>
