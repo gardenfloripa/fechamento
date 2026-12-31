@@ -1,5 +1,5 @@
 {
-  "atualizado": "31/12/2026 11:28",
+  "atualizado": "31/12/2026 11:30",
   "mesas": [
     {"numero": 99, "area": "Deck", "lugares": 4, "x": 62, "y": 240, "status": "reservada", "nome": "Eliton"},
     {"numero": 100, "area": "Deck", "lugares": 4, "x": 62, "y": 125, "status": "reservada", "nome": "Clarice"},
@@ -9,7 +9,7 @@
     {"numero": 104, "area": "Deck", "lugares": 4, "x": 492, "y": 125, "status": "reservada", "nome": "Cátia"},
     {"numero": 105, "area": "Deck", "lugares": 4, "x": 591, "y": 125, "status": "reservada", "nome": "Ricardo"},
     {"numero": 106, "rotulo": "106+107", "area": "Deck", "lugares": 8, "x": 690, "y": 182, "h": 173, "status": "reservada", "nome": "Adriana"},
-    {"numero": 112, "area": "Deck", "lugares": 4, "x": 195, "y": 240, "status": "reservada", "nome": "Nelson Jr."},
+    {"numero": 112, "area": "Deck", "lugares": 4, "x": 195, "y": 240, "status": "reservada", "nome": "Franciny"},
     {"numero": 108, "rotulo": "108 a 111", "area": "Deck", "lugares": 20, "x": 442, "y": 240, "w": 385, "status": "reservada", "nome": "Simonei"},
     {"numero": 113, "area": "Salão", "lugares": 4, "x": 195, "y": 345, "status": "reservada", "nome": "Janderson"},
     {"numero": 114, "area": "Salão", "lugares": 4, "x": 443, "y": 345, "status": "reservada", "nome": "Jane"},
