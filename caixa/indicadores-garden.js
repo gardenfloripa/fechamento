@@ -1,86 +1,86 @@
 /* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */
 window.IND_GARDEN = {
- "fonte": "Sistema do Garden: produtos vendidos (30/12 10:50) e taxas (30/12 10:50)",
- "ate": "2026-12-29",
+ "fonte": "Sistema do Garden: produtos vendidos (31/12 00:46) e taxas (31/12 00:46)",
+ "ate": "2026-12-30",
  "de": "2026-12-11",
- "vendas": 120794.7,
- "itens": 3038,
+ "vendas": 133747.6,
+ "itens": 3343,
  "buffet": {
   "pessoas": 34,
   "valor": 2040.0,
   "medio": 60.0
  },
  "semBuffet": {
-  "itens": 2948,
-  "valor": 118124.7,
-  "medioItem": 40.07
+  "itens": 3243,
+  "valor": 130947.6,
+  "medioItem": 40.38
  },
- "medioItem": 39.76,
+ "medioItem": 40.01,
  "topBebidas": [
   {
    "n": "Original 600 ml",
-   "q": 265,
-   "v": 6625.0
+   "q": 287,
+   "v": 7175.0
   },
   {
    "n": "Água sem gás",
-   "q": 239,
-   "v": 1928.0
+   "q": 261,
+   "v": 2105.0
   },
   {
    "n": "Coca-Cola",
-   "q": 210,
-   "v": 2115.0
+   "q": 230,
+   "v": 2320.0
   },
   {
    "n": "Caipirinha de limão 500 ml",
-   "q": 179,
-   "v": 5460.0
+   "q": 199,
+   "v": 6075.0
   },
   {
    "n": "Coca Zero Lata",
-   "q": 137,
-   "v": 1404.0
+   "q": 153,
+   "v": 1566.0
   }
  ],
  "topComidas": [
   {
    "n": "Batata frita",
-   "q": 146,
-   "v": 6132.0
+   "q": 163,
+   "v": 6846.0
   },
   {
    "n": "Iscas de peixe",
-   "q": 91,
-   "v": 7735.0
+   "q": 112,
+   "v": 9520.0
   },
   {
    "n": "Camarão à milanesa (porção)",
-   "q": 44,
-   "v": 6160.0
+   "q": 48,
+   "v": 6720.0
   },
   {
    "n": "Fritas cheddar e bacon",
-   "q": 42,
-   "v": 2520.0
+   "q": 43,
+   "v": 2580.0
   },
   {
    "n": "Iscas Frango Milanesa",
-   "q": 35,
-   "v": 2520.0
+   "q": 40,
+   "v": 2880.0
   }
  ],
  "topCaros": [
   {
    "n": "Tábua Garden",
-   "q": 22,
-   "v": 7040.0,
+   "q": 26,
+   "v": 8320.0,
    "p": 320.0
   },
   {
    "n": "Picanha",
-   "q": 9,
-   "v": 2340.0,
+   "q": 10,
+   "v": 2600.0,
    "p": 260.0
   },
   {
@@ -91,8 +91,8 @@ window.IND_GARDEN = {
   },
   {
    "n": "Tábua do Mar",
-   "q": 17,
-   "v": 4080.0,
+   "q": 18,
+   "v": 4320.0,
    "p": 240.0
   },
   {
@@ -105,110 +105,110 @@ window.IND_GARDEN = {
  "top": [
   {
    "n": "Original 600 ml",
-   "q": 265,
-   "v": 6625.0
+   "q": 287,
+   "v": 7175.0
   },
   {
    "n": "Água sem gás",
-   "q": 239,
-   "v": 1928.0
+   "q": 261,
+   "v": 2105.0
   },
   {
    "n": "Coca-Cola",
-   "q": 210,
-   "v": 2115.0
+   "q": 230,
+   "v": 2320.0
   },
   {
    "n": "Caipirinha de limão 500 ml",
-   "q": 179,
-   "v": 5460.0
+   "q": 199,
+   "v": 6075.0
   },
   {
    "n": "Batata frita",
-   "q": 146,
-   "v": 6132.0
+   "q": 163,
+   "v": 6846.0
   },
   {
    "n": "Coca Zero Lata",
-   "q": 137,
-   "v": 1404.0
-  },
-  {
-   "n": "Água com gás",
-   "q": 117,
-   "v": 958.0
+   "q": 153,
+   "v": 1566.0
   },
   {
    "n": "Heineken 600 ml",
-   "q": 113,
-   "v": 3390.0
+   "q": 139,
+   "v": 4170.0
+  },
+  {
+   "n": "Água com gás",
+   "q": 129,
+   "v": 1054.0
   },
   {
    "n": "Água de coco",
-   "q": 113,
-   "v": 2260.0
+   "q": 118,
+   "v": 2360.0
   },
   {
    "n": "Iscas de peixe",
-   "q": 91,
-   "v": 7735.0
+   "q": 112,
+   "v": 9520.0
   }
  ],
  "topValor": [
   {
    "n": "Iscas de peixe",
-   "q": 91,
-   "v": 7735.0
+   "q": 112,
+   "v": 9520.0
   },
   {
    "n": "Tábua Garden",
-   "q": 22,
-   "v": 7040.0
+   "q": 26,
+   "v": 8320.0
   },
   {
    "n": "Original 600 ml",
-   "q": 265,
-   "v": 6625.0
-  },
-  {
-   "n": "Camarão à milanesa (porção)",
-   "q": 44,
-   "v": 6160.0
+   "q": 287,
+   "v": 7175.0
   },
   {
    "n": "Batata frita",
-   "q": 146,
-   "v": 6132.0
+   "q": 163,
+   "v": 6846.0
+  },
+  {
+   "n": "Camarão à milanesa (porção)",
+   "q": 48,
+   "v": 6720.0
   },
   {
    "n": "Caipirinha de limão 500 ml",
-   "q": 179,
-   "v": 5460.0
+   "q": 199,
+   "v": 6075.0
   },
   {
    "n": "Tábua do Mar",
-   "q": 17,
-   "v": 4080.0
+   "q": 18,
+   "v": 4320.0
   },
   {
    "n": "Heineken 600 ml",
-   "q": 113,
-   "v": 3390.0
+   "q": 139,
+   "v": 4170.0
   },
   {
    "n": "Peixe grelhado ou à dorê",
-   "q": 19,
-   "v": 3192.0
+   "q": 22,
+   "v": 3696.0
   },
   {
-   "n": "Bife à Milanesa",
-   "q": 17,
-   "v": 3060.0
+   "n": "Tábua de Carne",
+   "q": 18,
+   "v": 3420.0
   }
  ],
  "taxa": {
-  "total": 12488.13,
-  "base": 104067.7,
+  "total": 13746.8,
+  "base": 114556.6,
   "pct": 12.0,
   "dias": [
    {
@@ -324,9 +324,15 @@ window.IND_GARDEN = {
     "base": 10639.0,
     "taxa": 1276.68,
     "acum": 12488.13
+   },
+   {
+    "d": "2026-12-30",
+    "base": 10488.9,
+    "taxa": 1258.67,
+    "acum": 13746.8
    }
   ],
-  "sobreVendas": 10.34,
+  "sobreVendas": 10.28,
   "garcons": [
    {
     "n": "Juan Garcia",
@@ -355,9 +361,9 @@ window.IND_GARDEN = {
    },
    {
     "n": "Fernanda Ledesma",
-    "taxa": 2361.24,
-    "base": 19677.0,
-    "dias": 13,
+    "taxa": 2423.28,
+    "base": 20194.0,
+    "dias": 14,
     "pd": {
      "2026-12-13": 8.64,
      "2026-12-16": 101.28,
@@ -371,14 +377,15 @@ window.IND_GARDEN = {
      "2026-12-26": 153.12,
      "2026-12-27": 215.64,
      "2026-12-28": 408.48,
-     "2026-12-29": 133.68
+     "2026-12-29": 133.68,
+     "2026-12-30": 62.04
     }
    },
    {
     "n": "Santiago Britez",
-    "taxa": 1958.52,
-    "base": 16321.0,
-    "dias": 11,
+    "taxa": 2361.96,
+    "base": 19683.0,
+    "dias": 12,
     "pd": {
      "2026-12-17": 29.28,
      "2026-12-18": 84.84,
@@ -390,14 +397,15 @@ window.IND_GARDEN = {
      "2026-12-25": 221.4,
      "2026-12-26": 111.48,
      "2026-12-27": 240.24,
-     "2026-12-29": 353.04
+     "2026-12-29": 353.04,
+     "2026-12-30": 403.44
     }
    },
    {
     "n": "Agustin Barela",
-    "taxa": 1946.38,
-    "base": 16219.8,
-    "dias": 16,
+    "taxa": 2207.61,
+    "base": 18396.7,
+    "dias": 17,
     "pd": {
      "2026-12-11": 57.96,
      "2026-12-12": 20.64,
@@ -414,7 +422,8 @@ window.IND_GARDEN = {
      "2026-12-25": 111.0,
      "2026-12-26": 172.19,
      "2026-12-27": 280.92,
-     "2026-12-28": 209.51
+     "2026-12-28": 209.51,
+     "2026-12-30": 261.23
     }
    },
    {
@@ -434,10 +443,24 @@ window.IND_GARDEN = {
     }
    },
    {
+    "n": "Isaias Severo",
+    "taxa": 891.36,
+    "base": 7428.0,
+    "dias": 6,
+    "pd": {
+     "2026-12-22": 4.8,
+     "2026-12-23": 186.6,
+     "2026-12-24": 103.92,
+     "2026-12-25": 132.72,
+     "2026-12-27": 66.36,
+     "2026-12-30": 396.96
+    }
+   },
+   {
     "n": "Vinicius Alves",
-    "taxa": 837.47,
-    "base": 6978.9,
-    "dias": 14,
+    "taxa": 881.99,
+    "base": 7349.9,
+    "dias": 15,
     "pd": {
      "2026-12-11": 157.92,
      "2026-12-12": 112.8,
@@ -452,20 +475,8 @@ window.IND_GARDEN = {
      "2026-12-25": 62.16,
      "2026-12-26": 50.64,
      "2026-12-27": 53.28,
-     "2026-12-28": 52.56
-    }
-   },
-   {
-    "n": "Isaias Severo",
-    "taxa": 494.4,
-    "base": 4120.0,
-    "dias": 5,
-    "pd": {
-     "2026-12-22": 4.8,
-     "2026-12-23": 186.6,
-     "2026-12-24": 103.92,
-     "2026-12-25": 132.72,
-     "2026-12-27": 66.36
+     "2026-12-28": 52.56,
+     "2026-12-30": 44.52
     }
    },
    {
@@ -481,13 +492,14 @@ window.IND_GARDEN = {
    },
    {
     "n": "Samara",
-    "taxa": 66.0,
-    "base": 550.0,
-    "dias": 3,
+    "taxa": 156.48,
+    "base": 1304.0,
+    "dias": 4,
     "pd": {
      "2026-12-26": 39.6,
      "2026-12-27": 8.64,
-     "2026-12-28": 17.76
+     "2026-12-28": 17.76,
+     "2026-12-30": 90.48
     }
    }
   ]
@@ -501,8 +513,8 @@ window.IND_GARDEN = {
  "tendencias": {
   "recente": {
    "de": "2026-12-24",
-   "ate": "2026-12-29",
-   "dias": 6
+   "ate": "2026-12-30",
+   "dias": 7
   },
   "antes": {
    "de": "2026-12-11",
@@ -513,75 +525,66 @@ window.IND_GARDEN = {
    {
     "n": "X Burguer",
     "antes": 0.1,
-    "agora": 2.5,
+    "agora": 2.1,
     "qa": 1,
     "qr": 15,
     "total": 16,
-    "f": 13.9
+    "f": 11.7
    },
    {
     "n": "Salada",
     "antes": 0.1,
-    "agora": 1.8,
+    "agora": 1.6,
     "qa": 1,
     "qr": 11,
     "total": 12,
-    "f": 10.2
+    "f": 8.5
    },
    {
     "n": "Hambúrguer de Cordeiro",
     "antes": 0.4,
-    "agora": 3.2,
+    "agora": 3.1,
     "qa": 5,
-    "qr": 19,
-    "total": 24,
-    "f": 3.5
+    "qr": 22,
+    "total": 27,
+    "f": 3.4
    },
    {
     "n": "Fanta Laranja Lata",
     "antes": 0.3,
     "agora": 2.0,
     "qa": 4,
-    "qr": 12,
-    "total": 16,
-    "f": 2.8
-   },
-   {
-    "n": "Mojito 500ml",
-    "antes": 0.3,
-    "agora": 1.8,
-    "qa": 4,
-    "qr": 11,
-    "total": 15,
-    "f": 2.5
+    "qr": 14,
+    "total": 18,
+    "f": 2.7
    },
    {
     "n": "X Bacon",
     "antes": 0.2,
-    "agora": 1.3,
+    "agora": 1.4,
     "qa": 3,
-    "qr": 8,
-    "total": 11,
-    "f": 2.5
+    "qr": 10,
+    "total": 13,
+    "f": 2.6
+   },
+   {
+    "n": "Tábua Garden",
+    "antes": 0.5,
+    "agora": 2.9,
+    "qa": 6,
+    "qr": 20,
+    "total": 26,
+    "f": 2.6
    }
   ],
   "queda": [
    {
     "n": "Fernet Coca 500ml",
     "antes": 1.3,
-    "agora": 0.7,
+    "agora": 0.9,
     "qa": 17,
-    "qr": 4,
-    "total": 21,
-    "f": 0.2
-   },
-   {
-    "n": "Peixe grelhado ou à dorê",
-    "antes": 1.1,
-    "agora": 0.8,
-    "qa": 14,
-    "qr": 5,
-    "total": 19,
+    "qr": 6,
+    "total": 23,
     "f": 0.3
    }
   ],
@@ -590,7 +593,7 @@ window.IND_GARDEN = {
    {
     "n": "Balde Corona",
     "antes": 0.0,
-    "agora": 0.5,
+    "agora": 0.4,
     "qa": 0,
     "qr": 3,
     "total": 3
@@ -598,7 +601,7 @@ window.IND_GARDEN = {
    {
     "n": "Entrecôte",
     "antes": 0.0,
-    "agora": 0.5,
+    "agora": 0.4,
     "qa": 0,
     "qr": 3,
     "total": 3
@@ -606,17 +609,9 @@ window.IND_GARDEN = {
   ],
   "raro": [
    {
-    "n": "Porção de Feijão",
-    "antes": 0.1,
-    "agora": 0.8,
-    "qa": 1,
-    "qr": 5,
-    "total": 6
-   },
-   {
     "n": "Bauru com Ovo",
     "antes": 0.2,
-    "agora": 0.5,
+    "agora": 0.4,
     "qa": 2,
     "qr": 3,
     "total": 5
@@ -624,7 +619,15 @@ window.IND_GARDEN = {
    {
     "n": "Frango Milanesa",
     "antes": 0.1,
-    "agora": 0.7,
+    "agora": 0.6,
+    "qa": 1,
+    "qr": 4,
+    "total": 5
+   },
+   {
+    "n": "Ostras Gratinadas",
+    "antes": 0.1,
+    "agora": 0.6,
     "qa": 1,
     "qr": 4,
     "total": 5
@@ -640,7 +643,7 @@ window.IND_GARDEN = {
    {
     "n": "Prato Kids Peixe",
     "antes": 0.2,
-    "agora": 0.5,
+    "agora": 0.4,
     "qa": 2,
     "qr": 3,
     "total": 5
@@ -654,17 +657,17 @@ window.IND_GARDEN = {
     "total": 4
    },
    {
-    "n": "H2OH!",
-    "antes": 0.1,
-    "agora": 0.5,
-    "qa": 1,
-    "qr": 3,
+    "n": "Cuba Libre 500ml",
+    "antes": 0.2,
+    "agora": 0.3,
+    "qa": 2,
+    "qr": 2,
     "total": 4
    },
    {
-    "n": "Ostras Gratinadas",
+    "n": "Espaguete",
     "antes": 0.1,
-    "agora": 0.5,
+    "agora": 0.4,
     "qa": 1,
     "qr": 3,
     "total": 4
