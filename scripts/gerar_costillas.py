@@ -162,7 +162,7 @@ dict(d="2026-12-26",t="Almoço",op="Daniel",maq=[("PagBank",1148.68,2821.67,1939
  rec=[("Voucher Costillas",3,165)],eq=[("Ryan Santos",150)],comp=[],com=0,out=[("Estacionamento",15)],amaze=(0,0),
  grupos="",ficha=(6824.94,6989.94)),
 dict(d="2026-12-26",t="Jantar",op="Genésio",maq=[("PagBank",462,2690,1381,0)],esp=(250,377.97,0,0),
- rec=[("Voucher Costillas",10,550)],eq=[("Trindade",120),("Jhenifer",120),("Selenis",120)],comp=[("Padaria",17.97)],com=0,out=[],amaze=(0,0),
+ rec=[("Voucher Costillas",10,550)],eq=[("Trindade",120),("Jhenifer",120),("Celenys",120)],comp=[("Padaria",17.97)],com=0,out=[],amaze=(0,0),
  grupos="",ficha=(5160.97,5710.97),comprovante="PagBank R$ 4.533,00 ✓"),
 dict(d="2026-12-27",t="Almoço",op="João Victor",maq=[("PagBank",2884.48,3132.71,1421.77,0)],esp=(450,140,25,0),
  rec=[("Voucher Costillas",4,220)],eq=[("Roy Ezequiel",120)],comp=[],com=0,out=[("Estacionamento",20)],amaze=(0,0),
@@ -186,9 +186,13 @@ dict(d="2026-12-29",t="Jantar",op="João Victor",maq=[("Sicredi",771,2932,5085,0
  grupos="Fundo de caixa cobriu R$ 110 das despesas (reposição −R$ 110)",ficha=(10528,14543),
  nota="Food Voucher lançado como Voucher Futsal; OP 360 lançado como Operadora 360"),
 dict(d="2026-12-30",t="Jantar",op="João Victor",maq=[("PagBank",772,3850.50,4311.50,0)],esp=(3400,631,50,0),
- rec=[("Voucher Costillas",2,110),("Voucher Beggia",20,1100),("Voucher Futsal",62,3410)],eq=[("Celenes (fogo)",240),("Mateus P.",240),("Juan",100)],comp=[("Padaria",51)],com=0,out=[],amaze=(0,0),
+ rec=[("Voucher Costillas",2,110),("Voucher Beggia",20,1100),("Voucher Futsal",62,3410)],eq=[("Celenys (fogo)",240),("Mateus P.",240),("Juan",100)],comp=[("Padaria",51)],com=0,out=[],amaze=(0,0),
  grupos="R$ 50 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 50)",ficha=(13015,17635),
  nota="Food Voucher lançado como Voucher Futsal"),
+dict(d="2026-12-30",t="Almoço",op="João Victor",maq=[("Sicredi",0,0,0,143.53),("PagBank",2152.20,3870.45,1409.03,0)],esp=(500,32,64,0),
+ rec=[("Voucher Futsal",4,210),("Voucher Costillas",2,110)],eq=[],comp=[("Chaveiro",12)],com=0,out=[("Estacionamento",20)],amaze=(0,0),
+ grupos="R$ 64 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 64)",ficha=(8171.21,8491.21),
+ nota="Segunda máquina sem nome na ficha, lançada como PagBank; Food Voucher lançado como Voucher Futsal (ficha valorou os 4 em R$ 210)"),
 ]
 
 # ---------- cálculos e conferência ----------
