@@ -1448,22 +1448,22 @@ const DAYS = [
     // Sicredi (Garden) (Clover): crédito 2.706,25 (11: Master 2.008,78 + Visa 697,47) · débito 1.423,26 (12: Visa 827,40 + Master 595,86) · PIX 1.440,50 (9) = 5.570,01.
     // PagBank (15 transações, subtotal R$ 1.171,28): débito 414,40 · crédito 622,48 · PIX 134,40.
     // Cartões R$ 12.159,05 + dinheiro R$ 2.000 = R$ 14.159,05, dos quais R$ 1.000 são recebimentos de reservas do Réveillon (Robson, 31/12): não entram na venda do dia. Venda do dia R$ 13.159,05 (ficha: R$ 13.159,01).
-    // Os R$ 1.000 foram descontados do crédito da Sicredi de forma provisória (máquina e forma a confirmar). Crédito Sicredi no comprovante: R$ 2.706,25.
+    // Os R$ 1.000 entraram pela Athos Pay (Robson, 31/12); descontados do crédito da Athos Pay (comprovante: R$ 1.955,32), forma presumida pelo crédito acima do Comanda 10.
     // Comanda 10, caixa das 11:13 às 17:58 (79 pagamentos, suprimento R$ 475): dinheiro 2.618,68 · débito 2.862,18 · crédito 4.286,57 · PIX 3.677,14 · total 13.444,57. Outro caixa das 10:47 às 15:49 (112 pagamentos sem taxa, R$ 6.806,26, parece buffet) não está nesta ficha.
     caixaGuardado:[{data:'30/12', v:2000.00}],
     recebimentos:[
       {maq:'Sicredi (Garden)', forma:'Débito', valor:1423.26, trans:12, taxa:0.89, prazo:1},
-      {maq:'Sicredi (Garden)', forma:'Crédito', valor:1706.25, trans:10, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:2706.25, trans:11, taxa:3.54, prazo:1},
       {maq:'Sicredi (Garden)', forma:'PIX', valor:1440.50, trans:9, taxa:0, prazo:0},
       {maq:'PagBank', forma:'Débito', valor:414.40, trans:7, taxa:1.99, prazo:0},
       {maq:'PagBank', forma:'Crédito', valor:622.48, trans:6, taxa:4.99, prazo:0},
       {maq:'PagBank', forma:'PIX', valor:134.40, trans:2, taxa:0, prazo:0},
       {maq:'Athos Pay (Garden)', forma:'Débito', valor:1437.28, trans:14, taxa:0, prazo:1},
-      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:1955.32, trans:15, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:955.32, trans:14, taxa:0, prazo:1},
       {maq:'Athos Pay (Garden)', forma:'PIX', valor:2025.16, trans:14, taxa:0, prazo:0},
       {maq:'Caixa', forma:'Dinheiro', valor:2000.00, trans:null, taxa:0, prazo:null}],
     transCartao:90,
-    confirmar:[{t:'R$ 1.000 de reservas do Réveillon nas máquinas de 30/12', d:'Fora da venda do dia. Descontado provisoriamente do crédito da Sicredi: confirmar em que máquina e forma entraram.'},
+    confirmar:[{t:'R$ 1.000 de reservas do Réveillon na Athos Pay em 30/12', d:'Fora da venda do dia; descontados do crédito da Athos Pay (comprovante R$ 1.955,32).'},
       {t:'Segundo caixa do Comanda 10 em 30/12 (10:47 a 15:49)', d:'112 pagamentos sem taxa de serviço, R$ 6.806,26 (parece buffet). Não está na ficha do dia: falta a ficha e os comprovantes desse caixa.'}],
     despesas:[],
     equipe:[
