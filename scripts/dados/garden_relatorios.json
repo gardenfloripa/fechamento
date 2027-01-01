@@ -1,5 +1,5 @@
 {
- "geradoTaxas": "2026-12-31 00:46",
+ "geradoTaxas": "2027-01-01 12:00",
  "historico": [
   {
    "gerado": "2026-12-20 20:37",
@@ -4314,6 +4314,403 @@
     }
    ],
    "total": 12952.9
+  },
+  "2026-12-31 08:00": {
+   "gerado": "2027-01-01 12:01",
+   "itens": 385.0,
+   "lista": [
+    {
+     "cat": "Acompanhamentos",
+     "nome": "217. Porção de Arroz",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Ano Novo",
+     "nome": "000. Reveillon 250",
+     "qtd": 2.0,
+     "valor": 500.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701-1. Água sem Gás",
+     "qtd": 31.0,
+     "valor": 253.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701-2. Água com Gás",
+     "qtd": 23.0,
+     "valor": 189.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "701. H2OH!",
+     "qtd": 7.0,
+     "valor": 84.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-1. Coca-Cola Lata",
+     "qtd": 18.0,
+     "valor": 185.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-1. Coca Zero Lata",
+     "qtd": 33.0,
+     "valor": 335.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-3. Sprite Lata",
+     "qtd": 5.0,
+     "valor": 50.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-4. Guaraná Lata",
+     "qtd": 1.0,
+     "valor": 10.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "702-4. Guaraná Zero",
+     "qtd": 3.0,
+     "valor": 31.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "704. Água de Coco",
+     "qtd": 2.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Abacaxi",
+     "qtd": 8.0,
+     "valor": 160.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Laranja",
+     "qtd": 5.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Limão",
+     "qtd": 3.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Manga",
+     "qtd": 4.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Maracujá",
+     "qtd": 6.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Bebidas sem Álcool",
+     "nome": "705. Suco de Morango",
+     "qtd": 8.0,
+     "valor": 160.0
+    },
+    {
+     "cat": "Café da Manhã",
+     "nome": "Café da Manhã - Buffet",
+     "qtd": 6.0,
+     "valor": 210.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Corona Long Neck 330ml",
+     "qtd": 8.0,
+     "valor": 160.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Heineken Long Neck 330ml",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "601. Stella Artois Long Neck 330ml",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "602. Brahma 600ml",
+     "qtd": 6.0,
+     "valor": 150.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "602. Original 600ml",
+     "qtd": 22.0,
+     "valor": 550.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "603. Heineken 600ml",
+     "qtd": 31.0,
+     "valor": 930.0
+    },
+    {
+     "cat": "Cervejas",
+     "nome": "604. Balde Heineken",
+     "qtd": 1.0,
+     "valor": 100.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "1001. Banheiro",
+     "qtd": 1.0,
+     "valor": 10.0
+    },
+    {
+     "cat": "Diversos",
+     "nome": "1002. Pacote de Gelo 3kg",
+     "qtd": 1.0,
+     "valor": 20.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "501. Aperol Spritz 500ml",
+     "qtd": 8.0,
+     "valor": 320.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "502. Caipirinha de Cachaça 500 ml",
+     "qtd": 18.0,
+     "valor": 575.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "503. Fernet Coca 500ml",
+     "qtd": 5.0,
+     "valor": 225.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "504. Caipiroska de Fruta",
+     "qtd": 5.0,
+     "valor": 200.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "506. Daiquiri de Fruta",
+     "qtd": 2.0,
+     "valor": 80.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "507. Piña Colada Frozen 500ml",
+     "qtd": 8.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "509. Mojito 500ml",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "510. Gin Tônica 500ml",
+     "qtd": 3.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "511. Caipiroska de Limão 500ml",
+     "qtd": 5.0,
+     "valor": 175.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "512. Cuba Libre 500ml",
+     "qtd": 2.0,
+     "valor": 70.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "513. Caipivinho 500ml",
+     "qtd": 1.0,
+     "valor": 35.0
+    },
+    {
+     "cat": "Drinks",
+     "nome": "514. Campari com Laranja 500ml",
+     "qtd": 1.0,
+     "valor": 35.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "401. Hambúrguer de Cordeiro",
+     "qtd": 2.0,
+     "valor": 136.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "402. X Bacon",
+     "qtd": 1.0,
+     "valor": 68.0
+    },
+    {
+     "cat": "Hambúrgueres",
+     "nome": "403. X Burguer",
+     "qtd": 3.0,
+     "valor": 192.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "807. Pastel Frango",
+     "qtd": 2.0,
+     "valor": 50.0
+    },
+    {
+     "cat": "Pastéis",
+     "nome": "809. Pastel Camarão",
+     "qtd": 2.0,
+     "valor": 60.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "201. Peixe Molho de Camarão",
+     "qtd": 3.0,
+     "valor": 594.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "203. Anchova Grelhada",
+     "qtd": 3.0,
+     "valor": 474.0
+    },
+    {
+     "cat": "Peixes e Frutos do Mar",
+     "nome": "207. Salmão Grelhado",
+     "qtd": 2.0,
+     "valor": 520.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "104. Batata Frita",
+     "qtd": 15.0,
+     "valor": 630.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "105. Fritas Cheddar e Bacon",
+     "qtd": 2.0,
+     "valor": 120.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "106. Iscas Frango Milanesa",
+     "qtd": 9.0,
+     "valor": 648.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "108. Iscas de Peixe",
+     "qtd": 10.0,
+     "valor": 850.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "110. Lula à Milanesa",
+     "qtd": 1.0,
+     "valor": 98.0
+    },
+    {
+     "cat": "Porções e Petiscos",
+     "nome": "113. Camarão à Milanesa",
+     "qtd": 8.0,
+     "valor": 1120.0
+    },
+    {
+     "cat": "Pratos Individuais e Marmitas",
+     "nome": "901. Prato Kids Carne",
+     "qtd": 1.0,
+     "valor": 40.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "208. Picanha",
+     "qtd": 3.0,
+     "valor": 780.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "209. Entrecôte",
+     "qtd": 1.0,
+     "valor": 220.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "210. Frango Grelhado",
+     "qtd": 2.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Pratos para Compartilhar",
+     "nome": "210. Frango Milanesa",
+     "qtd": 2.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Sanduíches",
+     "nome": "801. Misto Quente",
+     "qtd": 2.0,
+     "valor": 50.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "101. Tábua Garden",
+     "qtd": 2.0,
+     "valor": 640.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "102. Tábua de Carne",
+     "qtd": 4.0,
+     "valor": 760.0
+    },
+    {
+     "cat": "Tábuas",
+     "nome": "103. Tábua do Mar",
+     "qtd": 2.0,
+     "valor": 480.0
+    },
+    {
+     "cat": "Vinhos e Espumantes",
+     "nome": "902. Balduzzi Classic Carménère",
+     "qtd": 3.0,
+     "valor": 360.0
+    },
+    {
+     "cat": "Vinhos e Espumantes",
+     "nome": "904. Cordero con Piel de Lobo Malbec",
+     "qtd": 1.0,
+     "valor": 150.0
+    },
+    {
+     "cat": "Vinhos e Espumantes",
+     "nome": "906. Casillero del Diablo Reserva CS",
+     "qtd": 2.0,
+     "valor": 300.0
+    }
+   ],
+   "total": 16842.0
   }
  },
  "taxas": {
@@ -4779,6 +5176,58 @@
    "Vinicius Alves": {
     "base": 371.0,
     "taxa": 44.52
+   }
+  },
+  "2026-12-31": {
+   "Agustin Barela": {
+    "base": 2758.0,
+    "taxa": 330.96
+   },
+   "Fernanda Ledesma": {
+    "base": 578.0,
+    "taxa": 69.36
+   },
+   "Garden Noah": {
+    "base": 35.0,
+    "taxa": 4.2
+   },
+   "Ignacio": {
+    "base": 1639.0,
+    "taxa": 196.68
+   },
+   "Isaias Severo": {
+    "base": 2821.0,
+    "taxa": 338.52
+   },
+   "Josefina Pauletiich": {
+    "base": 1202.0,
+    "taxa": 144.24
+   },
+   "Juan Garcia": {
+    "base": 3643.0,
+    "taxa": 437.16
+   },
+   "Samara": {
+    "base": 1051.0,
+    "taxa": 126.12
+   },
+   "Santiago Britez": {
+    "base": 1462.0,
+    "taxa": 175.44
+   },
+   "Vinicius Alves": {
+    "base": 685.0,
+    "taxa": 82.2
+   }
+  },
+  "2027-01-01": {
+   "Josefina Pauletiich": {
+    "base": 100.0,
+    "taxa": 12.0
+   },
+   "Samara": {
+    "base": 58.0,
+    "taxa": 6.96
    }
   }
  }
