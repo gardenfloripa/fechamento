@@ -97,7 +97,7 @@ footer a{font-weight:600}
 
   <div class="q"><div class="n">2</div><h2>Como foi cada parte da noite?</h2><p class="hint">Toque numa carinha em cada item. Pule o que não quiser avaliar.</p><div id="rts"></div></div>
 
-  <div class="q"><div class="n">3</div><h2>O que mais pesou na sua experiência?</h2><p class="hint">Marque quantos quiser.</p><div class="tags" id="tags" role="group" aria-label="O que mais pesou"></div></div>
+  <div class="q"><div class="n">3</div><h2>Como foi a sua noite? Conte o que aconteceu.</h2><p class="hint">Fique à vontade para contar do seu jeito: o que sentiu, o que viu, o que faltou. Se ajudar, marque algum dos temas abaixo.</p><textarea id="relato" placeholder="Ex.: chegamos às 20h, a mesa estava pronta, mas a comida demorou e ninguém passou para servir as bebidas…"></textarea><p class="hint" style="margin:14px 0 10px">Temas que pesaram (opcional):</p><div class="tags" id="tags" role="group" aria-label="Temas que pesaram"></div></div>
 
   <div class="q"><div class="n">4</div><h2>Se você pudesse mudar uma coisa, o que mudaria primeiro?</h2><p class="hint">Conte com suas palavras, do jeito que aconteceu.</p><textarea id="melhorar" placeholder="Ex.: a comida demorou a ser reposta e faltou gente para atender as mesas…"></textarea></div>
 
@@ -142,7 +142,7 @@ $('rts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.d
 $('tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?S.tags.add(b.textContent):S.tags.delete(b.textContent)};
 $('volta').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.volta=b.dataset.v;press($('volta'),b)};
 function codigo(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const a=new Uint32Array(5);crypto.getRandomValues(a);a.forEach(x=>s+=c[x%c.length]);return 'GARDEN-'+s}
-function dados(cod){return{action:'avaliacao',codigo:cod,nota:S.nota,...Object.fromEntries(ITENS.map(([k])=>[k,S.rt[k]||''])),pesou:[...S.tags].join(' · '),melhorar:$('melhorar').value.trim(),gostou:$('gostou').value.trim(),voltaria:S.volta,nome:$('nome').value.trim(),mesa:$('mesa').value.trim(),whatsapp:$('tel').value.trim(),contato:$('contato').checked?'Sim':'Não',origem:location.search.slice(1)||'site'}}
+function dados(cod){return{action:'avaliacao',codigo:cod,nota:S.nota,...Object.fromEntries(ITENS.map(([k])=>[k,S.rt[k]||''])),pesou:[[...S.tags].join(' · '),$('relato').value.trim()].filter(Boolean).join(' | Relato: '),melhorar:$('melhorar').value.trim(),gostou:$('gostou').value.trim(),voltaria:S.volta,nome:$('nome').value.trim(),mesa:$('mesa').value.trim(),whatsapp:$('tel').value.trim(),contato:$('contato').checked?'Sim':'Não',origem:location.search.slice(1)||'site'}}
 function textoWA(d){const r=ITENS.filter(([k])=>d[k]).map(([k,l])=>`• ${l}: ${FL[d[k]-1]}`).join('\n');
  return `*Avaliação do Réveillon · Garden*\nNota: *${d.nota}/10*\n${r}${d.pesou?`\n\nO que pesou: ${d.pesou}`:''}${d.melhorar?`\n\nMudaria primeiro: ${d.melhorar}`:''}${d.gostou?`\n\nGostou: ${d.gostou}`:''}${d.voltaria?`\n\nVoltaria: ${d.voltaria}`:''}${d.nome||d.mesa?`\n\n${[d.nome,d.mesa&&('mesa '+d.mesa)].filter(Boolean).join(' · ')}`:''}\n\nCódigo de cortesia: ${d.codigo}`}
 function fim(d){try{localStorage.setItem('garden_aval',JSON.stringify({codigo:d.codigo,nome:d.nome}))}catch(_){ }
