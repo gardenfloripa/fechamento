@@ -34,6 +34,7 @@ window.CAIXA = {
     // Diárias que aparecem na ficha do caixa (despesas ou anotações da lateral).
     // {casa:'garden', data:'2026-12-15', nome:'', valor:120, pag:'Dinheiro', o:'anotação da ficha'}
     caixa: [
+      {casa:'garden', data:'2026-12-31', nome:'', valor:150, pag:'Dinheiro', o:'Diária salão (ficha)'},
       {casa:'garden', data:'2026-12-27', nome:'', valor:200, pag:'Dinheiro', o:'Diária cozinheira (recibo do sistema GAR-0009)'},
       {casa:'garden', data:'2026-12-26', nome:'', valor:120, pag:'Dinheiro', o:'Extra de cozinha (ficha)'},
       {casa:'garden', data:'2026-12-24', nome:'', valor:120, pag:'Dinheiro', o:'Teste bartender (ficha)'},

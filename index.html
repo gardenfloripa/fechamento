@@ -1479,13 +1479,18 @@ const DAYS = [
     ],
     clima:[{ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}, {ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}],
     alertas:[]},
-  {data:'2026-12-31', turno:'noite', dinheiroBruto:true, operador:'Samara', vendaSistema:3400.68, ponto:false, despesasEnviadas:false,
-    // Só a ficha da NOITE (Samara, 31/12 19:13 a 01/01 09:20 no sistema), fundo R$ 500. Ficha do dia de 31/12 ainda não recebida.
+  {data:'2026-12-31', turno:'dia e noite', dinheiroBruto:true, operador:'Samara', vendaSistema:18082.64, ponto:false, despesasEnviadas:false,
+    // DIA (Samara, fundo R$ 500): Athos Pay do Garden (Confrapag, 26 transações) débito 822,12 (7) · crédito 2.701,44 (13) · PIX 881,52 (6) = 4.405,08.
+    // Sicredi (Garden) (Clover): crédito 3.609,12 (17: Visa 2.090,40 + Master 969,92 + Elo 548,80) · débito 1.944,96 (12: Visa 1.238,24 + Master 706,72) · PIX 1.818,44 (16) = 7.372,52.
+    // PagBank (09:57 a 15:39, 12 transações): débito 229,20 · crédito 408,34 · PIX 805,76 (4) = 1.443,30 (a ficha escreveu subtotal 1.443,50).
+    // Dinheiro contado R$ 1.500 + despesas R$ 517,97 = R$ 2.017,97. Venda do dia R$ 15.238,87 (ficha: R$ 15.239,07). Cortesia R$ 683,20 (informativo).
+    // Comanda 10 do dia (09:09 a 18:19, 85 pagamentos, suprimento R$ 495): dinheiro 1.694,60 · débito 1.733,36 · crédito 7.713,76 · PIX 3.540,24 · cortesia 683,20 · total 15.365,16 (14.681,96 sem cortesia).
+    // NOITE (Samara, 31/12 19:13 a 01/01 09:20 no sistema), fundo R$ 500:
     // Sicredi (Garden) (Clover 18:00 a 23:59): crédito 1.236,88 (8: Visa 935,92 + Master 300,96) · débito 604,06 (6: Master 563,74 + Visa 40,32) · PIX 1.492,24 (9) = 3.333,18.
     // Stone (ficha): débito 150,40 · crédito 375,20 · PIX 123,56 = 649,16. Comprovantes avulsos da Stone de R$ 300, 400, 500 e 500 (20:55 a 21:15) sem marcação na ficha: pagamentos do Réveillon, fora do caixa do dia. Relatório consolidado da Stone de 31/12 a 01/01: cerca de R$ 12,4 mil (inclui o Réveillon).
     // Dinheiro R$ 380, sem despesas. Venda da noite R$ 4.362,34 (= ficha).
     // Comanda 10 (19:13 a 09:20): dinheiro 184,96 · débito 380,96 · crédito 1.816,64 · PIX 1.018,12 · total 3.400,68 (inclui 2 "Réveillon 250" = R$ 500).
-    caixaGuardado:[{data:'31/12 noite', v:380.00}],
+    caixaGuardado:[{data:'31/12', v:1500.00}, {data:'31/12 noite', v:380.00}],
     recebimentos:[
       {maq:'Sicredi (Garden)', forma:'Débito', valor:604.06, trans:6, taxa:0.89, prazo:1},
       {maq:'Sicredi (Garden)', forma:'Crédito', valor:1236.88, trans:8, taxa:3.54, prazo:1},
@@ -1493,12 +1498,26 @@ const DAYS = [
       {maq:'Stone', forma:'Débito', valor:150.40, trans:2, taxa:0.89, prazo:1},
       {maq:'Stone', forma:'Crédito', valor:375.20, trans:2, taxa:3.85, prazo:1},
       {maq:'Stone', forma:'PIX', valor:123.56, trans:1, taxa:0, prazo:0},
-      {maq:'Caixa', forma:'Dinheiro', valor:380.00, trans:null, taxa:0, prazo:null}],
-    transCartao:28,
-    confirmar:[{t:'Falta a ficha do DIA de 31/12', d:'Lançada só a noite (R$ 4.362,34).'},
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:1944.96, trans:12, taxa:0.89, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:3609.12, trans:17, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'PIX', valor:1818.44, trans:16, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:229.20, trans:4, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:408.34, trans:4, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:805.76, trans:4, taxa:0, prazo:0},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:822.12, trans:7, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:2701.44, trans:13, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:881.52, trans:6, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:2397.97, trans:null, taxa:0, prazo:null}],
+    transCartao:111,
+    confirmar:[{t:'Comanda 10 de 31/12 (dia): R$ 556,91 abaixo da ficha', d:'Débito das máquinas R$ 2.996,28 × sistema R$ 1.733,36; crédito R$ 6.718,90 × R$ 7.713,76; dinheiro R$ 2.017,97 × R$ 1.694,60. Cortesia de R$ 683,20 num só pagamento: conferir.'},
       {t:'Réveillon na Stone em 31/12', d:'Comprovantes avulsos de R$ 300, 400, 500 e 500 e o consolidado da Stone (~R$ 12,4 mil) ficaram fora do caixa: conferir com o fechamento do Réveillon.'},
       {t:'Comanda 10 de 31/12 (noite): R$ 961,66 abaixo da ficha', d:'PIX das máquinas R$ 1.615,80 × sistema R$ 1.018,12; débito R$ 754,46 × R$ 380,96; dinheiro R$ 380 × R$ 184,96.'}],
-    despesas:[],
+    despesas:[
+      {forn:'Diária salão', o:'Diária de extra de salão paga com dinheiro do caixa', valor:150.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'},
+      {forn:'Ketchup e maionese', o:'Compra paga com dinheiro do caixa', valor:84.00, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'},
+      {forn:'Alface', o:'Compra paga com dinheiro do caixa', valor:49.13, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'},
+      {forn:'Insumos café da manhã', o:'Compra paga com dinheiro do caixa', valor:115.67, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'},
+      {forn:'Frutas', o:'Compra paga com dinheiro do caixa', valor:119.17, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'}],
     equipe:[
       {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
       {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
