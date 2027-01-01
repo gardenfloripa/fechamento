@@ -73,6 +73,8 @@ footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center
 footer a{font-weight:600}
 @media(max-width:560px){.nps{grid-template-columns:repeat(6,1fr)}.faces button{width:36px;height:36px;font-size:19px}.rt{grid-template-columns:1fr}.row{grid-template-columns:1fr}.q{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faces button{transition:none}}
+.perk{display:flex;gap:16px;align-items:center;margin:16px auto 0;background:#fbf8f1;color:#163f35;border-radius:18px;padding:18px 20px;box-shadow:0 14px 36px #0006}.perk .ic{flex:none;width:54px;height:54px;border-radius:50%;background:#163f35;color:#f1dca6;display:grid;place-items:center;font-size:26px}.perk b{display:block;font:700 19px/1.25 "Playfair Display",serif}.perk p{margin:4px 0 0;font-size:14.5px;color:#4a4436}
+.steps{margin:10px 0 0;padding-left:20px;text-align:left;color:#4a4436;font-size:14.5px}.steps li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -81,7 +83,7 @@ footer a{font-weight:600}
  <div class="kick">Réveillon 2026 · 2027</div>
  <h1>Queremos ouvir <em>você.</em></h1>
  <p class="lead">A sua noite de Réveillon no Garden não foi a experiência que você merecia. Reconhecemos isso. Agora queremos entender o que falhou, ponto por ponto, para construir um Garden melhor.</p>
- <div class="chips"><span class="chip">⏱ Leva 2 minutos</span><span class="chip">🔒 Pode ser anônimo</span><span class="chip">🎁 Cortesia na próxima visita</span></div>
+ <div class="chips"><span class="chip">⏱ Leva 2 minutos</span><span class="chip">🔒 Pode ser anônimo</span><span class="chip">🎁 Ganhe 1 sobremesa ou 1 drink</span></div>
 </div></header>
 
 <main class="wrap">
@@ -90,6 +92,7 @@ footer a{font-weight:600}
   <p>Não queremos justificar. Queremos ouvir. Cada resposta será lida pela gestão e vai virar mudança concreta no atendimento, na cozinha e na organização.</p>
   <p class="sig">Equipe Garden Floripa</p>
  </section>
+ <div class="perk"><div class="ic">🎁</div><div><b>Responda e ganhe uma cortesia</b><p>Ao enviar sua opinião, você recebe um código que vale <strong>1 sobremesa ou 1 drink da casa</strong> por mesa na sua próxima visita ao Garden. É só mostrar o código à equipe.</p></div></div>
 
  <form id="f" novalidate>
   <div class="q"><div class="n">1</div><h2>De 0 a 10, que nota você dá para a sua noite de Réveillon no Garden?</h2><p class="hint">Seja sincero: é isso que nos ajuda.</p>
@@ -110,7 +113,7 @@ footer a{font-weight:600}
    <div class="full"><label class="l" for="tel">WhatsApp</label><input type="tel" id="tel" autocomplete="tel" placeholder="(48) 9 9999-9999"></div></div>
    <label class="chk"><input type="checkbox" id="contato"><span>Quero que o Garden fale comigo sobre a minha experiência.</span></label></div>
 
-  <button class="send" id="send" type="submit">Enviar minha opinião</button>
+  <button class="send" id="send" type="submit">Enviar e receber minha cortesia</button>
   <p class="err" id="err" role="alert"></p>
   <p class="note">Suas respostas vão só para a gestão do Garden e não são publicadas.</p>
  </form>
@@ -118,7 +121,7 @@ footer a{font-weight:600}
  <section class="thanks" id="thanks" aria-live="polite">
   <h2 id="ty">Obrigado por nos contar.</h2>
   <p>Sua opinião chegou à gestão do Garden e vai ser lida com atenção.<br>Queremos muito receber você de novo, agora do jeito certo.</p>
-  <div class="gift"><small>SUA CORTESIA</small><b>Na próxima visita</b><span>Apresente este código à equipe:</span><br><span class="code" id="code"></span><p>Vale uma sobremesa ou um drink da casa, por mesa. Tire um print desta tela.</p></div>
+  <div class="gift"><small>SUA CORTESIA</small><b>1 sobremesa ou 1 drink da casa</b><span>por mesa, na sua próxima visita ao Garden</span><br><span class="code" id="code"></span><ol class="steps"><li>Tire um print desta tela.</li><li>Na próxima visita, mostre o código à equipe antes de fechar a conta.</li><li>Escolha: uma sobremesa ou um drink da casa, por conta do Garden.</li></ol></div>
  </section>
 </main>
 
