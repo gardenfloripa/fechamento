@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sua opinião sobre o Réveillon · Garden Floripa</title>
-<meta name="description" content="O Réveillon do Garden Floripa não foi a experiência que você merecia. Conte o que podemos melhorar: leva 2 minutos e você ganha uma cortesia na próxima visita.">
+<meta name="description" content="Conte como foi o seu Réveillon no Garden Floripa: o que funcionou e o que podemos melhorar. Leva 2 minutos e você ganha uma cortesia na próxima visita.">
 <meta property="og:title" content="Queremos ouvir você · Garden Floripa">
-<meta property="og:description" content="Conte como foi o seu Réveillon e o que podemos melhorar. Leva 2 minutos e tem cortesia na próxima visita.">
+<meta property="og:description" content="Conte como foi o seu Réveillon no Garden. Leva 2 minutos e tem cortesia na próxima visita.">
 <meta property="og:image" content="img/garden/hero-praia.webp">
-<meta name="claude:search" content="Pesquisa de opinião dos clientes do Réveillon 2026/27 do Garden Floripa, em Canasvieiras: pedido de desculpas, nota de 0 a 10, avaliação por item, o que mais pesou, o que melhorar, se voltaria e contato opcional; ao enviar, mostra um código de cortesia para a próxima visita.">
+<meta name="claude:search" content="Pesquisa de opinião dos clientes do Réveillon 2026/27 do Garden Floripa, em Canasvieiras: convite para avaliar a noite, nota de 0 a 10, avaliação por item, o que mais pesou, o que melhorar, se voltaria e contato opcional; ao enviar, mostra um código de cortesia para a próxima visita.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -82,14 +82,14 @@ footer a{font-weight:600}
  <img class="logo" src="img/garden-logo.png" alt="Garden Floripa">
  <div class="kick">Réveillon 2026 · 2027</div>
  <h1>Queremos ouvir <em>você.</em></h1>
- <p class="lead">A sua noite de Réveillon no Garden não foi a experiência que você merecia. Reconhecemos isso. Agora queremos entender o que falhou, ponto por ponto, para construir um Garden melhor.</p>
+ <p class="lead">Queremos saber como foi a sua noite de Réveillon no Garden, de verdade: o que funcionou e o que pode melhorar. Sua opinião vai ajudar a construir um Garden cada vez melhor.</p>
  <div class="chips"><span class="chip">⏱ Leva 2 minutos</span><span class="chip">🔒 Pode ser anônimo</span><span class="chip">🎁 Ganhe 1 sobremesa ou 1 drink</span></div>
 </div></header>
 
 <main class="wrap">
  <section class="letter" aria-label="Mensagem do Garden">
-  <p>Você escolheu passar a virada do ano com a gente, e isso é enorme. Sabemos que a noite ficou abaixo do que prometemos e do que você esperava.</p>
-  <p>Não queremos justificar. Queremos ouvir. Cada resposta será lida pela gestão e vai virar mudança concreta no atendimento, na cozinha e na organização.</p>
+  <p>Você escolheu passar a virada do ano com a gente, e isso é enorme. Para alguns, a noite foi especial; para outros, pode ter ficado abaixo do que esperavam. Queremos ouvir todo mundo.</p>
+  <p>Cada resposta, elogio ou crítica, será lida pela gestão e vai virar ação concreta no atendimento, na cozinha e na organização.</p>
   <p class="sig">Equipe Garden Floripa</p>
  </section>
  <div class="perk"><div class="ic">🎁</div><div><b>Responda e ganhe uma cortesia</b><p>Ao enviar sua opinião, você recebe um código que vale <strong>1 sobremesa ou 1 drink da casa</strong> por mesa na sua próxima visita ao Garden. É só mostrar o código à equipe.</p></div></div>
@@ -100,13 +100,13 @@ footer a{font-weight:600}
 
   <div class="q"><div class="n">2</div><h2>Como foi cada parte da noite?</h2><p class="hint">Toque numa carinha em cada item. Pule o que não quiser avaliar.</p><div id="rts"></div></div>
 
-  <div class="q"><div class="n">3</div><h2>Como foi a sua noite? Conte o que aconteceu.</h2><p class="hint">Fique à vontade para contar do seu jeito: o que sentiu, o que viu, o que faltou. Se ajudar, marque algum dos temas abaixo.</p><textarea id="relato" placeholder="Ex.: chegamos às 20h, a mesa estava pronta, mas a comida demorou e ninguém passou para servir as bebidas…"></textarea><p class="hint" style="margin:14px 0 10px">Temas que pesaram (opcional):</p><div class="tags" id="tags" role="group" aria-label="Temas que pesaram"></div></div>
+  <div class="q"><div class="n">3</div><h2>Como foi a sua noite? Conte o que aconteceu.</h2><p class="hint">Fique à vontade para contar do seu jeito: o que sentiu, o que viu, o que faltou. Se ajudar, marque algum dos temas abaixo.</p><textarea id="relato" placeholder="Ex.: chegamos às 20h, a mesa estava pronta, mas a comida demorou e ninguém passou para servir as bebidas…"></textarea><p class="hint" style="margin:14px 0 10px">Algum destes pontos chamou sua atenção? (opcional)</p><div class="tags" id="tags" role="group" aria-label="Pontos que chamaram atenção"></div></div>
 
-  <div class="q"><div class="n">4</div><h2>Se você pudesse mudar uma coisa, o que mudaria primeiro?</h2><p class="hint">Conte com suas palavras, do jeito que aconteceu.</p><textarea id="melhorar" placeholder="Ex.: a comida demorou a ser reposta e faltou gente para atender as mesas…"></textarea></div>
+  <div class="q"><div class="n">4</div><h2>O que podemos melhorar?</h2><p class="hint">Se pudesse mudar uma coisa, o que mudaria primeiro?</p><textarea id="melhorar" placeholder="Ex.: a comida demorou a ser reposta e faltou gente para atender as mesas…"></textarea></div>
 
-  <div class="q"><div class="n">5</div><h2>Teve algo que você gostou?</h2><p class="hint">Opcional, mas ajuda a saber o que manter.</p><textarea id="gostou" placeholder="Ex.: a vista do deck, a música, alguém da equipe…"></textarea></div>
+  <div class="q"><div class="n">5</div><h2>O que você mais gostou?</h2><p class="hint">Ajuda a saber o que manter e fazer ainda melhor.</p><textarea id="gostou" placeholder="Ex.: a vista do deck, a música, alguém da equipe…"></textarea></div>
 
-  <div class="q"><div class="n">6</div><h2>Você daria uma nova chance ao Garden?</h2><div class="seg" id="volta" role="group" aria-label="Voltaria ao Garden"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Talvez">Talvez</button><button type="button" data-v="Não">Não</button></div></div>
+  <div class="q"><div class="n">6</div><h2>Você voltaria ao Garden?</h2><div class="seg" id="volta" role="group" aria-label="Voltaria ao Garden"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Talvez">Talvez</button><button type="button" data-v="Não">Não</button></div></div>
 
   <div class="q"><div class="n">7</div><h2>Quer se identificar?</h2><p class="hint">Tudo opcional. Se deixar o WhatsApp, a gestão pode falar com você pessoalmente.</p>
    <div class="row"><div><label class="l" for="nome">Nome</label><input type="text" id="nome" autocomplete="given-name"></div><div><label class="l" for="mesa">Mesa (se lembrar)</label><input type="text" id="mesa" inputmode="numeric"></div>
@@ -120,7 +120,7 @@ footer a{font-weight:600}
 
  <section class="thanks" id="thanks" aria-live="polite">
   <h2 id="ty">Obrigado por nos contar.</h2>
-  <p>Sua opinião chegou à gestão do Garden e vai ser lida com atenção.<br>Queremos muito receber você de novo, agora do jeito certo.</p>
+  <p>Sua opinião chegou à gestão do Garden e vai ser lida com atenção.<br>Queremos muito receber você de novo.</p>
   <div class="gift"><small>SUA CORTESIA</small><b>1 sobremesa ou 1 drink da casa</b><span>por mesa, na sua próxima visita ao Garden</span><br><span class="code" id="code"></span><ol class="steps"><li>Tire um print desta tela.</li><li>Na próxima visita, mostre o código à equipe antes de fechar a conta.</li><li>Escolha: uma sobremesa ou um drink da casa, por conta do Garden.</li></ol></div>
  </section>
 </main>
@@ -135,7 +135,7 @@ const $=id=>document.getElementById(id);
 const S={nota:null,rt:{},tags:new Set(),volta:''};
 const ITENS=[['comida','Comida e buffet'],['bebidas','Bebidas e espumante'],['atendimento','Atendimento da equipe'],['espera','Tempo de espera'],['organizacao','Organização e mesas'],['ambiente','Ambiente e música'],['virada','Momento da virada']];
 const FACES=['😞','😕','😐','🙂','😍'],FL=['Péssimo','Ruim','Regular','Bom','Ótimo'];
-const TAGS=['Demora no atendimento','Comida acabou ou demorou a repor','Qualidade da comida','Bebidas e espumante','Poucas pessoas na equipe','Organização das mesas','Fila ou entrada','Som e música','Limpeza e banheiros','Preço × o que foi entregue','Comunicação antes do evento','Outro'];
+const TAGS=['Atendimento','Tempo de espera','Comida e reposição do buffet','Bebidas e espumante','Tamanho da equipe','Organização das mesas','Entrada e recepção','Som e música','Limpeza e banheiros','Preço × experiência','Comunicação antes do evento','Outro'];
 $('nps').innerHTML=Array.from({length:11},(_,i)=>`<button type="button" data-n="${i}" aria-pressed="false">${i}</button>`).join('');
 $('rts').innerHTML=ITENS.map(([k,l])=>`<div class="rt"><span id="l_${k}">${l}</span><div class="faces" role="group" aria-labelledby="l_${k}">${FACES.map((f,i)=>`<button type="button" data-k="${k}" data-v="${i+1}" aria-pressed="false" aria-label="${FL[i]}" title="${FL[i]}">${f}</button>`).join('')}</div></div>`).join('');
 $('tags').innerHTML=TAGS.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('');
