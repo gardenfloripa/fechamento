@@ -193,6 +193,13 @@ dict(d="2026-12-30",t="Almoço",op="João Victor",maq=[("Sicredi",0,0,0,143.53),
  rec=[("Voucher Futsal",4,210),("Voucher Costillas",2,110)],eq=[],comp=[("Chaveiro",12)],com=0,out=[("Estacionamento",20)],amaze=(0,0),
  grupos="R$ 64 da venda em dinheiro repuseram o fundo de caixa (reposição +R$ 64)",ficha=(8171.21,8491.21),
  nota="Segunda máquina sem nome na ficha, lançada como PagBank; Food Voucher lançado como Voucher Futsal (ficha valorou os 4 em R$ 210)"),
+dict(d="2026-12-31",t="Almoço",op="João Victor",maq=[("PagBank",2786.99,3177.74,2235.35,0)],esp=(1900,140,0,0),
+ rec=[("Voucher Costillas",2,110),("Voucher Futsal",13,715),("Voucher Beggia",5,275)],eq=[("Roy Bautista",120)],comp=[],com=0,out=[("Estacionamento",20)],amaze=(0,0),
+ grupos="",ficha=(10240.08,11340.08),nota="Food Voucher lançado como Voucher Futsal"),
+dict(d="2026-12-31",t="Jantar",op="João Victor",maq=[("Sicredi",0,1116,0,0),("PagBank",1992,4359,4143,0)],esp=(1050,120,0,0),
+ rec=[],eq=[("Jonas",120)],comp=[],com=0,out=[],amaze=(0,0),
+ grupos="",ficha=(12780,12780),
+ nota="Réveillon · a ficha escreveu venda R$ 25.880,00 somando R$ 13.100,00 de PIX recebido fora do caixa (campo informativo, não soma ao caixa); lançado aqui só o caixa: máquinas R$ 11.610,00 + espécie R$ 1.170,00"),
 ]
 
 # ---------- cálculos e conferência ----------
