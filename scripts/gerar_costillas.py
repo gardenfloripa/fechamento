@@ -418,6 +418,7 @@ ESPELHO={("2026-12-27","Almoço"):(9252.67,"Comanda 10, caixa 09:14–15:53, 104
  ("2026-12-29","Almoço"):(7331.01,"Comanda 10, caixa 10:47–15:45, 79 pagamentos: crédito R$ 3.429,96 · débito R$ 1.509,10 · PIX R$ 2.036,62 · dinheiro R$ 355,33; relatório de produtos R$ 7.331,01 (62 buffet livre, 47 buffet kg)"),
  ("2026-12-29","Jantar"):(12699.62,"Comanda 10, caixa 16:03–23:44, 64 pagamentos: crédito R$ 4.727,33 · débito R$ 2.480,10 · PIX R$ 4.191,14 · dinheiro R$ 1.301,05; 62 Voucher Costillas lançados a R$ 0,01"),
  ("2026-12-30","Almoço"):(6806.26,"Comanda 10, caixa 10:47–15:49, 112 pagamentos: crédito R$ 2.852,08 · débito R$ 2.137,08 · PIX R$ 738,07 · dinheiro R$ 1.079,03"),
+ ("2026-12-31","Almoço"):(11865.49,"Comanda 10, caixa 10:09–15:47, 169 pagamentos: crédito R$ 5.745,82 · débito R$ 2.764,05 · PIX R$ 2.259,03 · dinheiro R$ 1.096,59"),
 }
 def _sd(v): return ("+" if v>0.004 else "−" if v<-0.004 else "")+brl(abs(v))
 _es=sorted([r for r in T if (r["d"],r["t"]) in ESPELHO],key=lambda r:(r["d"],r["t"]!="Almoço"),reverse=True)
