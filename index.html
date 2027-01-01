@@ -1478,6 +1478,39 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}, {ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}],
+    alertas:[]},
+  {data:'2026-12-31', turno:'noite', dinheiroBruto:true, operador:'Samara', vendaSistema:3400.68, ponto:false, despesasEnviadas:false,
+    // Só a ficha da NOITE (Samara, 31/12 19:13 a 01/01 09:20 no sistema), fundo R$ 500. Ficha do dia de 31/12 ainda não recebida.
+    // Sicredi (Garden) (Clover 18:00 a 23:59): crédito 1.236,88 (8: Visa 935,92 + Master 300,96) · débito 604,06 (6: Master 563,74 + Visa 40,32) · PIX 1.492,24 (9) = 3.333,18.
+    // Stone (ficha): débito 150,40 · crédito 375,20 · PIX 123,56 = 649,16. Comprovantes avulsos da Stone de R$ 300, 400, 500 e 500 (20:55 a 21:15) sem marcação na ficha: pagamentos do Réveillon, fora do caixa do dia. Relatório consolidado da Stone de 31/12 a 01/01: cerca de R$ 12,4 mil (inclui o Réveillon).
+    // Dinheiro R$ 380, sem despesas. Venda da noite R$ 4.362,34 (= ficha).
+    // Comanda 10 (19:13 a 09:20): dinheiro 184,96 · débito 380,96 · crédito 1.816,64 · PIX 1.018,12 · total 3.400,68 (inclui 2 "Réveillon 250" = R$ 500).
+    caixaGuardado:[{data:'31/12 noite', v:380.00}],
+    recebimentos:[
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:604.06, trans:6, taxa:0.89, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:1236.88, trans:8, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'PIX', valor:1492.24, trans:9, taxa:0, prazo:0},
+      {maq:'Stone', forma:'Débito', valor:150.40, trans:2, taxa:0.89, prazo:1},
+      {maq:'Stone', forma:'Crédito', valor:375.20, trans:2, taxa:3.85, prazo:1},
+      {maq:'Stone', forma:'PIX', valor:123.56, trans:1, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:380.00, trans:null, taxa:0, prazo:null}],
+    transCartao:28,
+    confirmar:[{t:'Falta a ficha do DIA de 31/12', d:'Lançada só a noite (R$ 4.362,34).'},
+      {t:'Réveillon na Stone em 31/12', d:'Comprovantes avulsos de R$ 300, 400, 500 e 500 e o consolidado da Stone (~R$ 12,4 mil) ficaram fora do caixa: conferir com o fechamento do Réveillon.'},
+      {t:'Comanda 10 de 31/12 (noite): R$ 961,66 abaixo da ficha', d:'PIX das máquinas R$ 1.615,80 × sistema R$ 1.018,12; débito R$ 754,46 × R$ 380,96; dinheiro R$ 380 × R$ 184,96.'}],
+    despesas:[],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}, {ic:'🎆', cond:'Ano Novo', min:null, max:null, chuva:'—'}],
     alertas:[]}
 ];
 
