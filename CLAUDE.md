@@ -72,6 +72,10 @@ Mais detalhes no README.md.
 - Masseria tem turno "Tarde" (16h às 19h) desde 21/12: lance como `T(...,'Tarde',...)`; o gerador ordena Almoço → Tarde → Jantar.
 - Garden: não tem vouchers lançados em dezembro; aplicar R$ 55 se aparecerem.
 
+## Pesquisa pós-Réveillon do Garden (`ceias/index.html`, 01/01/2027, pedido do Robson)
+- A página `ceias/` virou a pesquisa de opinião dos clientes do Réveillon (pedido de desculpas, nota 0–10, carinhas por item, o que pesou, o que mudar, se voltaria, contato opcional) e, ao enviar, mostra um código de cortesia `GARDEN-XXXXX` (1 drink da casa por mesa, válido por 7 dias; não há sobremesa no cardápio). A landing antiga do Réveillon ficou em `ceias/reveillon.html`.
+- As respostas vão para a planilha do Robson pelo Apps Script (constante `API_URL` no fim da página); com `API_URL` vazio, a avaliação é enviada pelo WhatsApp do Garden. Nunca salvar respostas, nomes ou telefones no repositório.
+
 ## Mapa de mesas do Réveillon do Garden (`ceias/mesas.json`)
 - A seção `#mapa` de `ceias/index.html` só lê `ceias/mesas.json`. Cada mesa tem somente: `numero`, `area`, `lugares`, `x`, `y` e `status` (`livre`, `reservada`, `bloqueada` ou `passantes`), mais `nome` opcional nas reservadas: só o primeiro nome (autorizado pelo Robson em 22/12/2026). Ao liberar, apague o `nome`. No alto fica `atualizado` ("DD/MM/AAAA HH:MM", horário de São Paulo).
 - Quando o Robson pedir para reservar, liberar ou bloquear mesas: faça `git pull --rebase`, confira o status atual, altere só as mesas pedidas, atualize `atualizado`, valide o JSON, envie para a `main`, confira no site e diga o que mudou (mesa, antes e depois).
