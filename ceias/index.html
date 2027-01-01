@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sua opinião sobre o Réveillon · Garden Floripa</title>
-<meta name="description" content="Conte como foi o seu Réveillon no Garden Floripa: o que funcionou e o que podemos melhorar. Leva 2 minutos e você ganha uma cortesia na próxima visita.">
+<meta name="description" content="Conte como foi o seu Réveillon no Garden Floripa: o que funcionou e o que podemos melhorar. Leva 2 minutos e você ganha 1 drink da casa na próxima visita.">
 <meta property="og:title" content="Queremos ouvir você · Garden Floripa">
 <meta property="og:description" content="Conte como foi o seu Réveillon no Garden. Leva 2 minutos e tem cortesia na próxima visita.">
 <meta property="og:image" content="img/garden/hero-praia.webp">
@@ -83,7 +83,7 @@ footer a{font-weight:600}
  <div class="kick">Réveillon 2026 · 2027</div>
  <h1>Queremos ouvir <em>você.</em></h1>
  <p class="lead">Queremos saber como foi a sua noite de Réveillon no Garden, de verdade: o que funcionou e o que pode melhorar. Sua opinião vai ajudar a construir um Garden cada vez melhor.</p>
- <div class="chips"><span class="chip">⏱ Leva 2 minutos</span><span class="chip">🔒 Pode ser anônimo</span><span class="chip">🎁 Ganhe 1 sobremesa ou 1 drink</span></div>
+ <div class="chips"><span class="chip">⏱ Leva 2 minutos</span><span class="chip">🔒 Pode ser anônimo</span><span class="chip">🎁 Ganhe 1 drink da casa</span></div>
 </div></header>
 
 <main class="wrap">
@@ -92,7 +92,7 @@ footer a{font-weight:600}
   <p>Cada resposta, elogio ou crítica, será lida pela gestão e vai virar ação concreta no atendimento, na cozinha e na organização.</p>
   <p class="sig">Equipe Garden Floripa</p>
  </section>
- <div class="perk"><div class="ic">🎁</div><div><b>Responda e ganhe uma cortesia</b><p>Ao enviar sua opinião, você recebe um código que vale <strong>1 sobremesa ou 1 drink da casa</strong> por mesa na sua próxima visita ao Garden. É só mostrar o código à equipe.</p></div></div>
+ <div class="perk"><div class="ic">🎁</div><div><b>Responda e ganhe uma cortesia</b><p>Ao enviar sua opinião, você recebe um código que vale <strong>1 drink da casa</strong> por mesa na sua próxima visita ao Garden, <strong>válido por 7 dias</strong>. É só mostrar o código à equipe.</p></div></div>
 
  <form id="f" novalidate>
   <div class="q"><div class="n">1</div><h2>De 0 a 10, que nota você dá para a sua noite de Réveillon no Garden?</h2><p class="hint">Seja sincero: é isso que nos ajuda.</p>
@@ -121,7 +121,7 @@ footer a{font-weight:600}
  <section class="thanks" id="thanks" aria-live="polite">
   <h2 id="ty">Obrigado por nos contar.</h2>
   <p>Sua opinião chegou à gestão do Garden e vai ser lida com atenção.<br>Queremos muito receber você de novo.</p>
-  <div class="gift"><small>SUA CORTESIA</small><b>1 sobremesa ou 1 drink da casa</b><span>por mesa, na sua próxima visita ao Garden</span><br><span class="code" id="code"></span><ol class="steps"><li>Tire um print desta tela.</li><li>Na próxima visita, mostre o código à equipe antes de fechar a conta.</li><li>Escolha: uma sobremesa ou um drink da casa, por conta do Garden.</li></ol></div>
+  <div class="gift"><small>SUA CORTESIA</small><b>1 drink da casa</b><span>por mesa, na sua próxima visita ao Garden</span><br><strong id="val" style="display:inline-block;margin-top:6px;color:#a98235"></strong><br><span class="code" id="code"></span><ol class="steps"><li>Tire um print desta tela.</li><li>Na próxima visita, mostre o código à equipe antes de fechar a conta.</li><li>O drink da casa é por conta do Garden. Válido por 7 dias a partir de hoje.</li></ol></div>
  </section>
 </main>
 
@@ -145,17 +145,18 @@ $('rts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.d
 $('tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?S.tags.add(b.textContent):S.tags.delete(b.textContent)};
 $('volta').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.volta=b.dataset.v;press($('volta'),b)};
 function codigo(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const a=new Uint32Array(5);crypto.getRandomValues(a);a.forEach(x=>s+=c[x%c.length]);return 'GARDEN-'+s}
-function dados(cod){return{action:'avaliacao',codigo:cod,nota:S.nota,...Object.fromEntries(ITENS.map(([k])=>[k,S.rt[k]||''])),pesou:[[...S.tags].join(' · '),$('relato').value.trim()].filter(Boolean).join(' | Relato: '),melhorar:$('melhorar').value.trim(),gostou:$('gostou').value.trim(),voltaria:S.volta,nome:$('nome').value.trim(),mesa:$('mesa').value.trim(),whatsapp:$('tel').value.trim(),contato:$('contato').checked?'Sim':'Não',origem:location.search.slice(1)||'site'}}
+function validade(){const d=new Date(Date.now()+7*864e5);return d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})}
+function dados(cod){return{action:'avaliacao',codigo:cod,validade:validade(),nota:S.nota,...Object.fromEntries(ITENS.map(([k])=>[k,S.rt[k]||''])),pesou:[[...S.tags].join(' · '),$('relato').value.trim()].filter(Boolean).join(' | Relato: '),melhorar:$('melhorar').value.trim(),gostou:$('gostou').value.trim(),voltaria:S.volta,nome:$('nome').value.trim(),mesa:$('mesa').value.trim(),whatsapp:$('tel').value.trim(),contato:$('contato').checked?'Sim':'Não',origem:location.search.slice(1)||'site'}}
 function textoWA(d){const r=ITENS.filter(([k])=>d[k]).map(([k,l])=>`• ${l}: ${FL[d[k]-1]}`).join('\n');
- return `*Avaliação do Réveillon · Garden*\nNota: *${d.nota}/10*\n${r}${d.pesou?`\n\nO que pesou: ${d.pesou}`:''}${d.melhorar?`\n\nMudaria primeiro: ${d.melhorar}`:''}${d.gostou?`\n\nGostou: ${d.gostou}`:''}${d.voltaria?`\n\nVoltaria: ${d.voltaria}`:''}${d.nome||d.mesa?`\n\n${[d.nome,d.mesa&&('mesa '+d.mesa)].filter(Boolean).join(' · ')}`:''}\n\nCódigo de cortesia: ${d.codigo}`}
-function fim(d){try{localStorage.setItem('garden_aval',JSON.stringify({codigo:d.codigo,nome:d.nome}))}catch(_){ }
- $('f').style.display='none';$('code').textContent=d.codigo;$('ty').textContent=d.nome?`Obrigado, ${d.nome.split(' ')[0]}.`:'Obrigado por nos contar.';$('thanks').style.display='block';$('thanks').scrollIntoView({behavior:'smooth',block:'start'})}
+ return `*Avaliação do Réveillon · Garden*\nNota: *${d.nota}/10*\n${r}${d.pesou?`\n\nO que pesou: ${d.pesou}`:''}${d.melhorar?`\n\nMudaria primeiro: ${d.melhorar}`:''}${d.gostou?`\n\nGostou: ${d.gostou}`:''}${d.voltaria?`\n\nVoltaria: ${d.voltaria}`:''}${d.nome||d.mesa?`\n\n${[d.nome,d.mesa&&('mesa '+d.mesa)].filter(Boolean).join(' · ')}`:''}\n\nCódigo de cortesia: ${d.codigo} (1 drink da casa, válido até ${d.validade})`}
+function fim(d){try{localStorage.setItem('garden_aval',JSON.stringify({codigo:d.codigo,nome:d.nome,validade:d.validade}))}catch(_){ }
+ $('f').style.display='none';$('code').textContent=d.codigo;$('val').textContent='Válido até '+d.validade;$('ty').textContent=d.nome?`Obrigado, ${d.nome.split(' ')[0]}.`:'Obrigado por nos contar.';$('thanks').style.display='block';$('thanks').scrollIntoView({behavior:'smooth',block:'start'})}
 $('f').addEventListener('submit',async e=>{e.preventDefault();
  if(S.nota===null){$('err').textContent='Escolha uma nota de 0 a 10 na pergunta 1.';$('nps').scrollIntoView({behavior:'smooth',block:'center'});return}
  const d=dados(codigo());$('send').disabled=true;$('send').textContent='Enviando…';
  if(API_URL){try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({ok:r.ok}));if(!j.ok)throw 0;fim(d);return}catch(_){ }}
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(textoWA(d)),'_blank');fim(d)});
-try{const v=JSON.parse(localStorage.getItem('garden_aval')||'null');if(v&&v.codigo){$('f').style.display='none';$('code').textContent=v.codigo;$('ty').textContent=v.nome?`Obrigado, ${v.nome.split(' ')[0]}.`:'Obrigado por nos contar.';$('thanks').style.display='block'}}catch(_){ }
+try{const v=JSON.parse(localStorage.getItem('garden_aval')||'null');if(v&&v.codigo){$('f').style.display='none';$('code').textContent=v.codigo;if(v.validade)$('val').textContent='Válido até '+v.validade;$('ty').textContent=v.nome?`Obrigado, ${v.nome.split(' ')[0]}.`:'Obrigado por nos contar.';$('thanks').style.display='block'}}catch(_){ }
 </script>
 </body>
 </html>

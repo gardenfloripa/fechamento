@@ -73,7 +73,7 @@ Mais detalhes no README.md.
 - Garden: não tem vouchers lançados em dezembro; aplicar R$ 55 se aparecerem.
 
 ## Pesquisa pós-Réveillon do Garden (`ceias/index.html`, 01/01/2027, pedido do Robson)
-- A página `ceias/` virou a pesquisa de opinião dos clientes do Réveillon (pedido de desculpas, nota 0–10, carinhas por item, o que pesou, o que mudar, se voltaria, contato opcional) e, ao enviar, mostra um código de cortesia `GARDEN-XXXXX` (sobremesa ou drink da casa, por mesa, na próxima visita). A landing antiga do Réveillon ficou em `ceias/reveillon.html`.
+- A página `ceias/` virou a pesquisa de opinião dos clientes do Réveillon (pedido de desculpas, nota 0–10, carinhas por item, o que pesou, o que mudar, se voltaria, contato opcional) e, ao enviar, mostra um código de cortesia `GARDEN-XXXXX` (1 drink da casa por mesa, válido por 7 dias; não há sobremesa no cardápio). A landing antiga do Réveillon ficou em `ceias/reveillon.html`.
 - As respostas vão para a planilha do Robson pelo Apps Script (constante `API_URL` no fim da página); com `API_URL` vazio, a avaliação é enviada pelo WhatsApp do Garden. Nunca salvar respostas, nomes ou telefones no repositório.
 
 ## Mapa de mesas do Réveillon do Garden (`ceias/mesas.json`)
