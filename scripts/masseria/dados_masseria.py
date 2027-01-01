@@ -76,6 +76,9 @@ TS.append(T('2026-12-29','Jantar','Amparo',2481.00+80.00,4107.00+380.00,1065.00+
 TS.append(T('2026-12-30','Almoço','Marta',1970.00,1100.00,1645.00,320,0,[],rec=[],notas='Athos Pay: PIX R$ 1.645,00 em um terminal; débito R$ 1.970,00 e crédito R$ 1.100,00 no outro · sem vouchers e sem despesas · fundo de caixa R$ 507,00 fora da venda · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-30','Tarde','Anderson',250.00,1060.00,710.00,300,0,[],rec=[],notas='Ficha do Anderson marcada como almoço, das 15h às 18h; lançada como turno da tarde · PIX R$ 710,00 em um terminal; débito R$ 250,00 e crédito R$ 1.060,00 no outro · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-30','Jantar','Marta',2827.00,4150.00,5734.70,2370,15,[],[('Gilmar Ribeiro (garçom)',15)],rec=[('Voucher Costillas',13)],notas='Athos Pay: PIX R$ 5.734,70 em um terminal; débito R$ 2.827,00 e crédito R$ 4.150,00 no outro · despesa Gilmar Ribeiro (garçom) R$ 15,00 paga no caixa · fundo de caixa R$ 507,00 fora da venda · comprovantes das máquinas não enviados'))
+TS.append(T('2026-12-31','Almoço','Marta',2165.00,2680.00,2315.00,0,0,[],rec=[],notas='Só vieram os comprovantes das máquinas (terminal 16348: débito R$ 2.165,00 e crédito R$ 2.680,00; terminal 15746: PIX R$ 2.315,00); a ficha de papel do almoço não chegou, então o dinheiro e os vouchers ainda não estão aqui · operadora não informada · espelho da Kellen 11h–15h com 26 vouchers'))
+TS.append(T('2026-12-31','Tarde','Amparo',1154.20,2518.20,1968.80,700,0,[],rec=[],notas='Athos Pay: débito R$ 1.154,20, crédito R$ 2.518,20 e PIX R$ 1.968,80 · sem vouchers e sem despesas · comprovantes das máquinas não enviados'))
+TS.append(T('2026-12-31','Jantar','Marta',3864.00,5085.00,2150.00+12070.00,2200,1137,[('Juan Carlos',750),('Raul Max Bottini',200),('Fabricio N. Oliveira',150)],[('Das Meninas',37)],rec=[],notas='Réveillon · comprovantes do app batem com a ficha: terminal A débito R$ 3.864,00, crédito R$ 5.085,00 e PIX R$ 2.150,00 (R$ 11.099,00, 59 transações); terminal B PIX R$ 12.070,00 (49 transações) · espécie = dinheiro contado R$ 2.200,00 + despesas R$ 1.137,00 (Juan Carlos, cozinha, R$ 750,00; Raul Max Bottini R$ 200,00; Fabricio N. Oliveira R$ 150,00; Das Meninas R$ 37,00) · fundo de caixa R$ 498,00 fora da venda'))
 TS.append(T('2026-12-22','Almoço','Marta',1018.80,1264.80,1744.60,750,0,[],rec=[],notas='Athos Pay: PIX R$ 1.744,60 em um terminal; débito R$ 1.018,80 e crédito R$ 1.264,80 no outro · a ficha escreveu venda R$ 4.778,00; máquinas R$ 4.028,20 + dinheiro R$ 750,00 = R$ 4.778,20 · sem vouchers e sem despesas · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-22','Jantar','Marta',1870.00,2300.00,2180.00,1450+1923.90,0,[],rec=[],notas='Dólar: grupo EGA, 33 pessoas × US$ 11 = US$ 363, convertidos pela ficha em R$ 1.923,90 e somados na espécie (dinheiro contado R$ 1.450,00 + R$ 1.923,90); pagaram com US$ 400 e receberam R$ 196,00 de troco do caixa · Athos Pay: PIX R$ 2.180,00 em um terminal; débito R$ 1.870,00 e crédito R$ 2.300,00 no outro · a ficha escreveu venda R$ 7.800,00 (cartões + dinheiro) + R$ 1.923,90 = R$ 9.723,90 · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-21','Almoço','Marta',1833.60,1708.80,1169.70,370,0,[],rec=[],amaze={'alm':6},notas='Athos Pay: PIX R$ 1.169,70 em um terminal; débito R$ 1.833,60 e crédito R$ 1.708,80 no outro · fundo de troco R$ 503,00 fora da venda · comprovantes das máquinas não enviados'))
@@ -97,13 +100,15 @@ def sem(d): return SEM[datetime.date.fromisoformat(d).weekday()]
 # ---- regra de 20/12 (CLAUDE.md): todo voucher a R$ 55 desde 01/12, inclusive Amaze (vouchers, alunos com voucher e staff);
 #      alunos anotados como "pagantes" pagam na hora e ficam fora (07/12 jantar e 08/12 almoço, a confirmar)
 # pessoas atendidas por turno (para o ticket médio = (venda + a receber) ÷ pessoas). 20/12 jantar: só as 125 pessoas anotadas na ficha, provisório
-PESSOAS={('2026-12-20','Jantar'):125,('2026-12-26','Almoço'):103,('2026-12-26','Jantar'):191,('2026-12-27','Almoço'):108,('2026-12-27','Jantar'):257,('2026-12-29','Almoço'):137,('2026-12-29','Jantar'):227,('2026-12-30','Jantar'):193}
+PESSOAS={('2026-12-20','Jantar'):125,('2026-12-26','Almoço'):103,('2026-12-26','Jantar'):191,('2026-12-27','Almoço'):108,('2026-12-27','Jantar'):257,('2026-12-29','Almoço'):137,('2026-12-29','Jantar'):227,('2026-12-30','Jantar'):193,('2026-12-31','Jantar'):266}
 # espelho do sistema (Comanda 10) ou contagem por turno: (valor, de onde veio, detalhe) — comparado com a venda da ficha
 # Caixa × sistema: três referências por turno — Papel (a ficha: máquinas + espécie), Comanda 10 (relatório do sistema) e a contagem da equipe
 C10={('2026-12-30','Jantar'):(14252.30,'pagamentos (caixa das 17h14 às 23h30, 43 pagamentos): débito R$ 3.366,60 · crédito R$ 4.192,90 · PIX R$ 4.979,50 · dinheiro R$ 1.713,30'),
  ('2026-12-29','Jantar'):(17476.70,'pagamentos (caixa das 18h27 às 23h30, 82 pagamentos): débito R$ 2.692,70 · crédito R$ 4.481,60 · PIX R$ 8.100,00 · dinheiro R$ 2.202,40 · nenhum pagamento em dólar'),
  ('2026-12-29','Almoço'):(9252.80,'pagamentos (caixa das 13h41 às 18h26, 54 pagamentos): débito R$ 868,60 · crédito R$ 3.810,20 · PIX R$ 3.474,20 · dinheiro R$ 1.099,80')}
-CONT={('2026-12-30','Almoço'):('Kellen',4745.00,'11h–15h: 62 × R$ 70,00 + 5 × R$ 35,00 + 2 × R$ 50,00 + 3 × R$ 30,00 + 1 × R$ 25,00 + 1 × R$ 15,00 (corrigido: 2 fichas de R$ 50,00 estavam juntas)'),
+CONT={('2026-12-31','Almoço'):('Kellen',7990.00,'11h–15h: 105 × R$ 70,00 + 4 meias × R$ 35,00 + 26 vouchers × R$ 10,00 + 8 marmitas × R$ 30,00'),
+ ('2026-12-31','Jantar'):('Kellen',26100.00,'18h–23h: 256 × R$ 100,00 + 10 × R$ 50,00'),
+ ('2026-12-30','Almoço'):('Kellen',4745.00,'11h–15h: 62 × R$ 70,00 + 5 × R$ 35,00 + 2 × R$ 50,00 + 3 × R$ 30,00 + 1 × R$ 25,00 + 1 × R$ 15,00 (corrigido: 2 fichas de R$ 50,00 estavam juntas)'),
  ('2026-12-30','Jantar'):('Kellen',14810.00,'18h–23h: 177 × R$ 80,00 + 4 × R$ 70,00 + 6 meias × R$ 40,00 + 13 vouchers × R$ 10,00'),
  ('2026-12-26','Almoço'):('Kellen',6389.80,'espelho escrito 11h–15h: 102 × R$ 59,90 + 1 meia R$ 30,00 + 4 marmitas R$ 25,00 + 5 marmitas R$ 30,00'),
  ('2026-12-26','Jantar'):('Kellen',12662.30,'espelho escrito 18h–23h: 177 × R$ 69,90 + 6 meias R$ 35,00 + 8 vouchers Costillas R$ 10,00'),
@@ -111,7 +116,7 @@ CONT={('2026-12-30','Almoço'):('Kellen',4745.00,'11h–15h: 62 × R$ 70,00 + 5 
  ('2026-12-27','Jantar'):('Anderson',16965.00,'210 × R$ 70,00 + 38 × R$ 55,00 + 5 × R$ 35,00 + 4 vouchers'),
  ('2026-12-29','Jantar'):('Kellen',16860.00,'17h30–23h: 203 × R$ 80,00 + 4 × R$ 60,00 + 7 × R$ 40,00 + 10 vouchers × R$ 10,00'),
  ('2026-12-29','Almoço'):('Kellen',9175.00,'11h–18h: 110 × R$ 70,00 + 16 grupo × R$ 65,00 + 1 diária R$ 50,00 + 2 após 16h × R$ 80,00 + 1 marmita R$ 25,00 + 3 marmitas × R$ 30,00 + 4 vouchers × R$ 10,00 + 2 meias × R$ 35,00')}
-PESSOAS_ORIG={('2026-12-26','Almoço'):'do espelho do sistema (102 pagantes + 1 meia; marmitas fora)',('2026-12-26','Jantar'):'do espelho do sistema (177 pagantes + 6 meias + 8 vouchers)',('2026-12-27','Almoço'):'da contagem do Anderson (98 + 5 pagantes + 5 vouchers)',('2026-12-27','Jantar'):'da contagem do Anderson (210 + 38 + 5 pagantes + 4 vouchers)',('2026-12-29','Almoço'):'(133 almoços do relatório de produtos do Comanda 10 + 4 vouchers; marmitas fora)',('2026-12-29','Jantar'):'(217 jantares do relatório de produtos do Comanda 10 + 10 vouchers; marmitas fora)',('2026-12-30','Jantar'):'(180 jantares do relatório de produtos do Comanda 10 + 13 vouchers)'}
+PESSOAS_ORIG={('2026-12-26','Almoço'):'do espelho do sistema (102 pagantes + 1 meia; marmitas fora)',('2026-12-26','Jantar'):'do espelho do sistema (177 pagantes + 6 meias + 8 vouchers)',('2026-12-27','Almoço'):'da contagem do Anderson (98 + 5 pagantes + 5 vouchers)',('2026-12-27','Jantar'):'da contagem do Anderson (210 + 38 + 5 pagantes + 4 vouchers)',('2026-12-29','Almoço'):'(133 almoços do relatório de produtos do Comanda 10 + 4 vouchers; marmitas fora)',('2026-12-29','Jantar'):'(217 jantares do relatório de produtos do Comanda 10 + 10 vouchers; marmitas fora)',('2026-12-30','Jantar'):'(180 jantares do relatório de produtos do Comanda 10 + 13 vouchers)',('2026-12-31','Jantar'):'da contagem da Kellen (256 + 10 meias)'}
 AMAZE=40        # 21/12: Robson definiu voucher Amaze a R$ 40 (antes R$ 45)
 AMAZE_STAFF=35  # 21/12: staff Amaze a R$ 35 (demais vouchers seguem R$ 55)
 PAGANTES=None  # 20/12: Robson confirmou que os alunos do Amaze no jantar são voucher (R$ 55)
@@ -185,6 +190,6 @@ for d in dias:
     ts=[x['t'] for x in DIA[d]]
     for t in ('Almoço','Jantar'):
         if t not in ts: falta.append(f'{t.lower()} {dm(d)}')
-HOJE='2026-12-31'
+HOJE='2027-01-01'
 falta=[f for f in falta if f!='jantar '+dm(HOJE)]
 nt=len(TS)

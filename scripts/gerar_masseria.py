@@ -116,7 +116,7 @@ P.append(rows+f'''</table></div>
 <p class="note">Total = só o que entrou: máquinas + espécie. A receber (vouchers e grupos, Amaze a R$ 40 e staff Amaze a R$ 35, demais a R$ 55) e o campo LORI de {m(lori)} (07/12) ficam fora da receita até entrarem. Espécie = dinheiro + despesas pagas no caixa + reforço de troco. {("Sem fichas: "+", ".join(falta)+".") if falta else "Todas as fichas de "+dias[0][8:10]+" a "+dm(last)+" lançadas."} Fora das somas: US$ {usd:.0f} (01 e 08/12, jantar). Os US$ 300 do jantar de 15/12 entraram na espécie convertidos pela ficha (R$ 1.590,00).</p></section>
 <section id="diarias" data-casa="masseria"></section>
 </main>
-<footer>Painel Masseria · NOAH | Método GPS · atualizado em {dm(HOJE)}/2026</footer>
+<footer>Painel Masseria · NOAH | Método GPS · atualizado em {dm(HOJE)}/{HOJE[:4]}</footer>
 <script src="../caixa/dados.js"></script><script src="../caixa/diarias.js"></script>
 </body></html>''')
 html=''.join(P)
