@@ -53,6 +53,10 @@ Mais detalhes no README.md.
 - Caixa × sistema (27/12; três colunas desde 29/12, pedido do Robson: "Kellen, papel e Comanda 10"): quadro `#espelho` no painel da Masseria com Papel (ficha: máquinas + espécie), Comanda 10 (relatório do sistema, dicionário `C10`) e Kellen (contagem da equipe, dicionário `CONT` com o nome de quem contou) em `scripts/masseria/dados_masseria.py`; cada linha tem `data-d`, `data-t`, `data-papel`, `data-c10`, `data-cont`, `data-quem`, `data-dif` (papel − Comanda 10, ou − contagem sem ele), que o Painel Geral e o Painel do Caixa leem e cartão "🔎 Caixa × sistema" no Painel do Caixa de cada casa (lê o `#espelho` do painel da casa; some se não houver). No Painel Geral, Destaques do mês tem "🔎 Caixa × sistema · <casa>" (soma das diferenças do mês e o último turno), lido do mesmo `#espelho`. O placeholder `<!--ESPELHO-->` fica em `caixa/modelo/painel.html`.
 - Ticket médio de Costillas/Masseria: só nos turnos em que a ficha traz o número de pessoas. Escreva na anotação do turno "Ticket médio provisório: R$ X por pessoa (… ÷ N pessoas …)" (Masseria: `PESSOAS` em `scripts/masseria/dados_masseria.py`); o Painel Geral lê essa frase e mostra o último em Destaques do mês.
 
+## Um painel por mês no Costillas (02/01/2027)
+- `scripts/gerar_costillas.py` continua com todos os turnos em `T`, mas `costillas/index.html` mostra só o mês mais recente; cada mês anterior vai para `costillas/AAAA-MM/index.html` (gerado no mesmo comando, com links entre os meses). Rode sempre o script sem `MES`.
+- O Painel Geral lê também os meses arquivados (links `AAAA-MM/` do painel da casa) só para as comparações, e mostra o mês mais recente em que TODAS as casas já têm fechamento: continua em dezembro até Garden e Masseria lançarem janeiro.
+
 ## Auditoria do dinheiro (20/12/2026)
 - Relatório fechamento por fechamento: `auditoria/`. O painel do Costillas é gerado por `scripts/gerar_costillas.py` (espécie = dinheiro + despesas + troco/dólar como a ficha somou; para com erro se não bater com a ficha); depois rode `python3 scripts/garantir_caixa.py`.
 

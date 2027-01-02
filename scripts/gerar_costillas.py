@@ -200,6 +200,13 @@ dict(d="2026-12-31",t="Jantar",op="João Victor",maq=[("Sicredi",0,1116,0,0),("P
  rec=[],eq=[("Jonas",120)],comp=[],com=0,out=[],amaze=(0,0),
  grupos="",ficha=(12780,12780),
  nota="Réveillon · a ficha escreveu venda R$ 25.880,00 somando R$ 13.100,00 de PIX recebido fora do caixa (campo informativo, não soma ao caixa); lançado aqui só o caixa: máquinas R$ 11.610,00 + espécie R$ 1.170,00"),
+dict(d="2027-01-01",t="Almoço",op="João Victor",maq=[("Sicredi",0,166,90,0),("PagBank",7619.51,11362.40,8256.17,0)],esp=(4250,230,0,0),
+ rec=[("Voucher Costillas",2,110),("Voucher Futsal",18,990),("Voucher Beggia",5,275)],eq=[("Wesley",150)],comp=[("Store Beer",80)],com=0,out=[],amaze=(0,0),
+ grupos="",ficha=(31974.08,33349.08),nota="Food Voucher lançado como Voucher Futsal"),
+dict(d="2027-01-01",t="Jantar",op="João Victor",maq=[("PagBank",1614.90,3633,2713,0)],esp=(1400,450,0,2120),usd=0,
+ rec=[("Voucher Futsal",41,2255),("Voucher Costillas",2,110),("Voucher Beggia",13,715)],eq=[("Ricardo",200),("Luis Fernando",200)],comp=[("Padaria",50)],com=0,out=[],amaze=(0,0),
+ grupos="US$ 400 recebidos e somados na venda convertidos em R$ 2.120,00 (R$ 5,30)",ficha=(11930.90,15010.90),
+ nota="Food Voucher lançado como Voucher Futsal"),
 ]
 
 # ---------- cálculos e conferência ----------
@@ -238,6 +245,20 @@ for r in T:
     r["pend"]=round(sum(x[2] for x in rec),2)
     r["total"]=round(r["venda"],2)  # 20/12: receita = só o que entrou; a receber e campo LORI à parte
 
+# ---------- mês do painel (jan/2027: um painel por mês) ----------
+# costillas/index.html = mês mais recente; meses anteriores em costillas/AAAA-MM/index.html
+import os, subprocess, sys
+TODOS=T
+ULT_MES=max(r["d"][:7] for r in TODOS)
+MES=os.environ.get("MES") or ULT_MES
+ATUAL=(MES==ULT_MES)
+T=[r for r in TODOS if r["d"].startswith(MES)]
+_MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"]
+MES_NOME=f"{_MN[int(MES[5:])-1]} {MES[:4]}"; MES_MIN=_MN[int(MES[5:])-1].lower()
+P="../" if ATUAL else "../../"
+OUTROS=sorted({r["d"][:7] for r in TODOS}-{MES},reverse=True)
+DEZ=(MES=="2026-12")
+
 def brl(v,c=True):
     s=f"{v:,.2f}" if c else f"{v:,.0f}"
     return "R$ "+s.replace(",","X").replace(".",",").replace("X",".")
@@ -252,9 +273,9 @@ for r in T: dias.setdefault(r["d"],{})[r["t"]]=r
 completos=[d for d,v in dias.items() if len(v)==2]
 ult=max(dias); ontem=dias[ult]; oT=[ontem[k] for k in ("Almoço","Jantar") if k in ontem]
 tot=S("total"); venda=S("venda"); pend=S("pend"); lori=S("lori")
-media=sum(r["total"] for d in completos for r in dias[d].values())/len(completos)
+media=(sum(r["total"] for d in completos for r in dias[d].values())/len(completos)) if completos else 0
 alm=sum(r["total"] for r in T if r["t"]=="Almoço"); jan=sum(r["total"] for r in T if r["t"]=="Jantar")
-n_alm=sum(1 for r in T if r["t"]=="Almoço"); n_jan=len(T)-n_alm
+n_alm=max(1,sum(1 for r in T if r["t"]=="Almoço")); n_jan=max(1,len(T)-sum(1 for r in T if r["t"]=="Almoço"))
 
 # adquirentes e mix
 adq={}; mix=[0,0,0,0]
@@ -353,14 +374,15 @@ conferir=[
  ("baixa","Centavos e ficha trocada",
   "As despesas têm diferença de R$ 0,50 no almoço de 06/12 e de R$ 0,10 no jantar de 11/12. O jantar de 06/12 foi fechado na ficha impressa da Masseria."),
 ]
+if not DEZ: conferir=[]
 conf_html="".join(f'<li class="{n}"><span class="tag">{n}</span><b>{t}</b><p>{d}</p></li>' for n,t,d in conferir)
 
 sicredi=adq.get("Sicredi",0); pag=adq.get("PagBank",0)
 best=rk[0]; best_t=sum(r["total"] for r in best[1].values())
 resumo=[
- f"<b>{brl(tot,False)}</b> de receita (o que entrou) em {len(T)} turnos de dezembro. Fora da receita, ainda há {brl(pend,False)} a receber de vouchers e grupos.",
+ f"<b>{brl(tot,False)}</b> de receita (o que entrou) em {len(T)} turnos de {MES_MIN}. Fora da receita, ainda há {brl(pend,False)} a receber de vouchers e grupos.",
  (f"O almoço rende mais por turno: {brl(alm/n_alm,False)}, contra {brl(jan/n_jan,False)} no jantar" if alm/n_alm>jan/n_jan else f"O jantar rende mais por turno: {brl(jan/n_jan,False)}, contra {brl(alm/n_alm,False)} no almoço")+f". O melhor dia foi {dm(best[0])} ({sem(best[0])}), com {brl(best_t,False)}.",
- f"Primeiro, confirmar os <b>US$ 1.785</b> do jantar de 06/12, que estão fora das contas. Depois, descobrir a origem dos <b>R$ 3.500</b> a receber de 07/12.",
+ *([] if not DEZ else [f"Primeiro, confirmar os <b>US$ 1.785</b> do jantar de 06/12, que estão fora das contas. Depois, descobrir a origem dos <b>R$ 3.500</b> a receber de 07/12."]),
 ]
 
 
@@ -437,11 +459,11 @@ if _es:
 '''
 H=f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel Costillas · Dezembro 2026</title>
+<title>Painel Costillas · {MES_NOME}</title>
 STYLE
 </head><body>
-<header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../garden/">Garden</a><a href="../masseria/">Masseria</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Costillas · Dezembro 2026</h1>
-<p>Faturamento por adquirente e a receber · fichas de 01/12 a {dm(ult)}</p></div></header>
+<header><div class="hw"><nav class="nav"><a href="{P}geral/">← Painel Geral</a><a href="{P}garden/">Garden</a><a href="{P}masseria/">Masseria</a>{"" if ATUAL else f'<a href="../">Mês atual</a>'}{"".join(f'<a href="{("" if ATUAL else "../")}{m}/">{_MN[int(m[5:])-1]} {m[:4]}</a>' for m in OUTROS if m!=ULT_MES)}</nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Costillas · {MES_NOME}</h1>
+<p>Faturamento por adquirente e a receber · fichas de 01/{MES[5:]} a {dm(ult)}</p></div></header>
 <main>
 
 <section><h2>Acumulado do mês <small>· 01 a {dm(ult)}</small></h2>
@@ -451,7 +473,7 @@ STYLE
 {card("Espécie",brl(S("esp_tot")))}
 {card("A receber",brl(pend),"vouchers e grupos")}
 </div>
-<p class="note"><b>Dólar em caixa:</b> US$ 3.785 recebidos em vouchers de agência, que não estão somados em reais: US$ 1.800 em 02/12, US$ 1.785 em 06/12 e US$ 200 em 11/12. Outros US$ 245 já entraram convertidos na espécie: US$ 135 em 04/12 e US$ 110 em 07/12.</p></section>
+{"" if not DEZ else '''<p class="note"><b>Dólar em caixa:</b> US$ 3.785 recebidos em vouchers de agência, que não estão somados em reais: US$ 1.800 em 02/12, US$ 1.785 em 06/12 e US$ 200 em 11/12. Outros US$ 245 já entraram convertidos na espécie: US$ 135 em 04/12 e US$ 110 em 07/12.</p>'''}</section>
 
 <section><h2>Adquirentes <small>· acumulado do mês</small></h2>
 {"".join(bar(l,v,rank_adq[0][1],i==0,pct(v,tot)) for i,(l,v) in enumerate(rank_adq))}
@@ -476,8 +498,12 @@ STYLE
 {ESP_HTML}<section><h2>Por turno</h2><div class="scroll"><table>
 <tr><th>Data</th><th>Turno</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
 {linhas}</table></div>
-<p class="note">Total = só o que entrou: máquinas + espécie. A receber (vouchers e grupos; Amaze a R$ 40 e staff Amaze a R$ 35, demais a R$ 55) e o campo LORI de {brl(lori)} (05/12) ficam fora da receita até entrarem.</p></section>
+<p class="note">Total = só o que entrou: máquinas + espécie. A receber (vouchers e grupos; Amaze a R$ 40 e staff Amaze a R$ 35, demais a R$ 55) {"e o campo LORI de "+brl(lori)+" (05/12) ficam" if lori else "ficam"} fora da receita até entrarem.</p></section>
 </main>
-<footer>Painel Costillas · NOAH | Método GPS · atualizado em 12/12/2026</footer>
+<footer>Painel Costillas · NOAH | Método GPS · atualizado em {date.today().strftime("%d/%m/%Y")}</footer>
 </body></html>""".replace("STYLE",STYLE)
-open(__import__("pathlib").Path(__file__).resolve().parent.parent.joinpath("costillas","index.html"),"w",encoding="utf-8").write(H)
+_out=__import__("pathlib").Path(__file__).resolve().parent.parent.joinpath("costillas",*([] if ATUAL else [MES]),"index.html")
+_out.parent.mkdir(parents=True,exist_ok=True)
+_out.write_text(H,encoding="utf-8")
+if not os.environ.get("MES"):
+    for m in OUTROS: subprocess.run([sys.executable,__file__],env={**os.environ,"MES":m},check=True)
