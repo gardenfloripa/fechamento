@@ -70,16 +70,20 @@ def ate_dia(g):  # último dia completo de um relatório gerado em g ('aaaa-mm-d
     return (d if int(g[11:13]) >= 19 else d - dt.timedelta(days=1)).isoformat()
 
 def fotos_mes(st):
-    """Fotos acumuladas do mês: os relatórios do mês inteiro (historico) e, depois da última, cada relatório
-    de um dia só somado à foto anterior (ex.: produtos de 28/12 enviado na manhã de 29/12)."""
-    hist = list(st.get('historico', []))
-    if not hist: return hist
-    fim = ate_dia(hist[-1]['gerado'])
-    for ini, r in sorted(st.get('produtos', {}).items()):
-        if ini.endswith('-01 00:00') or ini[:10] <= fim: continue
-        hist.append({'ini': hist[-1]['ini'], 'gerado': ini[:10] + ' 23:59', 'lista': hist[-1]['lista'] + r['lista']})
-        fim = ini[:10]
-    return hist
+    """Fotos acumuladas em sequência, atravessando os meses: em cada mês, cada relatório do mês inteiro (historico)
+    soma o acumulado dos meses anteriores; depois da última foto do mês, cada relatório de um dia só é somado à anterior."""
+    hist = sorted(st.get('historico', []), key=lambda h: h['gerado'])
+    meses = sorted({h['ini'][:7] for h in hist} | {k[:7] for k in st.get('produtos', {})})
+    out = []
+    for m in meses:
+        base = out[-1]['lista'] if out else []
+        fim = None
+        for h in [h for h in hist if h['ini'].startswith(m)]:
+            out.append({'ini': h['ini'], 'gerado': h['gerado'], 'lista': base + h['lista']}); fim = ate_dia(h['gerado'])
+        for ini, r in sorted(st.get('produtos', {}).items()):
+            if not ini.startswith(m) or ini.endswith('-01 00:00') or (fim and ini[:10] <= fim) or not out: continue
+            out.append({'ini': out[-1]['ini'], 'gerado': ini[:10] + ' 23:59', 'lista': out[-1]['lista'] + r['lista']}); fim = ini[:10]
+    return out
 
 def tendencias(hist, inicio, minimo=4):
     """Compara os últimos dias (desde a foto do mês que deixa pelo menos `minimo` dias para trás) com tudo o que veio antes.
@@ -188,17 +192,23 @@ def guardar(pdfs):
 
 def main(pdfs):
     st = guardar(pdfs)
-    itens = [i for r in st['produtos'].values() for i in r['lista']]
-    tot_geral = sum(r['total'] for r in st['produtos'].values())
-    tot_itens = sum(r['itens'] for r in st['produtos'].values())
+    # um mês por vez (jan/2027): o mês mais recente com taxas; dezembro fica em 'anterior'
+    MES = max(st['taxas'])[:7]
+    PM = {k: r for k, r in st['produtos'].items() if k.startswith(MES)} or st['produtos']
+    itens = [i for r in PM.values() for i in r['lista']]
+    tot_geral = sum(r['total'] for r in PM.values())
+    tot_itens = sum(r['itens'] for r in PM.values())
     br = lambda g: g[8:10] + '/' + g[5:7] + ' ' + g[11:]
-    gerado_p = br(max(r['gerado'] for r in st['produtos'].values())); gerado_t = br(st['geradoTaxas'])
-    tx, gar = OrderedDict(), {}
+    gerado_p = br(max(r['gerado'] for r in PM.values())); gerado_t = br(st['geradoTaxas'])
+    tx, gar, ant = OrderedDict(), {}, {}
     for d in sorted(st['taxas']):
         for nome, v in st['taxas'][d].items():
-            x = tx.setdefault(d, {'base': 0.0, 'taxa': 0.0}); x['base'] += v['base']; x['taxa'] += v['taxa']
             g = gar.setdefault(nome, {'base': 0.0, 'taxa': 0.0, 'dias': 0, 'pd': {}})
-            g['base'] += v['base']; g['taxa'] += v['taxa']; g['dias'] += 1; g['pd'][d] = v['taxa']
+            g['pd'][d] = v['taxa']  # dia a dia de todos os meses (fechamento semanal que cruza o mês)
+            if not d.startswith(MES):
+                a = ant.setdefault(d[:7], {'base': 0.0, 'taxa': 0.0}); a['base'] += v['base']; a['taxa'] += v['taxa']; continue
+            x = tx.setdefault(d, {'base': 0.0, 'taxa': 0.0}); x['base'] += v['base']; x['taxa'] += v['taxa']
+            g['base'] += v['base']; g['taxa'] += v['taxa']; g['dias'] += 1
     tot_taxa = sum(x['taxa'] for x in tx.values())
 
     buffet = [i for i in itens if 'buffet' in i['nome'].lower()]
@@ -239,9 +249,10 @@ def main(pdfs):
         'topValor': [{'n': a['nome'], 'q': int(round(a['qtd'])), 'v': r2(a['valor'])} for a in top_v],
         'taxa': {'total': r2(tot_taxa), 'base': r2(base), 'pct': r2(tot_taxa / base * 100), 'dias': dias,
                  'sobreVendas': r2(tot_taxa / tot_geral * 100),
-                 'garcons': sorted([{'n': k, 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias'], 'pd': g['pd']} for k, g in gar.items() if k != 'Garden Noah'], key=lambda g: -g['taxa'])},  # sem a linha da casa (sem garçom), a pedido do Robson
-        'contas': CONTAS,
-        'tendencias': tendencias(fotos_mes(st), dias[0]['d']),
+                 'garcons': sorted([{'n': k, 'taxa': r2(g['taxa']), 'base': r2(g['base']), 'dias': g['dias'], 'pd': g['pd']} for k, g in gar.items() if k != 'Garden Noah' and g['dias']], key=lambda g: -g['taxa'])},  # sem a linha da casa (sem garçom), a pedido do Robson
+        'contas': CONTAS, 'mes': MES,
+        'anterior': {m: {'taxa': r2(a['taxa']), 'base': r2(a['base']), 'dois': r2(a['base'] * 0.02)} for m, a in sorted(ant.items())},
+        'tendencias': tendencias(fotos_mes(st), min(st['taxas'])),
     }
     js = ('/* Gerado por scripts/indicadores_garden.py a partir dos relatórios do sistema do Garden. Não editar à mão. */\n'
           'window.IND_GARDEN = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
