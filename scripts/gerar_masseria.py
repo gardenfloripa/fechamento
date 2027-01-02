@@ -2,7 +2,7 @@
 import os,sys
 AQUI=os.path.dirname(os.path.abspath(__file__)); M=os.path.join(AQUI,'masseria')
 exec(open(os.path.join(M,'dados_masseria.py')).read())
-head=open(os.path.join(M,'head.html')).read().replace('<title>Painel Costillas · Dezembro 2026</title>','<title>Painel Masseria · Dezembro 2026</title>')
+head=open(os.path.join(M,'head.html')).read().replace('<title>Painel Costillas · Dezembro 2026</title>',f'<title>Painel Masseria · {MES_NOME}</title>')
 import re
 head=re.sub(r'--brand:#[0-9a-f]+;--brand2:#[0-9a-f]+;--soft:#[0-9a-f]+','--brand:#6b1f2e;--brand2:#b8566b;--soft:#f5e4e6',head)
 head=head.replace('#cf6a4c','#b8566b').replace('#e3a38d','#dc9aa6').replace('#f1d3ca','#efd0d6').replace('#ecd0c4','#ebcfd4')
@@ -24,7 +24,7 @@ OBS=json.load(open(os.path.join(M,'obs_atual.json')))
 def mqs(x): return f'Athos {m(x["athos"])}'+(f'<br>PagBank {m(x["pagbank"])}' if x['pagbank'] else '')
 head=head.rstrip('\n')+'\n.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.nav a{color:#fff;text-decoration:none;font-size:12.5px;background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:5px 11px}.nav a:first-child{background:var(--brand);border-color:var(--brand)}\n'
 P=[head,'</style>\n</head><body>\n' if '</style>' not in head else '</head><body>\n']
-P.append(f'''<header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../garden/">Garden</a><a href="../costillas/">Costillas</a><a href="../caixa/masseria-79fe1d/">Caixa e recibos</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Masseria · Dezembro 2026</h1>
+P.append(f'''<header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../garden/">Garden</a><a href="../costillas/">Costillas</a><a href="../caixa/masseria-79fe1d/">Caixa e recibos</a>{"" if ATUAL else '<a href="../">Mês atual</a>'}{"".join(f'<a href="{"" if ATUAL else "../"}{mm}/">{_MN[int(mm[5:])-1]} {mm[:4]}</a>' for mm in sorted(set(MESES)-{MES,ULT_MES},reverse=True))}</nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Masseria · {MES_NOME}</h1>
 <p>Faturamento por adquirente e a receber · fichas de {dm(dias[0])} a {dm(last)}</p></div></header>
 <main>
 
@@ -120,5 +120,17 @@ P.append(rows+f'''</table></div>
 <script src="../caixa/dados.js"></script><script src="../caixa/diarias.js"></script>
 </body></html>''')
 html=''.join(P)
-open(os.path.join(AQUI,'..','masseria','index.html'),'w').write(html)
+if ATUAL:
+    open(os.path.join(AQUI,'..','masseria','index.html'),'w').write(html)
+else:
+    # arquivo do mês: links um nível acima e sem o bloco de diárias (que é do mês atual)
+    html=re.sub(r'<section id="diarias"[^>]*>.*?</section>','',html,flags=re.S)
+    html=re.sub(r'<script src="\.\./caixa/(dados|diarias)\.js[^"]*"></script>','',html)
+    html=html.replace('href="../','href="../../').replace('src="../','src="../../').replace('href="../../">Mês atual','href="../">Mês atual')
+    os.makedirs(os.path.join(AQUI,'..','masseria',MES),exist_ok=True)
+    open(os.path.join(AQUI,'..','masseria',MES,'index.html'),'w').write(html)
+if not os.environ.get('MES'):
+    import subprocess
+    for mm in MESES:
+        if mm!=ULT_MES: subprocess.run([sys.executable,os.path.abspath(__file__)],env={**os.environ,'MES':mm},check=True)
 print(len(html), round(tot,2))

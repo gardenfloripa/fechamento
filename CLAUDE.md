@@ -55,6 +55,7 @@ Mais detalhes no README.md.
 
 ## Um painel por mês no Costillas (02/01/2027)
 - `scripts/gerar_costillas.py` continua com todos os turnos em `T`, mas `costillas/index.html` mostra só o mês mais recente; cada mês anterior vai para `costillas/AAAA-MM/index.html` (gerado no mesmo comando, com links entre os meses). Rode sempre o script sem `MES`.
+- Masseria igual (02/01/2027): `scripts/gerar_masseria.py` gera `masseria/index.html` com o mês mais recente e `masseria/AAAA-MM/index.html` para os anteriores (filtro `MES` em `scripts/masseria/dados_masseria.py`; o acerto `PAGE_SPLIT` só vale para 2026-12). Rode sempre sem `MES`.
 - O Painel Geral lê também os meses arquivados (links `AAAA-MM/` do painel da casa) só para as comparações, e mostra o mês mais recente em que TODAS as casas já têm fechamento: continua em dezembro até Garden e Masseria lançarem janeiro.
 
 ## Auditoria do dinheiro (20/12/2026)

@@ -79,6 +79,8 @@ TS.append(T('2026-12-30','Jantar','Marta',2827.00,4150.00,5734.70,2370,15,[],[('
 TS.append(T('2026-12-31','Almoço','Marta',2165.00,2680.00,2315.00,1080,73,[],[('Artes Papelaria (comandas)',60),('Das Meninas',13)],rec=[('Voucher BEGGIA',9),('Eletrônico 360',16),('Voucher Futsal',4)],notas='Comprovantes batem com a ficha: terminal 16348 débito R$ 2.165,00 e crédito R$ 2.680,00; terminal 15746 PIX R$ 2.315,00 · espécie = dinheiro contado R$ 1.080,00 + despesas R$ 73,00 (Artes Papelaria, comandas, R$ 60,00; Das Meninas R$ 13,00) · vouchers: 9 BEGGIA, 16 Eletrônico 360 e 4 Food (= Voucher Futsal) · fundo de caixa R$ 514,00 fora da venda'))
 TS.append(T('2026-12-31','Tarde','Amparo',1154.20,2518.20,1968.80,700,0,[],rec=[],notas='Athos Pay: débito R$ 1.154,20, crédito R$ 2.518,20 e PIX R$ 1.968,80 · sem vouchers e sem despesas · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-31','Jantar','Marta',3864.00,5085.00,2150.00+12070.00,2200,1137,[('Juan Carlos',750),('Raul Max Bottini',200),('Fabricio N. Oliveira',150)],[('Das Meninas',37)],rec=[],notas='Réveillon · comprovantes do app batem com a ficha: terminal A débito R$ 3.864,00, crédito R$ 5.085,00 e PIX R$ 2.150,00 (R$ 11.099,00, 59 transações); terminal B PIX R$ 12.070,00 (49 transações) · espécie = dinheiro contado R$ 2.200,00 + despesas R$ 1.137,00 (Juan Carlos, cozinha, R$ 750,00; Raul Max Bottini R$ 200,00; Fabricio N. Oliveira R$ 150,00; Das Meninas R$ 37,00) · fundo de caixa R$ 498,00 fora da venda'))
+TS.append(T('2027-01-01','Almoço','Marta',7835.00,10410.00,9160.00+770.00,6050,0,[],rec=[('Voucher BEGGIA',2),('Voucher Futsal',7)],notas='Comprovantes de 01/01 (16h58) batem com a ficha: terminal 15746 PIX R$ 9.160,00 (62 transações); terminal 16348 débito R$ 7.835,00, crédito R$ 10.410,00 e PIX R$ 770,00 (152 transações) · os extratos vão do último fechamento (31/12, 22h52) até 16h58: devem incluir as vendas do Réveillon depois das 22h52 · Comanda 10 de 01/01 das 11h22 às 19h21: R$ 9.067,30 · vouchers: 2 BEGGIA e 7 Food (= Voucher Futsal) · fundo de caixa R$ 498,00 fora da venda'))
+TS.append(T('2027-01-01','Jantar','Marta',2769.50,6470.00,505.00+8165.00,2300,150,[('Fabricio N. Oliveira',150)],rec=[('Voucher Futsal',15),('Voucher BEGGIA',13),('Eletrônico 360',2)],notas='Relatórios do app (fim às 23h27 e 23h29) batem com a ficha: terminal A débito R$ 2.769,50, crédito R$ 6.470,00 e PIX R$ 505,00 (71 transações); terminal B PIX R$ 8.165,00 (58 transações); os relatórios começam no extrato das 16h58, então incluem o fim da tarde · espécie = dinheiro contado R$ 2.300,00 + diária Fabricio N. Oliveira R$ 150,00 · vouchers: 15 Food (= Voucher Futsal), 13 BEGGIA e 2 Eletrônico 360 · Comanda 10 das 19h21 às 23h30: R$ 12.943,90 · contagem da Kellen 18h–23h30: R$ 15.330,00 (165 × R$ 80 + 24 × R$ 70 + 3 × R$ 40 + 1 × R$ 30 + 30 vouchers × R$ 10)'))
 TS.append(T('2026-12-22','Almoço','Marta',1018.80,1264.80,1744.60,750,0,[],rec=[],notas='Athos Pay: PIX R$ 1.744,60 em um terminal; débito R$ 1.018,80 e crédito R$ 1.264,80 no outro · a ficha escreveu venda R$ 4.778,00; máquinas R$ 4.028,20 + dinheiro R$ 750,00 = R$ 4.778,20 · sem vouchers e sem despesas · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-22','Jantar','Marta',1870.00,2300.00,2180.00,1450+1923.90,0,[],rec=[],notas='Dólar: grupo EGA, 33 pessoas × US$ 11 = US$ 363, convertidos pela ficha em R$ 1.923,90 e somados na espécie (dinheiro contado R$ 1.450,00 + R$ 1.923,90); pagaram com US$ 400 e receberam R$ 196,00 de troco do caixa · Athos Pay: PIX R$ 2.180,00 em um terminal; débito R$ 1.870,00 e crédito R$ 2.300,00 no outro · a ficha escreveu venda R$ 7.800,00 (cartões + dinheiro) + R$ 1.923,90 = R$ 9.723,90 · comprovantes das máquinas não enviados'))
 TS.append(T('2026-12-21','Almoço','Marta',1833.60,1708.80,1169.70,370,0,[],rec=[],amaze={'alm':6},notas='Athos Pay: PIX R$ 1.169,70 em um terminal; débito R$ 1.833,60 e crédito R$ 1.708,80 no outro · fundo de troco R$ 503,00 fora da venda · comprovantes das máquinas não enviados'))
@@ -148,6 +150,13 @@ for x in TS:
         x['notas']=(x['notas']+' · ' if x['notas'] else '')+f"Ticket médio provisório: {_f(_t/_n)} por pessoa (venda {_f(_v)} + a receber {_f(x['areceber'])} = {_f(_t)} ÷ {_n} pessoas {PESSOAS_ORIG.get((x['data'],x['t']),'da ficha')})"
     x['total']=x['venda']  # 20/12: receita = só o que entrou (máquinas + espécie); a receber e campo LORI ficam à parte
     x['itens']=sum(v for _,v in x['equipe'])+sum(v for _,v in x['outras'])
+# um painel por mês (02/01/2027): masseria/index.html = mês mais recente; os anteriores em masseria/AAAA-MM/
+import os as _os
+MESES=sorted({x['data'][:7] for x in TS}); ULT_MES=MESES[-1]
+MES=_os.environ.get('MES') or ULT_MES; ATUAL=(MES==ULT_MES)
+TS=[x for x in TS if x['data'].startswith(MES)]
+_MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro']
+MES_NOME=f"{_MN[int(MES[5:])-1]} {MES[:4]}"
 dias=sorted({x['data'] for x in TS}); DIA={d:[x for x in TS if x['data']==d] for d in dias}
 comp=[d for d in dias if len(DIA[d])>=2]
 ORD={'Almoço':0,'Tarde':1,'Jantar':2}
@@ -165,7 +174,7 @@ deb=S('deb')+sum((x['pag'] or {}).get('deb',0) for x in TS); cred=S('cred')+sum(
 maq=S('maq')
 _ate13=[x for x in TS if x['data']<='2026-12-13']
 _c=dict(deb=sum(x['deb'] for x in _ate13)+sum((x['pag'] or {}).get('deb',0) for x in _ate13),cred=sum(x['cred'] for x in _ate13)+sum((x['pag'] or {}).get('cred',0) for x in _ate13),pix=sum(x['pix'] for x in _ate13)+sum((x['pag'] or {}).get('pix',0) for x in _ate13))
-_r={k:PAGE_SPLIT[k]-_c[k] for k in _c}; _rt=sum(_r.values())
+_r={k:(PAGE_SPLIT[k]-_c[k] if MES=='2026-12' else 0) for k in _c}; _rt=sum(_r.values())
 deb+=_r['deb']; cred+=_r['cred']; pix+=_r['pix']
 # a receber
 recs=[]; orig=defaultdict(lambda:[0,0])
@@ -193,6 +202,6 @@ for d in dias:
     ts=[x['t'] for x in DIA[d]]
     for t in ('Almoço','Jantar'):
         if t not in ts: falta.append(f'{t.lower()} {dm(d)}')
-HOJE='2027-01-01'
+HOJE='2027-01-02'
 falta=[f for f in falta if f!='jantar '+dm(HOJE)]
 nt=len(TS)
