@@ -1530,6 +1530,44 @@ const DAYS = [
       {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
     ],
     clima:[{ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}, {ic:'🎆', cond:'Ano Novo', min:null, max:null, chuva:'—'}],
+    alertas:[]},
+  {data:'2027-01-01', turno:'dia', dinheiroBruto:true, operador:'Samara', vendaSistema:16422.54, ponto:false, despesasEnviadas:false,
+    // Ficha do dia (Samara), fundo R$ 237. Athos Pay do Garden (Confrapag, 44 transações, total R$ 10.636,87): débito 2.063,96 (11) · crédito 5.845,72 (23) · PIX 2.727,19 (10). A ficha escreveu subtotal 10.630,87.
+    // Sicredi (Garden) (Clover 01/01 08:00 a 23:59, R$ 2.846,72): débito 1.041,60 (7: Master 744 + Visa 296) · crédito 1.024,80 (7: Visa 562 + Master 462) · PIX 780,32 (7). A ficha escreveu débito 1.113,60 e PIX 1.892,32 (R$ 1.184 a mais): vendas da madrugada de 01/01, que já estão no relatório da Clover lançado na noite de 31/12.
+    // PagBank (16 transações, a partir das 13:52): débito 1.055,82 · crédito 998,80 · PIX 692,91 = 2.747,53 (comprovante ilegível; valores da ficha).
+    // Dinheiro: a ficha não escreveu o contado; "dinheiro vendido" R$ 264,90 com despesas de R$ 472,71 (diária cozinha 250, gelo 90, insumos 132,71) e fundo final R$ 237.
+    // Comanda 10 (09:53 a 20:10, 67 pagamentos): dinheiro 87,36 · débito 4.155,58 · crédito 7.867,26 · PIX 4.312,34 · total 16.422,54. Cartões batem (débito +5,80, crédito +2,06); PIX −111,92.
+    caixaGuardado:[{data:'01/01', v:237.00}],
+    recebimentos:[
+      {maq:'Sicredi (Garden)', forma:'Débito', valor:1041.60, trans:7, taxa:0.89, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'Crédito', valor:1024.80, trans:7, taxa:3.54, prazo:1},
+      {maq:'Sicredi (Garden)', forma:'PIX', valor:780.32, trans:7, taxa:0, prazo:0},
+      {maq:'PagBank', forma:'Débito', valor:1055.82, trans:6, taxa:1.99, prazo:0},
+      {maq:'PagBank', forma:'Crédito', valor:998.80, trans:4, taxa:4.99, prazo:0},
+      {maq:'PagBank', forma:'PIX', valor:692.91, trans:6, taxa:0, prazo:0},
+      {maq:'Athos Pay (Garden)', forma:'Débito', valor:2063.96, trans:11, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'Crédito', valor:5845.72, trans:23, taxa:0, prazo:1},
+      {maq:'Athos Pay (Garden)', forma:'PIX', valor:2727.19, trans:10, taxa:0, prazo:0},
+      {maq:'Caixa', forma:'Dinheiro', valor:264.90, trans:null, taxa:0, prazo:null}],
+    transCartao:81,
+    confirmar:[{t:'Sicredi de 01/01: ficha com R$ 1.184 a mais que a Clover', d:'Débito 1.113,60 e PIX 1.892,32 na ficha × 1.041,60 e 780,32 no relatório das 08:00 às 23:59. Lançado pela Clover: a madrugada já está no 31/12 (noite).'},
+      {t:'Dinheiro de 01/01 sem o contado', d:'Ficha: dinheiro vendido R$ 264,90, despesas R$ 472,71, fundo final R$ 237. Confirmar o dinheiro que sobrou.'}],
+    despesas:[
+      {forn:'Diária cozinha', o:'Diária de extra de cozinha paga com dinheiro do caixa', valor:250.00, pago:'Dinheiro', cmv:false, nota:null, compradora:'Garden'},
+      {forn:'Gelo', o:'Compra paga com dinheiro do caixa', valor:90.00, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'},
+      {forn:'Insumos cozinha', o:'Compra paga com dinheiro do caixa', valor:132.71, pago:'Dinheiro', cmv:true, nota:null, compradora:'Garden'}],
+    equipe:[
+      {nome:'Jair Pleutin', cargo:'Gerente', area:'Gerência', ini:'', fim:'', min:0, sit:'Sem ponto', intervalo:false, sal:6000, clt:false, rateio:480},
+      {nome:'Carlos Mainero', cargo:'Chef de bar', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3900, clt:true, rateio:0},
+      {nome:'Agustín', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Juan Sebastián', cargo:'Garçom PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Vinicius', cargo:'Barman PJ', area:'Bar', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:480},
+      {nome:'Marcos Vinicius', cargo:'Cozinheiro', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:5000, clt:true, rateio:0},
+      {nome:'Veronica', cargo:'Cozinheira PJ', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3000, clt:false, rateio:0},
+      {nome:'Graziela', cargo:'Cozinheira', area:'Cozinha', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:3500, clt:true, rateio:0},
+      {nome:'Fernanda', cargo:'Garçonete PJ', area:'Salão', ini:'', fim:'', min:0, sit:'Sem registro', intervalo:false, sal:2146, clt:false, rateio:480}
+    ],
+    clima:[{ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}, {ic:'🌦️', cond:'Previsão ao vivo no painel', min:null, max:null, chuva:'—'}],
     alertas:[]}
 ];
 

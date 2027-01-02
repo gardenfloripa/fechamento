@@ -4,7 +4,12 @@ const repo=process.argv[2];
 const html=fs.readFileSync(repo+'/index.html','utf8');
 const i=html.indexOf('const DAYS = [');let d=0,j=i+13;for(;j<html.length;j++){const c=html[j];if(c=='[')d++;else if(c==']'){d--;if(!d)break;}}
 const ALL=new Function('return '+html.slice(i+13,j+1))();
-const MES='2026-12';
+const MESES_OK=[...new Set(ALL.map(x=>x.data.slice(0,7)))].filter(m=>m>='2026-12').sort();
+const ULT_MES=MESES_OK[MESES_OK.length-1];
+const MES=process.env.MES||ULT_MES, ATUAL=(MES===ULT_MES), P=ATUAL?'../':'../../';
+const _MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MES_NOME=_MN[+MES.slice(5)-1]+' '+MES.slice(0,4), OUTROS=MESES_OK.filter(m=>m!==MES).reverse();
+const NAVM=(ATUAL?'':'<a href="../">Mês atual</a>')+OUTROS.filter(m=>m!==ULT_MES).map(m=>`<a href="${ATUAL?'':'../'}${m}/">${_MN[+m.slice(5)-1]} ${m.slice(0,4)}</a>`).join('');
 const DAYS=ALL.filter(x=>x.data.startsWith(MES)).sort((a,b)=>a.data<b.data?-1:1);
 const fm=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const dd=iso=>iso.slice(8,10)+'/'+iso.slice(5,7);
@@ -38,7 +43,7 @@ const TSV=(()=>{const com=DAYS.filter(x=>x.servico);const ul=DAYS[DAYS.length-1]
 const ultD=DAYS[DAYS.length-1];
 const SALVO=JSON.stringify({data:ultD.data, clima:ultD.clima||[], alertas:ultD.alertas||[]});
 const alerta=`<section class="resumo" id="escala" hidden></section>
-<script src="../geral/tempo.js?v=${Date.now()}"></script>
+<script src="${P}geral/tempo.js?v=${Date.now()}"></script>
 <script>(function(){
 var SALVO=${SALVO};
 var WD=['dom','seg','ter','qua','qui','sex','sáb'];
@@ -70,10 +75,10 @@ const css=fs.readFileSync(repo+'/costillas/index.html','utf8').match(/<style>([\
 const hoje=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
 const out=`<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel Garden · Dezembro 2026</title>
+<title>Painel Garden · ${MES_NOME}</title>
 <style>${css}</style>
 </head><body>
-<header><div class="hw"><nav class="nav"><a href="../geral/">← Painel Geral</a><a href="../costillas/">Costillas</a><a href="../masseria/">Masseria</a><a href="../">Painel completo do Garden</a><a href="../caixa/garden-1c4d64/">Caixa e recibos</a></nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Garden · Dezembro 2026</h1>
+<header><div class="hw"><nav class="nav"><a href="${P}geral/">← Painel Geral</a><a href="${P}costillas/">Costillas</a><a href="${P}masseria/">Masseria</a><a href="${P}">Painel completo do Garden</a><a href="${P}caixa/garden-1c4d64/">Caixa e recibos</a>${NAVM}</nav><div class="sig">NOAH | Método GPS · Operação Blindada</div><h1>Garden · ${MES_NOME}</h1>
 <p>Faturamento por adquirente · fichas de ${ini} a ${fim}</p></div></header>
 <main>
 ${alerta}
@@ -91,7 +96,7 @@ ${TSV.n?`<div class="card "><span>Taxa de serviço</span><b>${fm(TSV.mes)}</b><s
 ${bars}
 <div class="split" style="margin-top:16px">
 ${split}</div>
-<p class="note">Máquinas: ${fl.map(([k,v])=>`${k==='PIX'?k:k.toLowerCase()} ${fm(v)}`).join(' · ')}. A Azulzinha está somada como do mesmo CNPJ do Garden. A PagBank aparece a partir de 10/12.</p>
+<p class="note">Máquinas: ${fl.map(([k,v])=>`${k==='PIX'?k:k.toLowerCase()} ${fm(v)}`).join(' · ')}. A Azulzinha está somada como do mesmo CNPJ do Garden.${MES==='2026-12'?' A PagBank aparece a partir de 10/12.':''}</p>
 </section>
 
 <section><h2>Último dia · ${dd(ult.data)} <small>(${wd(ult.data)}) · ${fm(ult.total)}</small></h2>
@@ -101,19 +106,21 @@ ${split}</div>
 <section><h2>Por dia</h2><div class="scroll"><table>
 <tr><th>Data</th><th>Caixa</th><th>Máquinas</th><th>Espécie</th><th>A receber</th><th>Total</th></tr>
 ${linhas}</table></div>
-<p class="note">Total = máquinas + espécie, como nas fichas. O Garden abre em turno único (o dia todo). Despesas, equipe, CMV e conciliação ficam no <a href="../">painel completo</a>.</p></section>
+<p class="note">Total = máquinas + espécie, como nas fichas. O Garden abre em turno único (o dia todo). Despesas, equipe, CMV e conciliação ficam no <a href="${P}">painel completo</a>.</p></section>
 <section id="diarias" data-casa="garden"></section>
 </main>
 <footer>Painel Garden · NOAH | Método GPS · atualizado em ${hoje}</footer>
-<script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("../caixa/dados.js",function(){L("../caixa/diarias.js")})})()</script>
+<script>(function(){var v=Date.now();function L(s,f){var e=document.createElement("script");e.src=s+"?v="+v;if(f)e.onload=f;document.body.appendChild(e)}L("${P}caixa/dados.js",function(){L("${P}caixa/diarias.js")})})()</script>
 </body></html>
 `;
-fs.mkdirSync(repo+'/garden',{recursive:true});
-fs.writeFileSync(repo+'/garden/index.html',out);
+const DIR=repo+'/garden'+(ATUAL?'':'/'+MES);
+fs.mkdirSync(DIR,{recursive:true});
+fs.writeFileSync(DIR+'/index.html',out);
+if(!process.env.MES) for(const m of OUTROS) require('child_process').execFileSync(process.execPath,[__filename,repo],{env:{...process.env,MES:m},stdio:'inherit'});
 
-// Ticket médio por dia (cartão/PIX ÷ nº de pagamentos, só recebimentos com "trans"), para o gráfico do Painel do Caixa do Garden.
+if(ATUAL)// Ticket médio por dia (cartão/PIX ÷ nº de pagamentos, só recebimentos com "trans"), para o gráfico do Painel do Caixa do Garden.
 {
-  const serie = DAYS.map(x => { let v = 0, n = 0; x.recebimentos.forEach(r => { if (r.trans && r.maq !== 'Caixa' && !/dinheiro/i.test(r.forma || '')) { v += r.valor; n += r.trans; } }); return n ? {d: x.data, v: Math.round(v * 100) / 100, n, t: Math.round(v / n * 100) / 100} : null; }).filter(Boolean);
+  const serie = ALL.filter(x=>x.data>='2026-12').sort((a,b)=>a.data<b.data?-1:1).map(x => { let v = 0, n = 0; x.recebimentos.forEach(r => { if (r.trans && r.maq !== 'Caixa' && !/dinheiro/i.test(r.forma || '')) { v += r.valor; n += r.trans; } }); return n ? {d: x.data, v: Math.round(v * 100) / 100, n, t: Math.round(v / n * 100) / 100} : null; }).filter(Boolean);
   fs.writeFileSync(repo + '/caixa/ticket-garden.js', '/* Gerado por scripts/gerar_garden.js a cada fechamento do Garden. Ticket médio = cartão/PIX ÷ nº de pagamentos. */\nwindow.TICKET_GARDEN = ' + JSON.stringify(serie) + ';\n');
 }
 console.log('ok',fm(tot.total),fm(tot.m),fm(tot.esp),adq,forma);
